@@ -1,0 +1,217 @@
+---
+agent:
+  instructions: "Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown."
+  endpoint: "https://developers.cloudflare.com/.well-known/search?q={query}"
+  method: "GET"
+  documentation: "https://developers.cloudflare.com/ai-search/how-to/search-for-agents/"
+title: Unsubscribe email from a Notification policy
+---
+
+[Skip to content](#_top)
+
+[API Reference](https://developers.cloudflare.com/api)
+
+[Alerting](https://developers.cloudflare.com/api/resources/alerting)
+
+[Policies](https://developers.cloudflare.com/api/resources/alerting/subresources/policies)
+
+[Email](https://developers.cloudflare.com/api/resources/alerting/subresources/policies/subresources/email)
+
+Copy Markdown
+
+Open in **Claude**Open in **ChatGPT**Open in **Cursor**
+
+---
+
+**Copy MarkdownView as Markdown**
+
+# Unsubscribe email from a Notification policy
+
+POST/accounts/{account\_id}/alerting/v3/policies/{policy\_id}/email/unsubscribe
+
+Unsubscribes an email address from a notification policy.
+
+##### Security
+
+##### P ath ParametersExpand Collapse
+
+account\_id: string
+
+The account id
+
+maxLength32
+
+[Link to this property](#)%20alerting.policies.email%20%3E%20(method)%20unsubscribe%20%3E%20(params)%20default%20%3E%20(param)%20account_id%20%3E%20(schema)>)
+
+policy\_id: string
+
+The unique identifier of a notification policy
+
+maxLength32
+
+[Link to this property](#)%20alerting.policies.email%20%3E%20(method)%20unsubscribe%20%3E%20(params)%20default%20%3E%20(param)%20policy_id%20%3E%20(schema)>)
+
+##### Q uery ParametersExpand Collapse
+
+token: string
+
+[Link to this property](#)%20alerting.policies.email%20%3E%20(method)%20unsubscribe%20%3E%20(params)%20default%20%3E%20(param)%20token%20%3E%20(schema)>)
+
+email: string
+
+formatemail
+
+[Link to this property](#)%20alerting.policies.email%20%3E%20(method)%20unsubscribe%20%3E%20(params)%20default%20%3E%20(param)%20email%20%3E%20(schema)>)
+
+##### ReturnsExpand Collapse
+
+<details>
+
+<summary>
+
+errors: array of object { message, code }
+
+</summary>
+
+message: string
+
+<a href="#">Link to this property</a>
+
+code: optional number
+
+minimum1000
+
+<a href="#">Link to this property</a>
+
+</details>
+
+[Link to this property](#)%20alerting.policies.email%20%3E%20(method)%20unsubscribe%20%3E%20(network%20schema)%20%3E%20(property)%20errors>)
+
+<details>
+
+<summary>
+
+messages: array of object { message, code }
+
+</summary>
+
+message: string
+
+<a href="#">Link to this property</a>
+
+code: optional number
+
+minimum1000
+
+<a href="#">Link to this property</a>
+
+</details>
+
+[Link to this property](#)%20alerting.policies.email%20%3E%20(method)%20unsubscribe%20%3E%20(network%20schema)%20%3E%20(property)%20messages>)
+
+success: true
+
+Whether the API call was successful
+
+[Link to this property](#)%20alerting.policies.email%20%3E%20(method)%20unsubscribe%20%3E%20(network%20schema)%20%3E%20(property)%20success>)
+
+<details>
+
+<summary>
+
+result: optional object { id, account\_id, email }
+
+Response body for the POST unsubscribe endpoint. name and token are not returned.
+
+</summary>
+
+id: optional string
+
+The unique identifier of a notification policy
+
+maxLength32
+
+<a href="#">Link to this property</a>
+
+account\_id: optional string
+
+The account id
+
+maxLength32
+
+<a href="#">Link to this property</a>
+
+email: optional string
+
+formatemail
+
+<a href="#">Link to this property</a>
+
+</details>
+
+[Link to this property](#)%20alerting.policies.email%20%3E%20(method)%20unsubscribe%20%3E%20(network%20schema)%20%3E%20(property)%20result>)
+
+### Unsubscribe email from a Notification policy
+
+HTTP
+
+HTTPTypeScriptPythonGoTerraform
+
+```
+curl https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/alerting/v3/policies/$POLICY_ID/email/unsubscribe \
+    -X POST \
+    -H "X-Auth-Email: $CLOUDFLARE_EMAIL" \
+    -H "X-Auth-Key: $CLOUDFLARE_API_KEY"
+```
+
+200 example
+
+```
+{
+  "errors": [
+    {
+      "message": "message",
+      "code": 1000
+    }
+  ],
+  "messages": [
+    {
+      "message": "message",
+      "code": 1000
+    }
+  ],
+  "success": true,
+  "result": {
+    "id": "0da2b59ef118439d8097bdfb215203c9",
+    "account_id": "023e105f4ecef8ad9ca31a8372d0c353",
+    "email": "dev@stainless.com"
+  }
+}
+```
+
+##### Returns Examples
+
+200 example
+
+```
+{
+  "errors": [
+    {
+      "message": "message",
+      "code": 1000
+    }
+  ],
+  "messages": [
+    {
+      "message": "message",
+      "code": 1000
+    }
+  ],
+  "success": true,
+  "result": {
+    "id": "0da2b59ef118439d8097bdfb215203c9",
+    "account_id": "023e105f4ecef8ad9ca31a8372d0c353",
+    "email": "dev@stainless.com"
+  }
+}
+```

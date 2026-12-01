@@ -317,7 +317,7 @@ The total number of remaining videos based on cursor position.
 
 <summary>
 
-result: optional array of <a href="https://developers.cloudflare.com/api/resources/stream#(resource)%20stream%20%3E%20(model)%20video%20%3E%20(schema)">Video</a> { allowedOrigins, clippedFrom, created, 25 more }
+result: optional array of <a href="https://developers.cloudflare.com/api/resources/stream#(resource)%20stream%20%3E%20(model)%20video%20%3E%20(schema)">Video</a> { allowedOrigins, clippedFrom, created, 26 more }
 
 </summary>
 
@@ -346,6 +346,12 @@ creator: optional string
 A user-defined identifier for the media creator.
 
 maxLength64
+
+<a href="#">Link to this property</a>
+
+customerCode: optional string
+
+The account’s unique customer code.
 
 <a href="#">Link to this property</a>
 
@@ -870,6 +876,7 @@ curl https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/stream \
       "clippedFrom": "ea95132c15732412d22c1476fa83f27a",
       "created": "2014-01-02T02:20:00Z",
       "creator": "creator-id_abcde12345",
+      "customerCode": "3rq1kvg6vb54mjjs",
       "duration": 0,
       "encodingMode": "default",
       "input": {
@@ -967,6 +974,7 @@ curl https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/stream \
       "clippedFrom": "ea95132c15732412d22c1476fa83f27a",
       "created": "2014-01-02T02:20:00Z",
       "creator": "creator-id_abcde12345",
+      "customerCode": "3rq1kvg6vb54mjjs",
       "duration": 0,
       "encodingMode": "default",
       "input": {

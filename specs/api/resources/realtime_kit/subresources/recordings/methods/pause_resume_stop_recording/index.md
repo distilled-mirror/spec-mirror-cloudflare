@@ -27,9 +27,7 @@ Open in **Claude**Open in **ChatGPT**Open in **Cursor**
 
 PUT/accounts/{account\_id}/realtime/kit/{app\_id}/recordings/{recording\_id}
 
-Pause/Resume/Stop a given recording ID.
-
-**Note:** A recording can stay paused for a maximum of 12 hours. After that, it automatically resumes and finishes.
+Pause/Resume/Stop a given recording ID. A recording can stay paused for a maximum of 12 hours. After that, it automatically resumes and finishes.
 
 ##### Security
 

@@ -316,6 +316,8 @@ per\_page: optional number
 
 Number of results per page.
 
+minimum1
+
 [Link to this property](#)%20zero_trust.access.logs.access_requests%20%3E%20(method)%20list%20%3E%20(params)%20default%20%3E%20(param)%20per_page%20%3E%20(schema)>)
 
 <details>

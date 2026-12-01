@@ -93,11 +93,15 @@ page: optional number
 
 Current page.
 
+minimum1
+
 [Link to this property](#)%20workers.scripts.versions%20%3E%20(method)%20list%20%3E%20(params)%20default%20%3E%20(param)%20page%20%3E%20(schema)>)
 
 per\_page: optional number
 
 Items per-page.
+
+minimum1
 
 [Link to this property](#)%20workers.scripts.versions%20%3E%20(method)%20list%20%3E%20(params)%20default%20%3E%20(param)%20per_page%20%3E%20(schema)>)
 

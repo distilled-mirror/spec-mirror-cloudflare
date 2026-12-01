@@ -117,6 +117,8 @@ Number of results per page.
 
 maximum100
 
+minimum1
+
 [Link to this property](#)%20zero_trust.identity_providers.scim.groups%20%3E%20(method)%20list%20%3E%20(params)%20default%20%3E%20(param)%20per_page%20%3E%20(schema)>)
 
 ##### ReturnsExpand Collapse

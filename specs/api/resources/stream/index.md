@@ -51,7 +51,7 @@ AllowedOrigins = string
 
 <summary>
 
-Video object { allowedOrigins, clippedFrom, created, 25 more }
+Video object { allowedOrigins, clippedFrom, created, 26 more }
 
 </summary>
 
@@ -80,6 +80,12 @@ creator: optional string
 A user-defined identifier for the media creator.
 
 maxLength64
+
+<a href="#">Link to this property</a>
+
+customerCode: optional string
+
+The account’s unique customer code.
 
 <a href="#">Link to this property</a>
 

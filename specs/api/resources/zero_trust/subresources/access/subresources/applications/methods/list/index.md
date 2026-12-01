@@ -56,6 +56,8 @@ Number of results per page.
 
 maximum1000
 
+minimum1
+
 [Link to this property](#)
 
 search: optional string
@@ -390,7 +392,7 @@ AccessEndUserPublicDestination object { uri, overrides, type }
 
 uri: string
 
-The public hostname and optional path to secure.
+The public hostname and optional path to secure. Non-ASCII whitespace in the path must be percent-encoded.
 
 [Link to this property](#)
 
@@ -970,7 +972,7 @@ type: optional "public"
 
 uri: optional string
 
-The URI of the destination. Public destinations’ URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).
+The URI of the destination. Public destinations’ URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.
 
 [Link to this property](#)
 
@@ -9720,7 +9722,7 @@ type: optional "public"
 
 uri: optional string
 
-The URI of the destination. Public destinations’ URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).
+The URI of the destination. Public destinations’ URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.
 
 [Link to this property](#)
 
@@ -14200,7 +14202,7 @@ type: optional "public"
 
 uri: optional string
 
-The URI of the destination. Public destinations’ URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).
+The URI of the destination. Public destinations’ URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.
 
 [Link to this property](#)
 
@@ -38944,7 +38946,7 @@ type: optional "public"
 
 uri: optional string
 
-The URI of the destination. Public destinations’ URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).
+The URI of the destination. Public destinations’ URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.
 
 [Link to this property](#)
 
@@ -43296,7 +43298,7 @@ type: optional "public"
 
 uri: optional string
 
-The URI of the destination. Public destinations’ URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).
+The URI of the destination. Public destinations’ URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.
 
 [Link to this property](#)
 
@@ -47546,7 +47548,7 @@ type: optional "public"
 
 uri: optional string
 
-The URI of the destination. Public destinations’ URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/).
+The URI of the destination. Public destinations’ URIs can include a domain and path with [wildcards](https://developers.cloudflare.com/cloudflare-one/policies/access/app-paths/). Non-ASCII whitespace in the path must be percent-encoded.
 
 [Link to this property](#)
 

@@ -1,6 +1,6 @@
 {
   "source": "https://developers.cloudflare.com/api/",
-  "count": 4116,
+  "count": 4123,
   "pages": [
     {
       "page": "https://developers.cloudflare.com/api/resources/$shared",
@@ -1295,8 +1295,24 @@
       "markdown": "https://developers.cloudflare.com/api/resources/alerting/subresources/policies/methods/list/index.md"
     },
     {
+      "page": "https://developers.cloudflare.com/api/resources/alerting/subresources/policies/methods/test",
+      "markdown": "https://developers.cloudflare.com/api/resources/alerting/subresources/policies/methods/test/index.md"
+    },
+    {
       "page": "https://developers.cloudflare.com/api/resources/alerting/subresources/policies/methods/update",
       "markdown": "https://developers.cloudflare.com/api/resources/alerting/subresources/policies/methods/update/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/resources/alerting/subresources/policies/subresources/email",
+      "markdown": "https://developers.cloudflare.com/api/resources/alerting/subresources/policies/subresources/email/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/resources/alerting/subresources/policies/subresources/email/methods/details",
+      "markdown": "https://developers.cloudflare.com/api/resources/alerting/subresources/policies/subresources/email/methods/details/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/resources/alerting/subresources/policies/subresources/email/methods/unsubscribe",
+      "markdown": "https://developers.cloudflare.com/api/resources/alerting/subresources/policies/subresources/email/methods/unsubscribe/index.md"
     },
     {
       "page": "https://developers.cloudflare.com/api/resources/alerting/subresources/silences",
@@ -1321,6 +1337,18 @@
     {
       "page": "https://developers.cloudflare.com/api/resources/alerting/subresources/silences/methods/update",
       "markdown": "https://developers.cloudflare.com/api/resources/alerting/subresources/silences/methods/update/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/resources/analytics_engine",
+      "markdown": "https://developers.cloudflare.com/api/resources/analytics_engine/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/resources/analytics_engine/subresources/sql",
+      "markdown": "https://developers.cloudflare.com/api/resources/analytics_engine/subresources/sql/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/resources/analytics_engine/subresources/sql/methods/query",
+      "markdown": "https://developers.cloudflare.com/api/resources/analytics_engine/subresources/sql/methods/query/index.md"
     },
     {
       "page": "https://developers.cloudflare.com/api/resources/analytics_query",
