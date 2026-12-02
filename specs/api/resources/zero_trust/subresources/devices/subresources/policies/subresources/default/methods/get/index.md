@@ -159,7 +159,7 @@ pointer: optional string
 
 <summary>
 
-result: object { allow\_mode\_switch, allow\_updates, allowed\_to\_leave, 26 more }
+result: object { allow\_mode\_switch, allow\_updates, allowed\_to\_leave, 27 more }
 
 </summary>
 
@@ -196,6 +196,14 @@ Turn on the captive portal after the specified amount of time.
 default: optional boolean
 
 Whether the policy will be applied to matching devices.
+
+<a href="#">Link to this property</a>
+
+description: optional string
+
+A description of the profile.
+
+maxLength500
 
 <a href="#">Link to this property</a>
 
@@ -501,7 +509,7 @@ maxLength36
 
 profile\_type: optional "warp" or "browser\_extension"
 
-The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.
+The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
 
 </summary>
 
@@ -659,6 +667,7 @@ curl https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/devices/policy \
     "auto_connect": 0,
     "captive_portal": 180,
     "default": true,
+    "description": "Policy for test teams.",
     "disable_auto_fallback": true,
     "dns_search_suffixes": [
       {
@@ -764,6 +773,7 @@ curl https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/devices/policy \
     "auto_connect": 0,
     "captive_portal": 180,
     "default": true,
+    "description": "Policy for test teams.",
     "disable_auto_fallback": true,
     "dns_search_suffixes": [
       {

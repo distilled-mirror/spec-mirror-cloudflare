@@ -87,7 +87,7 @@ maxLength36
 
 <summary>
 
-body: array of object { address, description } or object { host, description }
+body: array of <a href="https://developers.cloudflare.com/api/resources/zero_trust#(resource)%20zero_trust.devices.policies%20%3E%20(model)%20split_tunnel_include%20%3E%20(schema)">SplitTunnelInclude</a>
 
 </summary>
 
@@ -97,7 +97,7 @@ One of the following:
 
 <summary>
 
-TeamsDevicesIncludeSplitTunnelWithAddressRequest object { address, description }
+TeamsDevicesIncludeSplitTunnelWithAddress object { address, description }
 
 </summary>
 
@@ -109,7 +109,7 @@ The address in CIDR format to include in the tunnel. If <code>address</code> is 
 
 description: optional string
 
-A description of the Split Tunnel item, displayed in the client UI. Null is treated as an empty description.
+A description of the Split Tunnel item, displayed in the client UI.
 
 maxLength100
 
@@ -123,7 +123,7 @@ maxLength100
 
 <summary>
 
-TeamsDevicesIncludeSplitTunnelWithHostRequest object { host, description }
+TeamsDevicesIncludeSplitTunnelWithHost object { host, description }
 
 </summary>
 
@@ -135,7 +135,7 @@ The domain name to include in the tunnel. If <code>host</code> is present, <code
 
 description: optional string
 
-A description of the Split Tunnel item, displayed in the client UI. Null is treated as an empty description.
+A description of the Split Tunnel item, displayed in the client UI.
 
 maxLength100
 

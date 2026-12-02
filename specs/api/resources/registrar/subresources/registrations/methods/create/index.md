@@ -38,11 +38,7 @@ Starts a domain registration workflow. This is a billable operation — successf
 
 ### Supported extensions
 
-This API supports programmatic registration for all extensions supported by the dashboard experience, with the following exceptions:
-
-`giving`, `mom`, `inc`, `lol`, `sh`, `link`, `cc`, `new`
-
-Cloudflare Registrar supports 400+ extensions in the dashboard. Extensions listed above can be registered at `https://dash.cloudflare.com/{account_id}/domains/registrations`.
+This API supports programmatic registration for all extensions supported by the dashboard experience.
 
 ### Express mode
 

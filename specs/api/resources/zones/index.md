@@ -25440,23 +25440,9 @@ name: string
 
 [Link to this property](#)
 
-<details>
+position: [ListCursor](/api/resources/rules#(resource)%20rules.lists.items%20%3E%20(model)%20list_cursor%20%3E%20(schema)) { after, before }
 
-<summary>
-
-position: object { after, before }
-
-</summary>
-
-after: optional string
-
-[Link to this property](#)
-
-before: optional string
-
-[Link to this property](#)
-
-</details>
+Pagination cursors for the list of items. Pass a value as the `cursor` query parameter to request the next or previous set of records. Cursors are opaque string tokens; make no assumptions about their content or length.
 
 [Link to this property](#)
 
@@ -25510,23 +25496,9 @@ name: string
 
 [Link to this property](#)
 
-<details>
+position: [ListCursor](/api/resources/rules#(resource)%20rules.lists.items%20%3E%20(model)%20list_cursor%20%3E%20(schema)) { after, before }
 
-<summary>
-
-position: object { after, before }
-
-</summary>
-
-after: optional string
-
-[Link to this property](#)
-
-before: optional string
-
-[Link to this property](#)
-
-</details>
+Pagination cursors for the list of items. Pass a value as the `cursor` query parameter to request the next or previous set of records. Cursors are opaque string tokens; make no assumptions about their content or length.
 
 [Link to this property](#)
 
@@ -25580,23 +25552,9 @@ name: string
 
 [Link to this property](#)
 
-<details>
+position: [ListCursor](/api/resources/rules#(resource)%20rules.lists.items%20%3E%20(model)%20list_cursor%20%3E%20(schema)) { after, before }
 
-<summary>
-
-position: object { after, before }
-
-</summary>
-
-after: optional string
-
-[Link to this property](#)
-
-before: optional string
-
-[Link to this property](#)
-
-</details>
+Pagination cursors for the list of items. Pass a value as the `cursor` query parameter to request the next or previous set of records. Cursors are opaque string tokens; make no assumptions about their content or length.
 
 [Link to this property](#)
 
@@ -25650,23 +25608,9 @@ name: string
 
 [Link to this property](#)
 
-<details>
+position: [ListCursor](/api/resources/rules#(resource)%20rules.lists.items%20%3E%20(model)%20list_cursor%20%3E%20(schema)) { after, before }
 
-<summary>
-
-position: object { after, before }
-
-</summary>
-
-after: optional string
-
-[Link to this property](#)
-
-before: optional string
-
-[Link to this property](#)
-
-</details>
+Pagination cursors for the list of items. Pass a value as the `cursor` query parameter to request the next or previous set of records. Cursors are opaque string tokens; make no assumptions about their content or length.
 
 [Link to this property](#)
 
@@ -25720,23 +25664,9 @@ name: string
 
 [Link to this property](#)
 
-<details>
+position: [ListCursor](/api/resources/rules#(resource)%20rules.lists.items%20%3E%20(model)%20list_cursor%20%3E%20(schema)) { after, before }
 
-<summary>
-
-position: object { after, before }
-
-</summary>
-
-after: optional string
-
-[Link to this property](#)
-
-before: optional string
-
-[Link to this property](#)
-
-</details>
+Pagination cursors for the list of items. Pass a value as the `cursor` query parameter to request the next or previous set of records. Cursors are opaque string tokens; make no assumptions about their content or length.
 
 [Link to this property](#)
 
@@ -25790,23 +25720,9 @@ name: string
 
 [Link to this property](#)
 
-<details>
+position: [ListCursor](/api/resources/rules#(resource)%20rules.lists.items%20%3E%20(model)%20list_cursor%20%3E%20(schema)) { after, before }
 
-<summary>
-
-position: object { after, before }
-
-</summary>
-
-after: optional string
-
-[Link to this property](#)
-
-before: optional string
-
-[Link to this property](#)
-
-</details>
+Pagination cursors for the list of items. Pass a value as the `cursor` query parameter to request the next or previous set of records. Cursors are opaque string tokens; make no assumptions about their content or length.
 
 [Link to this property](#)
 

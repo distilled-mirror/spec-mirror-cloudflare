@@ -2635,7 +2635,7 @@ minimum0
 
 <summary>
 
-rules: array of object { id, hit\_volume, paths, 2 more }
+rules: array of object { id, hit\_volume, paths, 3 more }
 
 </summary>
 
@@ -2696,6 +2696,16 @@ minLength1
 rule\_version: number
 
 minimum0
+
+<a href="#">Link to this property</a>
+
+name: optional string
+
+Name of the rule from its definition fetched during the scan. For a custom rule this is the account’s own rule name. Plain text, not Markdown or HTML: escape it before display. Null when the rule’s definition was unavailable; absent from reports generated before this field was added. Rule expressions are never included.
+
+maxLength200
+
+minLength1
 
 <a href="#">Link to this property</a>
 
@@ -3991,7 +4001,7 @@ minimum0
 
 <summary>
 
-rules: array of object { id, hit\_volume, paths, 2 more }
+rules: array of object { id, hit\_volume, paths, 3 more }
 
 </summary>
 
@@ -4052,6 +4062,16 @@ minLength1
 rule\_version: number
 
 minimum0
+
+<a href="#">Link to this property</a>
+
+name: optional string
+
+Name of the rule from its definition fetched during the scan. For a custom rule this is the account’s own rule name. Plain text, not Markdown or HTML: escape it before display. Null when the rule’s definition was unavailable; absent from reports generated before this field was added. Rule expressions are never included.
+
+maxLength200
+
+minLength1
 
 <a href="#">Link to this property</a>
 

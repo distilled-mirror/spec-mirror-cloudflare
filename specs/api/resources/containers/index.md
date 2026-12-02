@@ -173,7 +173,7 @@ DELETE/accounts/{account\_id}/containers/applications/{application\_id}
 
 <summary>
 
-ApplicationListResponse = object { id, account\_id, configuration, 13 more } or object { id, account\_id, created\_at, 8 more }
+ApplicationListResponse = object { id, account\_id, configuration, 13 more } or object { id, account\_id, created\_at, 10 more }
 
 The public Containers API returns an application.
 
@@ -782,7 +782,7 @@ minimum0
 
 <summary>
 
-CcDurableObjectApplication object { id, account\_id, created\_at, 8 more }
+CcDurableObjectApplication object { id, account\_id, created\_at, 10 more }
 
 Each Durable Object creates and manages the lifecycle of its container instance.
 
@@ -844,11 +844,17 @@ UTC timestamp string in ISO 8601 format.
 
 <a href="#">Link to this property</a>
 
+active\_rollout\_id: optional string
+
+An identifier for a specific rollout within an application.
+
+<a href="#">Link to this property</a>
+
 <details>
 
 <summary>
 
-configuration: optional object { authorized\_keys, wrangler\_ssh }
+configuration: optional object { authorized\_keys, command, disk, 7 more }
 
 Application-wide settings for a Durable Object-managed application.
 
@@ -875,6 +881,128 @@ Optional human readable name for this key.
 <a href="#">Link to this property</a>
 
 </details>
+
+<a href="#">Link to this property</a>
+
+command: optional array of string
+
+The command that runs when the container starts, passed to the entrypoint. You can override this at run-time. If you override only the command, it gets passed to the default entrypoint specified in the image.
+
+<a href="#">Link to this property</a>
+
+<details>
+
+<summary>
+
+disk: optional object { size\_mb }
+
+Default disk allocation. Cannot be combined with instance\_type.
+
+</summary>
+
+size\_mb: number
+
+minimum2000
+
+<a href="#">Link to this property</a>
+
+</details>
+
+<a href="#">Link to this property</a>
+
+entrypoint: optional array of string
+
+The entry point for the container, specifying the executable to run when the container starts. You can override this at run-time. If you do, the default command from the image is ignored. Specify both entrypoint and command at run-time to completely replace the image defaults.
+
+<a href="#">Link to this property</a>
+
+<details>
+
+<summary>
+
+environment\_variables: optional array of object { name, value }
+
+Container environment variables. Start options override matching application variable names.
+
+</summary>
+
+name: string
+
+An environment variable name.
+
+<a href="#">Link to this property</a>
+
+value: string
+
+An environment variable value.
+
+<a href="#">Link to this property</a>
+
+</details>
+
+<a href="#">Link to this property</a>
+
+image: optional string
+
+Default image for a container started without an explicit image or guest snapshot.
+
+<a href="#">Link to this property</a>
+
+<details>
+
+<summary>
+
+instance\_type: optional "lite" or "basic" or "standard-1" or 3 more
+
+Default resource allocation for a container started without an explicit instance.
+
+</summary>
+
+One of the following:
+
+"lite"
+
+<a href="#">Link to this property</a>
+
+"basic"
+
+<a href="#">Link to this property</a>
+
+"standard-1"
+
+<a href="#">Link to this property</a>
+
+"standard-2"
+
+<a href="#">Link to this property</a>
+
+"standard-3"
+
+<a href="#">Link to this property</a>
+
+"standard-4"
+
+<a href="#">Link to this property</a>
+
+</details>
+
+<a href="#">Link to this property</a>
+
+memory\_mib: optional number
+
+Default memory allocation, in MiB. Cannot be combined with instance\_type.
+
+minimum256
+
+<a href="#">Link to this property</a>
+
+vcpu: optional number
+
+Default vCPU allocation. Cannot be combined with instance\_type.
+
+formatfloat
+
+minimum0.0625
 
 <a href="#">Link to this property</a>
 
@@ -1027,6 +1155,12 @@ enabled: optional boolean
 <a href="#">Link to this property</a>
 
 </details>
+
+<a href="#">Link to this property</a>
+
+version: optional number
+
+The latest application configuration version.
 
 <a href="#">Link to this property</a>
 
@@ -1042,7 +1176,7 @@ enabled: optional boolean
 
 <summary>
 
-ApplicationCreateResponse = object { id, account\_id, configuration, 13 more } or object { id, account\_id, created\_at, 8 more }
+ApplicationCreateResponse = object { id, account\_id, configuration, 13 more } or object { id, account\_id, created\_at, 10 more }
 
 The public Containers API returns an application.
 
@@ -1651,7 +1785,7 @@ minimum0
 
 <summary>
 
-CcDurableObjectApplication object { id, account\_id, created\_at, 8 more }
+CcDurableObjectApplication object { id, account\_id, created\_at, 10 more }
 
 Each Durable Object creates and manages the lifecycle of its container instance.
 
@@ -1713,11 +1847,17 @@ UTC timestamp string in ISO 8601 format.
 
 <a href="#">Link to this property</a>
 
+active\_rollout\_id: optional string
+
+An identifier for a specific rollout within an application.
+
+<a href="#">Link to this property</a>
+
 <details>
 
 <summary>
 
-configuration: optional object { authorized\_keys, wrangler\_ssh }
+configuration: optional object { authorized\_keys, command, disk, 7 more }
 
 Application-wide settings for a Durable Object-managed application.
 
@@ -1744,6 +1884,128 @@ Optional human readable name for this key.
 <a href="#">Link to this property</a>
 
 </details>
+
+<a href="#">Link to this property</a>
+
+command: optional array of string
+
+The command that runs when the container starts, passed to the entrypoint. You can override this at run-time. If you override only the command, it gets passed to the default entrypoint specified in the image.
+
+<a href="#">Link to this property</a>
+
+<details>
+
+<summary>
+
+disk: optional object { size\_mb }
+
+Default disk allocation. Cannot be combined with instance\_type.
+
+</summary>
+
+size\_mb: number
+
+minimum2000
+
+<a href="#">Link to this property</a>
+
+</details>
+
+<a href="#">Link to this property</a>
+
+entrypoint: optional array of string
+
+The entry point for the container, specifying the executable to run when the container starts. You can override this at run-time. If you do, the default command from the image is ignored. Specify both entrypoint and command at run-time to completely replace the image defaults.
+
+<a href="#">Link to this property</a>
+
+<details>
+
+<summary>
+
+environment\_variables: optional array of object { name, value }
+
+Container environment variables. Start options override matching application variable names.
+
+</summary>
+
+name: string
+
+An environment variable name.
+
+<a href="#">Link to this property</a>
+
+value: string
+
+An environment variable value.
+
+<a href="#">Link to this property</a>
+
+</details>
+
+<a href="#">Link to this property</a>
+
+image: optional string
+
+Default image for a container started without an explicit image or guest snapshot.
+
+<a href="#">Link to this property</a>
+
+<details>
+
+<summary>
+
+instance\_type: optional "lite" or "basic" or "standard-1" or 3 more
+
+Default resource allocation for a container started without an explicit instance.
+
+</summary>
+
+One of the following:
+
+"lite"
+
+<a href="#">Link to this property</a>
+
+"basic"
+
+<a href="#">Link to this property</a>
+
+"standard-1"
+
+<a href="#">Link to this property</a>
+
+"standard-2"
+
+<a href="#">Link to this property</a>
+
+"standard-3"
+
+<a href="#">Link to this property</a>
+
+"standard-4"
+
+<a href="#">Link to this property</a>
+
+</details>
+
+<a href="#">Link to this property</a>
+
+memory\_mib: optional number
+
+Default memory allocation, in MiB. Cannot be combined with instance\_type.
+
+minimum256
+
+<a href="#">Link to this property</a>
+
+vcpu: optional number
+
+Default vCPU allocation. Cannot be combined with instance\_type.
+
+formatfloat
+
+minimum0.0625
 
 <a href="#">Link to this property</a>
 
@@ -1896,6 +2158,12 @@ enabled: optional boolean
 <a href="#">Link to this property</a>
 
 </details>
+
+<a href="#">Link to this property</a>
+
+version: optional number
+
+The latest application configuration version.
 
 <a href="#">Link to this property</a>
 
@@ -1911,7 +2179,7 @@ enabled: optional boolean
 
 <summary>
 
-ApplicationGetResponse = object { id, account\_id, configuration, 13 more } or object { id, account\_id, created\_at, 8 more }
+ApplicationGetResponse = object { id, account\_id, configuration, 13 more } or object { id, account\_id, created\_at, 10 more }
 
 The public Containers API returns an application.
 
@@ -2520,7 +2788,7 @@ minimum0
 
 <summary>
 
-CcDurableObjectApplication object { id, account\_id, created\_at, 8 more }
+CcDurableObjectApplication object { id, account\_id, created\_at, 10 more }
 
 Each Durable Object creates and manages the lifecycle of its container instance.
 
@@ -2582,11 +2850,17 @@ UTC timestamp string in ISO 8601 format.
 
 <a href="#">Link to this property</a>
 
+active\_rollout\_id: optional string
+
+An identifier for a specific rollout within an application.
+
+<a href="#">Link to this property</a>
+
 <details>
 
 <summary>
 
-configuration: optional object { authorized\_keys, wrangler\_ssh }
+configuration: optional object { authorized\_keys, command, disk, 7 more }
 
 Application-wide settings for a Durable Object-managed application.
 
@@ -2613,6 +2887,128 @@ Optional human readable name for this key.
 <a href="#">Link to this property</a>
 
 </details>
+
+<a href="#">Link to this property</a>
+
+command: optional array of string
+
+The command that runs when the container starts, passed to the entrypoint. You can override this at run-time. If you override only the command, it gets passed to the default entrypoint specified in the image.
+
+<a href="#">Link to this property</a>
+
+<details>
+
+<summary>
+
+disk: optional object { size\_mb }
+
+Default disk allocation. Cannot be combined with instance\_type.
+
+</summary>
+
+size\_mb: number
+
+minimum2000
+
+<a href="#">Link to this property</a>
+
+</details>
+
+<a href="#">Link to this property</a>
+
+entrypoint: optional array of string
+
+The entry point for the container, specifying the executable to run when the container starts. You can override this at run-time. If you do, the default command from the image is ignored. Specify both entrypoint and command at run-time to completely replace the image defaults.
+
+<a href="#">Link to this property</a>
+
+<details>
+
+<summary>
+
+environment\_variables: optional array of object { name, value }
+
+Container environment variables. Start options override matching application variable names.
+
+</summary>
+
+name: string
+
+An environment variable name.
+
+<a href="#">Link to this property</a>
+
+value: string
+
+An environment variable value.
+
+<a href="#">Link to this property</a>
+
+</details>
+
+<a href="#">Link to this property</a>
+
+image: optional string
+
+Default image for a container started without an explicit image or guest snapshot.
+
+<a href="#">Link to this property</a>
+
+<details>
+
+<summary>
+
+instance\_type: optional "lite" or "basic" or "standard-1" or 3 more
+
+Default resource allocation for a container started without an explicit instance.
+
+</summary>
+
+One of the following:
+
+"lite"
+
+<a href="#">Link to this property</a>
+
+"basic"
+
+<a href="#">Link to this property</a>
+
+"standard-1"
+
+<a href="#">Link to this property</a>
+
+"standard-2"
+
+<a href="#">Link to this property</a>
+
+"standard-3"
+
+<a href="#">Link to this property</a>
+
+"standard-4"
+
+<a href="#">Link to this property</a>
+
+</details>
+
+<a href="#">Link to this property</a>
+
+memory\_mib: optional number
+
+Default memory allocation, in MiB. Cannot be combined with instance\_type.
+
+minimum256
+
+<a href="#">Link to this property</a>
+
+vcpu: optional number
+
+Default vCPU allocation. Cannot be combined with instance\_type.
+
+formatfloat
+
+minimum0.0625
 
 <a href="#">Link to this property</a>
 
@@ -2765,6 +3161,12 @@ enabled: optional boolean
 <a href="#">Link to this property</a>
 
 </details>
+
+<a href="#">Link to this property</a>
+
+version: optional number
+
+The latest application configuration version.
 
 <a href="#">Link to this property</a>
 
@@ -2780,7 +3182,7 @@ enabled: optional boolean
 
 <summary>
 
-ApplicationEditResponse = object { id, account\_id, configuration, 13 more } or object { id, account\_id, created\_at, 8 more }
+ApplicationEditResponse = object { id, account\_id, configuration, 13 more } or object { id, account\_id, created\_at, 10 more }
 
 The public Containers API returns an application.
 
@@ -3389,7 +3791,7 @@ minimum0
 
 <summary>
 
-CcDurableObjectApplication object { id, account\_id, created\_at, 8 more }
+CcDurableObjectApplication object { id, account\_id, created\_at, 10 more }
 
 Each Durable Object creates and manages the lifecycle of its container instance.
 
@@ -3451,11 +3853,17 @@ UTC timestamp string in ISO 8601 format.
 
 <a href="#">Link to this property</a>
 
+active\_rollout\_id: optional string
+
+An identifier for a specific rollout within an application.
+
+<a href="#">Link to this property</a>
+
 <details>
 
 <summary>
 
-configuration: optional object { authorized\_keys, wrangler\_ssh }
+configuration: optional object { authorized\_keys, command, disk, 7 more }
 
 Application-wide settings for a Durable Object-managed application.
 
@@ -3482,6 +3890,128 @@ Optional human readable name for this key.
 <a href="#">Link to this property</a>
 
 </details>
+
+<a href="#">Link to this property</a>
+
+command: optional array of string
+
+The command that runs when the container starts, passed to the entrypoint. You can override this at run-time. If you override only the command, it gets passed to the default entrypoint specified in the image.
+
+<a href="#">Link to this property</a>
+
+<details>
+
+<summary>
+
+disk: optional object { size\_mb }
+
+Default disk allocation. Cannot be combined with instance\_type.
+
+</summary>
+
+size\_mb: number
+
+minimum2000
+
+<a href="#">Link to this property</a>
+
+</details>
+
+<a href="#">Link to this property</a>
+
+entrypoint: optional array of string
+
+The entry point for the container, specifying the executable to run when the container starts. You can override this at run-time. If you do, the default command from the image is ignored. Specify both entrypoint and command at run-time to completely replace the image defaults.
+
+<a href="#">Link to this property</a>
+
+<details>
+
+<summary>
+
+environment\_variables: optional array of object { name, value }
+
+Container environment variables. Start options override matching application variable names.
+
+</summary>
+
+name: string
+
+An environment variable name.
+
+<a href="#">Link to this property</a>
+
+value: string
+
+An environment variable value.
+
+<a href="#">Link to this property</a>
+
+</details>
+
+<a href="#">Link to this property</a>
+
+image: optional string
+
+Default image for a container started without an explicit image or guest snapshot.
+
+<a href="#">Link to this property</a>
+
+<details>
+
+<summary>
+
+instance\_type: optional "lite" or "basic" or "standard-1" or 3 more
+
+Default resource allocation for a container started without an explicit instance.
+
+</summary>
+
+One of the following:
+
+"lite"
+
+<a href="#">Link to this property</a>
+
+"basic"
+
+<a href="#">Link to this property</a>
+
+"standard-1"
+
+<a href="#">Link to this property</a>
+
+"standard-2"
+
+<a href="#">Link to this property</a>
+
+"standard-3"
+
+<a href="#">Link to this property</a>
+
+"standard-4"
+
+<a href="#">Link to this property</a>
+
+</details>
+
+<a href="#">Link to this property</a>
+
+memory\_mib: optional number
+
+Default memory allocation, in MiB. Cannot be combined with instance\_type.
+
+minimum256
+
+<a href="#">Link to this property</a>
+
+vcpu: optional number
+
+Default vCPU allocation. Cannot be combined with instance\_type.
+
+formatfloat
+
+minimum0.0625
 
 <a href="#">Link to this property</a>
 
@@ -3634,6 +4164,12 @@ enabled: optional boolean
 <a href="#">Link to this property</a>
 
 </details>
+
+<a href="#">Link to this property</a>
+
+version: optional number
+
+The latest application configuration version.
 
 <a href="#">Link to this property</a>
 

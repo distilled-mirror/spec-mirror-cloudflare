@@ -85,7 +85,7 @@ Freeform text describing the secret.
 
 <summary>
 
-scopes: optional array of "workers" or "ai\_gateway" or "dex" or 3 more
+scopes: optional array of "workers" or "ai\_gateway" or "dex" or 4 more
 
 The list of services that can use this secret. Omit it on create or duplicate to inherit the store’s scopes. An empty list lets no service use the secret.
 
@@ -114,6 +114,10 @@ One of the following:
 <a href="#">Link to this property</a>
 
 "websearch"
+
+<a href="#">Link to this property</a>
+
+"agents"
 
 <a href="#">Link to this property</a>
 
@@ -295,7 +299,7 @@ Freeform text describing the secret.
 
 <summary>
 
-scopes: optional array of "workers" or "ai\_gateway" or "dex" or 3 more
+scopes: optional array of "workers" or "ai\_gateway" or "dex" or 4 more
 
 The list of services that can use this secret, or null when the secret inherits its store’s scopes. Set it to null in a patch to inherit again. An empty list lets no service use the secret.
 
@@ -324,6 +328,10 @@ One of the following:
 <a href="#">Link to this property</a>
 
 "websearch"
+
+<a href="#">Link to this property</a>
+
+"agents"
 
 <a href="#">Link to this property</a>
 

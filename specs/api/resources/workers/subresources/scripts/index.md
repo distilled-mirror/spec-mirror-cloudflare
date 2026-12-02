@@ -4629,14 +4629,6 @@ GET/accounts/{account\_id}/workers/scripts/{script\_name}/content/v2
 
 PUT/accounts/{account\_id}/workers/scripts/{script\_name}/content
 
-##### ModelsExpand Collapse
-
-ContentGetResponse = string
-
-The script of a Worker in service worker syntax.
-
-[Link to this property](#)%20workers.scripts.content%20%3E%20(model)%20content_get_response%20%3E%20(schema)>)
-
 #### ScriptsSettings
 
 ##### [Get Worker Script Settings](https://developers.cloudflare.com/api/resources/workers/subresources/scripts/subresources/settings/methods/get)

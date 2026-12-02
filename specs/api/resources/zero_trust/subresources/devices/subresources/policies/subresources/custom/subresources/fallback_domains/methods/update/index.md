@@ -87,7 +87,7 @@ maxLength36
 
 <summary>
 
-domains: array of <a href="https://developers.cloudflare.com/api/resources/zero_trust#(resource)%20zero_trust.devices.policies%20%3E%20(model)%20fallback_domain%20%3E%20(schema)">FallbackDomain</a> { suffix, description, dns\_server }
+domains: array of object { suffix, description, dns\_server }
 
 </summary>
 
@@ -99,7 +99,7 @@ The domain suffix to match when resolving locally.
 
 description: optional string
 
-A description of the fallback domain, displayed in the client UI.
+A description of the fallback domain, displayed in the client UI. Null is treated as an empty description.
 
 maxLength100
 
@@ -107,7 +107,7 @@ maxLength100
 
 dns\_server: optional array of string
 
-A list of IP addresses to handle domain resolution.
+A list of IP addresses to handle domain resolution. Null is treated as an empty list.
 
 <a href="#">Link to this property</a>
 

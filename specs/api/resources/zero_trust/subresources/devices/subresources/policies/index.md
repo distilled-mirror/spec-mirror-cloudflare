@@ -167,7 +167,7 @@ Whether the policy is the account default. WARP group profiles cannot set this f
 
 description: optional string
 
-A description of the policy.
+A description of the profile.
 
 maxLength500
 
@@ -497,7 +497,7 @@ The precedence of the policy. Lower values indicate higher precedence. Policies 
 
 profile\_type: optional "warp" or "browser\_extension"
 
-The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.
+The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
 
 </summary>
 
@@ -779,7 +779,7 @@ PATCH/accounts/{account\_id}/devices/policy
 
 <summary>
 
-DefaultGetResponse object { allow\_mode\_switch, allow\_updates, allowed\_to\_leave, 26 more }
+DefaultGetResponse object { allow\_mode\_switch, allow\_updates, allowed\_to\_leave, 27 more }
 
 </summary>
 
@@ -816,6 +816,14 @@ Turn on the captive portal after the specified amount of time.
 default: optional boolean
 
 Whether the policy will be applied to matching devices.
+
+<a href="#">Link to this property</a>
+
+description: optional string
+
+A description of the profile.
+
+maxLength500
 
 <a href="#">Link to this property</a>
 
@@ -1121,7 +1129,7 @@ maxLength36
 
 profile\_type: optional "warp" or "browser\_extension"
 
-The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.
+The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
 
 </summary>
 
@@ -1235,7 +1243,7 @@ formatuuid
 
 <summary>
 
-DefaultEditResponse object { allow\_mode\_switch, allow\_updates, allowed\_to\_leave, 26 more }
+DefaultEditResponse object { allow\_mode\_switch, allow\_updates, allowed\_to\_leave, 27 more }
 
 </summary>
 
@@ -1272,6 +1280,14 @@ Turn on the captive portal after the specified amount of time.
 default: optional boolean
 
 Whether the policy will be applied to matching devices.
+
+<a href="#">Link to this property</a>
+
+description: optional string
+
+A description of the profile.
+
+maxLength500
 
 <a href="#">Link to this property</a>
 
@@ -1577,7 +1593,7 @@ maxLength36
 
 profile\_type: optional "warp" or "browser\_extension"
 
-The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.
+The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
 
 </summary>
 

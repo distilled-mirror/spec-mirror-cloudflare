@@ -51,6 +51,52 @@ DELETE/accounts/{account\_id}/rules/lists/{list\_id}/items
 
 <summary>
 
+ListCursor object { after, before }
+
+Pagination cursors for the list of items. Pass a value as the <code>cursor</code> query parameter to request the next or previous set of records. Cursors are opaque string tokens; make no assumptions about their content or length.
+
+</summary>
+
+after: optional string
+
+The pagination cursor for the next set of records. An opaque string token; make no assumptions about its content or length.
+
+<a href="#">Link to this property</a>
+
+before: optional string
+
+The pagination cursor for the previous set of records. An opaque string token; make no assumptions about its content or length.
+
+<a href="#">Link to this property</a>
+
+</details>
+
+[Link to this property](#)%20rules.lists.items%20%3E%20(model)%20list_cursor%20%3E%20(schema)>)
+
+<details>
+
+<summary>
+
+ListItem object { operation\_id }
+
+Identifies the asynchronous operation started by a list items request.
+
+</summary>
+
+operation\_id: string
+
+The unique operation ID of the asynchronous action.
+
+<a href="#">Link to this property</a>
+
+</details>
+
+[Link to this property](#)%20rules.lists.items%20%3E%20(model)%20list_item%20%3E%20(schema)>)
+
+<details>
+
+<summary>
+
 ItemListResponse = object { id, created\_on, ip, 2 more } or object { id, created\_on, hostname, 2 more } or object { id, created\_on, modified\_on, 2 more } or object { id, asn, created\_on, 2 more }
 
 </summary>
@@ -449,6 +495,8 @@ Defines an informative summary of the list item.
 
 ItemCreateResponse object { operation\_id }
 
+Identifies the asynchronous operation started by a list items request.
+
 </summary>
 
 operation\_id: string
@@ -467,6 +515,8 @@ The unique operation ID of the asynchronous action.
 
 ItemUpdateResponse object { operation\_id }
 
+Identifies the asynchronous operation started by a list items request.
+
 </summary>
 
 operation\_id: string
@@ -484,6 +534,8 @@ The unique operation ID of the asynchronous action.
 <summary>
 
 ItemDeleteResponse object { operation\_id }
+
+Identifies the asynchronous operation started by a list items request.
 
 </summary>
 

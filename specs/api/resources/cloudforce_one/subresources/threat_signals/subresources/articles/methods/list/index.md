@@ -373,7 +373,7 @@ result: object { articles, has\_more, next\_cursor, 2 more }
 
 <summary>
 
-articles: array of object { id, dataset\_id, event\_id, 13 more }
+articles: array of object { id, dataset\_id, event\_id, 14 more }
 
 </summary>
 
@@ -410,6 +410,134 @@ fetched\_at: string
 <a href="#">Link to this property</a>
 
 link: string
+
+<a href="#">Link to this property</a>
+
+<details>
+
+<summary>
+
+processing: object { content, done, enrichment, indicators }
+
+Processing status of each stage. content runs first, then indicators and enrichment. Null when it could not be read.
+
+</summary>
+
+<details>
+
+<summary>
+
+content: "pending" or "running" or "succeeded" or 2 more
+
+pending: not started. running: in progress. succeeded: finished, including when there was nothing to extract. failed: stopped without finishing; a later recovery can still finish it. skipped: not run, because it is disabled or an earlier stage failed or was skipped.
+
+</summary>
+
+One of the following:
+
+"pending"
+
+<a href="#">Link to this property</a>
+
+"running"
+
+<a href="#">Link to this property</a>
+
+"succeeded"
+
+<a href="#">Link to this property</a>
+
+"failed"
+
+<a href="#">Link to this property</a>
+
+"skipped"
+
+<a href="#">Link to this property</a>
+
+</details>
+
+<a href="#">Link to this property</a>
+
+done: boolean
+
+True when every stage succeeded, failed or was skipped. Clients can stop polling then.
+
+<a href="#">Link to this property</a>
+
+<details>
+
+<summary>
+
+enrichment: "pending" or "running" or "succeeded" or 2 more
+
+pending: not started. running: in progress. succeeded: finished, including when there was nothing to extract. failed: stopped without finishing; a later recovery can still finish it. skipped: not run, because it is disabled or an earlier stage failed or was skipped.
+
+</summary>
+
+One of the following:
+
+"pending"
+
+<a href="#">Link to this property</a>
+
+"running"
+
+<a href="#">Link to this property</a>
+
+"succeeded"
+
+<a href="#">Link to this property</a>
+
+"failed"
+
+<a href="#">Link to this property</a>
+
+"skipped"
+
+<a href="#">Link to this property</a>
+
+</details>
+
+<a href="#">Link to this property</a>
+
+<details>
+
+<summary>
+
+indicators: "pending" or "running" or "succeeded" or 2 more
+
+pending: not started. running: in progress. succeeded: finished, including when there was nothing to extract. failed: stopped without finishing; a later recovery can still finish it. skipped: not run, because it is disabled or an earlier stage failed or was skipped.
+
+</summary>
+
+One of the following:
+
+"pending"
+
+<a href="#">Link to this property</a>
+
+"running"
+
+<a href="#">Link to this property</a>
+
+"succeeded"
+
+<a href="#">Link to this property</a>
+
+"failed"
+
+<a href="#">Link to this property</a>
+
+"skipped"
+
+<a href="#">Link to this property</a>
+
+</details>
+
+<a href="#">Link to this property</a>
+
+</details>
 
 <a href="#">Link to this property</a>
 
@@ -737,6 +865,12 @@ curl https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/cloudforce-one/v2
         "feed_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         "fetched_at": "fetched_at",
         "link": "link",
+        "processing": {
+          "content": "pending",
+          "done": true,
+          "enrichment": "pending",
+          "indicators": "pending"
+        },
         "published_at": "published_at",
         "read": true,
         "read_at": "read_at",
@@ -795,6 +929,12 @@ curl https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/cloudforce-one/v2
         "feed_id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
         "fetched_at": "fetched_at",
         "link": "link",
+        "processing": {
+          "content": "pending",
+          "done": true,
+          "enrichment": "pending",
+          "indicators": "pending"
+        },
         "published_at": "published_at",
         "read": true,
         "read_at": "read_at",

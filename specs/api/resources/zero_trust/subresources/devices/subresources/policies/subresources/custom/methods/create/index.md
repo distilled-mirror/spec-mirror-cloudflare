@@ -101,6 +101,18 @@ Whether to allow devices to leave the organization.
 
 [Link to this property](#)%20zero_trust.devices.policies.custom%20%3E%20(method)%20create%20%3E%20(params)%200%20%3E%20(param)%20allowed_to_leave%20%3E%20(schema)>)
 
+Deprecatedalways\_exclude: optional array of map\[unknown]
+
+Deprecated and unused. This field is ignored by the server.
+
+[Link to this property](#)%20zero_trust.devices.policies.custom%20%3E%20(method)%20create%20%3E%20(params)%200%20%3E%20(param)%20always_exclude%20%3E%20(schema)>)
+
+Deprecatedalways\_include: optional array of map\[unknown]
+
+Deprecated and unused. This field is ignored by the server.
+
+[Link to this property](#)%20zero_trust.devices.policies.custom%20%3E%20(method)%20create%20%3E%20(params)%200%20%3E%20(param)%20always_include%20%3E%20(schema)>)
+
 auto\_connect: optional number
 
 The amount of time in seconds to reconnect after having been disabled.
@@ -225,7 +237,7 @@ Whether the policy will be applied to matching devices.
 
 <summary>
 
-exclude: optional array of object { address, description } or object { host, description }
+exclude: optional array of <a href="https://developers.cloudflare.com/api/resources/zero_trust#(resource)%20zero_trust.devices.policies%20%3E%20(model)%20split_tunnel_exclude%20%3E%20(schema)">SplitTunnelExclude</a>
 
 List of routes excluded in the WARP client’s tunnel. Both ‘exclude’ and ‘include’ cannot be set in the same request.
 
@@ -237,7 +249,7 @@ One of the following:
 
 <summary>
 
-TeamsDevicesExcludeSplitTunnelWithAddressRequest object { address, description }
+TeamsDevicesExcludeSplitTunnelWithAddress object { address, description }
 
 </summary>
 
@@ -249,7 +261,7 @@ The address in CIDR format to exclude from the tunnel. If <code>address</code> i
 
 description: optional string
 
-A description of the Split Tunnel item, displayed in the client UI. Null is treated as an empty description.
+A description of the Split Tunnel item, displayed in the client UI.
 
 maxLength100
 
@@ -263,7 +275,7 @@ maxLength100
 
 <summary>
 
-TeamsDevicesExcludeSplitTunnelWithHostRequest object { host, description }
+TeamsDevicesExcludeSplitTunnelWithHost object { host, description }
 
 </summary>
 
@@ -275,7 +287,7 @@ The domain name to exclude from the tunnel. If <code>host</code> is present, <co
 
 description: optional string
 
-A description of the Split Tunnel item, displayed in the client UI. Null is treated as an empty description.
+A description of the Split Tunnel item, displayed in the client UI.
 
 maxLength100
 
@@ -299,7 +311,7 @@ Whether to add Microsoft IPs to Split Tunnel exclusions.
 
 <summary>
 
-fallback\_domains: optional array of <a href="https://developers.cloudflare.com/api/resources/zero_trust#(resource)%20zero_trust.devices.policies%20%3E%20(model)%20fallback_domain%20%3E%20(schema)">FallbackDomain</a> { suffix, description, dns\_server }
+fallback\_domains: optional array of object { suffix, description, dns\_server }
 
 </summary>
 
@@ -311,7 +323,7 @@ The domain suffix to match when resolving locally.
 
 description: optional string
 
-A description of the fallback domain, displayed in the client UI.
+A description of the fallback domain, displayed in the client UI. Null is treated as an empty description.
 
 maxLength100
 
@@ -319,7 +331,7 @@ maxLength100
 
 dns\_server: optional array of string
 
-A list of IP addresses to handle domain resolution.
+A list of IP addresses to handle domain resolution. Null is treated as an empty list.
 
 <a href="#">Link to this property</a>
 
@@ -381,7 +393,7 @@ Automatically switch Global Acceleration regions based on device location. Defau
 
 <summary>
 
-include: optional array of object { address, description } or object { host, description }
+include: optional array of <a href="https://developers.cloudflare.com/api/resources/zero_trust#(resource)%20zero_trust.devices.policies%20%3E%20(model)%20split_tunnel_include%20%3E%20(schema)">SplitTunnelInclude</a>
 
 List of routes included in the WARP client’s tunnel. Both ‘exclude’ and ‘include’ cannot be set in the same request.
 
@@ -393,7 +405,7 @@ One of the following:
 
 <summary>
 
-TeamsDevicesIncludeSplitTunnelWithAddressRequest object { address, description }
+TeamsDevicesIncludeSplitTunnelWithAddress object { address, description }
 
 </summary>
 
@@ -405,7 +417,7 @@ The address in CIDR format to include in the tunnel. If <code>address</code> is 
 
 description: optional string
 
-A description of the Split Tunnel item, displayed in the client UI. Null is treated as an empty description.
+A description of the Split Tunnel item, displayed in the client UI.
 
 maxLength100
 
@@ -419,7 +431,7 @@ maxLength100
 
 <summary>
 
-TeamsDevicesIncludeSplitTunnelWithHostRequest object { host, description }
+TeamsDevicesIncludeSplitTunnelWithHost object { host, description }
 
 </summary>
 
@@ -431,7 +443,7 @@ The domain name to include in the tunnel. If <code>host</code> is present, <code
 
 description: optional string
 
-A description of the Split Tunnel item, displayed in the client UI. Null is treated as an empty description.
+A description of the Split Tunnel item, displayed in the client UI.
 
 maxLength100
 
@@ -477,7 +489,7 @@ The precedence of the policy. Lower values indicate higher precedence. Policies 
 
 profile\_type: optional "warp" or "browser\_extension"
 
-The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.
+The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
 
 </summary>
 
@@ -530,6 +542,12 @@ The port number when used with proxy mode.
 </details>
 
 [Link to this property](#)%20zero_trust.devices.policies.custom%20%3E%20(method)%20create%20%3E%20(params)%200%20%3E%20(param)%20service_mode_v2%20%3E%20(schema)>)
+
+Deprecatedspeed\_test\_settings: optional map\[unknown]
+
+Deprecated and unused. This field is ignored by the server.
+
+[Link to this property](#)%20zero_trust.devices.policies.custom%20%3E%20(method)%20create%20%3E%20(params)%200%20%3E%20(param)%20speed_test_settings%20%3E%20(schema)>)
 
 support\_url: optional string
 
@@ -759,7 +777,7 @@ Whether the policy is the account default. WARP group profiles cannot set this f
 
 description: optional string
 
-A description of the policy.
+A description of the profile.
 
 maxLength500
 
@@ -1089,7 +1107,7 @@ The precedence of the policy. Lower values indicate higher precedence. Policies 
 
 profile\_type: optional "warp" or "browser\_extension"
 
-The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.
+The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
 
 </summary>
 

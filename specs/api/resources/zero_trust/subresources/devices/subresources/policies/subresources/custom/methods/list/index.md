@@ -275,7 +275,7 @@ Whether the policy is the account default. WARP group profiles cannot set this f
 
 description: optional string
 
-A description of the policy.
+A description of the profile.
 
 maxLength500
 
@@ -605,7 +605,7 @@ The precedence of the policy. Lower values indicate higher precedence. Policies 
 
 profile\_type: optional "warp" or "browser\_extension"
 
-The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.
+The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
 
 </summary>
 

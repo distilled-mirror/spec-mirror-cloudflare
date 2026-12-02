@@ -77,23 +77,9 @@ name: string
 
 <a href="#">Link to this property</a>
 
-<details>
+position: <a href="https://developers.cloudflare.com/api/resources/rules#(resource)%20rules.lists.items%20%3E%20(model)%20list_cursor%20%3E%20(schema)">ListCursor</a> { after, before }
 
-<summary>
-
-position: object { after, before }
-
-</summary>
-
-after: optional string
-
-<a href="#">Link to this property</a>
-
-before: optional string
-
-<a href="#">Link to this property</a>
-
-</details>
+Pagination cursors for the list of items. Pass a value as the <code>cursor</code> query parameter to request the next or previous set of records. Cursors are opaque string tokens; make no assumptions about their content or length.
 
 <a href="#">Link to this property</a>
 
@@ -147,23 +133,9 @@ name: string
 
 <a href="#">Link to this property</a>
 
-<details>
+position: <a href="https://developers.cloudflare.com/api/resources/rules#(resource)%20rules.lists.items%20%3E%20(model)%20list_cursor%20%3E%20(schema)">ListCursor</a> { after, before }
 
-<summary>
-
-position: object { after, before }
-
-</summary>
-
-after: optional string
-
-<a href="#">Link to this property</a>
-
-before: optional string
-
-<a href="#">Link to this property</a>
-
-</details>
+Pagination cursors for the list of items. Pass a value as the <code>cursor</code> query parameter to request the next or previous set of records. Cursors are opaque string tokens; make no assumptions about their content or length.
 
 <a href="#">Link to this property</a>
 
@@ -217,23 +189,9 @@ name: string
 
 <a href="#">Link to this property</a>
 
-<details>
+position: <a href="https://developers.cloudflare.com/api/resources/rules#(resource)%20rules.lists.items%20%3E%20(model)%20list_cursor%20%3E%20(schema)">ListCursor</a> { after, before }
 
-<summary>
-
-position: object { after, before }
-
-</summary>
-
-after: optional string
-
-<a href="#">Link to this property</a>
-
-before: optional string
-
-<a href="#">Link to this property</a>
-
-</details>
+Pagination cursors for the list of items. Pass a value as the <code>cursor</code> query parameter to request the next or previous set of records. Cursors are opaque string tokens; make no assumptions about their content or length.
 
 <a href="#">Link to this property</a>
 
@@ -287,23 +245,9 @@ name: string
 
 <a href="#">Link to this property</a>
 
-<details>
+position: <a href="https://developers.cloudflare.com/api/resources/rules#(resource)%20rules.lists.items%20%3E%20(model)%20list_cursor%20%3E%20(schema)">ListCursor</a> { after, before }
 
-<summary>
-
-position: object { after, before }
-
-</summary>
-
-after: optional string
-
-<a href="#">Link to this property</a>
-
-before: optional string
-
-<a href="#">Link to this property</a>
-
-</details>
+Pagination cursors for the list of items. Pass a value as the <code>cursor</code> query parameter to request the next or previous set of records. Cursors are opaque string tokens; make no assumptions about their content or length.
 
 <a href="#">Link to this property</a>
 
@@ -357,23 +301,9 @@ name: string
 
 <a href="#">Link to this property</a>
 
-<details>
+position: <a href="https://developers.cloudflare.com/api/resources/rules#(resource)%20rules.lists.items%20%3E%20(model)%20list_cursor%20%3E%20(schema)">ListCursor</a> { after, before }
 
-<summary>
-
-position: object { after, before }
-
-</summary>
-
-after: optional string
-
-<a href="#">Link to this property</a>
-
-before: optional string
-
-<a href="#">Link to this property</a>
-
-</details>
+Pagination cursors for the list of items. Pass a value as the <code>cursor</code> query parameter to request the next or previous set of records. Cursors are opaque string tokens; make no assumptions about their content or length.
 
 <a href="#">Link to this property</a>
 
@@ -427,23 +357,9 @@ name: string
 
 <a href="#">Link to this property</a>
 
-<details>
+position: <a href="https://developers.cloudflare.com/api/resources/rules#(resource)%20rules.lists.items%20%3E%20(model)%20list_cursor%20%3E%20(schema)">ListCursor</a> { after, before }
 
-<summary>
-
-position: object { after, before }
-
-</summary>
-
-after: optional string
-
-<a href="#">Link to this property</a>
-
-before: optional string
-
-<a href="#">Link to this property</a>
-
-</details>
+Pagination cursors for the list of items. Pass a value as the <code>cursor</code> query parameter to request the next or previous set of records. Cursors are opaque string tokens; make no assumptions about their content or length.
 
 <a href="#">Link to this property</a>
 

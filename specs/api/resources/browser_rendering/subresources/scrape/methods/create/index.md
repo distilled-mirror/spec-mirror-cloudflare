@@ -1620,6 +1620,8 @@ curl https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/browser-rendering
 
 200 example
 
+413 example
+
 429 example
 
 ```
@@ -1667,6 +1669,18 @@ curl https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/browser-rendering
       "message": "message"
     }
   ]
+}
+```
+
+```
+{
+  "errors": [
+    {
+      "code": 2000,
+      "message": "Request body of 41943040 bytes exceeds the 33554432-byte limit"
+    }
+  ],
+  "success": false
 }
 ```
 
@@ -1686,6 +1700,8 @@ curl https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/browser-rendering
 
 200 example
 
+413 example
+
 429 example
 
 ```
@@ -1733,6 +1749,18 @@ curl https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/browser-rendering
       "message": "message"
     }
   ]
+}
+```
+
+```
+{
+  "errors": [
+    {
+      "code": 2000,
+      "message": "Request body of 41943040 bytes exceeds the 33554432-byte limit"
+    }
+  ],
+  "success": false
 }
 ```
 

@@ -79,11 +79,17 @@ page: optional number
 
 Page number of results to return.
 
+minimum1
+
 [Link to this property](#)%20pages.projects%20%3E%20(method)%20list%20%3E%20(params)%20default%20%3E%20(param)%20page%20%3E%20(schema)>)
 
 per\_page: optional number
 
-Number of results to return per page.
+Number of results to return per page (maximum 10).
+
+maximum10
+
+minimum1
 
 [Link to this property](#)%20pages.projects%20%3E%20(method)%20list%20%3E%20(params)%20default%20%3E%20(param)%20per_page%20%3E%20(schema)>)
 

@@ -1,6 +1,6 @@
 {
   "source": "https://developers.cloudflare.com/api/",
-  "count": 4123,
+  "count": 4122,
   "pages": [
     {
       "page": "https://developers.cloudflare.com/api/resources/$shared",
@@ -1919,10 +1919,6 @@
       "markdown": "https://developers.cloudflare.com/api/resources/billing/subresources/usage/index.md"
     },
     {
-      "page": "https://developers.cloudflare.com/api/resources/billing/subresources/usage/methods/get",
-      "markdown": "https://developers.cloudflare.com/api/resources/billing/subresources/usage/methods/get/index.md"
-    },
-    {
       "page": "https://developers.cloudflare.com/api/resources/billing/subresources/usage/methods/get_account_usage_info_v1",
       "markdown": "https://developers.cloudflare.com/api/resources/billing/subresources/usage/methods/get_account_usage_info_v1/index.md"
     },
@@ -1933,14 +1929,6 @@
     {
       "page": "https://developers.cloudflare.com/api/resources/billing/subresources/usage/methods/get_account_usage_v2",
       "markdown": "https://developers.cloudflare.com/api/resources/billing/subresources/usage/methods/get_account_usage_v2/index.md"
-    },
-    {
-      "page": "https://developers.cloudflare.com/api/resources/billing/subresources/usage/methods/paygo",
-      "markdown": "https://developers.cloudflare.com/api/resources/billing/subresources/usage/methods/paygo/index.md"
-    },
-    {
-      "page": "https://developers.cloudflare.com/api/resources/billing/subresources/usage/methods/paygo_info",
-      "markdown": "https://developers.cloudflare.com/api/resources/billing/subresources/usage/methods/paygo_info/index.md"
     },
     {
       "page": "https://developers.cloudflare.com/api/resources/bot_management",
@@ -5365,6 +5353,14 @@
     {
       "page": "https://developers.cloudflare.com/api/resources/hyperdrive/subresources/configs/methods/update",
       "markdown": "https://developers.cloudflare.com/api/resources/hyperdrive/subresources/configs/methods/update/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/resources/hyperdrive/subresources/mtls",
+      "markdown": "https://developers.cloudflare.com/api/resources/hyperdrive/subresources/mtls/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/resources/hyperdrive/subresources/mtls/methods/bind",
+      "markdown": "https://developers.cloudflare.com/api/resources/hyperdrive/subresources/mtls/methods/bind/index.md"
     },
     {
       "page": "https://developers.cloudflare.com/api/resources/iam",
@@ -16520,6 +16516,9 @@
   "unlisted": [
     "api/resources/accounts/subresources/pay_bad_debt/index.md",
     "api/resources/accounts/subresources/pay_bad_debt/methods/create/index.md",
+    "api/resources/billing/subresources/usage/methods/get/index.md",
+    "api/resources/billing/subresources/usage/methods/paygo/index.md",
+    "api/resources/billing/subresources/usage/methods/paygo_info/index.md",
     "api/resources/browser_rendering/subresources/devtools/subresources/browser/methods/connect/index.md",
     "api/resources/browser_rendering/subresources/devtools/subresources/browser/methods/launch/index.md",
     "api/resources/browser_rendering/subresources/devtools/subresources/browser/subresources/page/index.md",

@@ -95,15 +95,21 @@ name: string
 
 <summary>
 
-position: object { after, before }
+position: <a href="https://developers.cloudflare.com/api/resources/rules#(resource)%20rules.lists.items%20%3E%20(model)%20list_cursor%20%3E%20(schema)">ListCursor</a> { after, before }
+
+Pagination cursors for the list of items. Pass a value as the <code>cursor</code> query parameter to request the next or previous set of records. Cursors are opaque string tokens; make no assumptions about their content or length.
 
 </summary>
 
 after: optional string
 
+The pagination cursor for the next set of records. An opaque string token; make no assumptions about its content or length.
+
 <a href="#">Link to this property</a>
 
 before: optional string
+
+The pagination cursor for the previous set of records. An opaque string token; make no assumptions about its content or length.
 
 <a href="#">Link to this property</a>
 
@@ -247,15 +253,21 @@ name: string
 
 <summary>
 
-position: object { after, before }
+position: <a href="https://developers.cloudflare.com/api/resources/rules#(resource)%20rules.lists.items%20%3E%20(model)%20list_cursor%20%3E%20(schema)">ListCursor</a> { after, before }
+
+Pagination cursors for the list of items. Pass a value as the <code>cursor</code> query parameter to request the next or previous set of records. Cursors are opaque string tokens; make no assumptions about their content or length.
 
 </summary>
 
 after: optional string
 
+The pagination cursor for the next set of records. An opaque string token; make no assumptions about its content or length.
+
 <a href="#">Link to this property</a>
 
 before: optional string
+
+The pagination cursor for the previous set of records. An opaque string token; make no assumptions about its content or length.
 
 <a href="#">Link to this property</a>
 
@@ -344,8 +356,8 @@ curl https://api.cloudflare.com/client/v4/zones/$ZONE_ID/environments \
         "locked_on_deployment": true,
         "name": "name",
         "position": {
-          "after": "after",
-          "before": "before"
+          "after": "yyy",
+          "before": "xxx"
         },
         "ref": "ref",
         "version": 0,
@@ -390,8 +402,8 @@ curl https://api.cloudflare.com/client/v4/zones/$ZONE_ID/environments \
         "locked_on_deployment": true,
         "name": "name",
         "position": {
-          "after": "after",
-          "before": "before"
+          "after": "yyy",
+          "before": "xxx"
         },
         "ref": "ref",
         "version": 0,

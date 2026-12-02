@@ -4788,7 +4788,7 @@ Whether the policy is the account default. WARP group profiles cannot set this f
 
 description: optional string
 
-A description of the policy.
+A description of the profile.
 
 maxLength500
 
@@ -5118,7 +5118,7 @@ The precedence of the policy. Lower values indicate higher precedence. Policies 
 
 profile_type: optional "warp" or "browser_extension"
 
-The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.
+The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
 
 </summary>
 
@@ -5398,7 +5398,7 @@ PATCH/accounts/{account_id}/devices/policy
 
 <summary>
 
-DefaultGetResponse object { allow_mode_switch, allow_updates, allowed_to_leave, 26 more }
+DefaultGetResponse object { allow_mode_switch, allow_updates, allowed_to_leave, 27 more }
 
 </summary>
 
@@ -5435,6 +5435,14 @@ Turn on the captive portal after the specified amount of time.
 default: optional boolean
 
 Whether the policy will be applied to matching devices.
+
+[Link to this property](#)
+
+description: optional string
+
+A description of the profile.
+
+maxLength500
 
 [Link to this property](#)
 
@@ -5740,7 +5748,7 @@ maxLength36
 
 profile_type: optional "warp" or "browser_extension"
 
-The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.
+The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
 
 </summary>
 
@@ -5854,7 +5862,7 @@ formatuuid
 
 <summary>
 
-DefaultEditResponse object { allow_mode_switch, allow_updates, allowed_to_leave, 26 more }
+DefaultEditResponse object { allow_mode_switch, allow_updates, allowed_to_leave, 27 more }
 
 </summary>
 
@@ -5891,6 +5899,14 @@ Turn on the captive portal after the specified amount of time.
 default: optional boolean
 
 Whether the policy will be applied to matching devices.
+
+[Link to this property](#)
+
+description: optional string
+
+A description of the profile.
+
+maxLength500
 
 [Link to this property](#)
 
@@ -6196,7 +6212,7 @@ maxLength36
 
 profile_type: optional "warp" or "browser_extension"
 
-The client type to which the device settings profile applies. This field is set when the profile is created and cannot be changed.
+The client type to which the device settings profile applies. This field is set when the profile is created, cannot be changed, and is ignored on updates.
 
 </summary>
 
@@ -9421,6 +9437,8 @@ OverrideCodeGetResponse object { disable_for_time }
 </summary>
 
 disable_for_time: optional map[string]
+
+Admin override codes keyed by the number of hours they remain valid.
 
 [Link to this property](#)
 
@@ -32506,11 +32524,31 @@ EndUserApplication object { oauth_configuration, type, user_populations, 7 more 
 
 <summary>
 
-oauth_configuration: object { dynamic_client_registration, enabled, grant }
+oauth_configuration: object { device_authorization, dynamic_client_registration, enabled, grant }
 
 Beta: Optional configuration for managing an OAuth authorization flow controlled by Access. When set, Access will act as the OAuth authorization server for this application. Only compatible with OAuth clients that support [RFC 8707](https://datatracker.ietf.org/doc/html/rfc8707) (Resource Indicators for OAuth 2.0). This feature is currently in beta.
 
 </summary>
+
+<details>
+
+<summary>
+
+device_authorization: optional object { enabled }
+
+Settings for the OAuth 2.0 Device Authorization Grant ([RFC 8628](https://datatracker.ietf.org/doc/html/rfc8628)), which lets input-constrained devices and command-line tools obtain tokens by having the user approve the request on another device.
+
+</summary>
+
+enabled: optional boolean
+
+Whether clients can use the device authorization grant for this application. Has no effect when the OAuth configuration is disabled. Defaults to `false` if omitted.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
 
 <details>
 
@@ -33500,11 +33538,31 @@ The name of the application.
 
 <summary>
 
-oauth_configuration: optional object { dynamic_client_registration, enabled, grant }
+oauth_configuration: optional object { device_authorization, dynamic_client_registration, enabled, grant }
 
 Beta: Optional configuration for managing an OAuth authorization flow controlled by Access. When set, Access will act as the OAuth authorization server for this application. Only compatible with OAuth clients that support [RFC 8707](https://datatracker.ietf.org/doc/html/rfc8707) (Resource Indicators for OAuth 2.0). This feature is currently in beta.
 
 </summary>
+
+<details>
+
+<summary>
+
+device_authorization: optional object { enabled }
+
+Settings for the OAuth 2.0 Device Authorization Grant ([RFC 8628](https://datatracker.ietf.org/doc/html/rfc8628)), which lets input-constrained devices and command-line tools obtain tokens by having the user approve the request on another device.
+
+</summary>
+
+enabled: optional boolean
+
+Whether clients can use the device authorization grant for this application. Has no effect when the OAuth configuration is disabled. Defaults to `false` if omitted.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
 
 <details>
 
@@ -42004,11 +42062,31 @@ The name of the application.
 
 <summary>
 
-oauth_configuration: optional object { dynamic_client_registration, enabled, grant }
+oauth_configuration: optional object { device_authorization, dynamic_client_registration, enabled, grant }
 
 Beta: Optional configuration for managing an OAuth authorization flow controlled by Access. When set, Access will act as the OAuth authorization server for this application. Only compatible with OAuth clients that support [RFC 8707](https://datatracker.ietf.org/doc/html/rfc8707) (Resource Indicators for OAuth 2.0). This feature is currently in beta.
 
 </summary>
+
+<details>
+
+<summary>
+
+device_authorization: optional object { enabled }
+
+Settings for the OAuth 2.0 Device Authorization Grant ([RFC 8628](https://datatracker.ietf.org/doc/html/rfc8628)), which lets input-constrained devices and command-line tools obtain tokens by having the user approve the request on another device.
+
+</summary>
+
+enabled: optional boolean
+
+Whether clients can use the device authorization grant for this application. Has no effect when the OAuth configuration is disabled. Defaults to `false` if omitted.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
 
 <details>
 
@@ -46352,11 +46430,31 @@ The name of the application.
 
 <summary>
 
-oauth_configuration: optional object { dynamic_client_registration, enabled, grant }
+oauth_configuration: optional object { device_authorization, dynamic_client_registration, enabled, grant }
 
 Beta: Optional configuration for managing an OAuth authorization flow controlled by Access. When set, Access will act as the OAuth authorization server for this application. Only compatible with OAuth clients that support [RFC 8707](https://datatracker.ietf.org/doc/html/rfc8707) (Resource Indicators for OAuth 2.0). This feature is currently in beta.
 
 </summary>
+
+<details>
+
+<summary>
+
+device_authorization: optional object { enabled }
+
+Settings for the OAuth 2.0 Device Authorization Grant ([RFC 8628](https://datatracker.ietf.org/doc/html/rfc8628)), which lets input-constrained devices and command-line tools obtain tokens by having the user approve the request on another device.
+
+</summary>
+
+enabled: optional boolean
+
+Whether clients can use the device authorization grant for this application. Has no effect when the OAuth configuration is disabled. Defaults to `false` if omitted.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
 
 <details>
 
@@ -70388,11 +70486,31 @@ The name of the application.
 
 <summary>
 
-oauth_configuration: optional object { dynamic_client_registration, enabled, grant }
+oauth_configuration: optional object { device_authorization, dynamic_client_registration, enabled, grant }
 
 Beta: Optional configuration for managing an OAuth authorization flow controlled by Access. When set, Access will act as the OAuth authorization server for this application. Only compatible with OAuth clients that support [RFC 8707](https://datatracker.ietf.org/doc/html/rfc8707) (Resource Indicators for OAuth 2.0). This feature is currently in beta.
 
 </summary>
+
+<details>
+
+<summary>
+
+device_authorization: optional object { enabled }
+
+Settings for the OAuth 2.0 Device Authorization Grant ([RFC 8628](https://datatracker.ietf.org/doc/html/rfc8628)), which lets input-constrained devices and command-line tools obtain tokens by having the user approve the request on another device.
+
+</summary>
+
+enabled: optional boolean
+
+Whether clients can use the device authorization grant for this application. Has no effect when the OAuth configuration is disabled. Defaults to `false` if omitted.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
 
 <details>
 
@@ -74578,11 +74696,31 @@ The name of the application.
 
 <summary>
 
-oauth_configuration: optional object { dynamic_client_registration, enabled, grant }
+oauth_configuration: optional object { device_authorization, dynamic_client_registration, enabled, grant }
 
 Beta: Optional configuration for managing an OAuth authorization flow controlled by Access. When set, Access will act as the OAuth authorization server for this application. Only compatible with OAuth clients that support [RFC 8707](https://datatracker.ietf.org/doc/html/rfc8707) (Resource Indicators for OAuth 2.0). This feature is currently in beta.
 
 </summary>
+
+<details>
+
+<summary>
+
+device_authorization: optional object { enabled }
+
+Settings for the OAuth 2.0 Device Authorization Grant ([RFC 8628](https://datatracker.ietf.org/doc/html/rfc8628)), which lets input-constrained devices and command-line tools obtain tokens by having the user approve the request on another device.
+
+</summary>
+
+enabled: optional boolean
+
+Whether clients can use the device authorization grant for this application. Has no effect when the OAuth configuration is disabled. Defaults to `false` if omitted.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
 
 <details>
 
@@ -78738,11 +78876,31 @@ The name of the application.
 
 <summary>
 
-oauth_configuration: optional object { dynamic_client_registration, enabled, grant }
+oauth_configuration: optional object { device_authorization, dynamic_client_registration, enabled, grant }
 
 Beta: Optional configuration for managing an OAuth authorization flow controlled by Access. When set, Access will act as the OAuth authorization server for this application. Only compatible with OAuth clients that support [RFC 8707](https://datatracker.ietf.org/doc/html/rfc8707) (Resource Indicators for OAuth 2.0). This feature is currently in beta.
 
 </summary>
+
+<details>
+
+<summary>
+
+device_authorization: optional object { enabled }
+
+Settings for the OAuth 2.0 Device Authorization Grant ([RFC 8628](https://datatracker.ietf.org/doc/html/rfc8628)), which lets input-constrained devices and command-line tools obtain tokens by having the user approve the request on another device.
+
+</summary>
+
+enabled: optional boolean
+
+Whether clients can use the device authorization grant for this application. Has no effect when the OAuth configuration is disabled. Defaults to `false` if omitted.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
 
 <details>
 
@@ -82472,11 +82630,31 @@ EndUserApplication object { oauth_configuration, type, user_populations, 7 more 
 
 <summary>
 
-oauth_configuration: object { dynamic_client_registration, enabled, grant }
+oauth_configuration: object { device_authorization, dynamic_client_registration, enabled, grant }
 
 Beta: Optional configuration for managing an OAuth authorization flow controlled by Access. When set, Access will act as the OAuth authorization server for this application. Only compatible with OAuth clients that support [RFC 8707](https://datatracker.ietf.org/doc/html/rfc8707) (Resource Indicators for OAuth 2.0). This feature is currently in beta.
 
 </summary>
+
+<details>
+
+<summary>
+
+device_authorization: optional object { enabled }
+
+Settings for the OAuth 2.0 Device Authorization Grant ([RFC 8628](https://datatracker.ietf.org/doc/html/rfc8628)), which lets input-constrained devices and command-line tools obtain tokens by having the user approve the request on another device.
+
+</summary>
+
+enabled: optional boolean
+
+Whether clients can use the device authorization grant for this application. Has no effect when the OAuth configuration is disabled. Defaults to `false` if omitted.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
 
 <details>
 
@@ -83466,11 +83644,31 @@ The name of the application.
 
 <summary>
 
-oauth_configuration: optional object { dynamic_client_registration, enabled, grant }
+oauth_configuration: optional object { device_authorization, dynamic_client_registration, enabled, grant }
 
 Beta: Optional configuration for managing an OAuth authorization flow controlled by Access. When set, Access will act as the OAuth authorization server for this application. Only compatible with OAuth clients that support [RFC 8707](https://datatracker.ietf.org/doc/html/rfc8707) (Resource Indicators for OAuth 2.0). This feature is currently in beta.
 
 </summary>
+
+<details>
+
+<summary>
+
+device_authorization: optional object { enabled }
+
+Settings for the OAuth 2.0 Device Authorization Grant ([RFC 8628](https://datatracker.ietf.org/doc/html/rfc8628)), which lets input-constrained devices and command-line tools obtain tokens by having the user approve the request on another device.
+
+</summary>
+
+enabled: optional boolean
+
+Whether clients can use the device authorization grant for this application. Has no effect when the OAuth configuration is disabled. Defaults to `false` if omitted.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
 
 <details>
 
@@ -91970,11 +92168,31 @@ The name of the application.
 
 <summary>
 
-oauth_configuration: optional object { dynamic_client_registration, enabled, grant }
+oauth_configuration: optional object { device_authorization, dynamic_client_registration, enabled, grant }
 
 Beta: Optional configuration for managing an OAuth authorization flow controlled by Access. When set, Access will act as the OAuth authorization server for this application. Only compatible with OAuth clients that support [RFC 8707](https://datatracker.ietf.org/doc/html/rfc8707) (Resource Indicators for OAuth 2.0). This feature is currently in beta.
 
 </summary>
+
+<details>
+
+<summary>
+
+device_authorization: optional object { enabled }
+
+Settings for the OAuth 2.0 Device Authorization Grant ([RFC 8628](https://datatracker.ietf.org/doc/html/rfc8628)), which lets input-constrained devices and command-line tools obtain tokens by having the user approve the request on another device.
+
+</summary>
+
+enabled: optional boolean
+
+Whether clients can use the device authorization grant for this application. Has no effect when the OAuth configuration is disabled. Defaults to `false` if omitted.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
 
 <details>
 
@@ -96318,11 +96536,31 @@ The name of the application.
 
 <summary>
 
-oauth_configuration: optional object { dynamic_client_registration, enabled, grant }
+oauth_configuration: optional object { device_authorization, dynamic_client_registration, enabled, grant }
 
 Beta: Optional configuration for managing an OAuth authorization flow controlled by Access. When set, Access will act as the OAuth authorization server for this application. Only compatible with OAuth clients that support [RFC 8707](https://datatracker.ietf.org/doc/html/rfc8707) (Resource Indicators for OAuth 2.0). This feature is currently in beta.
 
 </summary>
+
+<details>
+
+<summary>
+
+device_authorization: optional object { enabled }
+
+Settings for the OAuth 2.0 Device Authorization Grant ([RFC 8628](https://datatracker.ietf.org/doc/html/rfc8628)), which lets input-constrained devices and command-line tools obtain tokens by having the user approve the request on another device.
+
+</summary>
+
+enabled: optional boolean
+
+Whether clients can use the device authorization grant for this application. Has no effect when the OAuth configuration is disabled. Defaults to `false` if omitted.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
 
 <details>
 
@@ -120354,11 +120592,31 @@ The name of the application.
 
 <summary>
 
-oauth_configuration: optional object { dynamic_client_registration, enabled, grant }
+oauth_configuration: optional object { device_authorization, dynamic_client_registration, enabled, grant }
 
 Beta: Optional configuration for managing an OAuth authorization flow controlled by Access. When set, Access will act as the OAuth authorization server for this application. Only compatible with OAuth clients that support [RFC 8707](https://datatracker.ietf.org/doc/html/rfc8707) (Resource Indicators for OAuth 2.0). This feature is currently in beta.
 
 </summary>
+
+<details>
+
+<summary>
+
+device_authorization: optional object { enabled }
+
+Settings for the OAuth 2.0 Device Authorization Grant ([RFC 8628](https://datatracker.ietf.org/doc/html/rfc8628)), which lets input-constrained devices and command-line tools obtain tokens by having the user approve the request on another device.
+
+</summary>
+
+enabled: optional boolean
+
+Whether clients can use the device authorization grant for this application. Has no effect when the OAuth configuration is disabled. Defaults to `false` if omitted.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
 
 <details>
 
@@ -124544,11 +124802,31 @@ The name of the application.
 
 <summary>
 
-oauth_configuration: optional object { dynamic_client_registration, enabled, grant }
+oauth_configuration: optional object { device_authorization, dynamic_client_registration, enabled, grant }
 
 Beta: Optional configuration for managing an OAuth authorization flow controlled by Access. When set, Access will act as the OAuth authorization server for this application. Only compatible with OAuth clients that support [RFC 8707](https://datatracker.ietf.org/doc/html/rfc8707) (Resource Indicators for OAuth 2.0). This feature is currently in beta.
 
 </summary>
+
+<details>
+
+<summary>
+
+device_authorization: optional object { enabled }
+
+Settings for the OAuth 2.0 Device Authorization Grant ([RFC 8628](https://datatracker.ietf.org/doc/html/rfc8628)), which lets input-constrained devices and command-line tools obtain tokens by having the user approve the request on another device.
+
+</summary>
+
+enabled: optional boolean
+
+Whether clients can use the device authorization grant for this application. Has no effect when the OAuth configuration is disabled. Defaults to `false` if omitted.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
 
 <details>
 
@@ -128704,11 +128982,31 @@ The name of the application.
 
 <summary>
 
-oauth_configuration: optional object { dynamic_client_registration, enabled, grant }
+oauth_configuration: optional object { device_authorization, dynamic_client_registration, enabled, grant }
 
 Beta: Optional configuration for managing an OAuth authorization flow controlled by Access. When set, Access will act as the OAuth authorization server for this application. Only compatible with OAuth clients that support [RFC 8707](https://datatracker.ietf.org/doc/html/rfc8707) (Resource Indicators for OAuth 2.0). This feature is currently in beta.
 
 </summary>
+
+<details>
+
+<summary>
+
+device_authorization: optional object { enabled }
+
+Settings for the OAuth 2.0 Device Authorization Grant ([RFC 8628](https://datatracker.ietf.org/doc/html/rfc8628)), which lets input-constrained devices and command-line tools obtain tokens by having the user approve the request on another device.
+
+</summary>
+
+enabled: optional boolean
+
+Whether clients can use the device authorization grant for this application. Has no effect when the OAuth configuration is disabled. Defaults to `false` if omitted.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
 
 <details>
 
@@ -132438,11 +132736,31 @@ EndUserApplication object { oauth_configuration, type, user_populations, 7 more 
 
 <summary>
 
-oauth_configuration: object { dynamic_client_registration, enabled, grant }
+oauth_configuration: object { device_authorization, dynamic_client_registration, enabled, grant }
 
 Beta: Optional configuration for managing an OAuth authorization flow controlled by Access. When set, Access will act as the OAuth authorization server for this application. Only compatible with OAuth clients that support [RFC 8707](https://datatracker.ietf.org/doc/html/rfc8707) (Resource Indicators for OAuth 2.0). This feature is currently in beta.
 
 </summary>
+
+<details>
+
+<summary>
+
+device_authorization: optional object { enabled }
+
+Settings for the OAuth 2.0 Device Authorization Grant ([RFC 8628](https://datatracker.ietf.org/doc/html/rfc8628)), which lets input-constrained devices and command-line tools obtain tokens by having the user approve the request on another device.
+
+</summary>
+
+enabled: optional boolean
+
+Whether clients can use the device authorization grant for this application. Has no effect when the OAuth configuration is disabled. Defaults to `false` if omitted.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
 
 <details>
 
@@ -133432,11 +133750,31 @@ The name of the application.
 
 <summary>
 
-oauth_configuration: optional object { dynamic_client_registration, enabled, grant }
+oauth_configuration: optional object { device_authorization, dynamic_client_registration, enabled, grant }
 
 Beta: Optional configuration for managing an OAuth authorization flow controlled by Access. When set, Access will act as the OAuth authorization server for this application. Only compatible with OAuth clients that support [RFC 8707](https://datatracker.ietf.org/doc/html/rfc8707) (Resource Indicators for OAuth 2.0). This feature is currently in beta.
 
 </summary>
+
+<details>
+
+<summary>
+
+device_authorization: optional object { enabled }
+
+Settings for the OAuth 2.0 Device Authorization Grant ([RFC 8628](https://datatracker.ietf.org/doc/html/rfc8628)), which lets input-constrained devices and command-line tools obtain tokens by having the user approve the request on another device.
+
+</summary>
+
+enabled: optional boolean
+
+Whether clients can use the device authorization grant for this application. Has no effect when the OAuth configuration is disabled. Defaults to `false` if omitted.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
 
 <details>
 
@@ -141936,11 +142274,31 @@ The name of the application.
 
 <summary>
 
-oauth_configuration: optional object { dynamic_client_registration, enabled, grant }
+oauth_configuration: optional object { device_authorization, dynamic_client_registration, enabled, grant }
 
 Beta: Optional configuration for managing an OAuth authorization flow controlled by Access. When set, Access will act as the OAuth authorization server for this application. Only compatible with OAuth clients that support [RFC 8707](https://datatracker.ietf.org/doc/html/rfc8707) (Resource Indicators for OAuth 2.0). This feature is currently in beta.
 
 </summary>
+
+<details>
+
+<summary>
+
+device_authorization: optional object { enabled }
+
+Settings for the OAuth 2.0 Device Authorization Grant ([RFC 8628](https://datatracker.ietf.org/doc/html/rfc8628)), which lets input-constrained devices and command-line tools obtain tokens by having the user approve the request on another device.
+
+</summary>
+
+enabled: optional boolean
+
+Whether clients can use the device authorization grant for this application. Has no effect when the OAuth configuration is disabled. Defaults to `false` if omitted.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
 
 <details>
 
@@ -146284,11 +146642,31 @@ The name of the application.
 
 <summary>
 
-oauth_configuration: optional object { dynamic_client_registration, enabled, grant }
+oauth_configuration: optional object { device_authorization, dynamic_client_registration, enabled, grant }
 
 Beta: Optional configuration for managing an OAuth authorization flow controlled by Access. When set, Access will act as the OAuth authorization server for this application. Only compatible with OAuth clients that support [RFC 8707](https://datatracker.ietf.org/doc/html/rfc8707) (Resource Indicators for OAuth 2.0). This feature is currently in beta.
 
 </summary>
+
+<details>
+
+<summary>
+
+device_authorization: optional object { enabled }
+
+Settings for the OAuth 2.0 Device Authorization Grant ([RFC 8628](https://datatracker.ietf.org/doc/html/rfc8628)), which lets input-constrained devices and command-line tools obtain tokens by having the user approve the request on another device.
+
+</summary>
+
+enabled: optional boolean
+
+Whether clients can use the device authorization grant for this application. Has no effect when the OAuth configuration is disabled. Defaults to `false` if omitted.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
 
 <details>
 
@@ -170320,11 +170698,31 @@ The name of the application.
 
 <summary>
 
-oauth_configuration: optional object { dynamic_client_registration, enabled, grant }
+oauth_configuration: optional object { device_authorization, dynamic_client_registration, enabled, grant }
 
 Beta: Optional configuration for managing an OAuth authorization flow controlled by Access. When set, Access will act as the OAuth authorization server for this application. Only compatible with OAuth clients that support [RFC 8707](https://datatracker.ietf.org/doc/html/rfc8707) (Resource Indicators for OAuth 2.0). This feature is currently in beta.
 
 </summary>
+
+<details>
+
+<summary>
+
+device_authorization: optional object { enabled }
+
+Settings for the OAuth 2.0 Device Authorization Grant ([RFC 8628](https://datatracker.ietf.org/doc/html/rfc8628)), which lets input-constrained devices and command-line tools obtain tokens by having the user approve the request on another device.
+
+</summary>
+
+enabled: optional boolean
+
+Whether clients can use the device authorization grant for this application. Has no effect when the OAuth configuration is disabled. Defaults to `false` if omitted.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
 
 <details>
 
@@ -174510,11 +174908,31 @@ The name of the application.
 
 <summary>
 
-oauth_configuration: optional object { dynamic_client_registration, enabled, grant }
+oauth_configuration: optional object { device_authorization, dynamic_client_registration, enabled, grant }
 
 Beta: Optional configuration for managing an OAuth authorization flow controlled by Access. When set, Access will act as the OAuth authorization server for this application. Only compatible with OAuth clients that support [RFC 8707](https://datatracker.ietf.org/doc/html/rfc8707) (Resource Indicators for OAuth 2.0). This feature is currently in beta.
 
 </summary>
+
+<details>
+
+<summary>
+
+device_authorization: optional object { enabled }
+
+Settings for the OAuth 2.0 Device Authorization Grant ([RFC 8628](https://datatracker.ietf.org/doc/html/rfc8628)), which lets input-constrained devices and command-line tools obtain tokens by having the user approve the request on another device.
+
+</summary>
+
+enabled: optional boolean
+
+Whether clients can use the device authorization grant for this application. Has no effect when the OAuth configuration is disabled. Defaults to `false` if omitted.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
 
 <details>
 
@@ -178670,11 +179088,31 @@ The name of the application.
 
 <summary>
 
-oauth_configuration: optional object { dynamic_client_registration, enabled, grant }
+oauth_configuration: optional object { device_authorization, dynamic_client_registration, enabled, grant }
 
 Beta: Optional configuration for managing an OAuth authorization flow controlled by Access. When set, Access will act as the OAuth authorization server for this application. Only compatible with OAuth clients that support [RFC 8707](https://datatracker.ietf.org/doc/html/rfc8707) (Resource Indicators for OAuth 2.0). This feature is currently in beta.
 
 </summary>
+
+<details>
+
+<summary>
+
+device_authorization: optional object { enabled }
+
+Settings for the OAuth 2.0 Device Authorization Grant ([RFC 8628](https://datatracker.ietf.org/doc/html/rfc8628)), which lets input-constrained devices and command-line tools obtain tokens by having the user approve the request on another device.
+
+</summary>
+
+enabled: optional boolean
+
+Whether clients can use the device authorization grant for this application. Has no effect when the OAuth configuration is disabled. Defaults to `false` if omitted.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
 
 <details>
 
@@ -182404,11 +182842,31 @@ EndUserApplication object { oauth_configuration, type, user_populations, 7 more 
 
 <summary>
 
-oauth_configuration: object { dynamic_client_registration, enabled, grant }
+oauth_configuration: object { device_authorization, dynamic_client_registration, enabled, grant }
 
 Beta: Optional configuration for managing an OAuth authorization flow controlled by Access. When set, Access will act as the OAuth authorization server for this application. Only compatible with OAuth clients that support [RFC 8707](https://datatracker.ietf.org/doc/html/rfc8707) (Resource Indicators for OAuth 2.0). This feature is currently in beta.
 
 </summary>
+
+<details>
+
+<summary>
+
+device_authorization: optional object { enabled }
+
+Settings for the OAuth 2.0 Device Authorization Grant ([RFC 8628](https://datatracker.ietf.org/doc/html/rfc8628)), which lets input-constrained devices and command-line tools obtain tokens by having the user approve the request on another device.
+
+</summary>
+
+enabled: optional boolean
+
+Whether clients can use the device authorization grant for this application. Has no effect when the OAuth configuration is disabled. Defaults to `false` if omitted.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
 
 <details>
 
@@ -183398,11 +183856,31 @@ The name of the application.
 
 <summary>
 
-oauth_configuration: optional object { dynamic_client_registration, enabled, grant }
+oauth_configuration: optional object { device_authorization, dynamic_client_registration, enabled, grant }
 
 Beta: Optional configuration for managing an OAuth authorization flow controlled by Access. When set, Access will act as the OAuth authorization server for this application. Only compatible with OAuth clients that support [RFC 8707](https://datatracker.ietf.org/doc/html/rfc8707) (Resource Indicators for OAuth 2.0). This feature is currently in beta.
 
 </summary>
+
+<details>
+
+<summary>
+
+device_authorization: optional object { enabled }
+
+Settings for the OAuth 2.0 Device Authorization Grant ([RFC 8628](https://datatracker.ietf.org/doc/html/rfc8628)), which lets input-constrained devices and command-line tools obtain tokens by having the user approve the request on another device.
+
+</summary>
+
+enabled: optional boolean
+
+Whether clients can use the device authorization grant for this application. Has no effect when the OAuth configuration is disabled. Defaults to `false` if omitted.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
 
 <details>
 
@@ -191902,11 +192380,31 @@ The name of the application.
 
 <summary>
 
-oauth_configuration: optional object { dynamic_client_registration, enabled, grant }
+oauth_configuration: optional object { device_authorization, dynamic_client_registration, enabled, grant }
 
 Beta: Optional configuration for managing an OAuth authorization flow controlled by Access. When set, Access will act as the OAuth authorization server for this application. Only compatible with OAuth clients that support [RFC 8707](https://datatracker.ietf.org/doc/html/rfc8707) (Resource Indicators for OAuth 2.0). This feature is currently in beta.
 
 </summary>
+
+<details>
+
+<summary>
+
+device_authorization: optional object { enabled }
+
+Settings for the OAuth 2.0 Device Authorization Grant ([RFC 8628](https://datatracker.ietf.org/doc/html/rfc8628)), which lets input-constrained devices and command-line tools obtain tokens by having the user approve the request on another device.
+
+</summary>
+
+enabled: optional boolean
+
+Whether clients can use the device authorization grant for this application. Has no effect when the OAuth configuration is disabled. Defaults to `false` if omitted.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
 
 <details>
 
@@ -196250,11 +196748,31 @@ The name of the application.
 
 <summary>
 
-oauth_configuration: optional object { dynamic_client_registration, enabled, grant }
+oauth_configuration: optional object { device_authorization, dynamic_client_registration, enabled, grant }
 
 Beta: Optional configuration for managing an OAuth authorization flow controlled by Access. When set, Access will act as the OAuth authorization server for this application. Only compatible with OAuth clients that support [RFC 8707](https://datatracker.ietf.org/doc/html/rfc8707) (Resource Indicators for OAuth 2.0). This feature is currently in beta.
 
 </summary>
+
+<details>
+
+<summary>
+
+device_authorization: optional object { enabled }
+
+Settings for the OAuth 2.0 Device Authorization Grant ([RFC 8628](https://datatracker.ietf.org/doc/html/rfc8628)), which lets input-constrained devices and command-line tools obtain tokens by having the user approve the request on another device.
+
+</summary>
+
+enabled: optional boolean
+
+Whether clients can use the device authorization grant for this application. Has no effect when the OAuth configuration is disabled. Defaults to `false` if omitted.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
 
 <details>
 
@@ -220286,11 +220804,31 @@ The name of the application.
 
 <summary>
 
-oauth_configuration: optional object { dynamic_client_registration, enabled, grant }
+oauth_configuration: optional object { device_authorization, dynamic_client_registration, enabled, grant }
 
 Beta: Optional configuration for managing an OAuth authorization flow controlled by Access. When set, Access will act as the OAuth authorization server for this application. Only compatible with OAuth clients that support [RFC 8707](https://datatracker.ietf.org/doc/html/rfc8707) (Resource Indicators for OAuth 2.0). This feature is currently in beta.
 
 </summary>
+
+<details>
+
+<summary>
+
+device_authorization: optional object { enabled }
+
+Settings for the OAuth 2.0 Device Authorization Grant ([RFC 8628](https://datatracker.ietf.org/doc/html/rfc8628)), which lets input-constrained devices and command-line tools obtain tokens by having the user approve the request on another device.
+
+</summary>
+
+enabled: optional boolean
+
+Whether clients can use the device authorization grant for this application. Has no effect when the OAuth configuration is disabled. Defaults to `false` if omitted.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
 
 <details>
 
@@ -224476,11 +225014,31 @@ The name of the application.
 
 <summary>
 
-oauth_configuration: optional object { dynamic_client_registration, enabled, grant }
+oauth_configuration: optional object { device_authorization, dynamic_client_registration, enabled, grant }
 
 Beta: Optional configuration for managing an OAuth authorization flow controlled by Access. When set, Access will act as the OAuth authorization server for this application. Only compatible with OAuth clients that support [RFC 8707](https://datatracker.ietf.org/doc/html/rfc8707) (Resource Indicators for OAuth 2.0). This feature is currently in beta.
 
 </summary>
+
+<details>
+
+<summary>
+
+device_authorization: optional object { enabled }
+
+Settings for the OAuth 2.0 Device Authorization Grant ([RFC 8628](https://datatracker.ietf.org/doc/html/rfc8628)), which lets input-constrained devices and command-line tools obtain tokens by having the user approve the request on another device.
+
+</summary>
+
+enabled: optional boolean
+
+Whether clients can use the device authorization grant for this application. Has no effect when the OAuth configuration is disabled. Defaults to `false` if omitted.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
 
 <details>
 
@@ -228636,11 +229194,31 @@ The name of the application.
 
 <summary>
 
-oauth_configuration: optional object { dynamic_client_registration, enabled, grant }
+oauth_configuration: optional object { device_authorization, dynamic_client_registration, enabled, grant }
 
 Beta: Optional configuration for managing an OAuth authorization flow controlled by Access. When set, Access will act as the OAuth authorization server for this application. Only compatible with OAuth clients that support [RFC 8707](https://datatracker.ietf.org/doc/html/rfc8707) (Resource Indicators for OAuth 2.0). This feature is currently in beta.
 
 </summary>
+
+<details>
+
+<summary>
+
+device_authorization: optional object { enabled }
+
+Settings for the OAuth 2.0 Device Authorization Grant ([RFC 8628](https://datatracker.ietf.org/doc/html/rfc8628)), which lets input-constrained devices and command-line tools obtain tokens by having the user approve the request on another device.
+
+</summary>
+
+enabled: optional boolean
+
+Whether clients can use the device authorization grant for this application. Has no effect when the OAuth configuration is disabled. Defaults to `false` if omitted.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
 
 <details>
 

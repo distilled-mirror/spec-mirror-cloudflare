@@ -103,6 +103,40 @@ One of the following:
 
 [Link to this property](#)%20queues%20%3E%20(method)%20create%20%3E%20(params)%200%20%3E%20(param)%20jurisdiction%20%3E%20(schema)>)
 
+<details>
+
+<summary>
+
+settings: optional object { delivery\_delay, message\_retention\_period }
+
+Optional delivery and message retention settings for the new queue.
+
+</summary>
+
+delivery\_delay: optional number
+
+Number of seconds to delay delivery of all messages to consumers.
+
+maximum86400
+
+minimum0
+
+<a href="#">Link to this property</a>
+
+message\_retention\_period: optional number
+
+Number of seconds to retain unconsumed messages before they expire. The maximum is 86400 seconds (24 hours) on the Workers Free plan.
+
+maximum1209600
+
+minimum60
+
+<a href="#">Link to this property</a>
+
+</details>
+
+[Link to this property](#)%20queues%20%3E%20(method)%20create%20%3E%20(params)%200%20%3E%20(param)%20settings%20%3E%20(schema)>)
+
 ##### ReturnsExpand Collapse
 
 <details>

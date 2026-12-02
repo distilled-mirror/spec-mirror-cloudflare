@@ -105,6 +105,8 @@ result: object { disable\_for\_time }
 
 disable\_for\_time: optional map\[string]
 
+Admin override codes keyed by the number of hours they remain valid.
+
 <a href="#">Link to this property</a>
 
 </details>

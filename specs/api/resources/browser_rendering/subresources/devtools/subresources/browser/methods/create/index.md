@@ -165,6 +165,8 @@ curl https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/browser-rendering
 
 200 example
 
+413 example
+
 ```
 {
   "sessionId": "sessionId",
@@ -172,13 +174,39 @@ curl https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/browser-rendering
 }
 ```
 
+```
+{
+  "errors": [
+    {
+      "code": 2000,
+      "message": "Request body of 41943040 bytes exceeds the 33554432-byte limit"
+    }
+  ],
+  "success": false
+}
+```
+
 ##### Returns Examples
 
 200 example
+
+413 example
 
 ```
 {
   "sessionId": "sessionId",
   "webSocketDebuggerUrl": "webSocketDebuggerUrl"
+}
+```
+
+```
+{
+  "errors": [
+    {
+      "code": 2000,
+      "message": "Request body of 41943040 bytes exceeds the 33554432-byte limit"
+    }
+  ],
+  "success": false
 }
 ```

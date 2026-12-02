@@ -493,15 +493,21 @@ result\_info: optional object { cursors }
 
 <summary>
 
-cursors: optional object { after, before }
+cursors: optional <a href="https://developers.cloudflare.com/api/resources/rules#(resource)%20rules.lists.items%20%3E%20(model)%20list_cursor%20%3E%20(schema)">ListCursor</a> { after, before }
+
+Pagination cursors for the list of items. Pass a value as the <code>cursor</code> query parameter to request the next or previous set of records. Cursors are opaque string tokens; make no assumptions about their content or length.
 
 </summary>
 
 after: optional string
 
+The pagination cursor for the next set of records. An opaque string token; make no assumptions about its content or length.
+
 <a href="#">Link to this property</a>
 
 before: optional string
+
+The pagination cursor for the previous set of records. An opaque string token; make no assumptions about its content or length.
 
 <a href="#">Link to this property</a>
 

@@ -33,7 +33,7 @@ Deprecated: Use PATCH /events/tag-categories/{category\_uuid} before 2026-11-28.
 
 PATCH/accounts/{account\_id}/cloudforce-one/events/tags/categories/{category\_uuid}
 
-Legacy. Use `threat-intel tags categories update` (`PATCH /events/tag-categories/{category_uuid}`) instead. Available through 2026-11-28.
+Legacy. Use `threat-intel tags categories edit` (`PATCH /events/tag-categories/{category_uuid}`) instead. Available through 2026-11-28.
 
 ##### Security
 

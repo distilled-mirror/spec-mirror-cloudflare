@@ -29,7 +29,7 @@ Open in **Claude**Open in **ChatGPT**Open in **Cursor**
 
 GET/accounts/{account\_id}/containers/applications/{application\_id}/versions
 
-Returns all versions for a scheduler-backed application with `scheduling_policy: "default"`. Versions and rollouts do not apply to applications with `scheduling_policy: "durable_object"`.
+Returns configuration history for applications with `scheduling_policy: "default"` and for Durable Object applications with versioning enabled.
 
 ##### Security
 

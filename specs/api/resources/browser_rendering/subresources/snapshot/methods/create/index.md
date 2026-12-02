@@ -27,7 +27,7 @@ Open in **Claude**Open in **ChatGPT**Open in **Cursor**
 
 POST/accounts/{account\_id}/browser-rendering/snapshot
 
-Capture at least two formats from one prepared page: HTML, screenshot, Markdown, accessibility tree, PDF, links, scrape, or JSON. Defaults to HTML and screenshot. Format-specific options use the same fields as standalone actions. Scrape requires elements. An origin 304 returns HTTP 200 with an empty result and meta.status 304, without captures or AI work, and is not cached. JSON snapshots share one actionTimeout budget across navigation, captures, retries, and AI (default 60 seconds, maximum 120 seconds). Other snapshots retain existing timeout behavior. Formats use a fixed capture order, not array order; a live page may change between captures. Any format failure fails the request.
+Capture at least two formats from one prepared page: HTML, screenshot, Markdown, accessibility tree, PDF, links, scrape, or JSON. Defaults to HTML and screenshot. Format-specific options use the same fields as standalone actions. Scrape requires elements. JSON snapshots share one actionTimeout budget across navigation, captures, retries, and AI (default 60 seconds, maximum 120 seconds). Other snapshots retain existing timeout behavior. Formats use a fixed capture order, not array order; a live page may change between captures. Any format failure fails the request.
 
 ##### Security
 
@@ -2874,6 +2874,8 @@ curl https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/browser-rendering
 
 200 example
 
+413 example
+
 429 example
 
 ```
@@ -2965,6 +2967,18 @@ curl https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/browser-rendering
     ],
     "screenshot": "screenshot"
   }
+}
+```
+
+```
+{
+  "errors": [
+    {
+      "code": 2000,
+      "message": "Request body of 41943040 bytes exceeds the 33554432-byte limit"
+    }
+  ],
+  "success": false
 }
 ```
 
@@ -2984,6 +2998,8 @@ curl https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/browser-rendering
 
 200 example
 
+413 example
+
 429 example
 
 ```
@@ -3075,6 +3091,18 @@ curl https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/browser-rendering
     ],
     "screenshot": "screenshot"
   }
+}
+```
+
+```
+{
+  "errors": [
+    {
+      "code": 2000,
+      "message": "Request body of 41943040 bytes exceeds the 33554432-byte limit"
+    }
+  ],
+  "success": false
 }
 ```
 

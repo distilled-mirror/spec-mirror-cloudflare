@@ -375,6 +375,8 @@ pointer: optional string
 
 result: object { operation\_id }
 
+Identifies the asynchronous operation started by a list items request.
+
 </summary>
 
 operation\_id: string

@@ -3246,3 +3246,71 @@ formatdate-time
 ConfigDeleteResponse = unknown
 
 [Link to this property](#)%20hyperdrive.configs%20%3E%20(model)%20config_delete_response%20%3E%20(schema)>)
+
+#### HyperdriveMTLS
+
+##### [Bind mTLS Certificate](https://developers.cloudflare.com/api/resources/hyperdrive/subresources/mtls/methods/bind)
+
+POST/accounts/{account\_id}/hyperdrive/mtls/bind
+
+##### ModelsExpand Collapse
+
+<details>
+
+<summary>
+
+MTLSBindResponse object { id, binding\_status, mtls\_certificate\_id }
+
+</summary>
+
+id: string
+
+Defines the ID of the certificate.
+
+<a href="#">Link to this property</a>
+
+<details>
+
+<summary>
+
+binding\_status: "active" or "inactive" or "pending\_deployment" or 2 more
+
+Defines the deployment status of the certificate for Hyperdrive.
+
+</summary>
+
+One of the following:
+
+"active"
+
+<a href="#">Link to this property</a>
+
+"inactive"
+
+<a href="#">Link to this property</a>
+
+"pending\_deployment"
+
+<a href="#">Link to this property</a>
+
+"pending\_deletion"
+
+<a href="#">Link to this property</a>
+
+"deleted"
+
+<a href="#">Link to this property</a>
+
+</details>
+
+<a href="#">Link to this property</a>
+
+mtls\_certificate\_id: string
+
+Defines the ID of the certificate.
+
+<a href="#">Link to this property</a>
+
+</details>
+
+[Link to this property](#)%20hyperdrive.mtls%20%3E%20(model)%20mtls_bind_response%20%3E%20(schema)>)

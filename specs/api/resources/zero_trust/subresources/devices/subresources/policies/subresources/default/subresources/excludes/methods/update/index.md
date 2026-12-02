@@ -81,7 +81,7 @@ account\_id: string
 
 <summary>
 
-body: array of object { address, description } or object { host, description }
+body: array of <a href="https://developers.cloudflare.com/api/resources/zero_trust#(resource)%20zero_trust.devices.policies%20%3E%20(model)%20split_tunnel_exclude%20%3E%20(schema)">SplitTunnelExclude</a>
 
 </summary>
 
@@ -91,7 +91,7 @@ One of the following:
 
 <summary>
 
-TeamsDevicesExcludeSplitTunnelWithAddressRequest object { address, description }
+TeamsDevicesExcludeSplitTunnelWithAddress object { address, description }
 
 </summary>
 
@@ -103,7 +103,7 @@ The address in CIDR format to exclude from the tunnel. If <code>address</code> i
 
 description: optional string
 
-A description of the Split Tunnel item, displayed in the client UI. Null is treated as an empty description.
+A description of the Split Tunnel item, displayed in the client UI.
 
 maxLength100
 
@@ -117,7 +117,7 @@ maxLength100
 
 <summary>
 
-TeamsDevicesExcludeSplitTunnelWithHostRequest object { host, description }
+TeamsDevicesExcludeSplitTunnelWithHost object { host, description }
 
 </summary>
 
@@ -129,7 +129,7 @@ The domain name to exclude from the tunnel. If <code>host</code> is present, <co
 
 description: optional string
 
-A description of the Split Tunnel item, displayed in the client UI. Null is treated as an empty description.
+A description of the Split Tunnel item, displayed in the client UI.
 
 maxLength100
 

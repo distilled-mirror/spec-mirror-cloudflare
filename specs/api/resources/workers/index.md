@@ -9448,14 +9448,6 @@ GET/accounts/{account_id}/workers/scripts/{script_name}/content/v2
 
 PUT/accounts/{account_id}/workers/scripts/{script_name}/content
 
-##### Models
-
-ContentGetResponse = string
-
-The script of a Worker in service worker syntax.
-
-[Link to this property](#)
-
 ##### [Get Worker Script Settings](/api/resources/workers/subresources/scripts/subresources/settings/methods/get)
 
 GET/accounts/{account_id}/workers/scripts/{script_name}/script-settings

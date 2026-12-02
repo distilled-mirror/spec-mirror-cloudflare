@@ -31,7 +31,7 @@ Deprecated: Use PATCH /events/event-categories/by-id/{category\_id} before 2026-
 
 PATCH/accounts/{account\_id}/cloudforce-one/events/categories/{category\_id}
 
-Legacy. Use `threat-intel events categories update` (`PATCH /events/event-categories/by-id/{category_id}`) instead. Available through 2026-11-28.
+Legacy. Use `threat-intel events categories edit` (`PATCH /events/event-categories/by-id/{category_id}`) instead. Available through 2026-11-28.
 
 ##### Security
 

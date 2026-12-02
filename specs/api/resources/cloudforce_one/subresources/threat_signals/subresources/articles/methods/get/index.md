@@ -29,7 +29,7 @@ Open in **Claude**Open in **ChatGPT**Open in **Cursor**
 
 GET/accounts/{account\_id}/cloudforce-one/v2/threat-signals/articles/{article\_id}
 
-Retrieves a Threat Signals article with its summary, tags, indicator status and relevance to the account’s Priority Intelligence Requirements.
+Retrieves a Threat Signals article with its summary, tags, indicator status, processing status and relevance to the account’s Priority Intelligence Requirements.
 
 ##### Security
 
@@ -79,7 +79,7 @@ message: string
 
 <summary>
 
-result: object { id, bullet\_points, content\_r2\_key, 19 more }
+result: object { id, bullet\_points, content\_r2\_key, 20 more }
 
 </summary>
 
@@ -168,6 +168,392 @@ link: string
 <a href="#">Link to this property</a>
 
 metadata: map\[unknown]
+
+<a href="#">Link to this property</a>
+
+<details>
+
+<summary>
+
+processing: object { counts, done, stages, updated\_at }
+
+Processing status of each stage, with times and step counts. Every step is at /articles/{article\_id}/processing. Null when it could not be read.
+
+</summary>
+
+<details>
+
+<summary>
+
+counts: object { failed, not\_recorded, pending, 4 more }
+
+Step counts by status. Custom skills count once they start; the other steps always count.
+
+</summary>
+
+failed: number
+
+<a href="#">Link to this property</a>
+
+not\_recorded: number
+
+<a href="#">Link to this property</a>
+
+pending: number
+
+<a href="#">Link to this property</a>
+
+running: number
+
+<a href="#">Link to this property</a>
+
+skipped: number
+
+<a href="#">Link to this property</a>
+
+succeeded: number
+
+<a href="#">Link to this property</a>
+
+total: number
+
+<a href="#">Link to this property</a>
+
+</details>
+
+<a href="#">Link to this property</a>
+
+done: boolean
+
+True when every stage succeeded, failed or was skipped. Clients can stop polling then.
+
+<a href="#">Link to this property</a>
+
+<details>
+
+<summary>
+
+stages: object { content, enrichment, indicators }
+
+</summary>
+
+<details>
+
+<summary>
+
+content: object { counts, finished\_at, started\_at, status }
+
+</summary>
+
+<details>
+
+<summary>
+
+counts: object { failed, not\_recorded, pending, 4 more }
+
+Step counts by status. Custom skills count once they start; the other steps always count.
+
+</summary>
+
+failed: number
+
+<a href="#">Link to this property</a>
+
+not\_recorded: number
+
+<a href="#">Link to this property</a>
+
+pending: number
+
+<a href="#">Link to this property</a>
+
+running: number
+
+<a href="#">Link to this property</a>
+
+skipped: number
+
+<a href="#">Link to this property</a>
+
+succeeded: number
+
+<a href="#">Link to this property</a>
+
+total: number
+
+<a href="#">Link to this property</a>
+
+</details>
+
+<a href="#">Link to this property</a>
+
+finished\_at: string
+
+When the stage’s last step finished. Null until the stage is done.
+
+<a href="#">Link to this property</a>
+
+started\_at: string
+
+When the stage’s first step started.
+
+<a href="#">Link to this property</a>
+
+<details>
+
+<summary>
+
+status: "pending" or "running" or "succeeded" or 2 more
+
+pending: not started. running: in progress. succeeded: finished, including when there was nothing to extract. failed: stopped without finishing; a later recovery can still finish it. skipped: not run, because it is disabled or an earlier stage failed or was skipped.
+
+</summary>
+
+One of the following:
+
+"pending"
+
+<a href="#">Link to this property</a>
+
+"running"
+
+<a href="#">Link to this property</a>
+
+"succeeded"
+
+<a href="#">Link to this property</a>
+
+"failed"
+
+<a href="#">Link to this property</a>
+
+"skipped"
+
+<a href="#">Link to this property</a>
+
+</details>
+
+<a href="#">Link to this property</a>
+
+</details>
+
+<a href="#">Link to this property</a>
+
+<details>
+
+<summary>
+
+enrichment: object { counts, finished\_at, started\_at, status }
+
+</summary>
+
+<details>
+
+<summary>
+
+counts: object { failed, not\_recorded, pending, 4 more }
+
+Step counts by status. Custom skills count once they start; the other steps always count.
+
+</summary>
+
+failed: number
+
+<a href="#">Link to this property</a>
+
+not\_recorded: number
+
+<a href="#">Link to this property</a>
+
+pending: number
+
+<a href="#">Link to this property</a>
+
+running: number
+
+<a href="#">Link to this property</a>
+
+skipped: number
+
+<a href="#">Link to this property</a>
+
+succeeded: number
+
+<a href="#">Link to this property</a>
+
+total: number
+
+<a href="#">Link to this property</a>
+
+</details>
+
+<a href="#">Link to this property</a>
+
+finished\_at: string
+
+When the stage’s last step finished. Null until the stage is done.
+
+<a href="#">Link to this property</a>
+
+started\_at: string
+
+When the stage’s first step started.
+
+<a href="#">Link to this property</a>
+
+<details>
+
+<summary>
+
+status: "pending" or "running" or "succeeded" or 2 more
+
+pending: not started. running: in progress. succeeded: finished, including when there was nothing to extract. failed: stopped without finishing; a later recovery can still finish it. skipped: not run, because it is disabled or an earlier stage failed or was skipped.
+
+</summary>
+
+One of the following:
+
+"pending"
+
+<a href="#">Link to this property</a>
+
+"running"
+
+<a href="#">Link to this property</a>
+
+"succeeded"
+
+<a href="#">Link to this property</a>
+
+"failed"
+
+<a href="#">Link to this property</a>
+
+"skipped"
+
+<a href="#">Link to this property</a>
+
+</details>
+
+<a href="#">Link to this property</a>
+
+</details>
+
+<a href="#">Link to this property</a>
+
+<details>
+
+<summary>
+
+indicators: object { counts, finished\_at, started\_at, status }
+
+</summary>
+
+<details>
+
+<summary>
+
+counts: object { failed, not\_recorded, pending, 4 more }
+
+Step counts by status. Custom skills count once they start; the other steps always count.
+
+</summary>
+
+failed: number
+
+<a href="#">Link to this property</a>
+
+not\_recorded: number
+
+<a href="#">Link to this property</a>
+
+pending: number
+
+<a href="#">Link to this property</a>
+
+running: number
+
+<a href="#">Link to this property</a>
+
+skipped: number
+
+<a href="#">Link to this property</a>
+
+succeeded: number
+
+<a href="#">Link to this property</a>
+
+total: number
+
+<a href="#">Link to this property</a>
+
+</details>
+
+<a href="#">Link to this property</a>
+
+finished\_at: string
+
+When the stage’s last step finished. Null until the stage is done.
+
+<a href="#">Link to this property</a>
+
+started\_at: string
+
+When the stage’s first step started.
+
+<a href="#">Link to this property</a>
+
+<details>
+
+<summary>
+
+status: "pending" or "running" or "succeeded" or 2 more
+
+pending: not started. running: in progress. succeeded: finished, including when there was nothing to extract. failed: stopped without finishing; a later recovery can still finish it. skipped: not run, because it is disabled or an earlier stage failed or was skipped.
+
+</summary>
+
+One of the following:
+
+"pending"
+
+<a href="#">Link to this property</a>
+
+"running"
+
+<a href="#">Link to this property</a>
+
+"succeeded"
+
+<a href="#">Link to this property</a>
+
+"failed"
+
+<a href="#">Link to this property</a>
+
+"skipped"
+
+<a href="#">Link to this property</a>
+
+</details>
+
+<a href="#">Link to this property</a>
+
+</details>
+
+<a href="#">Link to this property</a>
+
+</details>
+
+<a href="#">Link to this property</a>
+
+updated\_at: string
+
+When the article’s processing last changed.
+
+<a href="#">Link to this property</a>
+
+</details>
 
 <a href="#">Link to this property</a>
 
@@ -497,6 +883,63 @@ curl https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/cloudforce-one/v2
     "metadata": {
       "foo": "bar"
     },
+    "processing": {
+      "counts": {
+        "failed": 0,
+        "not_recorded": 0,
+        "pending": 0,
+        "running": 0,
+        "skipped": 0,
+        "succeeded": 0,
+        "total": 0
+      },
+      "done": true,
+      "stages": {
+        "content": {
+          "counts": {
+            "failed": 0,
+            "not_recorded": 0,
+            "pending": 0,
+            "running": 0,
+            "skipped": 0,
+            "succeeded": 0,
+            "total": 0
+          },
+          "finished_at": "finished_at",
+          "started_at": "started_at",
+          "status": "pending"
+        },
+        "enrichment": {
+          "counts": {
+            "failed": 0,
+            "not_recorded": 0,
+            "pending": 0,
+            "running": 0,
+            "skipped": 0,
+            "succeeded": 0,
+            "total": 0
+          },
+          "finished_at": "finished_at",
+          "started_at": "started_at",
+          "status": "pending"
+        },
+        "indicators": {
+          "counts": {
+            "failed": 0,
+            "not_recorded": 0,
+            "pending": 0,
+            "running": 0,
+            "skipped": 0,
+            "succeeded": 0,
+            "total": 0
+          },
+          "finished_at": "finished_at",
+          "started_at": "started_at",
+          "status": "pending"
+        }
+      },
+      "updated_at": "updated_at"
+    },
     "published_at": "published_at",
     "read": true,
     "read_at": "read_at",
@@ -558,6 +1001,63 @@ curl https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/cloudforce-one/v2
     "link": "link",
     "metadata": {
       "foo": "bar"
+    },
+    "processing": {
+      "counts": {
+        "failed": 0,
+        "not_recorded": 0,
+        "pending": 0,
+        "running": 0,
+        "skipped": 0,
+        "succeeded": 0,
+        "total": 0
+      },
+      "done": true,
+      "stages": {
+        "content": {
+          "counts": {
+            "failed": 0,
+            "not_recorded": 0,
+            "pending": 0,
+            "running": 0,
+            "skipped": 0,
+            "succeeded": 0,
+            "total": 0
+          },
+          "finished_at": "finished_at",
+          "started_at": "started_at",
+          "status": "pending"
+        },
+        "enrichment": {
+          "counts": {
+            "failed": 0,
+            "not_recorded": 0,
+            "pending": 0,
+            "running": 0,
+            "skipped": 0,
+            "succeeded": 0,
+            "total": 0
+          },
+          "finished_at": "finished_at",
+          "started_at": "started_at",
+          "status": "pending"
+        },
+        "indicators": {
+          "counts": {
+            "failed": 0,
+            "not_recorded": 0,
+            "pending": 0,
+            "running": 0,
+            "skipped": 0,
+            "succeeded": 0,
+            "total": 0
+          },
+          "finished_at": "finished_at",
+          "started_at": "started_at",
+          "status": "pending"
+        }
+      },
+      "updated_at": "updated_at"
     },
     "published_at": "published_at",
     "read": true,
