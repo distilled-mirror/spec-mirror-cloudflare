@@ -355,9 +355,9 @@ curl https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/intel/dns \
     "per_page": 20,
     "reverse_records": [
       {
-        "first_seen": "2019-12-27",
+        "first_seen": "2021-04-01",
         "hostname": "hostname",
-        "last_seen": "2019-12-27"
+        "last_seen": "2021-04-30"
       }
     ]
   },
@@ -403,9 +403,9 @@ curl https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/intel/dns \
     "per_page": 20,
     "reverse_records": [
       {
-        "first_seen": "2019-12-27",
+        "first_seen": "2021-04-01",
         "hostname": "hostname",
-        "last_seen": "2019-12-27"
+        "last_seen": "2021-04-30"
       }
     ]
   },

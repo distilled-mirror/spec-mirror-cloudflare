@@ -39,7 +39,7 @@ POST/accounts/{account\_id}/zt\_risk\_scoring/{user\_id}/reset
 
 RiskScoringGetResponse object { email, events, last\_reset\_time, 2 more }
 
-Risk level, last reset time, and risk events of one user.
+Risk level, last reset time, and risk events of one user. The server omits risk\_level when no event after the last reset has a recognized level.
 
 </summary>
 
@@ -431,7 +431,7 @@ formatdate-time
 
 max\_risk\_level: "unset" or "info" or "low" or 2 more
 
-Highest risk level. The value is unset when no event maps to a configured behavior.
+Highest recorded risk level. The value is unset when no event has a recognized level.
 
 </summary>
 

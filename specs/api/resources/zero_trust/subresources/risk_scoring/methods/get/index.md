@@ -27,7 +27,7 @@ Open in **Claude**Open in **ChatGPT**Open in **Cursor**
 
 GET/accounts/{account\_id}/zt\_risk\_scoring/{user\_id}
 
-Gets the risk level, the last reset time, and the risk events of one user. The server reads risk events from at most 180 days before the current time, and after the last reset of the user. Returns 404 when the request reaches a server outside of the configured region of the account.
+Gets the highest recorded risk level after the user’s last reset, the reset time, and the user’s event history. History can include events before the reset, up to 180 days ago. Returns 404 when the request reaches a server outside of the configured region of the account.
 
 ##### Security
 
@@ -265,7 +265,7 @@ Whether the API call was successful.
 
 result: optional object { email, events, last\_reset\_time, 2 more }
 
-Risk level, last reset time, and risk events of one user.
+Risk level, last reset time, and risk events of one user. The server omits risk\_level when no event after the last reset has a recognized level.
 
 </summary>
 

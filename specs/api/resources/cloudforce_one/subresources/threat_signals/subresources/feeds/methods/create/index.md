@@ -205,13 +205,43 @@ path: optional array of string
 
 <summary>
 
-result: object { id, category\_id, category\_name, 13 more }
+result: object { id, articles, category\_id, 16 more }
 
 </summary>
 
 id: string
 
 formatuuid
+
+<a href="#">Link to this property</a>
+
+<details>
+
+<summary>
+
+articles: object { last\_fetched\_at, total }
+
+Beta. Article stats of the feed, counted when the feed is read.
+
+</summary>
+
+last\_fetched\_at: string
+
+When the feed’s newest stored article was fetched. Null when it has none.
+
+formatdate-time
+
+<a href="#">Link to this property</a>
+
+total: number
+
+Number of the feed’s stored articles.
+
+minimum0
+
+<a href="#">Link to this property</a>
+
+</details>
 
 <a href="#">Link to this property</a>
 
@@ -245,7 +275,63 @@ enabled: boolean
 
 <a href="#">Link to this property</a>
 
+<details>
+
+<summary>
+
+issues: array of object { code, message }
+
+Beta. Problems that affect the feed now. Empty when the last poll succeeded, the feed was not polled yet, or it is disabled.
+
+</summary>
+
+code: string
+
+Issue code. Known values: <code>feed_forbidden</code>: the feed’s site denied access to the feed. <code>feed_not_found</code>: the feed URL returns not found or gone. <code>feed_unreadable</code>: the response is not a readable RSS or Atom feed, or is too large. <code>feed_unreachable</code>: the feed could not be reached (network, timeout, rate limit, redirect or other HTTP error); polling retries automatically. <code>content_blocked</code>: the feed polls, but its site blocks Threat Signals from reading its article pages (the newest articles were refused or got a bot-protection challenge). More codes may be added: treat an unknown code as a generic issue.
+
+<a href="#">Link to this property</a>
+
+message: string
+
+A general, human-readable description of the issue.
+
+<a href="#">Link to this property</a>
+
+</details>
+
+<a href="#">Link to this property</a>
+
 last\_polled\_at: string
+
+<a href="#">Link to this property</a>
+
+<details>
+
+<summary>
+
+poll: object { consecutive\_failures, last\_success\_at }
+
+Beta. Polling health of the feed.
+
+</summary>
+
+consecutive\_failures: number
+
+Failed polls since the last success. 0 after a successful poll.
+
+minimum0
+
+<a href="#">Link to this property</a>
+
+last\_success\_at: string
+
+When a poll of the feed last succeeded. Null when none has.
+
+formatdate-time
+
+<a href="#">Link to this property</a>
+
+</details>
 
 <a href="#">Link to this property</a>
 
@@ -328,13 +414,27 @@ curl https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/cloudforce-one/v2
   ],
   "result": {
     "id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+    "articles": {
+      "last_fetched_at": "2019-12-27T18:11:19.117Z",
+      "total": 0
+    },
     "category_id": "category_id",
     "category_name": "category_name",
     "created_at": "created_at",
     "curated_feed_id": "curated_feed_id",
     "display_name": "display_name",
     "enabled": true,
+    "issues": [
+      {
+        "code": "feed_forbidden",
+        "message": "message"
+      }
+    ],
     "last_polled_at": "last_polled_at",
+    "poll": {
+      "consecutive_failures": 0,
+      "last_success_at": "2019-12-27T18:11:19.117Z"
+    },
     "poll_interval_s": 0,
     "source_type": "custom",
     "status": "active",
@@ -371,13 +471,27 @@ curl https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/cloudforce-one/v2
   ],
   "result": {
     "id": "182bd5e5-6e1a-4fe4-a799-aa6d9a6ab26e",
+    "articles": {
+      "last_fetched_at": "2019-12-27T18:11:19.117Z",
+      "total": 0
+    },
     "category_id": "category_id",
     "category_name": "category_name",
     "created_at": "created_at",
     "curated_feed_id": "curated_feed_id",
     "display_name": "display_name",
     "enabled": true,
+    "issues": [
+      {
+        "code": "feed_forbidden",
+        "message": "message"
+      }
+    ],
     "last_polled_at": "last_polled_at",
+    "poll": {
+      "consecutive_failures": 0,
+      "last_success_at": "2019-12-27T18:11:19.117Z"
+    },
     "poll_interval_s": 0,
     "source_type": "custom",
     "status": "active",

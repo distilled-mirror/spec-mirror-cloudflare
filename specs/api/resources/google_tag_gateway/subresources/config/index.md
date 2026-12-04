@@ -37,7 +37,7 @@ PUT/zones/{zone\_id}/settings/google-tag-gateway/config
 
 <summary>
 
-Config object { enabled, endpoint, measurementId, 2 more }
+Config object { enabled, endpoint, measurementId, 3 more }
 
 Google Tag Gateway configuration for a zone.
 
@@ -61,9 +61,15 @@ Specify the Google Tag Manager container or measurement ID (e.g. GTM-XXXXXXX or 
 
 <a href="#">Link to this property</a>
 
+forwardClientIpHeaders: optional boolean
+
+Requests forwarding of client IP-related headers when enabled. Forwarding occurs only when the deployed Google Tag Gateway worker supports this setting; otherwise, the headers are stripped. When disabled, client IP-related headers are stripped. If omitted, the previously stored value is kept; new configurations default to true.
+
+<a href="#">Link to this property</a>
+
 DeprecatedhideOriginalIp: optional boolean
 
-Deprecated. This value is stored but has no effect on traffic. Optional in requests: if omitted, the previously stored value is kept. Responses always include it.
+Deprecated. This value is stored but has no effect on traffic. Use <code>forwardClientIpHeaders</code> to request forwarding of client IP-related headers to Google. Optional in requests: if omitted, the previously stored value is kept. Responses always include it.
 
 <a href="#">Link to this property</a>
 

@@ -217,7 +217,7 @@ curl https://api.cloudflare.com/client/v4/zones/$ZONE_ID/monetization/rules \
   "result": {
     "rules": [
       {
-        "address": "0x1234567890abcdef1234567890abcdef12345678===",
+        "address": "0x1234567890abcdef1234567890abcdef12345678",
         "expression": "(http.request.uri.path eq \"/premium\" and http.request.method in {\"GET\" \"POST\"})",
         "price": "250000",
         "scheme": "exact",
@@ -252,7 +252,7 @@ curl https://api.cloudflare.com/client/v4/zones/$ZONE_ID/monetization/rules \
   "result": {
     "rules": [
       {
-        "address": "0x1234567890abcdef1234567890abcdef12345678===",
+        "address": "0x1234567890abcdef1234567890abcdef12345678",
         "expression": "(http.request.uri.path eq \"/premium\" and http.request.method in {\"GET\" \"POST\"})",
         "price": "250000",
         "scheme": "exact",

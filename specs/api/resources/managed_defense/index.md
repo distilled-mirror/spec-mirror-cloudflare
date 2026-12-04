@@ -777,7 +777,7 @@ formatdate-time
 
 telemetry\_window: optional object { end, start }
 
-UTC ISO-8601 interval. Start is inclusive, end is exclusive, and the interval must be positive and at most seven days.
+Telemetry interval persisted when the request was accepted. Absent only for requests accepted before defaults were persisted.
 
 </summary>
 
@@ -1073,7 +1073,7 @@ formatdate-time
 
 telemetry\_window: optional object { end, start }
 
-UTC ISO-8601 interval. Start is inclusive, end is exclusive, and the interval must be positive and at most seven days.
+Telemetry interval persisted when the request was accepted. Absent only for requests accepted before defaults were persisted.
 
 </summary>
 
@@ -1345,7 +1345,7 @@ formatdate-time
 
 telemetry\_window: optional object { end, start }
 
-UTC ISO-8601 interval. Start is inclusive, end is exclusive, and the interval must be positive and at most seven days.
+Telemetry interval persisted when the request was accepted. Absent only for requests accepted before defaults were persisted.
 
 </summary>
 
@@ -1617,7 +1617,7 @@ formatdate-time
 
 telemetry\_window: optional object { end, start }
 
-UTC ISO-8601 interval. Start is inclusive, end is exclusive, and the interval must be positive and at most seven days.
+Telemetry interval persisted when the request was accepted. Absent only for requests accepted before defaults were persisted.
 
 </summary>
 

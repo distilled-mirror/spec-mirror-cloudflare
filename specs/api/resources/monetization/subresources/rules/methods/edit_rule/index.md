@@ -263,7 +263,7 @@ curl https://api.cloudflare.com/client/v4/zones/$ZONE_ID/monetization/rules/$RUL
     -H 'Content-Type: application/json' \
     -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
     -d '{
-          "address": "0x1234567890abcdef1234567890abcdef12345678===",
+          "address": "0x1234567890abcdef1234567890abcdef12345678",
           "description": "Premium API endpoint",
           "expression": "(http.request.uri.path eq \\"/premium\\" and http.request.method in {\\"GET\\" \\"POST\\"})",
           "price": "250000",
@@ -290,7 +290,7 @@ curl https://api.cloudflare.com/client/v4/zones/$ZONE_ID/monetization/rules/$RUL
   "result": {
     "rules": [
       {
-        "address": "0x1234567890abcdef1234567890abcdef12345678===",
+        "address": "0x1234567890abcdef1234567890abcdef12345678",
         "expression": "(http.request.uri.path eq \"/premium\" and http.request.method in {\"GET\" \"POST\"})",
         "price": "250000",
         "scheme": "exact",
@@ -325,7 +325,7 @@ curl https://api.cloudflare.com/client/v4/zones/$ZONE_ID/monetization/rules/$RUL
   "result": {
     "rules": [
       {
-        "address": "0x1234567890abcdef1234567890abcdef12345678===",
+        "address": "0x1234567890abcdef1234567890abcdef12345678",
         "expression": "(http.request.uri.path eq \"/premium\" and http.request.method in {\"GET\" \"POST\"})",
         "price": "250000",
         "scheme": "exact",

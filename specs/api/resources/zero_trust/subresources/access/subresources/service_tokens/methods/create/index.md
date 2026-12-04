@@ -63,7 +63,7 @@ The previous authorization scheme for interacting with the Cloudflare API. When 
 
 ##### Accepted Permissions (at least one required)
 
-`Individual Access Service Token Admin` `Access: Service Tokens Write` `Zero Trust Write`
+`Access: Service Tokens Write` `Zero Trust Write`
 
 ##### P ath ParametersExpand Collapse
 

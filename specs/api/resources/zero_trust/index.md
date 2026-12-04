@@ -295844,7 +295844,7 @@ GitLab-specific configuration. Present only for GitLab integrations.
 
 <summary>
 
-groups: array of object { id, display_name, path }
+groups: array of object { id, display_name, path, uri }
 
 Selected top-level GitLab groups.
 
@@ -295868,6 +295868,14 @@ Full GitLab resource path.
 
 [Link to this property](#)
 
+uri: string
+
+URI of the GitLab resource page.
+
+formaturi
+
+[Link to this property](#)
+
 </details>
 
 [Link to this property](#)
@@ -295876,7 +295884,7 @@ Full GitLab resource path.
 
 <summary>
 
-projects: array of object { id, display_name, path }
+projects: array of object { id, display_name, path, uri }
 
 Selected GitLab projects.
 
@@ -295897,6 +295905,14 @@ Human-readable GitLab resource name.
 path: string
 
 Full GitLab resource path.
+
+[Link to this property](#)
+
+uri: string
+
+URI of the GitLab resource page.
+
+formaturi
 
 [Link to this property](#)
 
@@ -296030,7 +296046,7 @@ GitLab-specific configuration. Present only for GitLab integrations.
 
 <summary>
 
-groups: array of object { id, display_name, path }
+groups: array of object { id, display_name, path, uri }
 
 Selected top-level GitLab groups.
 
@@ -296054,6 +296070,14 @@ Full GitLab resource path.
 
 [Link to this property](#)
 
+uri: string
+
+URI of the GitLab resource page.
+
+formaturi
+
+[Link to this property](#)
+
 </details>
 
 [Link to this property](#)
@@ -296062,7 +296086,7 @@ Full GitLab resource path.
 
 <summary>
 
-projects: array of object { id, display_name, path }
+projects: array of object { id, display_name, path, uri }
 
 Selected GitLab projects.
 
@@ -296083,6 +296107,14 @@ Human-readable GitLab resource name.
 path: string
 
 Full GitLab resource path.
+
+[Link to this property](#)
+
+uri: string
+
+URI of the GitLab resource page.
+
+formaturi
 
 [Link to this property](#)
 
@@ -296244,7 +296276,7 @@ GitLab-specific configuration. Present only for GitLab integrations.
 
 <summary>
 
-groups: array of object { id, display_name, path }
+groups: array of object { id, display_name, path, uri }
 
 Selected top-level GitLab groups.
 
@@ -296268,6 +296300,14 @@ Full GitLab resource path.
 
 [Link to this property](#)
 
+uri: string
+
+URI of the GitLab resource page.
+
+formaturi
+
+[Link to this property](#)
+
 </details>
 
 [Link to this property](#)
@@ -296276,7 +296316,7 @@ Full GitLab resource path.
 
 <summary>
 
-projects: array of object { id, display_name, path }
+projects: array of object { id, display_name, path, uri }
 
 Selected GitLab projects.
 
@@ -296297,6 +296337,14 @@ Human-readable GitLab resource name.
 path: string
 
 Full GitLab resource path.
+
+[Link to this property](#)
+
+uri: string
+
+URI of the GitLab resource page.
+
+formaturi
 
 [Link to this property](#)
 
@@ -296458,7 +296506,7 @@ GitLab-specific configuration. Present only for GitLab integrations.
 
 <summary>
 
-groups: array of object { id, display_name, path }
+groups: array of object { id, display_name, path, uri }
 
 Selected top-level GitLab groups.
 
@@ -296482,6 +296530,14 @@ Full GitLab resource path.
 
 [Link to this property](#)
 
+uri: string
+
+URI of the GitLab resource page.
+
+formaturi
+
+[Link to this property](#)
+
 </details>
 
 [Link to this property](#)
@@ -296490,7 +296546,7 @@ Full GitLab resource path.
 
 <summary>
 
-projects: array of object { id, display_name, path }
+projects: array of object { id, display_name, path, uri }
 
 Selected GitLab projects.
 
@@ -296511,6 +296567,14 @@ Human-readable GitLab resource name.
 path: string
 
 Full GitLab resource path.
+
+[Link to this property](#)
+
+uri: string
+
+URI of the GitLab resource page.
+
+formaturi
 
 [Link to this property](#)
 
@@ -296672,7 +296736,7 @@ GitLab-specific configuration. Present only for GitLab integrations.
 
 <summary>
 
-groups: array of object { id, display_name, path }
+groups: array of object { id, display_name, path, uri }
 
 Selected top-level GitLab groups.
 
@@ -296696,6 +296760,14 @@ Full GitLab resource path.
 
 [Link to this property](#)
 
+uri: string
+
+URI of the GitLab resource page.
+
+formaturi
+
+[Link to this property](#)
+
 </details>
 
 [Link to this property](#)
@@ -296704,7 +296776,7 @@ Full GitLab resource path.
 
 <summary>
 
-projects: array of object { id, display_name, path }
+projects: array of object { id, display_name, path, uri }
 
 Selected GitLab projects.
 
@@ -296725,6 +296797,14 @@ Human-readable GitLab resource name.
 path: string
 
 Full GitLab resource path.
+
+[Link to this property](#)
+
+uri: string
+
+URI of the GitLab resource page.
+
+formaturi
 
 [Link to this property](#)
 
@@ -296886,7 +296966,7 @@ GitLab-specific configuration. Present only for GitLab integrations.
 
 <summary>
 
-groups: array of object { id, display_name, path }
+groups: array of object { id, display_name, path, uri }
 
 Selected top-level GitLab groups.
 
@@ -296910,6 +296990,14 @@ Full GitLab resource path.
 
 [Link to this property](#)
 
+uri: string
+
+URI of the GitLab resource page.
+
+formaturi
+
+[Link to this property](#)
+
 </details>
 
 [Link to this property](#)
@@ -296918,7 +297006,7 @@ Full GitLab resource path.
 
 <summary>
 
-projects: array of object { id, display_name, path }
+projects: array of object { id, display_name, path, uri }
 
 Selected GitLab projects.
 
@@ -296939,6 +297027,14 @@ Human-readable GitLab resource name.
 path: string
 
 Full GitLab resource path.
+
+[Link to this property](#)
+
+uri: string
+
+URI of the GitLab resource page.
+
+formaturi
 
 [Link to this property](#)
 
@@ -338756,7 +338852,7 @@ POST/accounts/{account_id}/zt_risk_scoring/{user_id}/reset
 
 RiskScoringGetResponse object { email, events, last_reset_time, 2 more }
 
-Risk level, last reset time, and risk events of one user.
+Risk level, last reset time, and risk events of one user. The server omits risk_level when no event after the last reset has a recognized level.
 
 </summary>
 
@@ -339144,7 +339240,7 @@ formatdate-time
 
 max_risk_level: "unset" or "info" or "low" or 2 more
 
-Highest risk level. The value is unset when no event maps to a configured behavior.
+Highest recorded risk level. The value is unset when no event has a recognized level.
 
 </summary>
 

@@ -97,9 +97,13 @@ If true, include models for up to three months after their deprecation date. Def
 
 page: optional number
 
+minimum1
+
 [Link to this property](#)%20ai.models%20%3E%20(method)%20list%20%3E%20(params)%20default%20%3E%20(param)%20page%20%3E%20(schema)>)
 
 per\_page: optional number
+
+minimum1
 
 [Link to this property](#)%20ai.models%20%3E%20(method)%20list%20%3E%20(params)%20default%20%3E%20(param)%20per_page%20%3E%20(schema)>)
 

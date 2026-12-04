@@ -1197,21 +1197,9 @@ One of the following:
 
 <summary>
 
-traffic\_type: optional "direct" or "worker" or string
+traffic\_type: optional "direct" or "worker"
 
-Determines how traffic is sent to the origin. If absent or empty, defaults to “direct”. Direct mode uses origin\_direct. Worker mode requires origin\_worker\_id, TCP or UDP with a single port, and CNAME DNS; origin\_worker\_id and origin\_direct are mutually exclusive. A PAYG zone may have at most one Worker application per transport (one TCP and one UDP); creating another for the same transport, or converting another application to Worker while that quota is full, is rejected with error code 11034 and HTTP status 400.
-
-</summary>
-
-One of the following:
-
-<details>
-
-<summary>
-
-"direct" or "worker"
-
-Determines how traffic is sent to the origin. If absent or empty, defaults to “direct”. Direct mode uses origin\_direct. Worker mode requires origin\_worker\_id, TCP or UDP with a single port, and CNAME DNS; origin\_worker\_id and origin\_direct are mutually exclusive. A PAYG zone may have at most one Worker application per transport (one TCP and one UDP); creating another for the same transport, or converting another application to Worker while that quota is full, is rejected with error code 11034 and HTTP status 400.
+Determines how traffic is sent to the origin. If absent, defaults to “direct”. Direct mode uses origin\_direct. Worker mode requires origin\_worker\_id, TCP or UDP with a single port, and CNAME DNS; origin\_worker\_id and origin\_direct are mutually exclusive. A PAYG zone may have at most one Worker application per transport (one TCP and one UDP); creating another for the same transport, or converting another application to Worker while that quota is full, is rejected with error code 11034 and HTTP status 400.
 
 </summary>
 
@@ -1222,14 +1210,6 @@ One of the following:
 <a href="#">Link to this property</a>
 
 "worker"
-
-<a href="#">Link to this property</a>
-
-</details>
-
-<a href="#">Link to this property</a>
-
-string
 
 <a href="#">Link to this property</a>
 
@@ -1587,21 +1567,9 @@ One of the following:
 
 <summary>
 
-traffic\_type: optional "direct" or "worker" or string
+traffic\_type: optional "direct" or "worker"
 
-Determines how traffic is sent to the origin. If absent or empty, defaults to “direct”. Direct mode uses origin\_direct. Worker mode requires origin\_worker\_id, TCP or UDP with a single port, and CNAME DNS; origin\_worker\_id and origin\_direct are mutually exclusive. A PAYG zone may have at most one Worker application per transport (one TCP and one UDP); creating another for the same transport, or converting another application to Worker while that quota is full, is rejected with error code 11034 and HTTP status 400.
-
-</summary>
-
-One of the following:
-
-<details>
-
-<summary>
-
-"direct" or "worker"
-
-Determines how traffic is sent to the origin. If absent or empty, defaults to “direct”. Direct mode uses origin\_direct. Worker mode requires origin\_worker\_id, TCP or UDP with a single port, and CNAME DNS; origin\_worker\_id and origin\_direct are mutually exclusive. A PAYG zone may have at most one Worker application per transport (one TCP and one UDP); creating another for the same transport, or converting another application to Worker while that quota is full, is rejected with error code 11034 and HTTP status 400.
+Determines how traffic is sent to the origin. If absent, defaults to “direct”. Direct mode uses origin\_direct. Worker mode requires origin\_worker\_id, TCP or UDP with a single port, and CNAME DNS; origin\_worker\_id and origin\_direct are mutually exclusive. A PAYG zone may have at most one Worker application per transport (one TCP and one UDP); creating another for the same transport, or converting another application to Worker while that quota is full, is rejected with error code 11034 and HTTP status 400.
 
 </summary>
 
@@ -1612,14 +1580,6 @@ One of the following:
 <a href="#">Link to this property</a>
 
 "worker"
-
-<a href="#">Link to this property</a>
-
-</details>
-
-<a href="#">Link to this property</a>
-
-string
 
 <a href="#">Link to this property</a>
 
@@ -1977,21 +1937,9 @@ One of the following:
 
 <summary>
 
-traffic\_type: optional "direct" or "worker" or string
+traffic\_type: optional "direct" or "worker"
 
-Determines how traffic is sent to the origin. If absent or empty, defaults to “direct”. Direct mode uses origin\_direct. Worker mode requires origin\_worker\_id, TCP or UDP with a single port, and CNAME DNS; origin\_worker\_id and origin\_direct are mutually exclusive. A PAYG zone may have at most one Worker application per transport (one TCP and one UDP); creating another for the same transport, or converting another application to Worker while that quota is full, is rejected with error code 11034 and HTTP status 400.
-
-</summary>
-
-One of the following:
-
-<details>
-
-<summary>
-
-"direct" or "worker"
-
-Determines how traffic is sent to the origin. If absent or empty, defaults to “direct”. Direct mode uses origin\_direct. Worker mode requires origin\_worker\_id, TCP or UDP with a single port, and CNAME DNS; origin\_worker\_id and origin\_direct are mutually exclusive. A PAYG zone may have at most one Worker application per transport (one TCP and one UDP); creating another for the same transport, or converting another application to Worker while that quota is full, is rejected with error code 11034 and HTTP status 400.
+Determines how traffic is sent to the origin. If absent, defaults to “direct”. Direct mode uses origin\_direct. Worker mode requires origin\_worker\_id, TCP or UDP with a single port, and CNAME DNS; origin\_worker\_id and origin\_direct are mutually exclusive. A PAYG zone may have at most one Worker application per transport (one TCP and one UDP); creating another for the same transport, or converting another application to Worker while that quota is full, is rejected with error code 11034 and HTTP status 400.
 
 </summary>
 
@@ -2002,14 +1950,6 @@ One of the following:
 <a href="#">Link to this property</a>
 
 "worker"
-
-<a href="#">Link to this property</a>
-
-</details>
-
-<a href="#">Link to this property</a>
-
-string
 
 <a href="#">Link to this property</a>
 
@@ -2367,21 +2307,9 @@ One of the following:
 
 <summary>
 
-traffic\_type: optional "direct" or "worker" or string
+traffic\_type: optional "direct" or "worker"
 
-Determines how traffic is sent to the origin. If absent or empty, defaults to “direct”. Direct mode uses origin\_direct. Worker mode requires origin\_worker\_id, TCP or UDP with a single port, and CNAME DNS; origin\_worker\_id and origin\_direct are mutually exclusive. A PAYG zone may have at most one Worker application per transport (one TCP and one UDP); creating another for the same transport, or converting another application to Worker while that quota is full, is rejected with error code 11034 and HTTP status 400.
-
-</summary>
-
-One of the following:
-
-<details>
-
-<summary>
-
-"direct" or "worker"
-
-Determines how traffic is sent to the origin. If absent or empty, defaults to “direct”. Direct mode uses origin\_direct. Worker mode requires origin\_worker\_id, TCP or UDP with a single port, and CNAME DNS; origin\_worker\_id and origin\_direct are mutually exclusive. A PAYG zone may have at most one Worker application per transport (one TCP and one UDP); creating another for the same transport, or converting another application to Worker while that quota is full, is rejected with error code 11034 and HTTP status 400.
+Determines how traffic is sent to the origin. If absent, defaults to “direct”. Direct mode uses origin\_direct. Worker mode requires origin\_worker\_id, TCP or UDP with a single port, and CNAME DNS; origin\_worker\_id and origin\_direct are mutually exclusive. A PAYG zone may have at most one Worker application per transport (one TCP and one UDP); creating another for the same transport, or converting another application to Worker while that quota is full, is rejected with error code 11034 and HTTP status 400.
 
 </summary>
 
@@ -2392,14 +2320,6 @@ One of the following:
 <a href="#">Link to this property</a>
 
 "worker"
-
-<a href="#">Link to this property</a>
-
-</details>
-
-<a href="#">Link to this property</a>
-
-string
 
 <a href="#">Link to this property</a>
 

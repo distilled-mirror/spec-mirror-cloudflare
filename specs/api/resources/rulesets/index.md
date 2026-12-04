@@ -24418,7 +24418,7 @@ The action to perform when the rule matches.
 
 <summary>
 
-action_parameters: optional object { automatic_https_rewrites, autominify, bic, 21 more }
+action_parameters: optional object { automatic_https_rewrites, autominify, bic, 22 more }
 
 The parameters configuring the rule’s action.
 
@@ -24479,6 +24479,12 @@ Deprecateddisable_apps: optional true
 Cloudflare Apps are deprected.
 
 Whether to disable Cloudflare Apps.
+
+[Link to this property](#)
+
+disable_google_tag_gateway: optional true
+
+Whether to disable Google tag gateway for advertisers.
 
 [Link to this property](#)
 

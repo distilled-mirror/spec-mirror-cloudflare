@@ -1,6 +1,6 @@
 {
   "source": "https://developers.cloudflare.com/api/",
-  "count": 4122,
+  "count": 4129,
   "pages": [
     {
       "page": "https://developers.cloudflare.com/api/resources/$shared",
@@ -1929,6 +1929,10 @@
     {
       "page": "https://developers.cloudflare.com/api/resources/billing/subresources/usage/methods/get_account_usage_v2",
       "markdown": "https://developers.cloudflare.com/api/resources/billing/subresources/usage/methods/get_account_usage_v2/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/resources/billing/subresources/usage/methods/query_account_usage_v2",
+      "markdown": "https://developers.cloudflare.com/api/resources/billing/subresources/usage/methods/query_account_usage_v2/index.md"
     },
     {
       "page": "https://developers.cloudflare.com/api/resources/bot_management",
@@ -7329,6 +7333,30 @@
     {
       "page": "https://developers.cloudflare.com/api/resources/network_interconnects/subresources/slots/methods/list",
       "markdown": "https://developers.cloudflare.com/api/resources/network_interconnects/subresources/slots/methods/list/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/resources/network_quality",
+      "markdown": "https://developers.cloudflare.com/api/resources/network_quality/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/resources/network_quality/subresources/settings",
+      "markdown": "https://developers.cloudflare.com/api/resources/network_quality/subresources/settings/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/resources/network_quality/subresources/settings/methods/get",
+      "markdown": "https://developers.cloudflare.com/api/resources/network_quality/subresources/settings/methods/get/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/resources/network_quality/subresources/settings/methods/update",
+      "markdown": "https://developers.cloudflare.com/api/resources/network_quality/subresources/settings/methods/update/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/resources/network_quality/subresources/tokens",
+      "markdown": "https://developers.cloudflare.com/api/resources/network_quality/subresources/tokens/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/resources/network_quality/subresources/tokens/methods/create",
+      "markdown": "https://developers.cloudflare.com/api/resources/network_quality/subresources/tokens/methods/create/index.md"
     },
     {
       "page": "https://developers.cloudflare.com/api/resources/organizations",

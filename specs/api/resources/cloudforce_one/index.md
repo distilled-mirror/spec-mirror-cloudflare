@@ -8858,13 +8858,43 @@ minimum0
 
 <summary>
 
-feeds: array of object { id, category\_id, category\_name, 13 more }
+feeds: array of object { id, articles, category\_id, 16 more }
 
 </summary>
 
 id: string
 
 formatuuid
+
+<a href="#">Link to this property</a>
+
+<details>
+
+<summary>
+
+articles: object { last\_fetched\_at, total }
+
+Beta. Article stats of the feed, counted when the feed is read.
+
+</summary>
+
+last\_fetched\_at: string
+
+When the feed’s newest stored article was fetched. Null when it has none.
+
+formatdate-time
+
+<a href="#">Link to this property</a>
+
+total: number
+
+Number of the feed’s stored articles.
+
+minimum0
+
+<a href="#">Link to this property</a>
+
+</details>
 
 <a href="#">Link to this property</a>
 
@@ -8898,7 +8928,63 @@ enabled: boolean
 
 <a href="#">Link to this property</a>
 
+<details>
+
+<summary>
+
+issues: array of object { code, message }
+
+Beta. Problems that affect the feed now. Empty when the last poll succeeded, the feed was not polled yet, or it is disabled.
+
+</summary>
+
+code: string
+
+Issue code. Known values: <code>feed_forbidden</code>: the feed’s site denied access to the feed. <code>feed_not_found</code>: the feed URL returns not found or gone. <code>feed_unreadable</code>: the response is not a readable RSS or Atom feed, or is too large. <code>feed_unreachable</code>: the feed could not be reached (network, timeout, rate limit, redirect or other HTTP error); polling retries automatically. <code>content_blocked</code>: the feed polls, but its site blocks Threat Signals from reading its article pages (the newest articles were refused or got a bot-protection challenge). More codes may be added: treat an unknown code as a generic issue.
+
+<a href="#">Link to this property</a>
+
+message: string
+
+A general, human-readable description of the issue.
+
+<a href="#">Link to this property</a>
+
+</details>
+
+<a href="#">Link to this property</a>
+
 last\_polled\_at: string
+
+<a href="#">Link to this property</a>
+
+<details>
+
+<summary>
+
+poll: object { consecutive\_failures, last\_success\_at }
+
+Beta. Polling health of the feed.
+
+</summary>
+
+consecutive\_failures: number
+
+Failed polls since the last success. 0 after a successful poll.
+
+minimum0
+
+<a href="#">Link to this property</a>
+
+last\_success\_at: string
+
+When a poll of the feed last succeeded. Null when none has.
+
+formatdate-time
+
+<a href="#">Link to this property</a>
+
+</details>
 
 <a href="#">Link to this property</a>
 
@@ -8964,13 +9050,43 @@ total\_count: number
 
 <summary>
 
-FeedCreateResponse object { id, category\_id, category\_name, 13 more }
+FeedCreateResponse object { id, articles, category\_id, 16 more }
 
 </summary>
 
 id: string
 
 formatuuid
+
+<a href="#">Link to this property</a>
+
+<details>
+
+<summary>
+
+articles: object { last\_fetched\_at, total }
+
+Beta. Article stats of the feed, counted when the feed is read.
+
+</summary>
+
+last\_fetched\_at: string
+
+When the feed’s newest stored article was fetched. Null when it has none.
+
+formatdate-time
+
+<a href="#">Link to this property</a>
+
+total: number
+
+Number of the feed’s stored articles.
+
+minimum0
+
+<a href="#">Link to this property</a>
+
+</details>
 
 <a href="#">Link to this property</a>
 
@@ -9004,7 +9120,63 @@ enabled: boolean
 
 <a href="#">Link to this property</a>
 
+<details>
+
+<summary>
+
+issues: array of object { code, message }
+
+Beta. Problems that affect the feed now. Empty when the last poll succeeded, the feed was not polled yet, or it is disabled.
+
+</summary>
+
+code: string
+
+Issue code. Known values: <code>feed_forbidden</code>: the feed’s site denied access to the feed. <code>feed_not_found</code>: the feed URL returns not found or gone. <code>feed_unreadable</code>: the response is not a readable RSS or Atom feed, or is too large. <code>feed_unreachable</code>: the feed could not be reached (network, timeout, rate limit, redirect or other HTTP error); polling retries automatically. <code>content_blocked</code>: the feed polls, but its site blocks Threat Signals from reading its article pages (the newest articles were refused or got a bot-protection challenge). More codes may be added: treat an unknown code as a generic issue.
+
+<a href="#">Link to this property</a>
+
+message: string
+
+A general, human-readable description of the issue.
+
+<a href="#">Link to this property</a>
+
+</details>
+
+<a href="#">Link to this property</a>
+
 last\_polled\_at: string
+
+<a href="#">Link to this property</a>
+
+<details>
+
+<summary>
+
+poll: object { consecutive\_failures, last\_success\_at }
+
+Beta. Polling health of the feed.
+
+</summary>
+
+consecutive\_failures: number
+
+Failed polls since the last success. 0 after a successful poll.
+
+minimum0
+
+<a href="#">Link to this property</a>
+
+last\_success\_at: string
+
+When a poll of the feed last succeeded. Null when none has.
+
+formatdate-time
+
+<a href="#">Link to this property</a>
+
+</details>
 
 <a href="#">Link to this property</a>
 
@@ -9054,13 +9226,43 @@ url: string
 
 <summary>
 
-FeedEditResponse object { id, category\_id, category\_name, 13 more }
+FeedEditResponse object { id, articles, category\_id, 16 more }
 
 </summary>
 
 id: string
 
 formatuuid
+
+<a href="#">Link to this property</a>
+
+<details>
+
+<summary>
+
+articles: object { last\_fetched\_at, total }
+
+Beta. Article stats of the feed, counted when the feed is read.
+
+</summary>
+
+last\_fetched\_at: string
+
+When the feed’s newest stored article was fetched. Null when it has none.
+
+formatdate-time
+
+<a href="#">Link to this property</a>
+
+total: number
+
+Number of the feed’s stored articles.
+
+minimum0
+
+<a href="#">Link to this property</a>
+
+</details>
 
 <a href="#">Link to this property</a>
 
@@ -9094,7 +9296,63 @@ enabled: boolean
 
 <a href="#">Link to this property</a>
 
+<details>
+
+<summary>
+
+issues: array of object { code, message }
+
+Beta. Problems that affect the feed now. Empty when the last poll succeeded, the feed was not polled yet, or it is disabled.
+
+</summary>
+
+code: string
+
+Issue code. Known values: <code>feed_forbidden</code>: the feed’s site denied access to the feed. <code>feed_not_found</code>: the feed URL returns not found or gone. <code>feed_unreadable</code>: the response is not a readable RSS or Atom feed, or is too large. <code>feed_unreachable</code>: the feed could not be reached (network, timeout, rate limit, redirect or other HTTP error); polling retries automatically. <code>content_blocked</code>: the feed polls, but its site blocks Threat Signals from reading its article pages (the newest articles were refused or got a bot-protection challenge). More codes may be added: treat an unknown code as a generic issue.
+
+<a href="#">Link to this property</a>
+
+message: string
+
+A general, human-readable description of the issue.
+
+<a href="#">Link to this property</a>
+
+</details>
+
+<a href="#">Link to this property</a>
+
 last\_polled\_at: string
+
+<a href="#">Link to this property</a>
+
+<details>
+
+<summary>
+
+poll: object { consecutive\_failures, last\_success\_at }
+
+Beta. Polling health of the feed.
+
+</summary>
+
+consecutive\_failures: number
+
+Failed polls since the last success. 0 after a successful poll.
+
+minimum0
+
+<a href="#">Link to this property</a>
+
+last\_success\_at: string
+
+When a poll of the feed last succeeded. Null when none has.
+
+formatdate-time
+
+<a href="#">Link to this property</a>
+
+</details>
 
 <a href="#">Link to this property</a>
 

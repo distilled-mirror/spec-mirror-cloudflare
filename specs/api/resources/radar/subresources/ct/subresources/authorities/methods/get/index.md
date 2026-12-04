@@ -545,8 +545,8 @@ curl https://api.cloudflare.com/client/v4/radar/ct/authorities/$CA_SLUG \
       "revocationStatus": "NOT_REVOKED",
       "sha256Fingerprint": "24EDD4E503A8D3FDB5FFB4AF66C887359901CBE687A5A0760D10A08EED99A7C3",
       "subjectKeyIdentifier": "VbqXmCURhMmiMtD7nFY6iCr4z",
-      "validFrom": "2019-12-27",
-      "validTo": "2019-12-27"
+      "validFrom": "2019-12-09",
+      "validTo": "2032-06-08"
     }
   },
   "success": true
@@ -584,8 +584,8 @@ curl https://api.cloudflare.com/client/v4/radar/ct/authorities/$CA_SLUG \
       "revocationStatus": "NOT_REVOKED",
       "sha256Fingerprint": "24EDD4E503A8D3FDB5FFB4AF66C887359901CBE687A5A0760D10A08EED99A7C3",
       "subjectKeyIdentifier": "VbqXmCURhMmiMtD7nFY6iCr4z",
-      "validFrom": "2019-12-27",
-      "validTo": "2019-12-27"
+      "validFrom": "2019-12-09",
+      "validTo": "2032-06-08"
     }
   },
   "success": true

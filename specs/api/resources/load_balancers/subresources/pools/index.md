@@ -199,9 +199,9 @@ The latitude of the data center containing the origins used in this pool in deci
 
 <a href="#">Link to this property</a>
 
-load\_shedding: optional <a href="https://developers.cloudflare.com/api/resources/load_balancers#(resource)%20load_balancers%20%3E%20(model)%20load_shedding%20%3E%20(schema)">LoadShedding</a> { default\_percent, default\_policy, session\_percent, session\_policy }
+load\_shedding: optional <a href="https://developers.cloudflare.com/api/resources/load_balancers#(resource)%20load_balancers%20%3E%20(model)%20load_shedding%20%3E%20(schema)">LoadShedding</a> { default\_percent, default\_policy, mode, 4 more }
 
-Configures load shedding policies and percentages for the pool.
+Configures load shedding policies and percentages for the pool. When mode is omitted, default\_percent and session\_percent set a fixed percentage of traffic to shed, and target\_load and scaling\_factor cannot be set. When mode is dynamic, traffic is shed based on load reported by the pool’s origins, using target\_load and scaling\_factor. In that case default\_percent and session\_percent must be 0 or omitted, session\_policy cannot be set, and default\_policy must be random or omitted.
 
 <a href="#">Link to this property</a>
 

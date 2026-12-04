@@ -131,7 +131,7 @@ maxLength32
 
 <summary>
 
-body: <a href="https://developers.cloudflare.com/api/resources/bot_management#(resource)%20bot_management%20%3E%20(model)%20bot_fight_mode_configuration%20%3E%20(schema)">BotFightModeConfiguration</a> { ai\_agents, ai\_bots\_migration\_opt\_out, ai\_bots\_protection, 14 more } or <a href="https://developers.cloudflare.com/api/resources/bot_management#(resource)%20bot_management%20%3E%20(model)%20super_bot_fight_mode_definitely_configuration%20%3E%20(schema)">SuperBotFightModeDefinitelyConfiguration</a> { ai\_agents, ai\_bots\_migration\_opt\_out, ai\_bots\_protection, 17 more } or <a href="https://developers.cloudflare.com/api/resources/bot_management#(resource)%20bot_management%20%3E%20(model)%20super_bot_fight_mode_likely_configuration%20%3E%20(schema)">SuperBotFightModeLikelyConfiguration</a> { ai\_agents, ai\_bots\_migration\_opt\_out, ai\_bots\_protection, 18 more } or <a href="https://developers.cloudflare.com/api/resources/bot_management#(resource)%20bot_management%20%3E%20(model)%20subscription_configuration%20%3E%20(schema)">SubscriptionConfiguration</a> { ai\_agents, ai\_bots\_migration\_opt\_out, ai\_bots\_protection, 16 more }
+body: <a href="https://developers.cloudflare.com/api/resources/bot_management#(resource)%20bot_management%20%3E%20(model)%20bot_fight_mode_configuration%20%3E%20(schema)">BotFightModeConfiguration</a> { ai\_agents, ai\_bots\_migration\_opt\_out, ai\_bots\_protection, 13 more } or <a href="https://developers.cloudflare.com/api/resources/bot_management#(resource)%20bot_management%20%3E%20(model)%20super_bot_fight_mode_definitely_configuration%20%3E%20(schema)">SuperBotFightModeDefinitelyConfiguration</a> { ai\_agents, ai\_bots\_migration\_opt\_out, ai\_bots\_protection, 16 more } or <a href="https://developers.cloudflare.com/api/resources/bot_management#(resource)%20bot_management%20%3E%20(model)%20super_bot_fight_mode_likely_configuration%20%3E%20(schema)">SuperBotFightModeLikelyConfiguration</a> { ai\_agents, ai\_bots\_migration\_opt\_out, ai\_bots\_protection, 17 more } or <a href="https://developers.cloudflare.com/api/resources/bot_management#(resource)%20bot_management%20%3E%20(model)%20subscription_configuration%20%3E%20(schema)">SubscriptionConfiguration</a> { ai\_agents, ai\_bots\_migration\_opt\_out, ai\_bots\_protection, 15 more }
 
 </summary>
 
@@ -141,7 +141,7 @@ One of the following:
 
 <summary>
 
-BotFightModeConfiguration object { ai\_agents, ai\_bots\_migration\_opt\_out, ai\_bots\_protection, 14 more }
+BotFightModeConfiguration object { ai\_agents, ai\_bots\_migration\_opt\_out, ai\_bots\_protection, 13 more }
 
 </summary>
 
@@ -523,12 +523,6 @@ Whether to use JavaScript Detection results submitted through the API for this z
 
 <a href="#">Link to this property</a>
 
-site\_insights\_sharing\_enabled: optional boolean
-
-Whether Cloudflare can collect and share site and page insights for this zone to help search and AI services discover your pages and keep up as they change. Omitted when no explicit choice is stored.
-
-<a href="#">Link to this property</a>
-
 <details>
 
 <summary>
@@ -593,7 +587,7 @@ A read-only field that indicates whether the zone currently is running the lates
 
 <summary>
 
-SuperBotFightModeDefinitelyConfiguration object { ai\_agents, ai\_bots\_migration\_opt\_out, ai\_bots\_protection, 17 more }
+SuperBotFightModeDefinitelyConfiguration object { ai\_agents, ai\_bots\_migration\_opt\_out, ai\_bots\_protection, 16 more }
 
 </summary>
 
@@ -1033,12 +1027,6 @@ One of the following:
 
 <a href="#">Link to this property</a>
 
-site\_insights\_sharing\_enabled: optional boolean
-
-Whether Cloudflare can collect and share site and page insights for this zone to help search and AI services discover your pages and keep up as they change. Omitted when no explicit choice is stored.
-
-<a href="#">Link to this property</a>
-
 <details>
 
 <summary>
@@ -1079,7 +1067,7 @@ A read-only field that indicates whether the zone currently is running the lates
 
 <summary>
 
-SuperBotFightModeLikelyConfiguration object { ai\_agents, ai\_bots\_migration\_opt\_out, ai\_bots\_protection, 18 more }
+SuperBotFightModeLikelyConfiguration object { ai\_agents, ai\_bots\_migration\_opt\_out, ai\_bots\_protection, 17 more }
 
 </summary>
 
@@ -1547,12 +1535,6 @@ One of the following:
 
 <a href="#">Link to this property</a>
 
-site\_insights\_sharing\_enabled: optional boolean
-
-Whether Cloudflare can collect and share site and page insights for this zone to help search and AI services discover your pages and keep up as they change. Omitted when no explicit choice is stored.
-
-<a href="#">Link to this property</a>
-
 <details>
 
 <summary>
@@ -1587,7 +1569,7 @@ A read-only field that indicates whether the zone currently is running the lates
 
 <summary>
 
-SubscriptionConfiguration object { ai\_agents, ai\_bots\_migration\_opt\_out, ai\_bots\_protection, 16 more }
+SubscriptionConfiguration object { ai\_agents, ai\_bots\_migration\_opt\_out, ai\_bots\_protection, 15 more }
 
 </summary>
 
@@ -1972,12 +1954,6 @@ Enable cloudflare managed robots.txt. If an existing robots.txt is detected, the
 jsd\_api\_results\_enabled: optional boolean
 
 Whether to use JavaScript Detection results submitted through the API for this zone.
-
-<a href="#">Link to this property</a>
-
-site\_insights\_sharing\_enabled: optional boolean
-
-Whether Cloudflare can collect and share site and page insights for this zone to help search and AI services discover your pages and keep up as they change. Omitted when no explicit choice is stored.
 
 <a href="#">Link to this property</a>
 
@@ -2147,7 +2123,7 @@ Whether the API call was successful.
 
 <summary>
 
-result: optional <a href="https://developers.cloudflare.com/api/resources/bot_management#(resource)%20bot_management%20%3E%20(model)%20bot_fight_mode_configuration%20%3E%20(schema)">BotFightModeConfiguration</a> { ai\_agents, ai\_bots\_migration\_opt\_out, ai\_bots\_protection, 14 more } or <a href="https://developers.cloudflare.com/api/resources/bot_management#(resource)%20bot_management%20%3E%20(model)%20super_bot_fight_mode_definitely_configuration%20%3E%20(schema)">SuperBotFightModeDefinitelyConfiguration</a> { ai\_agents, ai\_bots\_migration\_opt\_out, ai\_bots\_protection, 17 more } or <a href="https://developers.cloudflare.com/api/resources/bot_management#(resource)%20bot_management%20%3E%20(model)%20super_bot_fight_mode_likely_configuration%20%3E%20(schema)">SuperBotFightModeLikelyConfiguration</a> { ai\_agents, ai\_bots\_migration\_opt\_out, ai\_bots\_protection, 18 more } or <a href="https://developers.cloudflare.com/api/resources/bot_management#(resource)%20bot_management%20%3E%20(model)%20subscription_configuration%20%3E%20(schema)">SubscriptionConfiguration</a> { ai\_agents, ai\_bots\_migration\_opt\_out, ai\_bots\_protection, 16 more }
+result: optional <a href="https://developers.cloudflare.com/api/resources/bot_management#(resource)%20bot_management%20%3E%20(model)%20bot_fight_mode_configuration%20%3E%20(schema)">BotFightModeConfiguration</a> { ai\_agents, ai\_bots\_migration\_opt\_out, ai\_bots\_protection, 13 more } or <a href="https://developers.cloudflare.com/api/resources/bot_management#(resource)%20bot_management%20%3E%20(model)%20super_bot_fight_mode_definitely_configuration%20%3E%20(schema)">SuperBotFightModeDefinitelyConfiguration</a> { ai\_agents, ai\_bots\_migration\_opt\_out, ai\_bots\_protection, 16 more } or <a href="https://developers.cloudflare.com/api/resources/bot_management#(resource)%20bot_management%20%3E%20(model)%20super_bot_fight_mode_likely_configuration%20%3E%20(schema)">SuperBotFightModeLikelyConfiguration</a> { ai\_agents, ai\_bots\_migration\_opt\_out, ai\_bots\_protection, 17 more } or <a href="https://developers.cloudflare.com/api/resources/bot_management#(resource)%20bot_management%20%3E%20(model)%20subscription_configuration%20%3E%20(schema)">SubscriptionConfiguration</a> { ai\_agents, ai\_bots\_migration\_opt\_out, ai\_bots\_protection, 15 more }
 
 </summary>
 
@@ -2157,7 +2133,7 @@ One of the following:
 
 <summary>
 
-BotFightModeConfiguration object { ai\_agents, ai\_bots\_migration\_opt\_out, ai\_bots\_protection, 14 more }
+BotFightModeConfiguration object { ai\_agents, ai\_bots\_migration\_opt\_out, ai\_bots\_protection, 13 more }
 
 </summary>
 
@@ -2539,12 +2515,6 @@ Whether to use JavaScript Detection results submitted through the API for this z
 
 <a href="#">Link to this property</a>
 
-site\_insights\_sharing\_enabled: optional boolean
-
-Whether Cloudflare can collect and share site and page insights for this zone to help search and AI services discover your pages and keep up as they change. Omitted when no explicit choice is stored.
-
-<a href="#">Link to this property</a>
-
 <details>
 
 <summary>
@@ -2609,7 +2579,7 @@ A read-only field that indicates whether the zone currently is running the lates
 
 <summary>
 
-SuperBotFightModeDefinitelyConfiguration object { ai\_agents, ai\_bots\_migration\_opt\_out, ai\_bots\_protection, 17 more }
+SuperBotFightModeDefinitelyConfiguration object { ai\_agents, ai\_bots\_migration\_opt\_out, ai\_bots\_protection, 16 more }
 
 </summary>
 
@@ -3049,12 +3019,6 @@ One of the following:
 
 <a href="#">Link to this property</a>
 
-site\_insights\_sharing\_enabled: optional boolean
-
-Whether Cloudflare can collect and share site and page insights for this zone to help search and AI services discover your pages and keep up as they change. Omitted when no explicit choice is stored.
-
-<a href="#">Link to this property</a>
-
 <details>
 
 <summary>
@@ -3095,7 +3059,7 @@ A read-only field that indicates whether the zone currently is running the lates
 
 <summary>
 
-SuperBotFightModeLikelyConfiguration object { ai\_agents, ai\_bots\_migration\_opt\_out, ai\_bots\_protection, 18 more }
+SuperBotFightModeLikelyConfiguration object { ai\_agents, ai\_bots\_migration\_opt\_out, ai\_bots\_protection, 17 more }
 
 </summary>
 
@@ -3563,12 +3527,6 @@ One of the following:
 
 <a href="#">Link to this property</a>
 
-site\_insights\_sharing\_enabled: optional boolean
-
-Whether Cloudflare can collect and share site and page insights for this zone to help search and AI services discover your pages and keep up as they change. Omitted when no explicit choice is stored.
-
-<a href="#">Link to this property</a>
-
 <details>
 
 <summary>
@@ -3603,7 +3561,7 @@ A read-only field that indicates whether the zone currently is running the lates
 
 <summary>
 
-SubscriptionConfiguration object { ai\_agents, ai\_bots\_migration\_opt\_out, ai\_bots\_protection, 16 more }
+SubscriptionConfiguration object { ai\_agents, ai\_bots\_migration\_opt\_out, ai\_bots\_protection, 15 more }
 
 </summary>
 
@@ -3991,12 +3949,6 @@ Whether to use JavaScript Detection results submitted through the API for this z
 
 <a href="#">Link to this property</a>
 
-site\_insights\_sharing\_enabled: optional boolean
-
-Whether Cloudflare can collect and share site and page insights for this zone to help search and AI services discover your pages and keep up as they change. Omitted when no explicit choice is stored.
-
-<a href="#">Link to this property</a>
-
 <details>
 
 <summary>
@@ -4089,8 +4041,7 @@ curl https://api.cloudflare.com/client/v4/zones/$ZONE_ID/bot_management \
           "crawler_protection": "enabled",
           "enable_js": true,
           "fight_mode": true,
-          "jsd_api_results_enabled": true,
-          "site_insights_sharing_enabled": true
+          "jsd_api_results_enabled": true
         }'
 ```
 
@@ -4140,7 +4091,6 @@ curl https://api.cloudflare.com/client/v4/zones/$ZONE_ID/bot_management \
     "fight_mode": true,
     "is_robots_txt_managed": false,
     "jsd_api_results_enabled": true,
-    "site_insights_sharing_enabled": true,
     "stale_zone_configuration": {
       "optimize_wordpress": true,
       "sbfm_definitely_automated": "sbfm_definitely_automated",
@@ -4202,7 +4152,6 @@ curl https://api.cloudflare.com/client/v4/zones/$ZONE_ID/bot_management \
     "fight_mode": true,
     "is_robots_txt_managed": false,
     "jsd_api_results_enabled": true,
-    "site_insights_sharing_enabled": true,
     "stale_zone_configuration": {
       "optimize_wordpress": true,
       "sbfm_definitely_automated": "sbfm_definitely_automated",

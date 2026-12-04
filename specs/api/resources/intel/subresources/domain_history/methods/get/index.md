@@ -312,8 +312,8 @@ curl https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/intel/domain-hist
               "name": "Technology"
             }
           ],
-          "end": "2019-12-27",
-          "start": "2019-12-27"
+          "end": "2021-04-30",
+          "start": "2021-04-01"
         }
       ],
       "domain": "cloudflare.com"
@@ -365,8 +365,8 @@ curl https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/intel/domain-hist
               "name": "Technology"
             }
           ],
-          "end": "2019-12-27",
-          "start": "2019-12-27"
+          "end": "2021-04-30",
+          "start": "2021-04-01"
         }
       ],
       "domain": "cloudflare.com"

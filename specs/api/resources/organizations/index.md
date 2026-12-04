@@ -93,7 +93,7 @@ managed\_by: optional string
 
 <summary>
 
-tenant\_flags: optional object { account\_creation, account\_creation\_applies\_tenant\_defaults, account\_deletion, 5 more }
+tenant\_flags: optional object { account\_creation, account\_creation\_applies\_tenant\_defaults, account\_deletion, 6 more }
 
 Enable features for Organizations.
 
@@ -116,6 +116,10 @@ account\_migration: string
 <a href="#">Link to this property</a>
 
 account\_mobility: string
+
+<a href="#">Link to this property</a>
+
+enterprise\_account\_creation: string
 
 <a href="#">Link to this property</a>
 

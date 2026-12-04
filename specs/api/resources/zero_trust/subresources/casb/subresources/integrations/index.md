@@ -123,7 +123,7 @@ GitLab-specific configuration. Present only for GitLab integrations.
 
 <summary>
 
-groups: array of object { id, display\_name, path }
+groups: array of object { id, display\_name, path, uri }
 
 Selected top-level GitLab groups.
 
@@ -147,6 +147,14 @@ Full GitLab resource path.
 
 <a href="#">Link to this property</a>
 
+uri: string
+
+URI of the GitLab resource page.
+
+formaturi
+
+<a href="#">Link to this property</a>
+
 </details>
 
 <a href="#">Link to this property</a>
@@ -155,7 +163,7 @@ Full GitLab resource path.
 
 <summary>
 
-projects: array of object { id, display\_name, path }
+projects: array of object { id, display\_name, path, uri }
 
 Selected GitLab projects.
 
@@ -176,6 +184,14 @@ Human-readable GitLab resource name.
 path: string
 
 Full GitLab resource path.
+
+<a href="#">Link to this property</a>
+
+uri: string
+
+URI of the GitLab resource page.
+
+formaturi
 
 <a href="#">Link to this property</a>
 
@@ -309,7 +325,7 @@ GitLab-specific configuration. Present only for GitLab integrations.
 
 <summary>
 
-groups: array of object { id, display\_name, path }
+groups: array of object { id, display\_name, path, uri }
 
 Selected top-level GitLab groups.
 
@@ -333,6 +349,14 @@ Full GitLab resource path.
 
 <a href="#">Link to this property</a>
 
+uri: string
+
+URI of the GitLab resource page.
+
+formaturi
+
+<a href="#">Link to this property</a>
+
 </details>
 
 <a href="#">Link to this property</a>
@@ -341,7 +365,7 @@ Full GitLab resource path.
 
 <summary>
 
-projects: array of object { id, display\_name, path }
+projects: array of object { id, display\_name, path, uri }
 
 Selected GitLab projects.
 
@@ -362,6 +386,14 @@ Human-readable GitLab resource name.
 path: string
 
 Full GitLab resource path.
+
+<a href="#">Link to this property</a>
+
+uri: string
+
+URI of the GitLab resource page.
+
+formaturi
 
 <a href="#">Link to this property</a>
 
@@ -523,7 +555,7 @@ GitLab-specific configuration. Present only for GitLab integrations.
 
 <summary>
 
-groups: array of object { id, display\_name, path }
+groups: array of object { id, display\_name, path, uri }
 
 Selected top-level GitLab groups.
 
@@ -547,6 +579,14 @@ Full GitLab resource path.
 
 <a href="#">Link to this property</a>
 
+uri: string
+
+URI of the GitLab resource page.
+
+formaturi
+
+<a href="#">Link to this property</a>
+
 </details>
 
 <a href="#">Link to this property</a>
@@ -555,7 +595,7 @@ Full GitLab resource path.
 
 <summary>
 
-projects: array of object { id, display\_name, path }
+projects: array of object { id, display\_name, path, uri }
 
 Selected GitLab projects.
 
@@ -576,6 +616,14 @@ Human-readable GitLab resource name.
 path: string
 
 Full GitLab resource path.
+
+<a href="#">Link to this property</a>
+
+uri: string
+
+URI of the GitLab resource page.
+
+formaturi
 
 <a href="#">Link to this property</a>
 
@@ -737,7 +785,7 @@ GitLab-specific configuration. Present only for GitLab integrations.
 
 <summary>
 
-groups: array of object { id, display\_name, path }
+groups: array of object { id, display\_name, path, uri }
 
 Selected top-level GitLab groups.
 
@@ -761,6 +809,14 @@ Full GitLab resource path.
 
 <a href="#">Link to this property</a>
 
+uri: string
+
+URI of the GitLab resource page.
+
+formaturi
+
+<a href="#">Link to this property</a>
+
 </details>
 
 <a href="#">Link to this property</a>
@@ -769,7 +825,7 @@ Full GitLab resource path.
 
 <summary>
 
-projects: array of object { id, display\_name, path }
+projects: array of object { id, display\_name, path, uri }
 
 Selected GitLab projects.
 
@@ -790,6 +846,14 @@ Human-readable GitLab resource name.
 path: string
 
 Full GitLab resource path.
+
+<a href="#">Link to this property</a>
+
+uri: string
+
+URI of the GitLab resource page.
+
+formaturi
 
 <a href="#">Link to this property</a>
 
@@ -951,7 +1015,7 @@ GitLab-specific configuration. Present only for GitLab integrations.
 
 <summary>
 
-groups: array of object { id, display\_name, path }
+groups: array of object { id, display\_name, path, uri }
 
 Selected top-level GitLab groups.
 
@@ -975,6 +1039,14 @@ Full GitLab resource path.
 
 <a href="#">Link to this property</a>
 
+uri: string
+
+URI of the GitLab resource page.
+
+formaturi
+
+<a href="#">Link to this property</a>
+
 </details>
 
 <a href="#">Link to this property</a>
@@ -983,7 +1055,7 @@ Full GitLab resource path.
 
 <summary>
 
-projects: array of object { id, display\_name, path }
+projects: array of object { id, display\_name, path, uri }
 
 Selected GitLab projects.
 
@@ -1004,6 +1076,14 @@ Human-readable GitLab resource name.
 path: string
 
 Full GitLab resource path.
+
+<a href="#">Link to this property</a>
+
+uri: string
+
+URI of the GitLab resource page.
+
+formaturi
 
 <a href="#">Link to this property</a>
 
@@ -1165,7 +1245,7 @@ GitLab-specific configuration. Present only for GitLab integrations.
 
 <summary>
 
-groups: array of object { id, display\_name, path }
+groups: array of object { id, display\_name, path, uri }
 
 Selected top-level GitLab groups.
 
@@ -1189,6 +1269,14 @@ Full GitLab resource path.
 
 <a href="#">Link to this property</a>
 
+uri: string
+
+URI of the GitLab resource page.
+
+formaturi
+
+<a href="#">Link to this property</a>
+
 </details>
 
 <a href="#">Link to this property</a>
@@ -1197,7 +1285,7 @@ Full GitLab resource path.
 
 <summary>
 
-projects: array of object { id, display\_name, path }
+projects: array of object { id, display\_name, path, uri }
 
 Selected GitLab projects.
 
@@ -1218,6 +1306,14 @@ Human-readable GitLab resource name.
 path: string
 
 Full GitLab resource path.
+
+<a href="#">Link to this property</a>
+
+uri: string
+
+URI of the GitLab resource page.
+
+formaturi
 
 <a href="#">Link to this property</a>
 

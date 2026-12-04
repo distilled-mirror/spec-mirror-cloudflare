@@ -79,7 +79,7 @@ formatdate-time
 
 max\_risk\_level: "unset" or "info" or "low" or 2 more
 
-Highest risk level. The value is unset when no event maps to a configured behavior.
+Highest recorded risk level. The value is unset when no event has a recognized level.
 
 </summary>
 

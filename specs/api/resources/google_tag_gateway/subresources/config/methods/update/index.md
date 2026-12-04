@@ -93,9 +93,15 @@ Specify the Google Tag Manager container or measurement ID (e.g. GTM-XXXXXXX or 
 
 [Link to this property](#)%20google_tag_gateway.config%20%3E%20(method)%20update%20%3E%20(params)%200%20%3E%20(param)%20measurementId%20%3E%20(schema)>)
 
+forwardClientIpHeaders: optional boolean
+
+Requests forwarding of client IP-related headers when enabled. Forwarding occurs only when the deployed Google Tag Gateway worker supports this setting; otherwise, the headers are stripped. When disabled, client IP-related headers are stripped. If omitted, the previously stored value is kept; new configurations default to true.
+
+[Link to this property](#)%20google_tag_gateway.config%20%3E%20(method)%20update%20%3E%20(params)%200%20%3E%20(param)%20forwardClientIpHeaders%20%3E%20(schema)>)
+
 DeprecatedhideOriginalIp: optional boolean
 
-Deprecated. This value is stored but has no effect on traffic. Optional in requests: if omitted, the previously stored value is kept. Responses always include it.
+Deprecated. This value is stored but has no effect on traffic. Use `forwardClientIpHeaders` to request forwarding of client IP-related headers to Google. Optional in requests: if omitted, the previously stored value is kept. Responses always include it.
 
 [Link to this property](#)%20google_tag_gateway.config%20%3E%20(method)%20update%20%3E%20(params)%200%20%3E%20(param)%20hideOriginalIp%20%3E%20(schema)>)
 
@@ -201,7 +207,7 @@ Whether the API call was successful.
 
 <summary>
 
-result: optional <a href="https://developers.cloudflare.com/api/resources/google_tag_gateway#(resource)%20google_tag_gateway.config%20%3E%20(model)%20config%20%3E%20(schema)">Config</a> { enabled, endpoint, measurementId, 2 more }
+result: optional <a href="https://developers.cloudflare.com/api/resources/google_tag_gateway#(resource)%20google_tag_gateway.config%20%3E%20(model)%20config%20%3E%20(schema)">Config</a> { enabled, endpoint, measurementId, 3 more }
 
 Google Tag Gateway configuration for a zone.
 
@@ -225,9 +231,15 @@ Specify the Google Tag Manager container or measurement ID (e.g. GTM-XXXXXXX or 
 
 <a href="#">Link to this property</a>
 
+forwardClientIpHeaders: optional boolean
+
+Requests forwarding of client IP-related headers when enabled. Forwarding occurs only when the deployed Google Tag Gateway worker supports this setting; otherwise, the headers are stripped. When disabled, client IP-related headers are stripped. If omitted, the previously stored value is kept; new configurations default to true.
+
+<a href="#">Link to this property</a>
+
 DeprecatedhideOriginalIp: optional boolean
 
-Deprecated. This value is stored but has no effect on traffic. Optional in requests: if omitted, the previously stored value is kept. Responses always include it.
+Deprecated. This value is stored but has no effect on traffic. Use <code>forwardClientIpHeaders</code> to request forwarding of client IP-related headers to Google. Optional in requests: if omitted, the previously stored value is kept. Responses always include it.
 
 <a href="#">Link to this property</a>
 
@@ -256,6 +268,7 @@ curl https://api.cloudflare.com/client/v4/zones/$ZONE_ID/settings/google-tag-gat
           "enabled": true,
           "endpoint": "/metrics",
           "measurementId": "GTM-P2F3N47Q",
+          "forwardClientIpHeaders": true,
           "hideOriginalIp": true,
           "setUpTag": true
         }'
@@ -290,6 +303,7 @@ curl https://api.cloudflare.com/client/v4/zones/$ZONE_ID/settings/google-tag-gat
     "enabled": true,
     "endpoint": "/metrics",
     "measurementId": "GTM-P2F3N47Q",
+    "forwardClientIpHeaders": true,
     "hideOriginalIp": true,
     "setUpTag": true
   }
@@ -327,6 +341,7 @@ curl https://api.cloudflare.com/client/v4/zones/$ZONE_ID/settings/google-tag-gat
     "enabled": true,
     "endpoint": "/metrics",
     "measurementId": "GTM-P2F3N47Q",
+    "forwardClientIpHeaders": true,
     "hideOriginalIp": true,
     "setUpTag": true
   }

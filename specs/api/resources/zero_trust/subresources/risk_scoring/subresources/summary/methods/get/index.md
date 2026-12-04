@@ -29,7 +29,7 @@ Open in **Claude**Open in **ChatGPT**Open in **Cursor**
 
 GET/accounts/{account\_id}/zt\_risk\_scoring/summary
 
-Gets the users in an account that have risk events, with the highest risk level, the event count, and the time of the last event for each user. The server reads risk events from at most 180 days before the current time, and after the last reset of each user. Returns 404 when the request reaches a server outside of the configured region of the account.
+Gets the users in an account that have risk events, with the highest recorded risk level, the event count, and the time of the last event for each user. The server reads risk events from at most 180 days before the current time, and after the last reset of each user. Returns 404 when the request reaches a server outside of the configured region of the account.
 
 ##### Security
 
@@ -283,7 +283,7 @@ formatdate-time
 
 max\_risk\_level: "unset" or "info" or "low" or 2 more
 
-Highest risk level. The value is unset when no event maps to a configured behavior.
+Highest recorded risk level. The value is unset when no event has a recognized level.
 
 </summary>
 

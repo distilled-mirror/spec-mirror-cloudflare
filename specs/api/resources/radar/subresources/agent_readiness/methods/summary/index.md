@@ -292,7 +292,7 @@ curl https://api.cloudflare.com/client/v4/radar/agent_readiness/summary/$DIMENSI
 {
   "result": {
     "meta": {
-      "date": "2019-12-27",
+      "date": "2026-03-24",
       "domainCategories": [
         {
           "name": "News & Media",
@@ -327,7 +327,7 @@ curl https://api.cloudflare.com/client/v4/radar/agent_readiness/summary/$DIMENSI
 {
   "result": {
     "meta": {
-      "date": "2019-12-27",
+      "date": "2026-03-24",
       "domainCategories": [
         {
           "name": "News & Media",

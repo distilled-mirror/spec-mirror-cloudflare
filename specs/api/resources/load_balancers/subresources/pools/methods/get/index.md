@@ -313,15 +313,15 @@ The latitude of the data center containing the origins used in this pool in deci
 
 <summary>
 
-load\_shedding: optional <a href="https://developers.cloudflare.com/api/resources/load_balancers#(resource)%20load_balancers%20%3E%20(model)%20load_shedding%20%3E%20(schema)">LoadShedding</a> { default\_percent, default\_policy, session\_percent, session\_policy }
+load\_shedding: optional <a href="https://developers.cloudflare.com/api/resources/load_balancers#(resource)%20load_balancers%20%3E%20(model)%20load_shedding%20%3E%20(schema)">LoadShedding</a> { default\_percent, default\_policy, mode, 4 more }
 
-Configures load shedding policies and percentages for the pool.
+Configures load shedding policies and percentages for the pool. When mode is omitted, default\_percent and session\_percent set a fixed percentage of traffic to shed, and target\_load and scaling\_factor cannot be set. When mode is dynamic, traffic is shed based on load reported by the pool’s origins, using target\_load and scaling\_factor. In that case default\_percent and session\_percent must be 0 or omitted, session\_policy cannot be set, and default\_policy must be random or omitted.
 
 </summary>
 
 default\_percent: optional number
 
-The percent of traffic to shed from the pool, according to the default policy. Applies to new sessions and traffic without session affinity.
+The percent of traffic to shed from the pool, according to the default policy. Applies to new sessions and traffic without session affinity. Must be 0 or omitted when mode is dynamic.
 
 maximum100
 
@@ -335,7 +335,7 @@ minimum0
 
 default\_policy: optional "random" or "hash"
 
-The default policy to use when load shedding. A random policy randomly sheds a given percent of requests. A hash policy computes a hash over the CF-Connecting-IP address and sheds all requests originating from a percent of IPs.
+The default policy to use when load shedding. A random policy randomly sheds a given percent of requests. A hash policy computes a hash over the CF-Connecting-IP address and sheds all requests originating from a percent of IPs. When mode is dynamic, only random is supported.
 
 </summary>
 
@@ -353,9 +353,25 @@ One of the following:
 
 <a href="#">Link to this property</a>
 
+mode: optional "dynamic"
+
+How the amount of traffic to shed is determined. Omit to shed a fixed percentage of traffic set by default\_percent and session\_percent. Set to dynamic to shed traffic automatically when the load reported by the pool’s origins exceeds target\_load. Dynamic load shedding only applies to new sessions and traffic without session affinity. Dynamic load shedding is currently in limited availability.
+
+<a href="#">Link to this property</a>
+
+scaling\_factor: optional number
+
+Controls how aggressively traffic is shed once the pool load exceeds target\_load. Higher values shed more traffic for the same amount of excess load. Must be greater than 0. Required when mode is dynamic, and cannot be set otherwise.
+
+exclusiveMinimum
+
+minimum0
+
+<a href="#">Link to this property</a>
+
 session\_percent: optional number
 
-The percent of existing sessions to shed from the pool, according to the session policy.
+The percent of existing sessions to shed from the pool, according to the session policy. Must be 0 or omitted when mode is dynamic.
 
 maximum100
 
@@ -365,7 +381,15 @@ minimum0
 
 session\_policy: optional "hash"
 
-Only the hash policy is supported for existing sessions (to avoid exponential decay).
+Only the hash policy is supported for existing sessions (to avoid exponential decay). If omitted, hash is used when session\_percent is greater than 0. Cannot be set when mode is dynamic.
+
+<a href="#">Link to this property</a>
+
+target\_load: optional number
+
+The load threshold for the pool. Only used in dynamic mode, and cannot be set otherwise. Defaults to 0 if omitted, which sheds traffic as soon as the pool load is above 0, so set it explicitly. Origins report their load as a non-negative number in the CF-Origin-Load-Factor header of their responses to HTTP and HTTPS health monitor requests. Cloudflare smooths these values over time into a pool load and starts shedding traffic when the pool load exceeds target\_load. Use the same units your origins report in the header.
+
+minimum0
 
 <a href="#">Link to this property</a>
 
@@ -692,8 +716,11 @@ curl https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/load_balancers/po
     "load_shedding": {
       "default_percent": 0,
       "default_policy": "random",
+      "mode": "dynamic",
+      "scaling_factor": 1,
       "session_percent": 0,
-      "session_policy": "hash"
+      "session_policy": "hash",
+      "target_load": 0
     },
     "longitude": 0,
     "minimum_origins": 0,
@@ -785,8 +812,11 @@ curl https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/load_balancers/po
     "load_shedding": {
       "default_percent": 0,
       "default_policy": "random",
+      "mode": "dynamic",
+      "scaling_factor": 1,
       "session_percent": 0,
-      "session_policy": "hash"
+      "session_policy": "hash",
+      "target_load": 0
     },
     "longitude": 0,
     "minimum_origins": 0,

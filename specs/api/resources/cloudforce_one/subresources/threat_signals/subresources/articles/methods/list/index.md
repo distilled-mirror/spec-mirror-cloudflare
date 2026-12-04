@@ -67,7 +67,7 @@ minLength1
 
 feed\_category: optional string
 
-Exact match on a feed’s legacy free-form category after trimming. Omit to include every category; to filter by the categories shown on feeds, use feed\_category\_id.
+Exact match, after trimming, on a feed’s `category_id` or the legacy free-form category of an older feed. Omit to include every category. To filter by several categories, use feed\_category\_id.
 
 [Link to this property](#)%20cloudforce_one.threat_signals.articles%20%3E%20(method)%20list%20%3E%20(params)%20default%20%3E%20(param)%20feed_category%20%3E%20(schema)>)
 

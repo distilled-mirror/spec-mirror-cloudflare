@@ -153,7 +153,7 @@ managed\_by: optional string
 
 <summary>
 
-tenant\_flags: optional object { account\_creation, account\_creation\_applies\_tenant\_defaults, account\_deletion, 5 more }
+tenant\_flags: optional object { account\_creation, account\_creation\_applies\_tenant\_defaults, account\_deletion, 6 more }
 
 Enable features for Organizations.
 
@@ -176,6 +176,10 @@ account\_migration: string
 <a href="#">Link to this property</a>
 
 account\_mobility: string
+
+<a href="#">Link to this property</a>
+
+enterprise\_account\_creation: string
 
 <a href="#">Link to this property</a>
 
@@ -314,6 +318,7 @@ curl https://api.cloudflare.com/client/v4/organizations/$ORGANIZATION_ID \
         "account_deletion": "account_deletion",
         "account_migration": "account_migration",
         "account_mobility": "account_mobility",
+        "enterprise_account_creation": "enterprise_account_creation",
         "enterprise_capability": "enterprise_capability",
         "member_management": "member_management",
         "sub_org_creation": "sub_org_creation"
@@ -369,6 +374,7 @@ curl https://api.cloudflare.com/client/v4/organizations/$ORGANIZATION_ID \
         "account_deletion": "account_deletion",
         "account_migration": "account_migration",
         "account_mobility": "account_mobility",
+        "enterprise_account_creation": "enterprise_account_creation",
         "enterprise_capability": "enterprise_capability",
         "member_management": "member_management",
         "sub_org_creation": "sub_org_creation"

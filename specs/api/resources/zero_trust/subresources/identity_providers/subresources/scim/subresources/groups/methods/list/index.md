@@ -65,7 +65,7 @@ The previous authorization scheme for interacting with the Cloudflare API. When 
 
 ##### Accepted Permissions (at least one required)
 
-`Individual Access Identity Provider Read` `Individual Access Identity Provider Admin` `Access: Identity Providers Write` `Access: Identity Providers Read` `Zero Trust Read` `Zero Trust Write` `Access: Organizations, Identity Providers, and Groups Write` `Access: Organizations, Identity Providers, and Groups Read`
+`Access: Identity Providers Write` `Access: Identity Providers Read` `Zero Trust Read` `Zero Trust Write` `Access: Organizations, Identity Providers, and Groups Write` `Access: Organizations, Identity Providers, and Groups Read`
 
 ##### P ath ParametersExpand Collapse
 

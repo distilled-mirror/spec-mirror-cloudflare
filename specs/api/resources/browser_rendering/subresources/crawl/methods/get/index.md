@@ -61,7 +61,7 @@ The previous authorization scheme for interacting with the Cloudflare API. When 
 
 ##### Accepted Permissions (at least one required)
 
-`Browser Run Metadata Read` `AI Search Index Engine` `Auto Rag Write Run Engine` `Browser Run Write` `Browser Run Read`
+`AI Search Index Engine` `Auto Rag Write Run Engine` `Browser Run Write` `Browser Run Read`
 
 ##### P ath ParametersExpand Collapse
 

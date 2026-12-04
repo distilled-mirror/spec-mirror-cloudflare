@@ -63,7 +63,7 @@ The previous authorization scheme for interacting with the Cloudflare API. When 
 
 ##### Accepted Permissions (at least one required)
 
-`Individual Access Policy Admin` `Access: Policies Write` `Zero Trust Write` `Access: Apps and Policies Write`
+`Access: Policies Write` `Zero Trust Write` `Access: Apps and Policies Write`
 
 ##### P ath ParametersExpand Collapse
 
