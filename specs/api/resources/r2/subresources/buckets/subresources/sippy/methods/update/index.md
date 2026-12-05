@@ -167,7 +167,7 @@ Access Key ID of an IAM credential (ideally scoped to a single S3 bucket).
 
 bucket: optional string
 
-Name of the AWS S3 bucket.
+Name of the AWS S3 bucket. 3-255 characters of letters, digits, <code>.</code>, <code>_</code> and <code>-</code>, starting and ending with a letter or digit, with no adjacent periods.
 
 <a href="#">Link to this property</a>
 
@@ -177,7 +177,7 @@ provider: optional "aws"
 
 region: optional string
 
-AWS region containing the source S3 bucket.
+AWS region containing the source S3 bucket, in AWS region format (for example <code>us-east-1</code>).
 
 <a href="#">Link to this property</a>
 
@@ -249,7 +249,7 @@ GCS bucket to copy objects from.
 
 bucket: optional string
 
-Name of the GCS bucket.
+Name of the GCS bucket. Lowercase letters, digits, <code>.</code>, <code>_</code> and <code>-</code>, starting and ending with a letter or digit, with no adjacent periods; at least 3 and at most 63 characters, or 222 characters for dot-separated names with labels of at most 63 characters.
 
 <a href="#">Link to this property</a>
 
@@ -337,7 +337,7 @@ Access Key ID of an IAM credential (ideally scoped to a single S3 bucket).
 
 bucketUrl: optional string
 
-URL to the S3-compatible API of the bucket.
+URL to the S3-compatible API of the bucket. Must be an <code>https://</code> URL. It must not contain credentials, a query string or a fragment, and its hostname must not be an R2 or Cloudflare-internal host, <code>localhost</code>, a <code>.local</code>/<code>.localdomain</code>/<code>.internal</code>/<code>.arpa</code> name, a single-label name, or a private, loopback, link-local or reserved IP address literal. A URL containing <code>cloudflarestorage.com</code> anywhere is also rejected. Hostnames are not resolved during validation. Redirects from the source are only followed to URLs that meet the same rules.
 
 <a href="#">Link to this property</a>
 
@@ -419,13 +419,13 @@ Access key for the Azure Storage account. Mutually exclusive with sasToken.
 
 accountName: optional string
 
-Name of the Azure Storage account.
+Name of the Azure Storage account. 3-24 lowercase letters and digits.
 
 <a href="#">Link to this property</a>
 
 container: optional string
 
-Name of the Azure Blob Storage container.
+Name of the Azure Blob Storage container. 3-63 lowercase letters, digits and single hyphens, starting and ending with a letter or digit, or one of <code>$root</code>, <code>$web</code>, <code>$logs</code>.
 
 <a href="#">Link to this property</a>
 

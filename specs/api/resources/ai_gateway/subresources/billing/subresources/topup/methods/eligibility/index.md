@@ -31,7 +31,7 @@ Deprecated
 
 POST/accounts/{account\_id}/ai-gateway/billing/topup/eligibility
 
-Deprecated: use GET /topup/eligibility, which reads the account’s payment methods itself. This endpoint keeps working while that one answers 409 for the account. Reports whether the account can make a manual top-up, given the payment methods in the request body. Advisory only: every top-up checks again.
+Deprecated: use GET /topup/eligibility, which reads the account’s payment methods itself. Reports whether the account can make a manual top-up, given the payment methods in the request body. Advisory only: every top-up checks again.
 
 ##### Security
 

@@ -63,6 +63,26 @@ The previous authorization scheme for interacting with the Cloudflare API. When 
 
 `Billing Write` `Billing Read`
 
+##### Q uery ParametersExpand Collapse
+
+page: optional number
+
+Page number of paginated results.
+
+minimum1
+
+[Link to this property](#)%20user.subscriptions%20%3E%20(method)%20get%20%3E%20(params)%20default%20%3E%20(param)%20page%20%3E%20(schema)>)
+
+per\_page: optional number
+
+Number of items per page.
+
+maximum50
+
+minimum1
+
+[Link to this property](#)%20user.subscriptions%20%3E%20(method)%20get%20%3E%20(params)%20default%20%3E%20(param)%20per_page%20%3E%20(schema)>)
+
 ##### ReturnsExpand Collapse
 
 <details>

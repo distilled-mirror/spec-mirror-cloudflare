@@ -85,7 +85,7 @@ minimum1
 
 per\_page: optional number
 
-Number of items per page.
+Number of items per page. Values above 50 are capped at 50.
 
 minimum1
 

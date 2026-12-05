@@ -81,6 +81,10 @@ Used when interacting with the Origin CA certificates API. <a href="https://deve
 
 account\_id: string
 
+Identifier.
+
+maxLength32
+
 [Link to this property](#)%20workers.observability.shared_queries%20%3E%20(method)%20create%20%3E%20(params)%20default%20%3E%20(param)%20account_id%20%3E%20(schema)>)
 
 ##### Body ParametersJSONExpand Collapse

@@ -77,6 +77,26 @@ The Zone ID to use for this endpoint. Mutually exclusive with the Account ID.
 
 [Link to this property](#)%20accounts.subscriptions%20%3E%20(method)%20get%20%3E%20(params)%20default%20%3E%20(param)%20zone_id%20%3E%20(schema)>)
 
+##### Q uery ParametersExpand Collapse
+
+page: optional number
+
+Page number of paginated results.
+
+minimum1
+
+[Link to this property](#)%20accounts.subscriptions%20%3E%20(method)%20get%20%3E%20(params)%20default%20%3E%20(param)%20page%20%3E%20(schema)>)
+
+per\_page: optional number
+
+Number of items per page.
+
+maximum50
+
+minimum1
+
+[Link to this property](#)%20accounts.subscriptions%20%3E%20(method)%20get%20%3E%20(params)%20default%20%3E%20(param)%20per_page%20%3E%20(schema)>)
+
 ##### ReturnsExpand Collapse
 
 <details>

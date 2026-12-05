@@ -1,6 +1,6 @@
 {
   "source": "https://developers.cloudflare.com/api/",
-  "count": 4129,
+  "count": 4143,
   "pages": [
     {
       "page": "https://developers.cloudflare.com/api/resources/$shared",
@@ -933,6 +933,62 @@
     {
       "page": "https://developers.cloudflare.com/api/resources/ai_gateway/subresources/logs/methods/response",
       "markdown": "https://developers.cloudflare.com/api/resources/ai_gateway/subresources/logs/methods/response/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/resources/ai_gateway/subresources/model_aliases",
+      "markdown": "https://developers.cloudflare.com/api/resources/ai_gateway/subresources/model_aliases/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/resources/ai_gateway/subresources/model_aliases/methods/create",
+      "markdown": "https://developers.cloudflare.com/api/resources/ai_gateway/subresources/model_aliases/methods/create/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/resources/ai_gateway/subresources/model_aliases/methods/delete",
+      "markdown": "https://developers.cloudflare.com/api/resources/ai_gateway/subresources/model_aliases/methods/delete/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/resources/ai_gateway/subresources/model_aliases/methods/get",
+      "markdown": "https://developers.cloudflare.com/api/resources/ai_gateway/subresources/model_aliases/methods/get/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/resources/ai_gateway/subresources/model_aliases/methods/list",
+      "markdown": "https://developers.cloudflare.com/api/resources/ai_gateway/subresources/model_aliases/methods/list/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/resources/ai_gateway/subresources/model_aliases/methods/update",
+      "markdown": "https://developers.cloudflare.com/api/resources/ai_gateway/subresources/model_aliases/methods/update/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/resources/ai_gateway/subresources/policies",
+      "markdown": "https://developers.cloudflare.com/api/resources/ai_gateway/subresources/policies/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/resources/ai_gateway/subresources/policies/methods/create",
+      "markdown": "https://developers.cloudflare.com/api/resources/ai_gateway/subresources/policies/methods/create/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/resources/ai_gateway/subresources/policies/methods/delete",
+      "markdown": "https://developers.cloudflare.com/api/resources/ai_gateway/subresources/policies/methods/delete/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/resources/ai_gateway/subresources/policies/methods/edit",
+      "markdown": "https://developers.cloudflare.com/api/resources/ai_gateway/subresources/policies/methods/edit/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/resources/ai_gateway/subresources/policies/methods/get",
+      "markdown": "https://developers.cloudflare.com/api/resources/ai_gateway/subresources/policies/methods/get/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/resources/ai_gateway/subresources/policies/methods/list",
+      "markdown": "https://developers.cloudflare.com/api/resources/ai_gateway/subresources/policies/methods/list/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/resources/ai_gateway/subresources/policies/subresources/usage",
+      "markdown": "https://developers.cloudflare.com/api/resources/ai_gateway/subresources/policies/subresources/usage/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/resources/ai_gateway/subresources/policies/subresources/usage/methods/get",
+      "markdown": "https://developers.cloudflare.com/api/resources/ai_gateway/subresources/policies/subresources/usage/methods/get/index.md"
     },
     {
       "page": "https://developers.cloudflare.com/api/resources/ai_gateway/subresources/provider_configs",
@@ -16520,6 +16576,7 @@
     }
   ],
   "htmlFallback": [
+    "https://developers.cloudflare.com/api/resources/ai_gateway",
     "https://developers.cloudflare.com/api/resources/dns",
     "https://developers.cloudflare.com/api/resources/dns/subresources/records",
     "https://developers.cloudflare.com/api/resources/radar",

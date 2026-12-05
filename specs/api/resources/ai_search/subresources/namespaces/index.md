@@ -3291,7 +3291,7 @@ parse\_options: optional object { browser\_rendering\_wait\_until, content\_sele
 
 browser\_rendering\_wait\_until: optional "load" or "domcontentloaded" or "networkidle0" or "networkidle2"
 
-Page load event Browser Rendering waits for before capturing content. Defaults to <code>networkidle2</code> when omitted. Use <code>load</code> or <code>domcontentloaded</code> for pages that keep network connections open and never reach network idle. Ignored when <code>use_browser_rendering</code> is false.
+Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with <code>parse_options</code> default to <code>networkidle0</code> when this is omitted. When unset, per-page rendering uses <code>networkidle2</code> and discover-mode <code>/crawl</code> uses Browser Rendering’s default. An update that omits <code>source_params</code> keeps the stored value, while one that replaces <code>source_params</code> without it clears it. Use <code>load</code> or <code>domcontentloaded</code> for pages that keep network connections open and never reach network idle. Ignored when <code>use_browser_rendering</code> is false.
 
 </summary>
 
@@ -4351,7 +4351,7 @@ parse\_options: optional object { browser\_rendering\_wait\_until, content\_sele
 
 browser\_rendering\_wait\_until: optional "load" or "domcontentloaded" or "networkidle0" or "networkidle2"
 
-Page load event Browser Rendering waits for before capturing content. Defaults to <code>networkidle2</code> when omitted. Use <code>load</code> or <code>domcontentloaded</code> for pages that keep network connections open and never reach network idle. Ignored when <code>use_browser_rendering</code> is false.
+Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with <code>parse_options</code> default to <code>networkidle0</code> when this is omitted. When unset, per-page rendering uses <code>networkidle2</code> and discover-mode <code>/crawl</code> uses Browser Rendering’s default. An update that omits <code>source_params</code> keeps the stored value, while one that replaces <code>source_params</code> without it clears it. Use <code>load</code> or <code>domcontentloaded</code> for pages that keep network connections open and never reach network idle. Ignored when <code>use_browser_rendering</code> is false.
 
 </summary>
 
@@ -5411,7 +5411,7 @@ parse\_options: optional object { browser\_rendering\_wait\_until, content\_sele
 
 browser\_rendering\_wait\_until: optional "load" or "domcontentloaded" or "networkidle0" or "networkidle2"
 
-Page load event Browser Rendering waits for before capturing content. Defaults to <code>networkidle2</code> when omitted. Use <code>load</code> or <code>domcontentloaded</code> for pages that keep network connections open and never reach network idle. Ignored when <code>use_browser_rendering</code> is false.
+Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with <code>parse_options</code> default to <code>networkidle0</code> when this is omitted. When unset, per-page rendering uses <code>networkidle2</code> and discover-mode <code>/crawl</code> uses Browser Rendering’s default. An update that omits <code>source_params</code> keeps the stored value, while one that replaces <code>source_params</code> without it clears it. Use <code>load</code> or <code>domcontentloaded</code> for pages that keep network connections open and never reach network idle. Ignored when <code>use_browser_rendering</code> is false.
 
 </summary>
 
@@ -6471,7 +6471,7 @@ parse\_options: optional object { browser\_rendering\_wait\_until, content\_sele
 
 browser\_rendering\_wait\_until: optional "load" or "domcontentloaded" or "networkidle0" or "networkidle2"
 
-Page load event Browser Rendering waits for before capturing content. Defaults to <code>networkidle2</code> when omitted. Use <code>load</code> or <code>domcontentloaded</code> for pages that keep network connections open and never reach network idle. Ignored when <code>use_browser_rendering</code> is false.
+Page load event Browser Rendering waits for before capturing content. New web-crawler instances created with <code>parse_options</code> default to <code>networkidle0</code> when this is omitted. When unset, per-page rendering uses <code>networkidle2</code> and discover-mode <code>/crawl</code> uses Browser Rendering’s default. An update that omits <code>source_params</code> keeps the stored value, while one that replaces <code>source_params</code> without it clears it. Use <code>load</code> or <code>domcontentloaded</code> for pages that keep network connections open and never reach network idle. Ignored when <code>use_browser_rendering</code> is false.
 
 </summary>
 

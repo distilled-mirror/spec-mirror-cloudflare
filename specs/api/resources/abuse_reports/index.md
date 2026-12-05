@@ -1309,7 +1309,7 @@ entity\_id: string
 
 <summary>
 
-entity\_type: "url\_pattern" or "account" or "zone" or 2 more
+entity\_type: "url\_pattern" or "account" or "zone" or 3 more
 
 The type of entity targeted by a mitigation.
 
@@ -1330,6 +1330,10 @@ One of the following:
 <a href="#">Link to this property</a>
 
 "domain"
+
+<a href="#">Link to this property</a>
+
+"workers\_script"
 
 <a href="#">Link to this property</a>
 
@@ -1427,7 +1431,7 @@ entity\_id: string
 
 <summary>
 
-entity\_type: "url\_pattern" or "account" or "zone" or 2 more
+entity\_type: "url\_pattern" or "account" or "zone" or 3 more
 
 The type of entity targeted by a mitigation.
 
@@ -1448,6 +1452,10 @@ One of the following:
 <a href="#">Link to this property</a>
 
 "domain"
+
+<a href="#">Link to this property</a>
+
+"workers\_script"
 
 <a href="#">Link to this property</a>
 
