@@ -27,7 +27,7 @@ Open in **Claude**Open in **ChatGPT**Open in **Cursor**
 
 POST/accounts/{account\_id}/r2/temp-access-credentials
 
-Creates temporary access credentials on a bucket that can be optionally scoped to prefixes or objects. The credentials grant either a permission level or an explicit list of S3 actions.
+Creates temporary access credentials on a bucket that can be optionally scoped to prefixes or objects. The credentials grant either a permission level or an explicit list of S3 actions. Set `cf-r2-jurisdiction` to the bucket’s jurisdiction; without the header the default jurisdiction is used. Credentials created for a non-default jurisdiction only work on that jurisdiction’s S3 endpoint.
 
 ##### Security
 
@@ -46,6 +46,42 @@ Cloudflare account ID that owns the R2 resource.
 maxLength32
 
 [Link to this property](#)%20r2.temporary_credentials%20%3E%20(method)%20create%20%3E%20(params)%20default%20%3E%20(param)%20account_id%20%3E%20(schema)>)
+
+##### H eader ParametersExpand Collapse
+
+<details>
+
+<summary>
+
+"cf-r2-jurisdiction": optional "default" or "eu" or "us" or 2 more
+
+</summary>
+
+One of the following:
+
+"default"
+
+<a href="#">Link to this property</a>
+
+"eu"
+
+<a href="#">Link to this property</a>
+
+"us"
+
+<a href="#">Link to this property</a>
+
+"fedramp"
+
+<a href="#">Link to this property</a>
+
+"fedramp-high"
+
+<a href="#">Link to this property</a>
+
+</details>
+
+[Link to this property](#)%20r2.temporary_credentials%20%3E%20(method)%20create%20%3E%20(params)%20default%20%3E%20(param)%20cf-r2-jurisdiction%20%3E%20(schema)>)
 
 ##### Body ParametersJSONExpand Collapse
 

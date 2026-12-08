@@ -335440,6 +335440,676 @@ Specify whether to log only blocking requests to this service.
 
 [Link to this property](#)
 
+##### [List Zero Trust Gateway profiles](/api/resources/zero_trust/subresources/gateway/subresources/profiles/methods/list)
+
+GET/accounts/{account_id}/gateway/profiles
+
+##### [Create a Zero Trust Gateway profile](/api/resources/zero_trust/subresources/gateway/subresources/profiles/methods/create)
+
+POST/accounts/{account_id}/gateway/profiles
+
+##### [Get a Zero Trust Gateway profile](/api/resources/zero_trust/subresources/gateway/subresources/profiles/methods/get)
+
+GET/accounts/{account_id}/gateway/profiles/{profile_id}
+
+##### [Update a Zero Trust Gateway profile](/api/resources/zero_trust/subresources/gateway/subresources/profiles/methods/update)
+
+PUT/accounts/{account_id}/gateway/profiles/{profile_id}
+
+##### [Delete a Zero Trust Gateway profile](/api/resources/zero_trust/subresources/gateway/subresources/profiles/methods/delete)
+
+DELETE/accounts/{account_id}/gateway/profiles/{profile_id}
+
+##### [List Zero Trust Gateway profile references](/api/resources/zero_trust/subresources/gateway/subresources/profiles/methods/references)
+
+GET/accounts/{account_id}/gateway/profiles/{profile_id}/references
+
+##### Models
+
+<details>
+
+<summary>
+
+ProfileListResponse object { id, compatible_filters, created_at, 6 more }
+
+</summary>
+
+id: string
+
+The server-generated identifier of the profile.
+
+maxLength36
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+compatible_filters: array of "http" or "dns" or "dns_resolver" or 2 more
+
+The filters the profile is compatible with, derived from the expression.
+
+</summary>
+
+One of the following:
+
+"http"
+
+[Link to this property](#)
+
+"dns"
+
+[Link to this property](#)
+
+"dns_resolver"
+
+[Link to this property](#)
+
+"l4"
+
+[Link to this property](#)
+
+"egress"
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+created_at: string
+
+The date and time the profile was created.
+
+formatdate-time
+
+[Link to this property](#)
+
+description: string
+
+A description of the profile. Defaults to an empty string when omitted on create or update.
+
+[Link to this property](#)
+
+expression: string
+
+A wirefilter expression of 1 to 4096 UTF-8 bytes. Multibyte characters consume more than one byte; the API enforces this byte limit. All selectors must belong to a single section (traffic, identity, or device posture), and the expression must be compatible with at least one Gateway filter. Profiles cannot reference other profiles using expand().
+
+maxLength4096
+
+minLength1
+
+[Link to this property](#)
+
+name: string
+
+Profile name, unique within the account ignoring case. Must be between 1 and 200 UTF-8 bytes. Multibyte characters consume more than one byte; the API enforces this byte limit.
+
+maxLength200
+
+minLength1
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+section: "traffic" or "identity" or "device_posture"
+
+The section the profile’s expression selects, derived from the expression.
+
+</summary>
+
+One of the following:
+
+"traffic"
+
+[Link to this property](#)
+
+"identity"
+
+[Link to this property](#)
+
+"device_posture"
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+updated_at: string
+
+The date and time the profile was last updated.
+
+formatdate-time
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+referencing_count: optional object { rules }
+
+A count of all rules that reference the profile, including rules the caller cannot read. Omitted when no rules reference the profile, and on create.
+
+</summary>
+
+rules: number
+
+The number of Secure Web Gateway rules that reference the profile.
+
+minimum0
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+ProfileCreateResponse object { id, compatible_filters, created_at, 6 more }
+
+</summary>
+
+id: string
+
+The server-generated identifier of the profile.
+
+maxLength36
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+compatible_filters: array of "http" or "dns" or "dns_resolver" or 2 more
+
+The filters the profile is compatible with, derived from the expression.
+
+</summary>
+
+One of the following:
+
+"http"
+
+[Link to this property](#)
+
+"dns"
+
+[Link to this property](#)
+
+"dns_resolver"
+
+[Link to this property](#)
+
+"l4"
+
+[Link to this property](#)
+
+"egress"
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+created_at: string
+
+The date and time the profile was created.
+
+formatdate-time
+
+[Link to this property](#)
+
+description: string
+
+A description of the profile. Defaults to an empty string when omitted on create or update.
+
+[Link to this property](#)
+
+expression: string
+
+A wirefilter expression of 1 to 4096 UTF-8 bytes. Multibyte characters consume more than one byte; the API enforces this byte limit. All selectors must belong to a single section (traffic, identity, or device posture), and the expression must be compatible with at least one Gateway filter. Profiles cannot reference other profiles using expand().
+
+maxLength4096
+
+minLength1
+
+[Link to this property](#)
+
+name: string
+
+Profile name, unique within the account ignoring case. Must be between 1 and 200 UTF-8 bytes. Multibyte characters consume more than one byte; the API enforces this byte limit.
+
+maxLength200
+
+minLength1
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+section: "traffic" or "identity" or "device_posture"
+
+The section the profile’s expression selects, derived from the expression.
+
+</summary>
+
+One of the following:
+
+"traffic"
+
+[Link to this property](#)
+
+"identity"
+
+[Link to this property](#)
+
+"device_posture"
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+updated_at: string
+
+The date and time the profile was last updated.
+
+formatdate-time
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+referencing_count: optional object { rules }
+
+A count of all rules that reference the profile, including rules the caller cannot read. Omitted when no rules reference the profile, and on create.
+
+</summary>
+
+rules: number
+
+The number of Secure Web Gateway rules that reference the profile.
+
+minimum0
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+ProfileGetResponse object { id, compatible_filters, created_at, 6 more }
+
+</summary>
+
+id: string
+
+The server-generated identifier of the profile.
+
+maxLength36
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+compatible_filters: array of "http" or "dns" or "dns_resolver" or 2 more
+
+The filters the profile is compatible with, derived from the expression.
+
+</summary>
+
+One of the following:
+
+"http"
+
+[Link to this property](#)
+
+"dns"
+
+[Link to this property](#)
+
+"dns_resolver"
+
+[Link to this property](#)
+
+"l4"
+
+[Link to this property](#)
+
+"egress"
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+created_at: string
+
+The date and time the profile was created.
+
+formatdate-time
+
+[Link to this property](#)
+
+description: string
+
+A description of the profile. Defaults to an empty string when omitted on create or update.
+
+[Link to this property](#)
+
+expression: string
+
+A wirefilter expression of 1 to 4096 UTF-8 bytes. Multibyte characters consume more than one byte; the API enforces this byte limit. All selectors must belong to a single section (traffic, identity, or device posture), and the expression must be compatible with at least one Gateway filter. Profiles cannot reference other profiles using expand().
+
+maxLength4096
+
+minLength1
+
+[Link to this property](#)
+
+name: string
+
+Profile name, unique within the account ignoring case. Must be between 1 and 200 UTF-8 bytes. Multibyte characters consume more than one byte; the API enforces this byte limit.
+
+maxLength200
+
+minLength1
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+section: "traffic" or "identity" or "device_posture"
+
+The section the profile’s expression selects, derived from the expression.
+
+</summary>
+
+One of the following:
+
+"traffic"
+
+[Link to this property](#)
+
+"identity"
+
+[Link to this property](#)
+
+"device_posture"
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+updated_at: string
+
+The date and time the profile was last updated.
+
+formatdate-time
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+referencing_count: optional object { rules }
+
+A count of all rules that reference the profile, including rules the caller cannot read. Omitted when no rules reference the profile, and on create.
+
+</summary>
+
+rules: number
+
+The number of Secure Web Gateway rules that reference the profile.
+
+minimum0
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+ProfileUpdateResponse object { id, compatible_filters, created_at, 6 more }
+
+</summary>
+
+id: string
+
+The server-generated identifier of the profile.
+
+maxLength36
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+compatible_filters: array of "http" or "dns" or "dns_resolver" or 2 more
+
+The filters the profile is compatible with, derived from the expression.
+
+</summary>
+
+One of the following:
+
+"http"
+
+[Link to this property](#)
+
+"dns"
+
+[Link to this property](#)
+
+"dns_resolver"
+
+[Link to this property](#)
+
+"l4"
+
+[Link to this property](#)
+
+"egress"
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+created_at: string
+
+The date and time the profile was created.
+
+formatdate-time
+
+[Link to this property](#)
+
+description: string
+
+A description of the profile. Defaults to an empty string when omitted on create or update.
+
+[Link to this property](#)
+
+expression: string
+
+A wirefilter expression of 1 to 4096 UTF-8 bytes. Multibyte characters consume more than one byte; the API enforces this byte limit. All selectors must belong to a single section (traffic, identity, or device posture), and the expression must be compatible with at least one Gateway filter. Profiles cannot reference other profiles using expand().
+
+maxLength4096
+
+minLength1
+
+[Link to this property](#)
+
+name: string
+
+Profile name, unique within the account ignoring case. Must be between 1 and 200 UTF-8 bytes. Multibyte characters consume more than one byte; the API enforces this byte limit.
+
+maxLength200
+
+minLength1
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+section: "traffic" or "identity" or "device_posture"
+
+The section the profile’s expression selects, derived from the expression.
+
+</summary>
+
+One of the following:
+
+"traffic"
+
+[Link to this property](#)
+
+"identity"
+
+[Link to this property](#)
+
+"device_posture"
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+updated_at: string
+
+The date and time the profile was last updated.
+
+formatdate-time
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+referencing_count: optional object { rules }
+
+A count of all rules that reference the profile, including rules the caller cannot read. Omitted when no rules reference the profile, and on create.
+
+</summary>
+
+rules: number
+
+The number of Secure Web Gateway rules that reference the profile.
+
+minimum0
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+ProfileDeleteResponse = unknown
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+ProfileReferencesResponse object { referencing_rules, total_referencing_count }
+
+</summary>
+
+<details>
+
+<summary>
+
+referencing_rules: array of object { id, name }
+
+The rules that reference the profile and that the caller can read. Rules the caller cannot read are omitted.
+
+</summary>
+
+id: string
+
+Identify the resource with a UUID.
+
+maxLength36
+
+[Link to this property](#)
+
+name: string
+
+The name of the referencing rule.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+total_referencing_count: number
+
+The total number of rules that reference the profile, including rules the caller cannot read.
+
+minimum0
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
 ##### [List proxy endpoints](/api/resources/zero_trust/subresources/gateway/subresources/proxy_endpoints/methods/list)
 
 GET/accounts/{account_id}/gateway/proxy_endpoints
@@ -335870,7 +336540,7 @@ Set the order of your rules. Lower values indicate higher precedence. At each pr
 
 traffic: string
 
-Specify the wirefilter expression used for traffic matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
+Specify the wirefilter expression used for traffic matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response. Reference a traffic-section policy profile with expand(“<profile_id>”). The profile must belong to the same account and support the rule’s filters.
 
 [Link to this property](#)
 
@@ -335906,7 +336576,7 @@ Specify the rule description.
 
 device_posture: optional string
 
-Specify the wirefilter expression used for device posture check. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
+Specify the wirefilter expression used for device posture check. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response. Reference a device-posture-section policy profile with expand(“<profile_id>”). The profile must belong to the same account and support the rule’s filters.
 
 [Link to this property](#)
 
@@ -335948,7 +336618,7 @@ Indicates whether the policy is expired.
 
 identity: optional string
 
-Specify the wirefilter expression used for identity matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
+Specify the wirefilter expression used for identity matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response. Reference an identity-section policy profile with expand(“<profile_id>”). The profile must belong to the same account and support the rule’s filters.
 
 [Link to this property](#)
 

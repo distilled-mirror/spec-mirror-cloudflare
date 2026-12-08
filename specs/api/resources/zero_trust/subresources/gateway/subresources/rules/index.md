@@ -311,7 +311,7 @@ Set the order of your rules. Lower values indicate higher precedence. At each pr
 
 traffic: string
 
-Specify the wirefilter expression used for traffic matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
+Specify the wirefilter expression used for traffic matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response. Reference a traffic-section policy profile with expand(“&lt;profile\_id&gt;”). The profile must belong to the same account and support the rule’s filters.
 
 <a href="#">Link to this property</a>
 
@@ -347,7 +347,7 @@ Specify the rule description.
 
 device\_posture: optional string
 
-Specify the wirefilter expression used for device posture check. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
+Specify the wirefilter expression used for device posture check. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response. Reference a device-posture-section policy profile with expand(“&lt;profile\_id&gt;”). The profile must belong to the same account and support the rule’s filters.
 
 <a href="#">Link to this property</a>
 
@@ -389,7 +389,7 @@ Indicates whether the policy is expired.
 
 identity: optional string
 
-Specify the wirefilter expression used for identity matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
+Specify the wirefilter expression used for identity matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response. Reference an identity-section policy profile with expand(“&lt;profile\_id&gt;”). The profile must belong to the same account and support the rule’s filters.
 
 <a href="#">Link to this property</a>
 

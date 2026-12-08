@@ -13982,6 +13982,3890 @@ timestamps: array of string
 
 [Link to this property](#)
 
+##### [List CVEs](/api/resources/radar/subresources/cves/methods/list)
+
+GET/radar/cves
+
+##### [Get CVE details](/api/resources/radar/subresources/cves/methods/get)
+
+GET/radar/cves/{cve_id}
+
+##### [Get CVE EPSS history](/api/resources/radar/subresources/cves/methods/epss)
+
+GET/radar/cves/{cve_id}/epss
+
+##### [Get CVEs summary](/api/resources/radar/subresources/cves/methods/summary)
+
+GET/radar/cves/summary/{dimension}
+
+##### [Get CVEs time series](/api/resources/radar/subresources/cves/methods/timeseries)
+
+GET/radar/cves/timeseries
+
+##### [Get CVEs time series grouped by dimension](/api/resources/radar/subresources/cves/methods/timeseries_groups)
+
+GET/radar/cves/timeseries_groups/{dimension}
+
+##### Models
+
+<details>
+
+<summary>
+
+CveListResponse object { cves, totalCount }
+
+</summary>
+
+<details>
+
+<summary>
+
+cves: array of object { id, description, published, 8 more }
+
+A page of CVEs, sorted as requested.
+
+</summary>
+
+id: string
+
+The CVE ID.
+
+[Link to this property](#)
+
+description: string
+
+The CNA’s description, in English.
+
+[Link to this property](#)
+
+published: string
+
+When the CVE was published.
+
+formatdate-time
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+state: "PUBLISHED" or "REJECTED"
+
+CVE state.
+
+</summary>
+
+One of the following:
+
+"PUBLISHED"
+
+[Link to this property](#)
+
+"REJECTED"
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+updated: string
+
+When the CVE was last updated.
+
+formatdate-time
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+cvssVersion: optional "4.0" or "3.1" or "3.0" or "2.0"
+
+The lead score’s CVSS version.
+
+</summary>
+
+One of the following:
+
+"4.0"
+
+[Link to this property](#)
+
+"3.1"
+
+[Link to this property](#)
+
+"3.0"
+
+[Link to this property](#)
+
+"2.0"
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+fixAvailable: optional true
+
+`true` when NVD’s analysis shows a fix: a reference tagged `Patch`, or a vulnerable range ending before a fixed version. Left out otherwise.
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+kev: optional object { dateAdded }
+
+CISA’s Known Exploited Vulnerabilities entry, when it lists the CVE: the details have the rest.
+
+</summary>
+
+dateAdded: string
+
+When CISA added it to the catalog.
+
+formatdate
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+score: optional number
+
+The lead CVSS score.
+
+maximum10
+
+minimum0
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+severity: optional "NONE" or "LOW" or "MEDIUM" or 2 more
+
+Severity of the CVE’s lead CVSS score: the best Primary score, else the best. Left out when unscored.
+
+</summary>
+
+One of the following:
+
+"NONE"
+
+[Link to this property](#)
+
+"LOW"
+
+[Link to this property](#)
+
+"MEDIUM"
+
+[Link to this property](#)
+
+"HIGH"
+
+[Link to this property](#)
+
+"CRITICAL"
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+title: optional string
+
+The CNA’s title; many CVEs have none.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+totalCount: number
+
+CVEs matching the query and filters, read with the page in one snapshot. With the same filters and dates, it matches the CVE stats.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+CveGetResponse object { cve }
+
+</summary>
+
+<details>
+
+<summary>
+
+cve: object { id, affected, cpes, 20 more }
+
+The CVE.
+
+</summary>
+
+id: string
+
+The CVE ID.
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+affected: array of object { product, versions, collectionURL, vendor }
+
+Products the CNA lists as affected.
+
+</summary>
+
+product: string
+
+The product, or the package name for ecosystem packages.
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+versions: array of object { status, version, lessThan, lessThanOrEqual }
+
+Versions and ranges the CNA lists, with their status.
+
+</summary>
+
+<details>
+
+<summary>
+
+status: "affected" or "unaffected" or "unknown"
+
+As in the CVE record format.
+
+</summary>
+
+One of the following:
+
+"affected"
+
+[Link to this property](#)
+
+"unaffected"
+
+[Link to this property](#)
+
+"unknown"
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+version: string
+
+A version, or the first of a range.
+
+[Link to this property](#)
+
+lessThan: optional string
+
+The end of the range, exclusive.
+
+[Link to this property](#)
+
+lessThanOrEqual: optional string
+
+The end of the range, inclusive.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+collectionURL: optional string
+
+The package registry, for ecosystem packages, e.g. `https://pypi.org`.
+
+[Link to this property](#)
+
+vendor: optional string
+
+Missing for ecosystem packages, which have `collectionURL` instead.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+cpes: array of object { criteria, versionEndExcluding, versionEndIncluding, 2 more }
+
+Vulnerable CPE matches from NVD’s analysis; empty until NVD analyzes it.
+
+</summary>
+
+criteria: string
+
+The CPE 2.3 name matched.
+
+[Link to this property](#)
+
+versionEndExcluding: optional string
+
+The first version not vulnerable: usually the fix.
+
+[Link to this property](#)
+
+versionEndIncluding: optional string
+
+The last vulnerable version, inclusive.
+
+[Link to this property](#)
+
+versionStartExcluding: optional string
+
+The version vulnerable ones come after, exclusive.
+
+[Link to this property](#)
+
+versionStartIncluding: optional string
+
+The first vulnerable version, inclusive.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+cvss: array of object { score, severity, source, 3 more }
+
+CVSS scores, best first: newest version, then primary before secondary.
+
+</summary>
+
+score: number
+
+The CVSS base score, 0 to 10.
+
+maximum10
+
+minimum0
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+severity: "NONE" or "LOW" or "MEDIUM" or 2 more
+
+The score’s severity.
+
+</summary>
+
+One of the following:
+
+"NONE"
+
+[Link to this property](#)
+
+"LOW"
+
+[Link to this property](#)
+
+"MEDIUM"
+
+[Link to this property](#)
+
+"HIGH"
+
+[Link to this property](#)
+
+"CRITICAL"
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+source: object { id, name }
+
+Who scored it.
+
+</summary>
+
+id: string
+
+An email or UUID, as NVD cites it.
+
+[Link to this property](#)
+
+name: optional string
+
+NVD’s name for it.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+type: "PRIMARY" or "SECONDARY"
+
+`PRIMARY` is the scorer of record.
+
+</summary>
+
+One of the following:
+
+"PRIMARY"
+
+[Link to this property](#)
+
+"SECONDARY"
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+vector: string
+
+The CVSS vector string.
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+version: "4.0" or "3.1" or "3.0" or "2.0"
+
+The CVSS version.
+
+</summary>
+
+One of the following:
+
+"4.0"
+
+[Link to this property](#)
+
+"3.1"
+
+[Link to this property](#)
+
+"3.0"
+
+[Link to this property](#)
+
+"2.0"
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+description: string
+
+The CNA’s description, in English.
+
+[Link to this property](#)
+
+published: string
+
+When the CVE was published.
+
+formatdate-time
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+references: array of object { url, tags }
+
+Advisories, patches and other links about the CVE.
+
+</summary>
+
+url: string
+
+The reference URL.
+
+[Link to this property](#)
+
+tags: optional array of string
+
+NVD’s tags, e.g. `Patch`, `Vendor Advisory`; the CNA’s, lowercase, until NVD analyzes it.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+sources: object { cvelist, nvd }
+
+The record’s sources: NVD and the CVE List.
+
+</summary>
+
+<details>
+
+<summary>
+
+cvelist: optional object { dateUpdated }
+
+The CVE List’s record; left out when it wasn’t read.
+
+</summary>
+
+dateUpdated: string
+
+When its CNA last updated it in the CVE List.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+nvd: optional object { lastModified, status }
+
+NVD’s entry; left out until NVD has it.
+
+</summary>
+
+lastModified: string
+
+When NVD last changed it.
+
+[Link to this property](#)
+
+status: string
+
+NVD’s analysis status, e.g. `Analyzed` or `Awaiting Analysis`.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+state: "PUBLISHED" or "REJECTED"
+
+CVE state.
+
+</summary>
+
+One of the following:
+
+"PUBLISHED"
+
+[Link to this property](#)
+
+"REJECTED"
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+updated: string
+
+When the CVE was last updated.
+
+formatdate-time
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+weaknesses: array of object { id, abstraction, affectedResources, 20 more }
+
+The CWEs the CVE cites, in NVD’s order.
+
+</summary>
+
+id: string
+
+The CWE ID, or NVD’s `NVD-CWE-noinfo` and `NVD-CWE-Other`.
+
+[Link to this property](#)
+
+abstraction: optional string
+
+MITRE’s value, e.g. `Pillar`, `Class`, `Base`, `Variant`, `Compound`.
+
+[Link to this property](#)
+
+affectedResources: optional array of string
+
+Resources it affects, e.g. `Memory`.
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+alternateTerms: optional array of object { term, description }
+
+Other names for it.
+
+</summary>
+
+term: string
+
+Another name for it.
+
+[Link to this property](#)
+
+description: optional string
+
+Where the name is used.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+attackPatterns: optional array of object { id, likelihood, name, severity }
+
+CAPEC attack patterns that exploit it, most severe first (unknown severity last), then by ID.
+
+</summary>
+
+id: string
+
+The CAPEC ID.
+
+[Link to this property](#)
+
+likelihood: optional string
+
+Likelihood of attack.
+
+[Link to this property](#)
+
+name: optional string
+
+MITRE’s name; left out for IDs its catalog doesn’t list.
+
+[Link to this property](#)
+
+severity: optional string
+
+Typical severity.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+consequences: optional array of object { impacts, scopes, likelihood, note }
+
+What exploiting it can lead to.
+
+</summary>
+
+impacts: array of string
+
+How, e.g. `Read Memory`.
+
+[Link to this property](#)
+
+scopes: array of string
+
+What it hits, e.g. `Confidentiality`.
+
+[Link to this property](#)
+
+likelihood: optional string
+
+MITRE’s value, e.g. `High`, `Medium`, `Low`.
+
+[Link to this property](#)
+
+note: optional string
+
+More about the consequence.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+description: optional string
+
+MITRE’s description.
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+detectionMethods: optional array of object { method, description, effectiveness, effectivenessNotes }
+
+Ways to detect it.
+
+</summary>
+
+method: string
+
+The method, e.g. `Automated Static Analysis`.
+
+[Link to this property](#)
+
+description: optional string
+
+How it detects the weakness.
+
+[Link to this property](#)
+
+effectiveness: optional string
+
+MITRE’s rating, e.g. `High`.
+
+[Link to this property](#)
+
+effectivenessNotes: optional string
+
+More about how effective it is.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+extendedDescription: optional string
+
+MITRE’s longer description.
+
+[Link to this property](#)
+
+functionalAreas: optional array of string
+
+Functional areas it shows up in, e.g. `Authentication`.
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+introduction: optional array of object { phase, note }
+
+When in the lifecycle it gets introduced.
+
+</summary>
+
+phase: string
+
+The phase, e.g. `Implementation`.
+
+[Link to this property](#)
+
+note: optional string
+
+How it gets introduced then.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+likelihoodOfExploit: optional string
+
+MITRE’s value, e.g. `High`, `Medium`, `Low`.
+
+[Link to this property](#)
+
+mappingUsage: optional string
+
+Whether CVEs should cite it.
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+mitigations: optional array of object { description, phases, effectiveness, 2 more }
+
+Ways to prevent it or limit its impact.
+
+</summary>
+
+description: string
+
+What to do.
+
+[Link to this property](#)
+
+phases: array of string
+
+When to apply it, e.g. `Implementation`.
+
+[Link to this property](#)
+
+effectiveness: optional string
+
+MITRE’s rating, e.g. `High`.
+
+[Link to this property](#)
+
+effectivenessNotes: optional string
+
+More about how effective it is.
+
+[Link to this property](#)
+
+strategy: optional string
+
+The strategy, e.g. `Input Validation`.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+modified: optional string
+
+When MITRE last changed it, `YYYY-MM-DD`.
+
+[Link to this property](#)
+
+name: optional string
+
+MITRE’s name; left out for IDs its catalog doesn’t list.
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+observedExamples: optional array of object { description, reference }
+
+Real vulnerabilities that show it.
+
+</summary>
+
+description: string
+
+How it shows the weakness.
+
+[Link to this property](#)
+
+reference: string
+
+The example, usually a CVE ID.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+ordinalities: optional array of object { ordinality, description }
+
+Whether it occurs on its own or results from another weakness.
+
+</summary>
+
+ordinality: string
+
+`Primary`, `Resultant` or `Indirect`.
+
+[Link to this property](#)
+
+description: optional string
+
+When it applies.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+parents: optional array of object { id, name }
+
+The CWEs it’s a child of in the Research Concepts view (CWE-1000), else in any view, primary first.
+
+</summary>
+
+id: string
+
+The parent’s CWE ID.
+
+[Link to this property](#)
+
+name: optional string
+
+The parent’s name.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+platforms: optional object { architectures, languages, operatingSystems, technologies }
+
+Where it shows up, and how often.
+
+</summary>
+
+<details>
+
+<summary>
+
+architectures: optional array of object { name, prevalence }
+
+Hardware architectures.
+
+</summary>
+
+name: string
+
+MITRE’s name, e.g. `Java`, or class, e.g. `Not Language-Specific`.
+
+[Link to this property](#)
+
+prevalence: optional string
+
+MITRE’s value, e.g. `Often`, `Sometimes`, `Rarely`, `Undetermined`.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+languages: optional array of object { name, prevalence }
+
+Programming languages.
+
+</summary>
+
+name: string
+
+MITRE’s name, e.g. `Java`, or class, e.g. `Not Language-Specific`.
+
+[Link to this property](#)
+
+prevalence: optional string
+
+MITRE’s value, e.g. `Often`, `Sometimes`, `Rarely`, `Undetermined`.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+operatingSystems: optional array of object { name, prevalence }
+
+Operating systems.
+
+</summary>
+
+name: string
+
+MITRE’s name, e.g. `Java`, or class, e.g. `Not Language-Specific`.
+
+[Link to this property](#)
+
+prevalence: optional string
+
+MITRE’s value, e.g. `Often`, `Sometimes`, `Rarely`, `Undetermined`.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+technologies: optional array of object { name, prevalence }
+
+Technologies, e.g. `Web Server`.
+
+</summary>
+
+name: string
+
+MITRE’s name, e.g. `Java`, or class, e.g. `Not Language-Specific`.
+
+[Link to this property](#)
+
+prevalence: optional string
+
+MITRE’s value, e.g. `Often`, `Sometimes`, `Rarely`, `Undetermined`.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+relatedWeaknesses: optional array of object { id, nature, view }
+
+How it relates to other CWEs.
+
+</summary>
+
+id: string
+
+The related CWE’s ID.
+
+[Link to this property](#)
+
+nature: string
+
+e.g. `ChildOf`, `CanPrecede`.
+
+[Link to this property](#)
+
+view: optional string
+
+The view the relationship is in, e.g. `1000`.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+submitted: optional string
+
+When MITRE added it, `YYYY-MM-DD`.
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+taxonomyMappings: optional array of object { taxonomy, id, fit, name }
+
+Entries in other taxonomies it maps to.
+
+</summary>
+
+taxonomy: string
+
+The taxonomy.
+
+[Link to this property](#)
+
+id: optional string
+
+The entry’s ID in it.
+
+[Link to this property](#)
+
+fit: optional string
+
+How well it fits, e.g. `Exact`, `CWE More Specific`.
+
+[Link to this property](#)
+
+name: optional string
+
+The entry’s name in it.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+assigner: optional object { id, name }
+
+Who assigned the ID; left out when NVD doesn’t say.
+
+</summary>
+
+id: string
+
+An email or UUID, as NVD cites it.
+
+[Link to this property](#)
+
+name: optional string
+
+NVD’s name for it.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+cna: optional string
+
+Short name of the CNA that assigned the ID.
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+cvssVersion: optional "4.0" or "3.1" or "3.0" or "2.0"
+
+The lead score’s CVSS version.
+
+</summary>
+
+One of the following:
+
+"4.0"
+
+[Link to this property](#)
+
+"3.1"
+
+[Link to this property](#)
+
+"3.0"
+
+[Link to this property](#)
+
+"2.0"
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+epss: optional object { date, percentile, score }
+
+FIRST’s EPSS score, updated daily.
+
+</summary>
+
+date: string
+
+The score date.
+
+formatdate
+
+[Link to this property](#)
+
+percentile: number
+
+Share of scored CVEs with a lower score.
+
+maximum1
+
+minimum0
+
+[Link to this property](#)
+
+score: number
+
+Probability of exploitation in the next 30 days.
+
+maximum1
+
+minimum0
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+fixAvailable: optional true
+
+`true` when NVD’s analysis shows a fix: a reference tagged `Patch`, or a vulnerable range ending before a fixed version. Left out otherwise.
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+kev: optional object { dateAdded, name, dueDate, 3 more }
+
+CISA’s Known Exploited Vulnerabilities entry.
+
+</summary>
+
+dateAdded: string
+
+When CISA added it to the catalog.
+
+formatdate
+
+[Link to this property](#)
+
+name: string
+
+CISA’s name for the vulnerability.
+
+[Link to this property](#)
+
+dueDate: optional string
+
+When US federal agencies must have acted on it.
+
+formatdate
+
+[Link to this property](#)
+
+forensicTriage: optional boolean
+
+Whether CISA asks agencies to check for compromise, not only patch.
+
+[Link to this property](#)
+
+ransomware: optional boolean
+
+Whether CISA knows of ransomware campaigns using it.
+
+[Link to this property](#)
+
+requiredAction: optional string
+
+What CISA requires agencies to do.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+score: optional number
+
+The lead CVSS score.
+
+maximum10
+
+minimum0
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+severity: optional "NONE" or "LOW" or "MEDIUM" or 2 more
+
+Severity of the CVE’s lead CVSS score: the best Primary score, else the best. Left out when unscored.
+
+</summary>
+
+One of the following:
+
+"NONE"
+
+[Link to this property](#)
+
+"LOW"
+
+[Link to this property](#)
+
+"MEDIUM"
+
+[Link to this property](#)
+
+"HIGH"
+
+[Link to this property](#)
+
+"CRITICAL"
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+solutions: optional array of string
+
+The CNA’s fixes.
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+ssvc: optional object { automatable, exploitation, technicalImpact, assessed }
+
+CISA’s Stakeholder-Specific Vulnerability Categorization, from its Vulnrichment.
+
+</summary>
+
+automatable: boolean
+
+Whether an attacker can automate exploiting it.
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+exploitation: "NONE" or "POC" or "ACTIVE"
+
+`POC`: a public proof of concept exists; `ACTIVE`: exploited in the wild.
+
+</summary>
+
+One of the following:
+
+"NONE"
+
+[Link to this property](#)
+
+"POC"
+
+[Link to this property](#)
+
+"ACTIVE"
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+technicalImpact: "PARTIAL" or "TOTAL"
+
+`TOTAL`: the attacker gets full control of the affected system.
+
+</summary>
+
+One of the following:
+
+"PARTIAL"
+
+[Link to this property](#)
+
+"TOTAL"
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+assessed: optional string
+
+When CISA assessed it.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+title: optional string
+
+The CNA’s title; many CVEs have none.
+
+[Link to this property](#)
+
+workarounds: optional array of string
+
+The CNA’s workarounds.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+CveEpssResponse object { cveId, events, scores, until }
+
+</summary>
+
+cveId: string
+
+The CVE ID.
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+events: array of object { date, type, changed, model }
+
+Days in the range when FIRST changed all scores at once, oldest first.
+
+</summary>
+
+date: string
+
+The day, `YYYY-MM-DD`.
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+type: "MODEL" or "SHIFT"
+
+`MODEL`: FIRST released a new model. `SHIFT`: at least a quarter of all scores changed that day.
+
+</summary>
+
+One of the following:
+
+"MODEL"
+
+[Link to this property](#)
+
+"SHIFT"
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+changed: optional number
+
+The share of scored CVEs whose score changed from the day before, 0 to 1; `SHIFT` only.
+
+[Link to this property](#)
+
+model: optional string
+
+The new model’s version, as FIRST names it; `MODEL` only.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+scores: array of object { date, percentile, score }
+
+Points where the score or percentile changed, oldest first. Each holds from its `date` until the next point, or `until` for the last, so draw them as steps. The first is the one in effect at `dateStart`, dated `dateStart`. Empty for CVEs FIRST never scored.
+
+</summary>
+
+date: string
+
+The day the score and percentile took effect, `YYYY-MM-DD`.
+
+[Link to this property](#)
+
+percentile: number
+
+Share of scored CVEs with the same score or lower, 0 to 1, within 0.01 until the next point. `null` before FIRST published percentiles, or with a `null` score.
+
+maximum1
+
+minimum0
+
+[Link to this property](#)
+
+score: number
+
+Probability of exploitation in the next 30 days, 0 to 1. `null` from a day FIRST stopped scoring the CVE.
+
+maximum1
+
+minimum0
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+until: string
+
+The last day the history covers, `YYYY-MM-DD`: FIRST’s latest file applied in the range. `null` before the history starts.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+CveSummaryResponse object { meta }
+
+</summary>
+
+<details>
+
+<summary>
+
+meta: object { confidenceInfo, dateRange, lastUpdated, 4 more }
+
+</summary>
+
+<details>
+
+<summary>
+
+confidenceInfo: object { annotations, level }
+
+</summary>
+
+<details>
+
+<summary>
+
+annotations: array of object { dataSource, description, endDate, 5 more }
+
+</summary>
+
+<details>
+
+<summary>
+
+dataSource: "ALL" or "AI_BOTS" or "AI_GATEWAY" or 22 more
+
+Data source for annotations.
+
+</summary>
+
+One of the following:
+
+"ALL"
+
+[Link to this property](#)
+
+"AI_BOTS"
+
+[Link to this property](#)
+
+"AI_GATEWAY"
+
+[Link to this property](#)
+
+"BGP"
+
+[Link to this property](#)
+
+"BOTS"
+
+[Link to this property](#)
+
+"CONNECTION_ANOMALY"
+
+[Link to this property](#)
+
+"CT"
+
+[Link to this property](#)
+
+"DNS"
+
+[Link to this property](#)
+
+"DNS_MAGNITUDE"
+
+[Link to this property](#)
+
+"DNS_AS112"
+
+[Link to this property](#)
+
+"DOS"
+
+[Link to this property](#)
+
+"EMAIL_ROUTING"
+
+[Link to this property](#)
+
+"EMAIL_SECURITY"
+
+[Link to this property](#)
+
+"FW"
+
+[Link to this property](#)
+
+"FW_PG"
+
+[Link to this property](#)
+
+"HTTP"
+
+[Link to this property](#)
+
+"HTTP_CONTROL"
+
+[Link to this property](#)
+
+"HTTP_CRAWLER_REFERER"
+
+[Link to this property](#)
+
+"HTTP_ORIGINS"
+
+[Link to this property](#)
+
+"IQI"
+
+[Link to this property](#)
+
+"LEAKED_CREDENTIALS"
+
+[Link to this property](#)
+
+"NET"
+
+[Link to this property](#)
+
+"ROBOTS_TXT"
+
+[Link to this property](#)
+
+"SPEED"
+
+[Link to this property](#)
+
+"WORKERS_AI"
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+description: string
+
+[Link to this property](#)
+
+endDate: string
+
+formatdate-time
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+eventType: "GENERAL" or "OUTAGE" or "PARTIAL_PROJECTION" or 2 more
+
+Event type for annotations.
+
+</summary>
+
+One of the following:
+
+"GENERAL"
+
+[Link to this property](#)
+
+"OUTAGE"
+
+[Link to this property](#)
+
+"PARTIAL_PROJECTION"
+
+[Link to this property](#)
+
+"PIPELINE"
+
+[Link to this property](#)
+
+"TRAFFIC_ANOMALY"
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+isInstantaneous: boolean
+
+Whether event is a single point in time or a time range.
+
+[Link to this property](#)
+
+linkedUrl: string
+
+formaturi
+
+[Link to this property](#)
+
+startDate: string
+
+formatdate-time
+
+[Link to this property](#)
+
+tags: optional array of string
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+level: number
+
+Provides an indication of how much confidence Cloudflare has in the data.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+dateRange: array of object { endTime, startTime }
+
+</summary>
+
+endTime: string
+
+Adjusted end of date range.
+
+formatdate-time
+
+[Link to this property](#)
+
+startTime: string
+
+Adjusted start of date range.
+
+formatdate-time
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+lastUpdated: string
+
+Timestamp of the last dataset update.
+
+formatdate-time
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+normalization: "PERCENTAGE" or "MIN0_MAX" or "MIN_MAX" or 5 more
+
+Normalization method applied to the results. Refer to [Normalization methods](https://developers.cloudflare.com/radar/concepts/normalization/).
+
+</summary>
+
+One of the following:
+
+"PERCENTAGE"
+
+[Link to this property](#)
+
+"MIN0_MAX"
+
+[Link to this property](#)
+
+"MIN_MAX"
+
+[Link to this property](#)
+
+"RAW_VALUES"
+
+[Link to this property](#)
+
+"PERCENTAGE_CHANGE"
+
+[Link to this property](#)
+
+"ROLLING_AVERAGE"
+
+[Link to this property](#)
+
+"OVERLAPPED_PERCENTAGE"
+
+[Link to this property](#)
+
+"RATIO"
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+totals: map[string]
+
+CVEs matching the filters, by series.
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+units: array of object { name, value }
+
+Measurement units for the results.
+
+</summary>
+
+name: string
+
+[Link to this property](#)
+
+value: string
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+labels: optional map[string]
+
+Names of the series’ keys, for dimensions keyed by ID: MITRE’s CWE names, and vendors’ names.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+CveTimeseriesResponse object { meta }
+
+</summary>
+
+<details>
+
+<summary>
+
+meta: object { aggInterval, confidenceInfo, dateRange, 3 more }
+
+</summary>
+
+<details>
+
+<summary>
+
+aggInterval: "ONE_HOUR" or "ONE_DAY" or "ONE_WEEK" or 2 more
+
+Aggregation interval of the results.
+
+</summary>
+
+One of the following:
+
+"ONE_HOUR"
+
+[Link to this property](#)
+
+"ONE_DAY"
+
+[Link to this property](#)
+
+"ONE_WEEK"
+
+[Link to this property](#)
+
+"ONE_MONTH"
+
+[Link to this property](#)
+
+"ONE_YEAR"
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+confidenceInfo: object { annotations, level }
+
+</summary>
+
+<details>
+
+<summary>
+
+annotations: array of object { dataSource, description, endDate, 5 more }
+
+</summary>
+
+<details>
+
+<summary>
+
+dataSource: "ALL" or "AI_BOTS" or "AI_GATEWAY" or 22 more
+
+Data source for annotations.
+
+</summary>
+
+One of the following:
+
+"ALL"
+
+[Link to this property](#)
+
+"AI_BOTS"
+
+[Link to this property](#)
+
+"AI_GATEWAY"
+
+[Link to this property](#)
+
+"BGP"
+
+[Link to this property](#)
+
+"BOTS"
+
+[Link to this property](#)
+
+"CONNECTION_ANOMALY"
+
+[Link to this property](#)
+
+"CT"
+
+[Link to this property](#)
+
+"DNS"
+
+[Link to this property](#)
+
+"DNS_MAGNITUDE"
+
+[Link to this property](#)
+
+"DNS_AS112"
+
+[Link to this property](#)
+
+"DOS"
+
+[Link to this property](#)
+
+"EMAIL_ROUTING"
+
+[Link to this property](#)
+
+"EMAIL_SECURITY"
+
+[Link to this property](#)
+
+"FW"
+
+[Link to this property](#)
+
+"FW_PG"
+
+[Link to this property](#)
+
+"HTTP"
+
+[Link to this property](#)
+
+"HTTP_CONTROL"
+
+[Link to this property](#)
+
+"HTTP_CRAWLER_REFERER"
+
+[Link to this property](#)
+
+"HTTP_ORIGINS"
+
+[Link to this property](#)
+
+"IQI"
+
+[Link to this property](#)
+
+"LEAKED_CREDENTIALS"
+
+[Link to this property](#)
+
+"NET"
+
+[Link to this property](#)
+
+"ROBOTS_TXT"
+
+[Link to this property](#)
+
+"SPEED"
+
+[Link to this property](#)
+
+"WORKERS_AI"
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+description: string
+
+[Link to this property](#)
+
+endDate: string
+
+formatdate-time
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+eventType: "GENERAL" or "OUTAGE" or "PARTIAL_PROJECTION" or 2 more
+
+Event type for annotations.
+
+</summary>
+
+One of the following:
+
+"GENERAL"
+
+[Link to this property](#)
+
+"OUTAGE"
+
+[Link to this property](#)
+
+"PARTIAL_PROJECTION"
+
+[Link to this property](#)
+
+"PIPELINE"
+
+[Link to this property](#)
+
+"TRAFFIC_ANOMALY"
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+isInstantaneous: boolean
+
+Whether event is a single point in time or a time range.
+
+[Link to this property](#)
+
+linkedUrl: string
+
+formaturi
+
+[Link to this property](#)
+
+startDate: string
+
+formatdate-time
+
+[Link to this property](#)
+
+tags: optional array of string
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+level: number
+
+Provides an indication of how much confidence Cloudflare has in the data.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+dateRange: array of object { endTime, startTime }
+
+</summary>
+
+endTime: string
+
+Adjusted end of date range.
+
+formatdate-time
+
+[Link to this property](#)
+
+startTime: string
+
+Adjusted start of date range.
+
+formatdate-time
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+lastUpdated: string
+
+Timestamp of the last dataset update.
+
+formatdate-time
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+normalization: "PERCENTAGE" or "MIN0_MAX" or "MIN_MAX" or 5 more
+
+Normalization method applied to the results. Refer to [Normalization methods](https://developers.cloudflare.com/radar/concepts/normalization/).
+
+</summary>
+
+One of the following:
+
+"PERCENTAGE"
+
+[Link to this property](#)
+
+"MIN0_MAX"
+
+[Link to this property](#)
+
+"MIN_MAX"
+
+[Link to this property](#)
+
+"RAW_VALUES"
+
+[Link to this property](#)
+
+"PERCENTAGE_CHANGE"
+
+[Link to this property](#)
+
+"ROLLING_AVERAGE"
+
+[Link to this property](#)
+
+"OVERLAPPED_PERCENTAGE"
+
+[Link to this property](#)
+
+"RATIO"
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+units: array of object { name, value }
+
+Measurement units for the results.
+
+</summary>
+
+name: string
+
+[Link to this property](#)
+
+value: string
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+CveTimeseriesGroupsResponse object { meta }
+
+</summary>
+
+<details>
+
+<summary>
+
+meta: object { aggInterval, confidenceInfo, dateRange, 4 more }
+
+</summary>
+
+<details>
+
+<summary>
+
+aggInterval: "ONE_HOUR" or "ONE_DAY" or "ONE_WEEK" or 2 more
+
+Aggregation interval of the results.
+
+</summary>
+
+One of the following:
+
+"ONE_HOUR"
+
+[Link to this property](#)
+
+"ONE_DAY"
+
+[Link to this property](#)
+
+"ONE_WEEK"
+
+[Link to this property](#)
+
+"ONE_MONTH"
+
+[Link to this property](#)
+
+"ONE_YEAR"
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+confidenceInfo: object { annotations, level }
+
+</summary>
+
+<details>
+
+<summary>
+
+annotations: array of object { dataSource, description, endDate, 5 more }
+
+</summary>
+
+<details>
+
+<summary>
+
+dataSource: "ALL" or "AI_BOTS" or "AI_GATEWAY" or 22 more
+
+Data source for annotations.
+
+</summary>
+
+One of the following:
+
+"ALL"
+
+[Link to this property](#)
+
+"AI_BOTS"
+
+[Link to this property](#)
+
+"AI_GATEWAY"
+
+[Link to this property](#)
+
+"BGP"
+
+[Link to this property](#)
+
+"BOTS"
+
+[Link to this property](#)
+
+"CONNECTION_ANOMALY"
+
+[Link to this property](#)
+
+"CT"
+
+[Link to this property](#)
+
+"DNS"
+
+[Link to this property](#)
+
+"DNS_MAGNITUDE"
+
+[Link to this property](#)
+
+"DNS_AS112"
+
+[Link to this property](#)
+
+"DOS"
+
+[Link to this property](#)
+
+"EMAIL_ROUTING"
+
+[Link to this property](#)
+
+"EMAIL_SECURITY"
+
+[Link to this property](#)
+
+"FW"
+
+[Link to this property](#)
+
+"FW_PG"
+
+[Link to this property](#)
+
+"HTTP"
+
+[Link to this property](#)
+
+"HTTP_CONTROL"
+
+[Link to this property](#)
+
+"HTTP_CRAWLER_REFERER"
+
+[Link to this property](#)
+
+"HTTP_ORIGINS"
+
+[Link to this property](#)
+
+"IQI"
+
+[Link to this property](#)
+
+"LEAKED_CREDENTIALS"
+
+[Link to this property](#)
+
+"NET"
+
+[Link to this property](#)
+
+"ROBOTS_TXT"
+
+[Link to this property](#)
+
+"SPEED"
+
+[Link to this property](#)
+
+"WORKERS_AI"
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+description: string
+
+[Link to this property](#)
+
+endDate: string
+
+formatdate-time
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+eventType: "GENERAL" or "OUTAGE" or "PARTIAL_PROJECTION" or 2 more
+
+Event type for annotations.
+
+</summary>
+
+One of the following:
+
+"GENERAL"
+
+[Link to this property](#)
+
+"OUTAGE"
+
+[Link to this property](#)
+
+"PARTIAL_PROJECTION"
+
+[Link to this property](#)
+
+"PIPELINE"
+
+[Link to this property](#)
+
+"TRAFFIC_ANOMALY"
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+isInstantaneous: boolean
+
+Whether event is a single point in time or a time range.
+
+[Link to this property](#)
+
+linkedUrl: string
+
+formaturi
+
+[Link to this property](#)
+
+startDate: string
+
+formatdate-time
+
+[Link to this property](#)
+
+tags: optional array of string
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+level: number
+
+Provides an indication of how much confidence Cloudflare has in the data.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+dateRange: array of object { endTime, startTime }
+
+</summary>
+
+endTime: string
+
+Adjusted end of date range.
+
+formatdate-time
+
+[Link to this property](#)
+
+startTime: string
+
+Adjusted start of date range.
+
+formatdate-time
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+lastUpdated: string
+
+Timestamp of the last dataset update.
+
+formatdate-time
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+normalization: "PERCENTAGE" or "MIN0_MAX" or "MIN_MAX" or 5 more
+
+Normalization method applied to the results. Refer to [Normalization methods](https://developers.cloudflare.com/radar/concepts/normalization/).
+
+</summary>
+
+One of the following:
+
+"PERCENTAGE"
+
+[Link to this property](#)
+
+"MIN0_MAX"
+
+[Link to this property](#)
+
+"MIN_MAX"
+
+[Link to this property](#)
+
+"RAW_VALUES"
+
+[Link to this property](#)
+
+"PERCENTAGE_CHANGE"
+
+[Link to this property](#)
+
+"ROLLING_AVERAGE"
+
+[Link to this property](#)
+
+"OVERLAPPED_PERCENTAGE"
+
+[Link to this property](#)
+
+"RATIO"
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+units: array of object { name, value }
+
+Measurement units for the results.
+
+</summary>
+
+name: string
+
+[Link to this property](#)
+
+value: string
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+labels: optional map[string]
+
+Names of the series’ keys, for dimensions keyed by ID: MITRE’s CWE names, and vendors’ names.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+##### [Get CWE details](/api/resources/radar/subresources/cves/subresources/cwes/methods/get)
+
+GET/radar/cves/cwes/{cwe_id}
+
+##### Models
+
+<details>
+
+<summary>
+
+CweGetResponse object { cwe }
+
+</summary>
+
+<details>
+
+<summary>
+
+cwe: object { id, kind, name, 26 more }
+
+MITRE’s CWE entry.
+
+</summary>
+
+id: string
+
+The CWE ID.
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+kind: "WEAKNESS" or "CATEGORY" or "GROUPING" or "VIEW"
+
+What the entry is in MITRE’s catalog.
+
+</summary>
+
+One of the following:
+
+"WEAKNESS"
+
+[Link to this property](#)
+
+"CATEGORY"
+
+[Link to this property](#)
+
+"GROUPING"
+
+[Link to this property](#)
+
+"VIEW"
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+name: string
+
+MITRE’s name.
+
+[Link to this property](#)
+
+status: string
+
+MITRE’s status, e.g. `Draft`.
+
+[Link to this property](#)
+
+abstraction: optional string
+
+MITRE’s value, e.g. `Pillar`, `Class`, `Base`, `Variant`, `Compound`.
+
+[Link to this property](#)
+
+affectedResources: optional array of string
+
+Resources it affects, e.g. `Memory`.
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+alternateTerms: optional array of object { term, description }
+
+Other names for it.
+
+</summary>
+
+term: string
+
+Another name for it.
+
+[Link to this property](#)
+
+description: optional string
+
+Where the name is used.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+attackPatterns: optional array of string
+
+IDs of CAPEC attack patterns that exploit it.
+
+[Link to this property](#)
+
+backgroundDetails: optional array of string
+
+Background to understand it.
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+consequences: optional array of object { impacts, scopes, likelihood, note }
+
+What exploiting it can lead to.
+
+</summary>
+
+impacts: array of string
+
+How, e.g. `Read Memory`.
+
+[Link to this property](#)
+
+scopes: array of string
+
+What it hits, e.g. `Confidentiality`.
+
+[Link to this property](#)
+
+likelihood: optional string
+
+MITRE’s value, e.g. `High`, `Medium`, `Low`.
+
+[Link to this property](#)
+
+note: optional string
+
+More about the consequence.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+description: optional string
+
+MITRE’s description.
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+detectionMethods: optional array of object { method, description, effectiveness, effectivenessNotes }
+
+Ways to detect it.
+
+</summary>
+
+method: string
+
+The method, e.g. `Automated Static Analysis`.
+
+[Link to this property](#)
+
+description: optional string
+
+How it detects the weakness.
+
+[Link to this property](#)
+
+effectiveness: optional string
+
+MITRE’s rating, e.g. `High`.
+
+[Link to this property](#)
+
+effectivenessNotes: optional string
+
+More about how effective it is.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+extendedDescription: optional string
+
+MITRE’s longer description.
+
+[Link to this property](#)
+
+functionalAreas: optional array of string
+
+Functional areas it shows up in, e.g. `Authentication`.
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+introduction: optional array of object { phase, note }
+
+When in the lifecycle it gets introduced.
+
+</summary>
+
+phase: string
+
+The phase, e.g. `Implementation`.
+
+[Link to this property](#)
+
+note: optional string
+
+How it gets introduced then.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+likelihoodOfExploit: optional string
+
+MITRE’s value, e.g. `High`, `Medium`, `Low`.
+
+[Link to this property](#)
+
+mappingUsage: optional string
+
+Whether CVEs should cite it.
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+mitigations: optional array of object { description, phases, effectiveness, 2 more }
+
+Ways to prevent it or limit its impact.
+
+</summary>
+
+description: string
+
+What to do.
+
+[Link to this property](#)
+
+phases: array of string
+
+When to apply it, e.g. `Implementation`.
+
+[Link to this property](#)
+
+effectiveness: optional string
+
+MITRE’s rating, e.g. `High`.
+
+[Link to this property](#)
+
+effectivenessNotes: optional string
+
+More about how effective it is.
+
+[Link to this property](#)
+
+strategy: optional string
+
+The strategy, e.g. `Input Validation`.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+modified: optional string
+
+When MITRE last changed it, `YYYY-MM-DD`.
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+notes: optional array of object { text, type }
+
+MITRE’s notes.
+
+</summary>
+
+text: string
+
+The note.
+
+[Link to this property](#)
+
+type: optional string
+
+e.g. `Relationship`, `Terminology`.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+observedExamples: optional array of object { description, reference }
+
+Real vulnerabilities that show it.
+
+</summary>
+
+description: string
+
+How it shows the weakness.
+
+[Link to this property](#)
+
+reference: string
+
+The example, usually a CVE ID.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+ordinalities: optional array of object { ordinality, description }
+
+Whether it occurs on its own or results from another weakness.
+
+</summary>
+
+ordinality: string
+
+`Primary`, `Resultant` or `Indirect`.
+
+[Link to this property](#)
+
+description: optional string
+
+When it applies.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+parents: optional array of object { id, name }
+
+The CWEs it’s a child of in the Research Concepts view (CWE-1000), else in any view, primary first.
+
+</summary>
+
+id: string
+
+The parent’s CWE ID.
+
+[Link to this property](#)
+
+name: optional string
+
+The parent’s name.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+platforms: optional object { architectures, languages, operatingSystems, technologies }
+
+Where it shows up, and how often.
+
+</summary>
+
+<details>
+
+<summary>
+
+architectures: optional array of object { name, prevalence }
+
+Hardware architectures.
+
+</summary>
+
+name: string
+
+MITRE’s name, e.g. `Java`, or class, e.g. `Not Language-Specific`.
+
+[Link to this property](#)
+
+prevalence: optional string
+
+MITRE’s value, e.g. `Often`, `Sometimes`, `Rarely`, `Undetermined`.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+languages: optional array of object { name, prevalence }
+
+Programming languages.
+
+</summary>
+
+name: string
+
+MITRE’s name, e.g. `Java`, or class, e.g. `Not Language-Specific`.
+
+[Link to this property](#)
+
+prevalence: optional string
+
+MITRE’s value, e.g. `Often`, `Sometimes`, `Rarely`, `Undetermined`.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+operatingSystems: optional array of object { name, prevalence }
+
+Operating systems.
+
+</summary>
+
+name: string
+
+MITRE’s name, e.g. `Java`, or class, e.g. `Not Language-Specific`.
+
+[Link to this property](#)
+
+prevalence: optional string
+
+MITRE’s value, e.g. `Often`, `Sometimes`, `Rarely`, `Undetermined`.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+technologies: optional array of object { name, prevalence }
+
+Technologies, e.g. `Web Server`.
+
+</summary>
+
+name: string
+
+MITRE’s name, e.g. `Java`, or class, e.g. `Not Language-Specific`.
+
+[Link to this property](#)
+
+prevalence: optional string
+
+MITRE’s value, e.g. `Often`, `Sometimes`, `Rarely`, `Undetermined`.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+references: optional array of object { id, title, authors, 5 more }
+
+Sources MITRE cites.
+
+</summary>
+
+id: string
+
+MITRE’s reference ID.
+
+[Link to this property](#)
+
+title: string
+
+The title.
+
+[Link to this property](#)
+
+authors: optional array of string
+
+The authors.
+
+[Link to this property](#)
+
+publication: optional string
+
+Where it was published.
+
+[Link to this property](#)
+
+publisher: optional string
+
+The publisher.
+
+[Link to this property](#)
+
+section: optional string
+
+Where in the source, e.g. `Chapter 10`.
+
+[Link to this property](#)
+
+url: optional string
+
+Where to read it.
+
+[Link to this property](#)
+
+year: optional string
+
+The year it was published.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+relatedWeaknesses: optional array of object { id, nature, view }
+
+How it relates to other CWEs.
+
+</summary>
+
+id: string
+
+The related CWE’s ID.
+
+[Link to this property](#)
+
+nature: string
+
+e.g. `ChildOf`, `CanPrecede`.
+
+[Link to this property](#)
+
+view: optional string
+
+The view the relationship is in, e.g. `1000`.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+submitted: optional string
+
+When MITRE added it, `YYYY-MM-DD`.
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+taxonomyMappings: optional array of object { taxonomy, id, fit, name }
+
+Entries in other taxonomies it maps to.
+
+</summary>
+
+taxonomy: string
+
+The taxonomy.
+
+[Link to this property](#)
+
+id: optional string
+
+The entry’s ID in it.
+
+[Link to this property](#)
+
+fit: optional string
+
+How well it fits, e.g. `Exact`, `CWE More Specific`.
+
+[Link to this property](#)
+
+name: optional string
+
+The entry’s name in it.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+technicalNuance: optional string
+
+Technical subtleties of it.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+##### [Get CAPEC attack pattern details](/api/resources/radar/subresources/cves/subresources/capecs/methods/get)
+
+GET/radar/cves/capecs/{capec_id}
+
+##### Models
+
+<details>
+
+<summary>
+
+CapecGetResponse object { capec }
+
+</summary>
+
+<details>
+
+<summary>
+
+capec: object { id, name, status, 21 more }
+
+MITRE’s CAPEC entry.
+
+</summary>
+
+id: string
+
+The CAPEC ID.
+
+[Link to this property](#)
+
+name: string
+
+MITRE’s name.
+
+[Link to this property](#)
+
+status: string
+
+MITRE’s status, e.g. `Draft`.
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+alternateTerms: optional array of object { term, description }
+
+Other names for it.
+
+</summary>
+
+term: string
+
+Another name for it.
+
+[Link to this property](#)
+
+description: optional string
+
+Where the name is used.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+attackTechniques: optional array of object { id, name }
+
+MITRE ATT&CK techniques it maps to.
+
+</summary>
+
+id: string
+
+The ATT&CK technique ID.
+
+[Link to this property](#)
+
+name: optional string
+
+The technique’s name.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+consequences: optional array of object { impacts, scopes, likelihood, note }
+
+What a successful attack leads to.
+
+</summary>
+
+impacts: array of string
+
+How, e.g. `Modify Data`.
+
+[Link to this property](#)
+
+scopes: array of string
+
+What it hits, e.g. `Confidentiality`.
+
+[Link to this property](#)
+
+likelihood: optional string
+
+MITRE’s likelihood, e.g. `High`.
+
+[Link to this property](#)
+
+note: optional string
+
+More about the consequence.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+description: optional string
+
+MITRE’s description.
+
+[Link to this property](#)
+
+examples: optional array of string
+
+Example attacks.
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+executionFlow: optional array of object { description, phase, step, techniques }
+
+The steps of the attack, in order.
+
+</summary>
+
+description: optional string
+
+What the attacker does.
+
+[Link to this property](#)
+
+phase: optional string
+
+`Explore`, `Experiment` or `Exploit`.
+
+[Link to this property](#)
+
+step: optional number
+
+The step number.
+
+[Link to this property](#)
+
+techniques: optional array of string
+
+Ways to do it.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+extendedDescription: optional string
+
+MITRE’s longer description.
+
+[Link to this property](#)
+
+indicators: optional array of string
+
+Signs an attack is under way.
+
+[Link to this property](#)
+
+likelihood: optional string
+
+Likelihood of attack.
+
+[Link to this property](#)
+
+mitigations: optional array of string
+
+Ways to prevent it.
+
+[Link to this property](#)
+
+modified: optional string
+
+When MITRE last changed it, `YYYY-MM-DD`.
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+notes: optional array of object { text, type }
+
+MITRE’s notes.
+
+</summary>
+
+text: string
+
+The note.
+
+[Link to this property](#)
+
+type: optional string
+
+e.g. `Relationship`, `Terminology`.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+prerequisites: optional array of string
+
+What must be true for the attack to work.
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+references: optional array of object { id, title, authors, 5 more }
+
+Sources MITRE cites.
+
+</summary>
+
+id: string
+
+MITRE’s reference ID.
+
+[Link to this property](#)
+
+title: string
+
+The title.
+
+[Link to this property](#)
+
+authors: optional array of string
+
+The authors.
+
+[Link to this property](#)
+
+publication: optional string
+
+Where it was published.
+
+[Link to this property](#)
+
+publisher: optional string
+
+The publisher.
+
+[Link to this property](#)
+
+section: optional string
+
+Where in the source, e.g. `Chapter 10`.
+
+[Link to this property](#)
+
+url: optional string
+
+Where to read it.
+
+[Link to this property](#)
+
+year: optional string
+
+The year it was published.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+relatedPatterns: optional array of object { id, nature }
+
+How it relates to other attack patterns.
+
+</summary>
+
+id: string
+
+The related pattern’s CAPEC ID.
+
+[Link to this property](#)
+
+nature: string
+
+e.g. `ChildOf`.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+relatedWeaknesses: optional array of string
+
+CWEs it exploits.
+
+[Link to this property](#)
+
+resources: optional array of string
+
+What an attacker needs to have.
+
+[Link to this property](#)
+
+severity: optional string
+
+Typical severity.
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+skills: optional array of object { description, level }
+
+What an attacker needs to know, and how well.
+
+</summary>
+
+description: optional string
+
+The skill.
+
+[Link to this property](#)
+
+level: optional string
+
+MITRE’s level, e.g. `High`, `Medium`, `Low`.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+submitted: optional string
+
+When MITRE added it, `YYYY-MM-DD`.
+
+[Link to this property](#)
+
+<details>
+
+<summary>
+
+taxonomyMappings: optional array of object { taxonomy, id, fit, name }
+
+Entries in other taxonomies it maps to.
+
+</summary>
+
+taxonomy: string
+
+The taxonomy.
+
+[Link to this property](#)
+
+id: optional string
+
+The entry’s ID in it.
+
+[Link to this property](#)
+
+fit: optional string
+
+How well it fits, e.g. `Exact`, `CWE More Specific`.
+
+[Link to this property](#)
+
+name: optional string
+
+The entry’s name in it.
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
+</details>
+
+[Link to this property](#)
+
 ##### [List datasets](/api/resources/radar/subresources/datasets/methods/list)
 
 GET/radar/datasets

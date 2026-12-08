@@ -30,7 +30,7 @@ POST/accounts/{account\_id}/abuse-reports/{report\_id}/mitigations/appeal
 Request a review of mitigations applied because of an abuse report, or submit a report-level appeal.
 
 - To request a review of specific mitigations, send `appeals` with the mitigation IDs and reasons. Repeating a request for a mitigation with an unresolved appeal is idempotent and returns that mitigation in the in-review state.
-- To submit a report-level appeal, send `type` and, for a `counter_notice`, the counter-notice details in `data`. Report-level appeals are currently available only for DMCA (copyright) reports.
+- To submit a report-level appeal, send `type` and, for a `counter_notice`, the counter-notice details in `data`. Report-level appeals are available for DMCA (copyright) reports, and for trademark reports where enabled.
 
 ##### Security
 
@@ -108,7 +108,7 @@ One of the following:
 
 data: optional object { city, country, email, 11 more }
 
-Counter-notice details supporting an appeal.
+Counter-notice details supporting an appeal. Used for a DMCA counter notice and for a trademark counter-statement.
 
 </summary>
 
@@ -176,7 +176,7 @@ counter\_notice\_response: optional string
 
 explanation: optional string
 
-Optional explanation for a “content\_removed” appeal, such as how the content was removed. Not accepted for other appeal types.
+Optional explanation for a “content\_removed” appeal, such as how the content was removed, or for a “misclassified” appeal, such as why the report is a mistake. Not accepted for “counter\_notice”.
 
 maxLength5000
 
@@ -186,9 +186,9 @@ maxLength5000
 
 <summary>
 
-type: optional "counter\_notice" or "content\_removed"
+type: optional "counter\_notice" or "content\_removed" or "misclassified"
 
-The type of appeal being submitted.
+The type of appeal being submitted. “misclassified” says the report is a mistake (shown as “False positive”).
 
 </summary>
 
@@ -199,6 +199,10 @@ One of the following:
 <a href="#">Link to this property</a>
 
 "content\_removed"
+
+<a href="#">Link to this property</a>
+
+"misclassified"
 
 <a href="#">Link to this property</a>
 

@@ -342,7 +342,7 @@ One of the following:
 
 mode: optional "dynamic"
 
-How the amount of traffic to shed is determined. Omit to shed a fixed percentage of traffic set by default\_percent and session\_percent. Set to dynamic to shed traffic automatically when the load reported by the pool’s origins exceeds target\_load. Dynamic load shedding only applies to new sessions and traffic without session affinity. Dynamic load shedding is currently in limited availability.
+How the amount of traffic to shed is determined. Omit to shed a fixed percentage of traffic set by default\_percent and session\_percent. Set to dynamic to shed traffic automatically when the load reported by the pool’s origins exceeds target\_load. Dynamic load shedding only applies to new sessions and traffic without session affinity. Dynamic load shedding is currently in beta.
 
 <a href="#">Link to this property</a>
 
@@ -815,7 +815,7 @@ One of the following:
 
 mode: optional "dynamic"
 
-How the amount of traffic to shed is determined. Omit to shed a fixed percentage of traffic set by default\_percent and session\_percent. Set to dynamic to shed traffic automatically when the load reported by the pool’s origins exceeds target\_load. Dynamic load shedding only applies to new sessions and traffic without session affinity. Dynamic load shedding is currently in limited availability.
+How the amount of traffic to shed is determined. Omit to shed a fixed percentage of traffic set by default\_percent and session\_percent. Set to dynamic to shed traffic automatically when the load reported by the pool’s origins exceeds target\_load. Dynamic load shedding only applies to new sessions and traffic without session affinity. Dynamic load shedding is currently in beta.
 
 <a href="#">Link to this property</a>
 

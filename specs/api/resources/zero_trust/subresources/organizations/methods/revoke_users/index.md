@@ -77,14 +77,6 @@ The Zone ID to use for this endpoint. Mutually exclusive with the Account ID.
 
 [Link to this property](#)%20zero_trust.organizations%20%3E%20(method)%20revoke_users%20%3E%20(params)%20default%20%3E%20(param)%20zone_id%20%3E%20(schema)>)
 
-##### Q uery ParametersExpand Collapse
-
-devices: optional boolean
-
-When set to `true`, all devices associated with the user will be revoked.
-
-[Link to this property](#)%20zero_trust.organizations%20%3E%20(method)%20revoke_users%20%3E%20(params)%20default%20%3E%20(param)%20devices%20%3E%20(schema)>)
-
 ##### Body ParametersJSONExpand Collapse
 
 email: string

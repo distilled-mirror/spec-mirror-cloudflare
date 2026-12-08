@@ -173,7 +173,7 @@ Specify the rule description.
 
 device\_posture: optional string
 
-Specify the wirefilter expression used for device posture check. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
+Specify the wirefilter expression used for device posture check. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response. Reference a device-posture-section policy profile with expand(“\<profile\_id>”). The profile must belong to the same account and support the rule’s filters.
 
 [Link to this property](#)%20zero_trust.gateway.rules%20%3E%20(method)%20create%20%3E%20(params)%200%20%3E%20(param)%20device_posture%20%3E%20(schema)>)
 
@@ -257,7 +257,7 @@ One of the following:
 
 identity: optional string
 
-Specify the wirefilter expression used for identity matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
+Specify the wirefilter expression used for identity matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response. Reference an identity-section policy profile with expand(“\<profile\_id>”). The profile must belong to the same account and support the rule’s filters.
 
 [Link to this property](#)%20zero_trust.gateway.rules%20%3E%20(method)%20create%20%3E%20(params)%200%20%3E%20(param)%20identity%20%3E%20(schema)>)
 
@@ -1167,7 +1167,7 @@ Specify the time intervals when the rule is active on Wednesdays, in the increas
 
 traffic: optional string
 
-Specify the wirefilter expression used for traffic matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
+Specify the wirefilter expression used for traffic matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response. Reference a traffic-section policy profile with expand(“\<profile\_id>”). The profile must belong to the same account and support the rule’s filters.
 
 [Link to this property](#)%20zero_trust.gateway.rules%20%3E%20(method)%20create%20%3E%20(params)%200%20%3E%20(param)%20traffic%20%3E%20(schema)>)
 
@@ -1411,7 +1411,7 @@ Set the order of your rules. Lower values indicate higher precedence. At each pr
 
 traffic: string
 
-Specify the wirefilter expression used for traffic matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
+Specify the wirefilter expression used for traffic matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response. Reference a traffic-section policy profile with expand(“&lt;profile\_id&gt;”). The profile must belong to the same account and support the rule’s filters.
 
 <a href="#">Link to this property</a>
 
@@ -1447,7 +1447,7 @@ Specify the rule description.
 
 device\_posture: optional string
 
-Specify the wirefilter expression used for device posture check. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
+Specify the wirefilter expression used for device posture check. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response. Reference a device-posture-section policy profile with expand(“&lt;profile\_id&gt;”). The profile must belong to the same account and support the rule’s filters.
 
 <a href="#">Link to this property</a>
 
@@ -1489,7 +1489,7 @@ Indicates whether the policy is expired.
 
 identity: optional string
 
-Specify the wirefilter expression used for identity matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response.
+Specify the wirefilter expression used for identity matching. The API automatically formats and sanitizes expressions before storing them. To prevent Terraform state drift, use the formatted expression returned in the API response. Reference an identity-section policy profile with expand(“&lt;profile\_id&gt;”). The profile must belong to the same account and support the rule’s filters.
 
 <a href="#">Link to this property</a>
 

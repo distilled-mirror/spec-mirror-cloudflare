@@ -27,7 +27,7 @@ Open in **Claude**Open in **ChatGPT**Open in **Cursor**
 
 GET/radar/search/global
 
-Searches for locations, autonomous systems, reports, bots, bot operators, certificate logs, certificate authorities, industries and verticals. Location names can be localized by sending an `Accept-Language` HTTP header with a BCP 47 language tag (e.g., `Accept-Language: pt-PT`). The full quality-value chain is supported (e.g., `pt-PT,pt;q=0.9,en;q=0.8`). ASN, ADM1 and ADM2 results include an `entity` with details about the matched entity.
+Searches for locations, autonomous systems, reports, bots, bot operators, certificate logs, certificate authorities, industries, verticals, CVEs and Zero Wire briefings. Location names can be localized by sending an `Accept-Language` HTTP header with a BCP 47 language tag (e.g., `Accept-Language: pt-PT`). The full quality-value chain is supported (e.g., `pt-PT,pt;q=0.9,en;q=0.8`). ASN, ADM1 and ADM2 results include an `entity` with details about the matched entity.
 
 ##### Security
 
@@ -75,7 +75,7 @@ String used to perform the search operation.
 
 <summary>
 
-exclude: optional array of "ADM1S" or "ASNS" or "BOTS" or 10 more
+exclude: optional array of "ADM1S" or "ASNS" or "BOTS" or 12 more
 
 Search types excluded from results.
 
@@ -107,6 +107,10 @@ One of the following:
 
 <a href="#">Link to this property</a>
 
+"CVES"
+
+<a href="#">Link to this property</a>
+
 "ORIGINS"
 
 <a href="#">Link to this property</a>
@@ -132,6 +136,10 @@ One of the following:
 <a href="#">Link to this property</a>
 
 "VERTICALS"
+
+<a href="#">Link to this property</a>
+
+"ZERO\_WIRE\_BRIEFINGS"
 
 <a href="#">Link to this property</a>
 
@@ -167,7 +175,7 @@ One of the following:
 
 <summary>
 
-include: optional array of "ADM1S" or "ASNS" or "BOTS" or 10 more
+include: optional array of "ADM1S" or "ASNS" or "BOTS" or 12 more
 
 Search types included in results.
 
@@ -199,6 +207,10 @@ One of the following:
 
 <a href="#">Link to this property</a>
 
+"CVES"
+
+<a href="#">Link to this property</a>
+
 "ORIGINS"
 
 <a href="#">Link to this property</a>
@@ -224,6 +236,10 @@ One of the following:
 <a href="#">Link to this property</a>
 
 "VERTICALS"
+
+<a href="#">Link to this property</a>
+
+"ZERO\_WIRE\_BRIEFINGS"
 
 <a href="#">Link to this property</a>
 

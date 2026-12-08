@@ -533,7 +533,7 @@ message: "Worker import failed."
 
 <summary>
 
-scans: array of object { id, completed\_at, message, 6 more }
+scans: array of object { id, completed\_at, initiated\_by, 8 more }
 
 </summary>
 
@@ -546,6 +546,30 @@ formatuuid
 completed\_at: string
 
 formatdate-time
+
+<a href="#">Link to this property</a>
+
+<details>
+
+<summary>
+
+initiated\_by: "customer" or "operator"
+
+Who started the scan. <code>operator</code> marks a scan Cloudflare ran on the account’s repositories and shared with the account; it was not created through this API.
+
+</summary>
+
+One of the following:
+
+"customer"
+
+<a href="#">Link to this property</a>
+
+"operator"
+
+<a href="#">Link to this property</a>
+
+</details>
 
 <a href="#">Link to this property</a>
 
@@ -768,6 +792,14 @@ One of the following:
 submitted\_at: string
 
 formatdate-time
+
+<a href="#">Link to this property</a>
+
+superseded\_by: string
+
+ID of the scan that replaced this one. Its replacement carries the reviewed results. While no report is published or withdrawn for this scan, its report routes return 410 <code>report_superseded</code> naming the replacement.
+
+formatuuid
 
 <a href="#">Link to this property</a>
 
@@ -829,7 +861,7 @@ GET/accounts/{account\_id}/managed-defense/vulnerability-discovery/scans/{scan\_
 
 <summary>
 
-ScanListResponse object { id, completed\_at, message, 6 more }
+ScanListResponse object { id, completed\_at, initiated\_by, 8 more }
 
 </summary>
 
@@ -842,6 +874,30 @@ formatuuid
 completed\_at: string
 
 formatdate-time
+
+<a href="#">Link to this property</a>
+
+<details>
+
+<summary>
+
+initiated\_by: "customer" or "operator"
+
+Who started the scan. <code>operator</code> marks a scan Cloudflare ran on the account’s repositories and shared with the account; it was not created through this API.
+
+</summary>
+
+One of the following:
+
+"customer"
+
+<a href="#">Link to this property</a>
+
+"operator"
+
+<a href="#">Link to this property</a>
+
+</details>
 
 <a href="#">Link to this property</a>
 
@@ -1064,6 +1120,14 @@ One of the following:
 submitted\_at: string
 
 formatdate-time
+
+<a href="#">Link to this property</a>
+
+superseded\_by: string
+
+ID of the scan that replaced this one. Its replacement carries the reviewed results. While no report is published or withdrawn for this scan, its report routes return 410 <code>report_superseded</code> naming the replacement.
+
+formatuuid
 
 <a href="#">Link to this property</a>
 
@@ -1101,7 +1165,7 @@ formatdate-time
 
 <summary>
 
-ScanCreateResponse object { id, completed\_at, message, 6 more }
+ScanCreateResponse object { id, completed\_at, initiated\_by, 8 more }
 
 </summary>
 
@@ -1114,6 +1178,30 @@ formatuuid
 completed\_at: string
 
 formatdate-time
+
+<a href="#">Link to this property</a>
+
+<details>
+
+<summary>
+
+initiated\_by: "customer" or "operator"
+
+Who started the scan. <code>operator</code> marks a scan Cloudflare ran on the account’s repositories and shared with the account; it was not created through this API.
+
+</summary>
+
+One of the following:
+
+"customer"
+
+<a href="#">Link to this property</a>
+
+"operator"
+
+<a href="#">Link to this property</a>
+
+</details>
 
 <a href="#">Link to this property</a>
 
@@ -1336,6 +1424,14 @@ One of the following:
 submitted\_at: string
 
 formatdate-time
+
+<a href="#">Link to this property</a>
+
+superseded\_by: string
+
+ID of the scan that replaced this one. Its replacement carries the reviewed results. While no report is published or withdrawn for this scan, its report routes return 410 <code>report_superseded</code> naming the replacement.
+
+formatuuid
 
 <a href="#">Link to this property</a>
 
@@ -1373,7 +1469,7 @@ formatdate-time
 
 <summary>
 
-ScanGetResponse object { id, completed\_at, message, 6 more }
+ScanGetResponse object { id, completed\_at, initiated\_by, 8 more }
 
 </summary>
 
@@ -1386,6 +1482,30 @@ formatuuid
 completed\_at: string
 
 formatdate-time
+
+<a href="#">Link to this property</a>
+
+<details>
+
+<summary>
+
+initiated\_by: "customer" or "operator"
+
+Who started the scan. <code>operator</code> marks a scan Cloudflare ran on the account’s repositories and shared with the account; it was not created through this API.
+
+</summary>
+
+One of the following:
+
+"customer"
+
+<a href="#">Link to this property</a>
+
+"operator"
+
+<a href="#">Link to this property</a>
+
+</details>
 
 <a href="#">Link to this property</a>
 
@@ -1608,6 +1728,14 @@ One of the following:
 submitted\_at: string
 
 formatdate-time
+
+<a href="#">Link to this property</a>
+
+superseded\_by: string
+
+ID of the scan that replaced this one. Its replacement carries the reviewed results. While no report is published or withdrawn for this scan, its report routes return 410 <code>report_superseded</code> naming the replacement.
+
+formatuuid
 
 <a href="#">Link to this property</a>
 
