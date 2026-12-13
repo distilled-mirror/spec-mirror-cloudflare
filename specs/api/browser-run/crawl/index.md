@@ -17,5 +17,9 @@ Path: API Reference › Browser Run
 - [Crawl websites.](https://docs.cf-api-docs.workers.dev/api/browser-run/crawl/methods/create/) — `POST /accounts/{account_id}/browser-rendering/crawl`
 - [Cancel a crawl job.](https://docs.cf-api-docs.workers.dev/api/browser-run/crawl/methods/delete/) — `DELETE /accounts/{account_id}/browser-rendering/crawl/{job_id}`
 
+## Sections
+
+- [Records](https://docs.cf-api-docs.workers.dev/api/browser-run/crawl/records/)
+
 
 Source: https://docs.cf-api-docs.workers.dev/api/browser-run/crawl/index.md

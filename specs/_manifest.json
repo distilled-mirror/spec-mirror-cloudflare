@@ -1,6 +1,6 @@
 {
   "source": "https://developers.cloudflare.com/api/llms.txt",
-  "count": 5130,
+  "count": 5132,
   "pages": [
     {
       "page": "https://developers.cloudflare.com/api/abuse-reports/appeals",
@@ -2857,6 +2857,14 @@
     {
       "page": "https://developers.cloudflare.com/api/browser-run/crawl/methods/get",
       "markdown": "https://developers.cloudflare.com/api/browser-run/crawl/methods/get/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/browser-run/crawl/records",
+      "markdown": "https://developers.cloudflare.com/api/browser-run/crawl/records/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/browser-run/crawl/records/methods/get",
+      "markdown": "https://developers.cloudflare.com/api/browser-run/crawl/records/methods/get/index.md"
     },
     {
       "page": "https://developers.cloudflare.com/api/browser-run/devtools/browser",

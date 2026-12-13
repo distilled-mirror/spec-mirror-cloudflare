@@ -144,6 +144,7 @@ Returns the result of a crawl job.
     "records": [
       {
         "html": "string",
+        "id": 0,
         "json": {
           "property1": "string",
           "property2": "string"
@@ -185,11 +186,12 @@ Returns the result of a crawl job.
   - `finished` (`brapi-get_CrawlResult.response.200.result.finished`; number, required) — Total number of URLs that have been crawled so far.
   - `id` (`brapi-get_CrawlResult.response.200.result.id`; string, required) — Crawl job ID.
   - `records` (`brapi-get_CrawlResult.response.200.result.records`; array of object, required) — List of crawl job records.
+    - `id` (`brapi-get_CrawlResult.response.200.result.records.id`; integer, required) — Record ID within the crawl job.
     - `status` (`brapi-get_CrawlResult.response.200.result.records.status`; string, required) — Current status of the crawled URL.
       - one of `"queued"`, `"errored"`, `"completed"`, `"disallowed"`, `"skipped"`, `"cancelled"`
     - `url` (`brapi-get_CrawlResult.response.200.result.records.url`; string, required) — Crawled URL.
-    - `html` (`brapi-get_CrawlResult.response.200.result.records.html`; string, optional, nullable) — HTML content of the crawled URL. Null if unreadable.
-    - `json` (`brapi-get_CrawlResult.response.200.result.records.json`; any of, optional) — JSON of the content of the crawled URL, or the raw text if it is not an object or array. Null if unreadable.
+    - `html` (`brapi-get_CrawlResult.response.200.result.records.html`; string, optional, nullable) — HTML content of the crawled URL. Null if unreadable or too large to inline.
+    - `json` (`brapi-get_CrawlResult.response.200.result.records.json`; any of, optional) — JSON of the content of the crawled URL, or the raw text if it is not an object or array. Null if unreadable or too large to inline.
       - any of the following:
         - `map<unknown>`
         - `array<unknown>`
@@ -206,7 +208,7 @@ Returns the result of a crawl job.
                 - `map<unknown>`
             - `map<unknown>`
         - `string`
-    - `markdown` (`brapi-get_CrawlResult.response.200.result.records.markdown`; string, optional, nullable) — Markdown of the content of the crawled URL. Null if unreadable.
+    - `markdown` (`brapi-get_CrawlResult.response.200.result.records.markdown`; string, optional, nullable) — Markdown of the content of the crawled URL. Null if unreadable or too large to inline.
     - `metadata` (`brapi-get_CrawlResult.response.200.result.records.metadata`; object, optional) — Absent for urls that never reached a fetch.
       - `status` (`brapi-get_CrawlResult.response.200.result.records.metadata.status`; number, required) — HTTP status code of the crawled page.
       - `url` (`brapi-get_CrawlResult.response.200.result.records.metadata.url`; string, required) — Final URL of the crawled page.

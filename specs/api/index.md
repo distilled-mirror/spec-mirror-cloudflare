@@ -850,6 +850,10 @@ Browser Run API
 
 3 endpoints
 
+#### [Records](https://docs.cf-api-docs.workers.dev/api/browser-run/crawl/records/)
+
+1 endpoint
+
 ### [Quick Action](https://docs.cf-api-docs.workers.dev/api/browser-run/quick-action/)
 
 9 endpoints
