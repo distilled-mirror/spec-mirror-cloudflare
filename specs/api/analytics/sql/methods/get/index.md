@@ -1,0 +1,277 @@
+---
+title: "Query analytics datasets"
+version: "2027-04-01.air"
+---
+
+> Documentation Index
+> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Use this file to discover all available pages before exploring further.
+
+# Query analytics datasets
+
+Path: API Reference › Analytics › SQL
+
+`GET /analytics/sql`
+
+URL: `https://api.cloudflare.com/client/v4/analytics/sql`
+
+Executes a SQL query against the analytics datasets available to the caller. SQL placeholders can be bound with query parameters named `param_<name>`, such as `param_status=404` for `$status`. A trailing `FORMAT JSON`, `FORMAT JSONEachRow`, `FORMAT TabSeparated`, or `FORMAT TSV` is supported for all datasets. Without FORMAT, each backend retains its existing default JSON response.
+
+Accepted token permissions (at least one required): `Account Analytics Read`.
+
+## Authentication
+
+- `api_token`, http bearer, header `Authorization`
+
+## Query parameters
+
+- `query` (`sql-api-query-get.query.query`; string, required) — SQL query to execute. A trailing FORMAT selects JSON, JSONEachRow, TabSeparated, or TSV output on any dataset.
+  - example: `"SELECT edgeResponseStatus FROM events.httpRequests WHERE accountTag = '0123456789abcdef0123456789abcdef' AND datetime > '2026-01-01' LIMIT 10"`
+
+## Code samples
+
+### curl
+
+```bash
+curl https://api.cloudflare.com/client/v4/analytics/sql \
+    -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+    --url-query "query=$QUERY"
+```
+
+## Responses
+
+### 200
+
+Query executed successfully. Columns that the query reaches only through `*` exclude any that the caller is not permitted to read. ClickHouse's default JSON envelope has data, rows, and statistics; explicit FORMAT JSON additionally has typed metadata and rows_before_limit_at_least. Log Explorer's default and FORMAT JSON responses use its existing {data, rows} envelope, without unavailable metadata, pre-limit counts, or statistics. FORMAT JSONEachRow returns newline-delimited JSON objects. FORMAT TabSeparated and TSV return escaped tab-separated rows without a header; Log Explorer serializes nested JSON values as compact JSON text in one field.
+
+#### Body (application/json)
+
+One of the following:
+
+- `analytics-sql_SqlQueryResponse`
+  - `data` (`analytics-sql_SqlQueryResponse.data`; array of object, required) — Query result rows keyed by the selected column names.
+  - `rows` (`analytics-sql_SqlQueryResponse.rows`; integer, required) — Number of rows in `data`.
+    - format: `int64` · minimum: `0`
+  - `statistics` (`analytics-sql_SqlQueryResponse.statistics`; object, required) — Execution statistics. All counters are zero for queries authorized through Worker script grants.
+    - `abr_multiplier` (`analytics-sql_SqlQueryResponse.statistics.abr_multiplier`; number, required) — Sampling interval of the ABR tier that answered the query on the ClickHouse backend — the thinning factor of the ladder table that was queried, not the effective ratio of original rows represented by the returned rows (compute that with `COUNT(*) / SUM(1/sampleInterval)`; see the SQL reference). `1` means full resolution — an unsampled dataset, a full-resolution tier, a cached response, or no tier reported. Weighted aggregates such as `COUNT(*)` are already resolution-stable and must not be divided by this value. Log Explorer responses have no `statistics` envelope.
+      - format: `double` · minimum: `1`
+    - `bytes_read` (`analytics-sql_SqlQueryResponse.statistics.bytes_read`; integer, required) — Number of source bytes read while executing the query.
+      - format: `int64` · minimum: `0`
+    - `elapsed_ms` (`analytics-sql_SqlQueryResponse.statistics.elapsed_ms`; integer, required) — Backend execution time in milliseconds.
+      - format: `int64` · minimum: `0`
+    - `rows_read` (`analytics-sql_SqlQueryResponse.statistics.rows_read`; integer, required) — Number of source rows read while executing the query.
+      - format: `int64` · minimum: `0`
+- `analytics-sql_ClickHouseJsonQueryResponse`
+  - `data` (`analytics-sql_ClickHouseJsonQueryResponse.data`; array of object, required)
+  - `meta` (`analytics-sql_ClickHouseJsonQueryResponse.meta`; array of object, required)
+    - `name` (`analytics-sql_ClickHouseJsonQueryResponse.meta.name`; string, required)
+    - `type` (`analytics-sql_ClickHouseJsonQueryResponse.meta.type`; string, required)
+  - `rows` (`analytics-sql_ClickHouseJsonQueryResponse.rows`; integer, required)
+    - format: `int64` · minimum: `0`
+  - `rows_before_limit_at_least` (`analytics-sql_ClickHouseJsonQueryResponse.rows_before_limit_at_least`; integer, required) — ClickHouse pre-limit count, or rows when unavailable.
+    - format: `int64` · minimum: `0`
+  - `statistics` (`analytics-sql_ClickHouseJsonQueryResponse.statistics`; object, required) — Execution statistics. All counters are zero for queries authorized through Worker script grants.
+    - `abr_multiplier` (`analytics-sql_ClickHouseJsonQueryResponse.statistics.abr_multiplier`; number, required) — Sampling interval of the ABR tier that answered the query on the ClickHouse backend — the thinning factor of the ladder table that was queried, not the effective ratio of original rows represented by the returned rows (compute that with `COUNT(*) / SUM(1/sampleInterval)`; see the SQL reference). `1` means full resolution — an unsampled dataset, a full-resolution tier, a cached response, or no tier reported. Weighted aggregates such as `COUNT(*)` are already resolution-stable and must not be divided by this value. Log Explorer responses have no `statistics` envelope.
+      - format: `double` · minimum: `1`
+    - `bytes_read` (`analytics-sql_ClickHouseJsonQueryResponse.statistics.bytes_read`; integer, required) — Number of source bytes read while executing the query.
+      - format: `int64` · minimum: `0`
+    - `elapsed_ms` (`analytics-sql_ClickHouseJsonQueryResponse.statistics.elapsed_ms`; integer, required) — Backend execution time in milliseconds.
+      - format: `int64` · minimum: `0`
+    - `rows_read` (`analytics-sql_ClickHouseJsonQueryResponse.statistics.rows_read`; integer, required) — Number of source rows read while executing the query.
+      - format: `int64` · minimum: `0`
+- `analytics-sql_LogExplorerQueryResponse`
+  - `data` (`analytics-sql_LogExplorerQueryResponse.data`; array of object, required) — Log Explorer query rows keyed by selected column names.
+  - `rows` (`analytics-sql_LogExplorerQueryResponse.rows`; integer, required) — Number of rows in data.
+    - format: `int64` · minimum: `0`
+
+##### Example
+
+```json
+{
+  "data": [
+    {}
+  ],
+  "rows": 0,
+  "statistics": {
+    "abr_multiplier": 1,
+    "bytes_read": 0,
+    "elapsed_ms": 0,
+    "rows_read": 0
+  }
+}
+```
+
+#### Body (text/tab-separated-values)
+
+Type: `string`
+
+##### Example
+
+```text
+string
+```
+
+#### Body (application/x-ndjson)
+
+Type: `string`
+
+##### Example
+
+```json
+"string"
+```
+
+### 400
+
+The request is malformed, or authentication was rejected by the API gateway before the request reached the SQL service.
+
+#### Example
+
+```json
+{
+  "code": 0,
+  "error_chain": [
+    {
+      "code": 0,
+      "error_chain": [],
+      "message": "string"
+    }
+  ],
+  "message": "string"
+}
+```
+
+One of the following:
+
+- `analytics-sql_ApiErrorResponse`
+  - `code` (`analytics-sql_ApiErrorResponse.code`; integer, required) — Machine-readable error code.
+    - format: `int64` · minimum: `0`
+  - `message` (`analytics-sql_ApiErrorResponse.message`; string, required) — Human-readable error message.
+  - `error_chain` (`analytics-sql_ApiErrorResponse.error_chain`; array of object, optional) — Additional errors that caused this error.
+    - `code` (`analytics-sql_ApiErrorResponse.error_chain.code`; integer, required) — Machine-readable error code.
+      - format: `int64` · minimum: `0`
+    - `message` (`analytics-sql_ApiErrorResponse.error_chain.message`; string, required) — Human-readable error message.
+    - `error_chain` (`analytics-sql_ApiErrorResponse.error_chain.error_chain`; array of analytics-sql\_ApiErrorResponse, optional) — Additional errors that caused this error.
+- `analytics-sql_GatewayApiErrorResponse`
+  - `errors` (`analytics-sql_GatewayApiErrorResponse.errors`; array of object, required)
+    - `code` (`analytics-sql_GatewayApiErrorResponse.errors.code`; integer, required) — Machine-readable error code.
+      - format: `int64` · minimum: `0`
+    - `message` (`analytics-sql_GatewayApiErrorResponse.errors.message`; string, required) — Human-readable error message.
+    - `error_chain` (`analytics-sql_GatewayApiErrorResponse.errors.error_chain`; array of object, optional) — Additional errors that caused this error.
+      - `code` (`analytics-sql_GatewayApiErrorResponse.errors.error_chain.code`; integer, required) — Machine-readable error code.
+        - format: `int64` · minimum: `0`
+      - `message` (`analytics-sql_GatewayApiErrorResponse.errors.error_chain.message`; string, required) — Human-readable error message.
+      - `error_chain` (`analytics-sql_GatewayApiErrorResponse.errors.error_chain.error_chain`; array of analytics-sql\_ApiErrorResponse, optional) — Additional errors that caused this error.
+  - `messages` (`analytics-sql_GatewayApiErrorResponse.messages`; array of object, required)
+    - `code` (`analytics-sql_GatewayApiErrorResponse.messages.code`; integer, required) — Machine-readable error code.
+      - format: `int64` · minimum: `0`
+    - `message` (`analytics-sql_GatewayApiErrorResponse.messages.message`; string, required) — Human-readable error message.
+    - `error_chain` (`analytics-sql_GatewayApiErrorResponse.messages.error_chain`; array of object, optional) — Additional errors that caused this error.
+      - `code` (`analytics-sql_GatewayApiErrorResponse.messages.error_chain.code`; integer, required) — Machine-readable error code.
+        - format: `int64` · minimum: `0`
+      - `message` (`analytics-sql_GatewayApiErrorResponse.messages.error_chain.message`; string, required) — Human-readable error message.
+      - `error_chain` (`analytics-sql_GatewayApiErrorResponse.messages.error_chain.error_chain`; array of analytics-sql\_ApiErrorResponse, optional) — Additional errors that caused this error.
+  - `result` (`analytics-sql_GatewayApiErrorResponse.result`; object, required, nullable)
+  - `success` (`analytics-sql_GatewayApiErrorResponse.success`; boolean, required)
+    - one of `false`
+
+### 403
+
+Authentication failed, the caller is not authorized, or the query references a column the caller is not permitted to read.
+
+#### Example
+
+```text
+Authorization error
+```
+
+#### Body (text/plain)
+
+Type: `string`
+
+### 422
+
+The SQL query or its parameters are invalid, including invalid function arguments, or the queried dataset is not available in the region serving this account.
+
+#### Example
+
+```text
+string
+```
+
+#### Body (text/plain)
+
+Type: `string`
+
+### 429
+
+The query exceeded a resource or request-rate limit.
+
+#### Example
+
+```text
+string
+```
+
+#### Body (text/plain)
+
+Type: `string`
+
+### 500
+
+An internal error occurred.
+
+#### Example
+
+```text
+string
+```
+
+#### Body (text/plain)
+
+Type: `string`
+
+### 501
+
+The query uses a SQL feature that is not implemented.
+
+#### Example
+
+```text
+string
+```
+
+#### Body (text/plain)
+
+Type: `string`
+
+### 503
+
+A required service is temporarily unavailable.
+
+#### Example
+
+```text
+string
+```
+
+#### Body (text/plain)
+
+Type: `string`
+
+### 507
+
+The query exhausted available resources.
+
+#### Example
+
+```text
+string
+```
+
+#### Body (text/plain)
+
+Type: `string`
+
+
+Source: https://docs.cf-api-docs.workers.dev/api/analytics/sql/methods/get/index.md

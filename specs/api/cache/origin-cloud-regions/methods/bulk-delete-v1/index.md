@@ -1,0 +1,193 @@
+---
+title: "Batch delete origin cloud region mappings"
+version: "2027-04-01.air"
+---
+
+> Documentation Index
+> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Use this file to discover all available pages before exploring further.
+
+# Batch delete origin cloud region mappings
+
+> **Deprecated.**
+
+Path: API Reference › Cache › Origin Cloud Regions
+
+`DELETE /zones/{zone_id}/cache/origin_cloud_regions/batch`
+
+URL: `https://api.cloudflare.com/client/v4/zones/{zone_id}/cache/origin_cloud_regions/batch`
+
+Removes up to 100 IP-to-cloud-region mappings in a single request. Each IP is validated independently — successfully deleted items are returned in the `succeeded` array and IPs that could not be found or are invalid are returned in the `failed` array.
+
+## Authentication
+
+Requires one of the following:
+
+- `api_token`, http bearer, header `Authorization`
+- `api_email`, apiKey, in header, header `X-Auth-Email` **and** `api_key`, apiKey, in header, header `X-Auth-Key`
+
+## Path parameters
+
+- `zone_id` (`origin-cloud-regions-batch-delete.path.zone_id`; string, required) — Identifier.
+  - maxLength: `32` · example: `"023e105f4ecef8ad9ca31a8372d0c353"`
+
+## Request body
+
+_Required._
+
+Type: `array<string>`
+
+## Example requests
+
+### batch_delete
+
+```json
+[
+  "192.0.2.1",
+  "2001:db8::1"
+]
+```
+
+## Code samples
+
+### curl
+
+```bash
+curl -X DELETE https://api.cloudflare.com/client/v4/zones/$ZONE_ID/cache/origin_cloud_regions/batch \
+    -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+    -H 'Content-Type: application/json' \
+    -d '["192.0.2.1","2001:db8::1"]'
+```
+
+## Responses
+
+### 200
+
+Batch delete origin cloud region mappings successful.
+
+#### Example
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "result": {
+    "editable": true,
+    "id": "origin_public_cloud_region",
+    "modified_on": "2026-03-01T12:00:00Z",
+    "value": {
+      "failed": [],
+      "succeeded": [
+        {
+          "origin-ip": "192.0.2.1",
+          "region": "us-east-1",
+          "vendor": "aws"
+        },
+        {
+          "origin-ip": "2001:db8::1",
+          "region": "us-central1",
+          "vendor": "gcp"
+        }
+      ]
+    }
+  },
+  "success": true
+}
+```
+
+- `errors` (`origin-cloud-regions-batch-delete.response.200.errors`; array of object, required)
+  - example: `[]`
+  - `code` (`origin-cloud-regions-batch-delete.response.200.errors.code`; integer, required)
+    - minimum: `1000`
+  - `message` (`origin-cloud-regions-batch-delete.response.200.errors.message`; string, required)
+- `messages` (`origin-cloud-regions-batch-delete.response.200.messages`; array of object, required)
+  - example: `[]`
+  - `code` (`origin-cloud-regions-batch-delete.response.200.messages.code`; integer, required)
+    - minimum: `1000`
+  - `message` (`origin-cloud-regions-batch-delete.response.200.messages.message`; string, required)
+- `success` (`origin-cloud-regions-batch-delete.response.200.success`; boolean, required) — Whether the API call was successful.
+  - one of `true` · example: `true`
+- `result` (`origin-cloud-regions-batch-delete.response.200.result`; object, optional) — Response result for a batch origin cloud region operation.
+  - `editable` (`origin-cloud-regions-batch-delete.response.200.result.editable`; boolean, required) — Whether the setting can be modified by the current user.
+  - `id` (`origin-cloud-regions-batch-delete.response.200.result.id`; string, required)
+    - one of `"origin_public_cloud_region"` · example: `"origin_public_cloud_region"`
+  - `value` (`origin-cloud-regions-batch-delete.response.200.result.value`; object, required)
+    - `failed` (`origin-cloud-regions-batch-delete.response.200.result.value.failed`; array of object, required) — Items that could not be applied, with error details.
+      - `origin-ip` (`origin-cloud-regions-batch-delete.response.200.result.value.failed.origin-ip`; string, required) — The origin IP address for this item.
+        - example: `"192.0.2.1"`
+      - `error` (`origin-cloud-regions-batch-delete.response.200.result.value.failed.error`; string, optional) — Error message explaining why the item failed. Present only on failed items.
+      - `region` (`origin-cloud-regions-batch-delete.response.200.result.value.failed.region`; string, optional) — Cloud vendor region identifier. Present on succeeded items for patch operations.
+        - example: `"us-east-1"`
+      - `vendor` (`origin-cloud-regions-batch-delete.response.200.result.value.failed.vendor`; string, optional) — Cloud vendor identifier. Present on succeeded items for patch operations.
+        - example: `"aws"`
+    - `succeeded` (`origin-cloud-regions-batch-delete.response.200.result.value.succeeded`; array of object, required) — Items that were successfully applied.
+      - `origin-ip` (`origin-cloud-regions-batch-delete.response.200.result.value.succeeded.origin-ip`; string, required) — The origin IP address for this item.
+        - example: `"192.0.2.1"`
+      - `error` (`origin-cloud-regions-batch-delete.response.200.result.value.succeeded.error`; string, optional) — Error message explaining why the item failed. Present only on failed items.
+      - `region` (`origin-cloud-regions-batch-delete.response.200.result.value.succeeded.region`; string, optional) — Cloud vendor region identifier. Present on succeeded items for patch operations.
+        - example: `"us-east-1"`
+      - `vendor` (`origin-cloud-regions-batch-delete.response.200.result.value.succeeded.vendor`; string, optional) — Cloud vendor identifier. Present on succeeded items for patch operations.
+        - example: `"aws"`
+  - `modified_on` (`origin-cloud-regions-batch-delete.response.200.result.modified_on`; string, optional, nullable) — Time the mapping set was last modified. Null when no items were successfully applied.
+    - format: `date-time`
+
+### 4XX
+
+Batch delete origin cloud region mappings failure.
+
+#### Example
+
+```json
+{
+  "errors": [
+    {
+      "code": 7003,
+      "message": "No route for the URI"
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": false
+}
+```
+
+- `errors` (`origin-cloud-regions-batch-delete.response.4XX.errors`; array of object, required)
+  - minLength: `1` · example: `[{"code":7003,"message":"No route for the URI"}]`
+- `messages` (`origin-cloud-regions-batch-delete.response.4XX.messages`; array of object, required)
+  - example: `[]`
+- `result` (`origin-cloud-regions-batch-delete.response.4XX.result`; object, required, nullable)
+  - one of `null`
+- `success` (`origin-cloud-regions-batch-delete.response.4XX.success`; boolean, required) — Whether the API call was successful.
+  - one of `false` · example: `false`
+
+### 5XX
+
+Batch delete origin cloud region mappings internal error.
+
+#### Example
+
+```json
+{
+  "errors": [
+    {
+      "code": 1141,
+      "message": "Unable to delete origin_public_cloud_region setting. Internal error."
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": false
+}
+```
+
+- `errors` (`origin-cloud-regions-batch-delete.response.5XX.errors`; array of object, required)
+  - minLength: `1` · example: `[{"code":7003,"message":"No route for the URI"}]`
+- `messages` (`origin-cloud-regions-batch-delete.response.5XX.messages`; array of object, required)
+  - example: `[]`
+- `result` (`origin-cloud-regions-batch-delete.response.5XX.result`; object, required, nullable)
+  - one of `null`
+- `success` (`origin-cloud-regions-batch-delete.response.5XX.success`; boolean, required) — Whether the API call was successful.
+  - one of `false` · example: `false`
+
+
+Source: https://docs.cf-api-docs.workers.dev/api/cache/origin-cloud-regions/methods/bulk-delete-v1/index.md

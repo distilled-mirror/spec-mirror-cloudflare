@@ -1,0 +1,23 @@
+---
+title: "Apps"
+version: "2027-04-01.air"
+---
+
+> Documentation Index
+> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Use this file to discover all available pages before exploring further.
+
+# Apps
+
+Path: API Reference › Realtime › SFU
+
+## Operations
+
+- [List apps](https://docs.cf-api-docs.workers.dev/api/realtime/sfu/apps/methods/list/) — `GET /accounts/{account_id}/calls/apps`
+- [Retrieve SFU app details](https://docs.cf-api-docs.workers.dev/api/realtime/sfu/apps/methods/get/) — `GET /accounts/{account_id}/calls/apps/{app_id}`
+- [Create an SFU app](https://docs.cf-api-docs.workers.dev/api/realtime/sfu/apps/methods/create/) — `POST /accounts/{account_id}/calls/apps`
+- [Update SFU app details](https://docs.cf-api-docs.workers.dev/api/realtime/sfu/apps/methods/update/) — `PUT /accounts/{account_id}/calls/apps/{app_id}`
+- [Delete an SFU app](https://docs.cf-api-docs.workers.dev/api/realtime/sfu/apps/methods/delete/) — `DELETE /accounts/{account_id}/calls/apps/{app_id}`
+
+
+Source: https://docs.cf-api-docs.workers.dev/api/realtime/sfu/apps/index.md

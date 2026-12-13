@@ -1,0 +1,331 @@
+---
+title: "Update a user population user"
+version: "2027-04-01.air"
+---
+
+> Documentation Index
+> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Use this file to discover all available pages before exploring further.
+
+# Update a user population user
+
+Path: API Reference › Zero Trust › Access › User Populations › Users
+
+`PATCH /accounts/{account_id}/access/user_populations/{user_population_id}/users/{user_id}`
+
+URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/access/user_populations/{user_population_id}/users/{user_id}`
+
+Updates a SCIM user in a user population.
+
+Accepted token permissions (at least one required): `Access: Organizations Write`, `Zero Trust Write`, `Access: Organizations, Identity Providers, and Groups Write`.
+
+## Authentication
+
+Requires one of the following:
+
+- `api_token`, http bearer, header `Authorization`
+- `api_email`, apiKey, in header, header `X-Auth-Email` **and** `api_key`, apiKey, in header, header `X-Auth-Key`
+
+## Path parameters
+
+- `account_id` (`access-user-populations-update-user.path.account_id`; string, required) — Identifier.
+  - maxLength: `32` · example: `"023e105f4ecef8ad9ca31a8372d0c353"`
+- `user_population_id` (`access-user-populations-update-user.path.user_population_id`; string, required) — UUID.
+  - maxLength: `36` · example: `"f174e90a-fafe-4643-bbbc-4a0ed4fc8415"`
+- `user_id` (`access-user-populations-update-user.path.user_id`; string, required) — The SCIM user identifier.
+
+## Request body (application/json)
+
+_Required._
+
+- `Operations` (`access-user-populations-update-user.Operations`; array of object, required)
+  - `op` (`access-user-populations-update-user.Operations.op`; string, required)
+    - one of `"add"`, `"remove"`, `"replace"`
+  - `path` (`access-user-populations-update-user.Operations.path`; string, optional)
+  - `value` (`access-user-populations-update-user.Operations.value`; one of, optional)
+    - one of the following:
+      - `string`
+      - `number`
+      - `boolean`
+      - `array<one of>`
+        - one of the following:
+          - `string`
+          - `boolean`
+          - `number`
+          - `object`
+      - `object`
+- `schemas` (`access-user-populations-update-user.schemas`; array of string, optional)
+
+## Example request
+
+```json
+{
+  "Operations": [
+    {
+      "op": "add",
+      "path": "string",
+      "value": "string"
+    }
+  ],
+  "schemas": [
+    "string"
+  ]
+}
+```
+
+## Request body (application/scim+json)
+
+- `Operations` (`access-user-populations-update-user.application-scim-json.Operations`; array of object, required)
+  - `op` (`access-user-populations-update-user.application-scim-json.Operations.op`; string, required)
+    - one of `"add"`, `"remove"`, `"replace"`
+  - `path` (`access-user-populations-update-user.application-scim-json.Operations.path`; string, optional)
+  - `value` (`access-user-populations-update-user.application-scim-json.Operations.value`; one of, optional)
+    - one of the following:
+      - `string`
+      - `number`
+      - `boolean`
+      - `array<one of>`
+        - one of the following:
+          - `string`
+          - `boolean`
+          - `number`
+          - `object`
+      - `object`
+- `schemas` (`access-user-populations-update-user.application-scim-json.schemas`; array of string, optional)
+
+### Example
+
+```json
+{
+  "Operations": [
+    {
+      "op": "add",
+      "path": "string",
+      "value": "string"
+    }
+  ],
+  "schemas": [
+    "string"
+  ]
+}
+```
+
+## Code samples
+
+### cf CLI
+
+```cf
+cf zero-trust access user-populations users update <user-id> \
+    --user-population-id <user-population-id> \
+    --operations <operations>
+```
+
+### curl
+
+```bash
+curl -X PATCH https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/access/user_populations/$USER_POPULATION_ID/users/$USER_ID \
+    -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+    -H 'Content-Type: application/json' \
+    -d '{"Operations":[{"op":"add"}]}'
+```
+
+### TypeScript
+
+```typescript
+import Cloudflare from 'cloudflare';
+
+const client = new Cloudflare({
+  apiToken: process.env['CLOUDFLARE_API_TOKEN'], // This is the default and can be omitted
+});
+
+const user = await client.zeroTrust.access.userPopulations.users.update('user_id', {
+  account_id: '023e105f4ecef8ad9ca31a8372d0c353',
+  user_population_id: 'f174e90a-fafe-4643-bbbc-4a0ed4fc8415',
+  Operations: [{ op: 'add' }],
+});
+
+console.log(user.id);
+```
+
+### Python
+
+```python
+import os
+from cloudflare import Cloudflare
+
+client = Cloudflare(
+    api_token=os.environ.get("CLOUDFLARE_API_TOKEN"),  # This is the default and can be omitted
+)
+user = client.zero_trust.access.user_populations.users.update(
+    user_id="user_id",
+    account_id="023e105f4ecef8ad9ca31a8372d0c353",
+    user_population_id="f174e90a-fafe-4643-bbbc-4a0ed4fc8415",
+    operations=[{
+        "op": "add"
+    }],
+)
+print(user.id)
+```
+
+### Go
+
+```go
+package main
+
+import (
+  "context"
+  "fmt"
+
+  "github.com/cloudflare/cloudflare-go"
+  "github.com/cloudflare/cloudflare-go/option"
+  "github.com/cloudflare/cloudflare-go/zero_trust"
+)
+
+func main() {
+  client := cloudflare.NewClient(
+    option.WithAPIToken("Sn3lZJTBX6kkg7OdcBUAxOO963GEIyGQqnFTOFYY"),
+  )
+  user, err := client.ZeroTrust.Access.UserPopulations.Users.Update(
+    context.TODO(),
+    "f174e90a-fafe-4643-bbbc-4a0ed4fc8415",
+    "user_id",
+    zero_trust.AccessUserPopulationUserUpdateParams{
+      AccountID: cloudflare.F("023e105f4ecef8ad9ca31a8372d0c353"),
+      Operations: cloudflare.F([]zero_trust.AccessUserPopulationUserUpdateParamsOperation{zero_trust.AccessUserPopulationUserUpdateParamsOperation{
+        Op: cloudflare.F(zero_trust.AccessUserPopulationUserUpdateParamsOperationsOpAdd),
+      }}),
+    },
+  )
+  if err != nil {
+    panic(err.Error())
+  }
+  fmt.Printf("%+v\n", user.ID)
+}
+
+```
+
+## Responses
+
+### 200
+
+Update SCIM user response
+
+#### Example
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "success": true,
+  "result": {
+    "active": true,
+    "displayName": "string",
+    "emails": [
+      {
+        "primary": true,
+        "type": "string",
+        "value": "string"
+      }
+    ],
+    "externalId": "string",
+    "id": "string",
+    "meta": {
+      "created": "2019-08-24T14:15:22Z",
+      "lastModified": "2019-08-24T14:15:22Z",
+      "location": "http://example.com",
+      "resourceType": "string",
+      "version": "string"
+    },
+    "name": {
+      "familyName": "string",
+      "formatted": "string",
+      "givenName": "string",
+      "honorificPrefix": "string",
+      "honorificSuffix": "string",
+      "middleName": "string"
+    },
+    "schemas": [
+      "string"
+    ],
+    "userName": "string"
+  }
+}
+```
+
+- `errors` (`access-user-populations-update-user.response.200.errors`; array of object, required)
+  - example: `[]`
+  - `code` (`access-user-populations-update-user.response.200.errors.code`; integer, required)
+    - minimum: `1000`
+  - `message` (`access-user-populations-update-user.response.200.errors.message`; string, required)
+  - `documentation_url` (`access-user-populations-update-user.response.200.errors.documentation_url`; string, optional)
+  - `source` (`access-user-populations-update-user.response.200.errors.source`; object, optional)
+    - `pointer` (`access-user-populations-update-user.response.200.errors.source.pointer`; string, optional)
+- `messages` (`access-user-populations-update-user.response.200.messages`; array of object, required)
+  - example: `[]`
+  - `code` (`access-user-populations-update-user.response.200.messages.code`; integer, required)
+    - minimum: `1000`
+  - `message` (`access-user-populations-update-user.response.200.messages.message`; string, required)
+  - `documentation_url` (`access-user-populations-update-user.response.200.messages.documentation_url`; string, optional)
+  - `source` (`access-user-populations-update-user.response.200.messages.source`; object, optional)
+    - `pointer` (`access-user-populations-update-user.response.200.messages.source.pointer`; string, optional)
+- `success` (`access-user-populations-update-user.response.200.success`; boolean, required) — Whether the API call was successful.
+  - one of `true` · example: `true`
+- `result` (`access-user-populations-update-user.response.200.result`; object, optional) — A SCIM User resource. Additional SCIM extension attributes are supported.
+  - `active` (`access-user-populations-update-user.response.200.result.active`; boolean, optional)
+  - `displayName` (`access-user-populations-update-user.response.200.result.displayName`; string, optional)
+  - `emails` (`access-user-populations-update-user.response.200.result.emails`; array of object, optional)
+    - `primary` (`access-user-populations-update-user.response.200.result.emails.primary`; boolean, optional)
+    - `type` (`access-user-populations-update-user.response.200.result.emails.type`; string, optional)
+    - `value` (`access-user-populations-update-user.response.200.result.emails.value`; string, optional)
+  - `externalId` (`access-user-populations-update-user.response.200.result.externalId`; string, optional)
+  - `id` (`access-user-populations-update-user.response.200.result.id`; string, optional)
+  - `meta` (`access-user-populations-update-user.response.200.result.meta`; object, optional)
+    - `created` (`access-user-populations-update-user.response.200.result.meta.created`; string, optional)
+      - format: `date-time`
+    - `lastModified` (`access-user-populations-update-user.response.200.result.meta.lastModified`; string, optional)
+      - format: `date-time`
+    - `location` (`access-user-populations-update-user.response.200.result.meta.location`; string, optional)
+      - format: `uri`
+    - `resourceType` (`access-user-populations-update-user.response.200.result.meta.resourceType`; string, optional)
+    - `version` (`access-user-populations-update-user.response.200.result.meta.version`; string, optional)
+  - `name` (`access-user-populations-update-user.response.200.result.name`; object, optional)
+    - `familyName` (`access-user-populations-update-user.response.200.result.name.familyName`; string, optional)
+    - `formatted` (`access-user-populations-update-user.response.200.result.name.formatted`; string, optional)
+    - `givenName` (`access-user-populations-update-user.response.200.result.name.givenName`; string, optional)
+    - `honorificPrefix` (`access-user-populations-update-user.response.200.result.name.honorificPrefix`; string, optional)
+    - `honorificSuffix` (`access-user-populations-update-user.response.200.result.name.honorificSuffix`; string, optional)
+    - `middleName` (`access-user-populations-update-user.response.200.result.name.middleName`; string, optional)
+  - `schemas` (`access-user-populations-update-user.response.200.result.schemas`; array of string, optional) — The SCIM schemas that apply to this resource.
+  - `userName` (`access-user-populations-update-user.response.200.result.userName`; string, optional)
+
+### 4XX
+
+User population request failure
+
+#### Example
+
+```json
+{
+  "errors": [
+    {
+      "code": 7003,
+      "message": "No route for the URI"
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": false
+}
+```
+
+- `errors` (`access-user-populations-update-user.response.4XX.errors`; array of object, required)
+  - minLength: `1` · example: `[{"code":7003,"message":"No route for the URI"}]`
+- `messages` (`access-user-populations-update-user.response.4XX.messages`; array of object, required)
+  - example: `[]`
+- `result` (`access-user-populations-update-user.response.4XX.result`; object, required, nullable)
+  - one of `null`
+- `success` (`access-user-populations-update-user.response.4XX.success`; boolean, required) — Whether the API call was successful.
+  - one of `false` · example: `false`
+
+
+Source: https://docs.cf-api-docs.workers.dev/api/zero-trust/access/user-populations/users/methods/update/index.md

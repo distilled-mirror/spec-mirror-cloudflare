@@ -1,0 +1,378 @@
+---
+title: "Partially update flag"
+version: "2027-04-01.air"
+---
+
+> Documentation Index
+> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Use this file to discover all available pages before exploring further.
+
+# Partially update flag
+
+Path: API Reference › Flagship › Apps › Flags
+
+`PATCH /accounts/{account_id}/flagship/apps/{app_id}/flags/{flag_key}`
+
+URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/flagship/apps/{app_id}/flags/{flag_key}`
+
+Applies a partial update to lightweight flag fields: `enabled`, `description`, `metadata`, and `default_variation`. Only fields present in the request body are modified; omitted fields are preserved. `metadata: null` or an empty object clears metadata. `default_variation` must exist in the current `variations`. Structural changes to `variations` and `rules` use PUT. A changelog entry is appended when the flag content actually changes.
+
+Accepted token permissions (at least one required): `Flagship Write`.
+
+## Authentication
+
+Requires one of the following:
+
+- `api_token`, http bearer, header `Authorization`
+- `api_email`, apiKey, in header, header `X-Auth-Email` **and** `api_key`, apiKey, in header, header `X-Auth-Key`
+
+## Path parameters
+
+- `account_id` (`flagship_patch_flag.path.account_id`; string, required) — Cloudflare account ID that owns the Flagship app.
+- `app_id` (`flagship_patch_flag.path.app_id`; string, required) — Flagship app ID returned when the app was created.
+- `flag_key` (`flagship_patch_flag.path.flag_key`; string, required) — Case-sensitive key identifying the flag within the app.
+
+## Request body
+
+_Required._
+
+- `default_variation` (`flagship_patch_flag.default_variation`; string, optional) — Variation the API serves when the flag is off, or when it's on but no rule matches the context. Must be a key in `variations`.
+  - minLength: `1`
+- `description` (`flagship_patch_flag.description`; string, optional, nullable) — Optional operator-facing description. It does not affect flag evaluation.
+  - maxLength: `512`
+- `enabled` (`flagship_patch_flag.enabled`; boolean, optional) — When false, the flag bypasses all rules and always serves `default_variation`.
+- `metadata` (`flagship_patch_flag.metadata`; map of any of, optional, nullable) — Key-value metadata associated with the flag. `null` or an empty object clears existing metadata; omission semantics depend on the endpoint (PUT clears it, PATCH preserves it).
+
+## Example request
+
+```json
+{
+  "default_variation": "string",
+  "description": "string",
+  "enabled": true,
+  "metadata": {
+    "property1": true,
+    "property2": true
+  }
+}
+```
+
+## Code samples
+
+### cf CLI
+
+```cf
+cf flagship apps flags patch <flag-key> \
+    --app-id <app-id>
+```
+
+### curl
+
+```bash
+curl -X PATCH https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/flagship/apps/$APP_ID/flags/$FLAG_KEY \
+    -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+    -H 'Content-Type: application/json' \
+    -d '{}'
+```
+
+## Responses
+
+### 200
+
+Updated flag.
+
+#### Example
+
+```json
+{
+  "errors": [
+    {
+      "message": "string"
+    }
+  ],
+  "messages": [
+    {
+      "message": "string"
+    }
+  ],
+  "result": {
+    "default_variation": "string",
+    "description": "string",
+    "enabled": true,
+    "key": "string",
+    "metadata": {
+      "property1": true,
+      "property2": true
+    },
+    "rules": [
+      {
+        "conditions": [
+          {
+            "attribute": "string",
+            "operator": "equals",
+            "value": "string"
+          }
+        ],
+        "priority": 1,
+        "rollout": {
+          "attribute": "string",
+          "percentage": 100
+        },
+        "serve_variation": "string"
+      }
+    ],
+    "type": "boolean",
+    "updated_at": "string",
+    "updated_by": "string",
+    "variations": {
+      "property1": "string",
+      "property2": "string"
+    }
+  },
+  "success": true
+}
+```
+
+- `errors` (`flagship_patch_flag.response.200.errors`; array of object, required)
+  - `message` (`flagship_patch_flag.response.200.errors.message`; string, required)
+- `messages` (`flagship_patch_flag.response.200.messages`; array of object, required)
+  - `message` (`flagship_patch_flag.response.200.messages.message`; string, required)
+- `result` (`flagship_patch_flag.response.200.result`; object, required)
+  - `default_variation` (`flagship_patch_flag.response.200.result.default_variation`; string, required) — Variation the API serves when the flag is off, or when it's on but no rule matches the context. Must be a key in `variations`.
+    - minLength: `1`
+  - `enabled` (`flagship_patch_flag.response.200.result.enabled`; boolean, required) — When false, the flag bypasses all rules and always serves `default_variation`.
+  - `key` (`flagship_patch_flag.response.200.result.key`; string, required) — Unique identifier for the flag within an app. Used in all evaluation and SDK calls.
+    - maxLength: `64` · minLength: `1` · pattern: `^[a-zA-Z0-9_-]+$`
+  - `rules` (`flagship_patch_flag.response.200.result.rules`; array of object, required) — Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`.
+    - `conditions` (`flagship_patch_flag.response.200.result.rules.conditions`; array of flagship\_Condition, required) — Conditions the context must satisfy for this rule to match. An empty array matches all contexts.
+      - any of the following:
+        - `flagship_BaseCondition`
+          - `attribute` (`flagship_BaseCondition.attribute`; string, required)
+            - maxLength: `64` · minLength: `1`
+          - `operator` (`flagship_BaseCondition.operator`; string, required)
+            - one of `"equals"`, `"not_equals"`, `"greater_than"`, `"less_than"`, `"greater_than_or_equals"`, `"less_than_or_equals"`, `"contains"`, `"starts_with"`, `"ends_with"`, `"in"`, `"not_in"`, `"has"`, `"not_has"`
+          - `value` (`flagship_BaseCondition.value`; flagship\_JsonValue, required)
+            - one of the following:
+              - `string`
+              - `number`
+              - `boolean`
+              - `map<unknown>`
+              - `array<unknown>`
+                - one of the following:
+                  - `string`
+                  - `number`
+                  - `boolean`
+                  - `map<unknown>`
+                  - `array<unknown>`
+        - `flagship_LogicalCondition`
+          - `clauses` (`flagship_LogicalCondition.clauses`; array of flagship\_Condition1, required)
+            - any of the following: `flagship_BaseCondition`, `flagship_LogicalCondition1`
+          - `logical_operator` (`flagship_LogicalCondition.logical_operator`; string, required)
+            - one of `"AND"`, `"OR"`
+    - `priority` (`flagship_patch_flag.response.200.result.rules.priority`; integer, required) — Evaluation order: the API evaluates rules with lower numbers first. Must be unique across the flag's rules.
+      - minimum: `1`
+    - `serve_variation` (`flagship_patch_flag.response.200.result.rules.serve_variation`; string, required) — Variation the API serves when this rule matches. Must be a key in `variations`.
+      - minLength: `1`
+    - `rollout` (`flagship_patch_flag.response.200.result.rules.rollout`; object, optional)
+      - `percentage` (`flagship_patch_flag.response.200.result.rules.rollout.percentage`; number, required) — Percentage of matching traffic (0–100, up to 2 decimal places) served this variation. For multi-way splits, use cumulative upper bounds across rules (e.g. 30, 70, 100).
+        - maximum: `100` · minimum: `0`
+      - `attribute` (`flagship_patch_flag.response.200.result.rules.rollout.attribute`; string, optional) — Context attribute used for sticky bucketing. Defaults to `targetingKey`. If absent at evaluation time, bucketing is random per request.
+        - maxLength: `64` · minLength: `1`
+  - `type` (`flagship_patch_flag.response.200.result.type`; string, required) — Server-inferred value type shared by all of the flag's variations.
+    - one of `"boolean"`, `"string"`, `"number"`, `"json"`
+  - `variations` (`flagship_patch_flag.response.200.result.variations`; map of flagship\_JsonValue, required) — Map of variation name to value. All values share the same type (boolean, string, number, or JSON object/array), and each serialized value stays within 10KB.
+  - `description` (`flagship_patch_flag.response.200.result.description`; string, optional, nullable) — Optional operator-facing description. It does not affect flag evaluation.
+    - maxLength: `512`
+  - `metadata` (`flagship_patch_flag.response.200.result.metadata`; map of any of, optional) — Key-value metadata associated with the flag. Returned only when the flag has metadata.
+  - `updated_at` (`flagship_patch_flag.response.200.result.updated_at`; string, optional)
+  - `updated_by` (`flagship_patch_flag.response.200.result.updated_by`; string, optional)
+- `success` (`flagship_patch_flag.response.200.success`; boolean, required)
+
+### 400
+
+Bad request.
+
+#### Example
+
+```json
+{
+  "errors": [
+    {
+      "message": "string"
+    }
+  ],
+  "messages": [
+    {
+      "message": "string"
+    }
+  ],
+  "result": null,
+  "success": true
+}
+```
+
+- `errors` (`flagship_patch_flag.response.400.errors`; array of object, required)
+  - `message` (`flagship_patch_flag.response.400.errors.message`; string, required)
+- `messages` (`flagship_patch_flag.response.400.messages`; array of object, required)
+  - `message` (`flagship_patch_flag.response.400.messages.message`; string, required)
+- `result` (`flagship_patch_flag.response.400.result`; object, required, nullable)
+  - one of `null`
+- `success` (`flagship_patch_flag.response.400.success`; boolean, required)
+
+### 401
+
+Unauthorized.
+
+#### Example
+
+```json
+{
+  "errors": [
+    {
+      "message": "string"
+    }
+  ],
+  "messages": [
+    {
+      "message": "string"
+    }
+  ],
+  "result": null,
+  "success": true
+}
+```
+
+- `errors` (`flagship_patch_flag.response.401.errors`; array of object, required)
+  - `message` (`flagship_patch_flag.response.401.errors.message`; string, required)
+- `messages` (`flagship_patch_flag.response.401.messages`; array of object, required)
+  - `message` (`flagship_patch_flag.response.401.messages.message`; string, required)
+- `result` (`flagship_patch_flag.response.401.result`; object, required, nullable)
+  - one of `null`
+- `success` (`flagship_patch_flag.response.401.success`; boolean, required)
+
+### 403
+
+Forbidden.
+
+#### Example
+
+```json
+{
+  "errors": [
+    {
+      "message": "string"
+    }
+  ],
+  "messages": [
+    {
+      "message": "string"
+    }
+  ],
+  "result": null,
+  "success": true
+}
+```
+
+- `errors` (`flagship_patch_flag.response.403.errors`; array of object, required)
+  - `message` (`flagship_patch_flag.response.403.errors.message`; string, required)
+- `messages` (`flagship_patch_flag.response.403.messages`; array of object, required)
+  - `message` (`flagship_patch_flag.response.403.messages.message`; string, required)
+- `result` (`flagship_patch_flag.response.403.result`; object, required, nullable)
+  - one of `null`
+- `success` (`flagship_patch_flag.response.403.success`; boolean, required)
+
+### 404
+
+Not found.
+
+#### Example
+
+```json
+{
+  "errors": [
+    {
+      "message": "string"
+    }
+  ],
+  "messages": [
+    {
+      "message": "string"
+    }
+  ],
+  "result": null,
+  "success": true
+}
+```
+
+- `errors` (`flagship_patch_flag.response.404.errors`; array of object, required)
+  - `message` (`flagship_patch_flag.response.404.errors.message`; string, required)
+- `messages` (`flagship_patch_flag.response.404.messages`; array of object, required)
+  - `message` (`flagship_patch_flag.response.404.messages.message`; string, required)
+- `result` (`flagship_patch_flag.response.404.result`; object, required, nullable)
+  - one of `null`
+- `success` (`flagship_patch_flag.response.404.success`; boolean, required)
+
+### 429
+
+Too many requests.
+
+#### Example
+
+```json
+{
+  "errors": [
+    {
+      "message": "string"
+    }
+  ],
+  "messages": [
+    {
+      "message": "string"
+    }
+  ],
+  "result": null,
+  "success": true
+}
+```
+
+- `errors` (`flagship_patch_flag.response.429.errors`; array of object, required)
+  - `message` (`flagship_patch_flag.response.429.errors.message`; string, required)
+- `messages` (`flagship_patch_flag.response.429.messages`; array of object, required)
+  - `message` (`flagship_patch_flag.response.429.messages.message`; string, required)
+- `result` (`flagship_patch_flag.response.429.result`; object, required, nullable)
+  - one of `null`
+- `success` (`flagship_patch_flag.response.429.success`; boolean, required)
+
+### 500
+
+Internal server error.
+
+#### Example
+
+```json
+{
+  "errors": [
+    {
+      "message": "string"
+    }
+  ],
+  "messages": [
+    {
+      "message": "string"
+    }
+  ],
+  "result": null,
+  "success": true
+}
+```
+
+- `errors` (`flagship_patch_flag.response.500.errors`; array of object, required)
+  - `message` (`flagship_patch_flag.response.500.errors.message`; string, required)
+- `messages` (`flagship_patch_flag.response.500.messages`; array of object, required)
+  - `message` (`flagship_patch_flag.response.500.messages.message`; string, required)
+- `result` (`flagship_patch_flag.response.500.result`; object, required, nullable)
+  - one of `null`
+- `success` (`flagship_patch_flag.response.500.success`; boolean, required)
+
+
+Source: https://docs.cf-api-docs.workers.dev/api/flagship/apps/flags/methods/patch/index.md

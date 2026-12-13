@@ -1,0 +1,372 @@
+---
+title: "Delete a namespace"
+version: "2027-04-01.air"
+---
+
+> Documentation Index
+> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Use this file to discover all available pages before exploring further.
+
+# Delete a namespace
+
+Path: API Reference › Artifacts › Namespaces
+
+`DELETE /accounts/{account_id}/artifacts/namespaces/{namespace}`
+
+URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/artifacts/namespaces/{namespace}`
+
+Deletes an empty Artifacts namespace.
+
+Accepted token permissions (at least one required): `Artifacts Edit`.
+
+## Authentication
+
+- `api_token`, http bearer, header `Authorization`
+
+## Path parameters
+
+- `account_id` (`artifacts_namespaces_delete.path.account_id`; string, required) — Cloudflare account ID.
+- `namespace` (`artifacts_namespaces_delete.path.namespace`; string, required) — Artifacts namespace name.
+  - maxLength: `63` · minLength: `2` · pattern: `^[a-zA-Z0-9]([a-zA-Z0-9._-]*[a-zA-Z0-9._])?$`
+
+## Code samples
+
+### cf CLI
+
+```cf
+cf artifacts namespaces delete <namespace>
+```
+
+### curl
+
+```bash
+curl -X DELETE https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/artifacts/namespaces/$NAMESPACE \
+    -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
+```
+
+## Responses
+
+### 204
+
+Namespace deleted.
+
+### 400
+
+Bad request.
+
+#### Example
+
+```json
+{
+  "errors": [
+    {
+      "code": -9007199254740991,
+      "documentation_url": "http://example.com",
+      "message": "string",
+      "source": {
+        "pointer": "string"
+      }
+    }
+  ],
+  "messages": [
+    {
+      "code": -9007199254740991,
+      "documentation_url": "http://example.com",
+      "message": "string",
+      "source": {
+        "pointer": "string"
+      }
+    }
+  ],
+  "result": {},
+  "success": false
+}
+```
+
+- `errors` (`artifacts_namespaces_delete.response.400.errors`; array of object, required)
+  - `code` (`artifacts_namespaces_delete.response.400.errors.code`; integer, required)
+    - maximum: `9007199254740991` · minimum: `-9007199254740991`
+  - `message` (`artifacts_namespaces_delete.response.400.errors.message`; string, required)
+  - `documentation_url` (`artifacts_namespaces_delete.response.400.errors.documentation_url`; string, optional)
+    - format: `uri`
+  - `source` (`artifacts_namespaces_delete.response.400.errors.source`; object, optional)
+    - `pointer` (`artifacts_namespaces_delete.response.400.errors.source.pointer`; string, optional)
+- `messages` (`artifacts_namespaces_delete.response.400.messages`; array of object, required)
+  - `code` (`artifacts_namespaces_delete.response.400.messages.code`; integer, required)
+    - maximum: `9007199254740991` · minimum: `-9007199254740991`
+  - `message` (`artifacts_namespaces_delete.response.400.messages.message`; string, required)
+  - `documentation_url` (`artifacts_namespaces_delete.response.400.messages.documentation_url`; string, optional)
+    - format: `uri`
+  - `source` (`artifacts_namespaces_delete.response.400.messages.source`; object, optional)
+    - `pointer` (`artifacts_namespaces_delete.response.400.messages.source.pointer`; string, optional)
+- `result` (`artifacts_namespaces_delete.response.400.result`; object, required, nullable)
+- `success` (`artifacts_namespaces_delete.response.400.success`; boolean, required)
+  - one of `false`
+
+### 401
+
+Authentication required.
+
+#### Example
+
+```json
+{
+  "errors": [
+    {
+      "code": -9007199254740991,
+      "documentation_url": "http://example.com",
+      "message": "string",
+      "source": {
+        "pointer": "string"
+      }
+    }
+  ],
+  "messages": [
+    {
+      "code": -9007199254740991,
+      "documentation_url": "http://example.com",
+      "message": "string",
+      "source": {
+        "pointer": "string"
+      }
+    }
+  ],
+  "result": {},
+  "success": false
+}
+```
+
+- `errors` (`artifacts_namespaces_delete.response.401.errors`; array of object, required)
+  - `code` (`artifacts_namespaces_delete.response.401.errors.code`; integer, required)
+    - maximum: `9007199254740991` · minimum: `-9007199254740991`
+  - `message` (`artifacts_namespaces_delete.response.401.errors.message`; string, required)
+  - `documentation_url` (`artifacts_namespaces_delete.response.401.errors.documentation_url`; string, optional)
+    - format: `uri`
+  - `source` (`artifacts_namespaces_delete.response.401.errors.source`; object, optional)
+    - `pointer` (`artifacts_namespaces_delete.response.401.errors.source.pointer`; string, optional)
+- `messages` (`artifacts_namespaces_delete.response.401.messages`; array of object, required)
+  - `code` (`artifacts_namespaces_delete.response.401.messages.code`; integer, required)
+    - maximum: `9007199254740991` · minimum: `-9007199254740991`
+  - `message` (`artifacts_namespaces_delete.response.401.messages.message`; string, required)
+  - `documentation_url` (`artifacts_namespaces_delete.response.401.messages.documentation_url`; string, optional)
+    - format: `uri`
+  - `source` (`artifacts_namespaces_delete.response.401.messages.source`; object, optional)
+    - `pointer` (`artifacts_namespaces_delete.response.401.messages.source.pointer`; string, optional)
+- `result` (`artifacts_namespaces_delete.response.401.result`; object, required, nullable)
+- `success` (`artifacts_namespaces_delete.response.401.success`; boolean, required)
+  - one of `false`
+
+### 403
+
+Insufficient permissions.
+
+#### Example
+
+```json
+{
+  "errors": [
+    {
+      "code": -9007199254740991,
+      "documentation_url": "http://example.com",
+      "message": "string",
+      "source": {
+        "pointer": "string"
+      }
+    }
+  ],
+  "messages": [
+    {
+      "code": -9007199254740991,
+      "documentation_url": "http://example.com",
+      "message": "string",
+      "source": {
+        "pointer": "string"
+      }
+    }
+  ],
+  "result": {},
+  "success": false
+}
+```
+
+- `errors` (`artifacts_namespaces_delete.response.403.errors`; array of object, required)
+  - `code` (`artifacts_namespaces_delete.response.403.errors.code`; integer, required)
+    - maximum: `9007199254740991` · minimum: `-9007199254740991`
+  - `message` (`artifacts_namespaces_delete.response.403.errors.message`; string, required)
+  - `documentation_url` (`artifacts_namespaces_delete.response.403.errors.documentation_url`; string, optional)
+    - format: `uri`
+  - `source` (`artifacts_namespaces_delete.response.403.errors.source`; object, optional)
+    - `pointer` (`artifacts_namespaces_delete.response.403.errors.source.pointer`; string, optional)
+- `messages` (`artifacts_namespaces_delete.response.403.messages`; array of object, required)
+  - `code` (`artifacts_namespaces_delete.response.403.messages.code`; integer, required)
+    - maximum: `9007199254740991` · minimum: `-9007199254740991`
+  - `message` (`artifacts_namespaces_delete.response.403.messages.message`; string, required)
+  - `documentation_url` (`artifacts_namespaces_delete.response.403.messages.documentation_url`; string, optional)
+    - format: `uri`
+  - `source` (`artifacts_namespaces_delete.response.403.messages.source`; object, optional)
+    - `pointer` (`artifacts_namespaces_delete.response.403.messages.source.pointer`; string, optional)
+- `result` (`artifacts_namespaces_delete.response.403.result`; object, required, nullable)
+- `success` (`artifacts_namespaces_delete.response.403.success`; boolean, required)
+  - one of `false`
+
+### 404
+
+Resource not found.
+
+#### Example
+
+```json
+{
+  "errors": [
+    {
+      "code": -9007199254740991,
+      "documentation_url": "http://example.com",
+      "message": "string",
+      "source": {
+        "pointer": "string"
+      }
+    }
+  ],
+  "messages": [
+    {
+      "code": -9007199254740991,
+      "documentation_url": "http://example.com",
+      "message": "string",
+      "source": {
+        "pointer": "string"
+      }
+    }
+  ],
+  "result": {},
+  "success": false
+}
+```
+
+- `errors` (`artifacts_namespaces_delete.response.404.errors`; array of object, required)
+  - `code` (`artifacts_namespaces_delete.response.404.errors.code`; integer, required)
+    - maximum: `9007199254740991` · minimum: `-9007199254740991`
+  - `message` (`artifacts_namespaces_delete.response.404.errors.message`; string, required)
+  - `documentation_url` (`artifacts_namespaces_delete.response.404.errors.documentation_url`; string, optional)
+    - format: `uri`
+  - `source` (`artifacts_namespaces_delete.response.404.errors.source`; object, optional)
+    - `pointer` (`artifacts_namespaces_delete.response.404.errors.source.pointer`; string, optional)
+- `messages` (`artifacts_namespaces_delete.response.404.messages`; array of object, required)
+  - `code` (`artifacts_namespaces_delete.response.404.messages.code`; integer, required)
+    - maximum: `9007199254740991` · minimum: `-9007199254740991`
+  - `message` (`artifacts_namespaces_delete.response.404.messages.message`; string, required)
+  - `documentation_url` (`artifacts_namespaces_delete.response.404.messages.documentation_url`; string, optional)
+    - format: `uri`
+  - `source` (`artifacts_namespaces_delete.response.404.messages.source`; object, optional)
+    - `pointer` (`artifacts_namespaces_delete.response.404.messages.source.pointer`; string, optional)
+- `result` (`artifacts_namespaces_delete.response.404.result`; object, required, nullable)
+- `success` (`artifacts_namespaces_delete.response.404.success`; boolean, required)
+  - one of `false`
+
+### 409
+
+Operation conflict.
+
+#### Example
+
+```json
+{
+  "errors": [
+    {
+      "code": -9007199254740991,
+      "documentation_url": "http://example.com",
+      "message": "string",
+      "source": {
+        "pointer": "string"
+      }
+    }
+  ],
+  "messages": [
+    {
+      "code": -9007199254740991,
+      "documentation_url": "http://example.com",
+      "message": "string",
+      "source": {
+        "pointer": "string"
+      }
+    }
+  ],
+  "result": {},
+  "success": false
+}
+```
+
+- `errors` (`artifacts_namespaces_delete.response.409.errors`; array of object, required)
+  - `code` (`artifacts_namespaces_delete.response.409.errors.code`; integer, required)
+    - maximum: `9007199254740991` · minimum: `-9007199254740991`
+  - `message` (`artifacts_namespaces_delete.response.409.errors.message`; string, required)
+  - `documentation_url` (`artifacts_namespaces_delete.response.409.errors.documentation_url`; string, optional)
+    - format: `uri`
+  - `source` (`artifacts_namespaces_delete.response.409.errors.source`; object, optional)
+    - `pointer` (`artifacts_namespaces_delete.response.409.errors.source.pointer`; string, optional)
+- `messages` (`artifacts_namespaces_delete.response.409.messages`; array of object, required)
+  - `code` (`artifacts_namespaces_delete.response.409.messages.code`; integer, required)
+    - maximum: `9007199254740991` · minimum: `-9007199254740991`
+  - `message` (`artifacts_namespaces_delete.response.409.messages.message`; string, required)
+  - `documentation_url` (`artifacts_namespaces_delete.response.409.messages.documentation_url`; string, optional)
+    - format: `uri`
+  - `source` (`artifacts_namespaces_delete.response.409.messages.source`; object, optional)
+    - `pointer` (`artifacts_namespaces_delete.response.409.messages.source.pointer`; string, optional)
+- `result` (`artifacts_namespaces_delete.response.409.result`; object, required, nullable)
+- `success` (`artifacts_namespaces_delete.response.409.success`; boolean, required)
+  - one of `false`
+
+### 500
+
+Internal server error.
+
+#### Example
+
+```json
+{
+  "errors": [
+    {
+      "code": -9007199254740991,
+      "documentation_url": "http://example.com",
+      "message": "string",
+      "source": {
+        "pointer": "string"
+      }
+    }
+  ],
+  "messages": [
+    {
+      "code": -9007199254740991,
+      "documentation_url": "http://example.com",
+      "message": "string",
+      "source": {
+        "pointer": "string"
+      }
+    }
+  ],
+  "result": {},
+  "success": false
+}
+```
+
+- `errors` (`artifacts_namespaces_delete.response.500.errors`; array of object, required)
+  - `code` (`artifacts_namespaces_delete.response.500.errors.code`; integer, required)
+    - maximum: `9007199254740991` · minimum: `-9007199254740991`
+  - `message` (`artifacts_namespaces_delete.response.500.errors.message`; string, required)
+  - `documentation_url` (`artifacts_namespaces_delete.response.500.errors.documentation_url`; string, optional)
+    - format: `uri`
+  - `source` (`artifacts_namespaces_delete.response.500.errors.source`; object, optional)
+    - `pointer` (`artifacts_namespaces_delete.response.500.errors.source.pointer`; string, optional)
+- `messages` (`artifacts_namespaces_delete.response.500.messages`; array of object, required)
+  - `code` (`artifacts_namespaces_delete.response.500.messages.code`; integer, required)
+    - maximum: `9007199254740991` · minimum: `-9007199254740991`
+  - `message` (`artifacts_namespaces_delete.response.500.messages.message`; string, required)
+  - `documentation_url` (`artifacts_namespaces_delete.response.500.messages.documentation_url`; string, optional)
+    - format: `uri`
+  - `source` (`artifacts_namespaces_delete.response.500.messages.source`; object, optional)
+    - `pointer` (`artifacts_namespaces_delete.response.500.messages.source.pointer`; string, optional)
+- `result` (`artifacts_namespaces_delete.response.500.result`; object, required, nullable)
+- `success` (`artifacts_namespaces_delete.response.500.success`; boolean, required)
+  - one of `false`
+
+
+Source: https://docs.cf-api-docs.workers.dev/api/artifacts/namespaces/methods/delete/index.md

@@ -1,0 +1,330 @@
+---
+title: "List Zero Trust Gateway locations"
+version: "2027-04-01.air"
+---
+
+> Documentation Index
+> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Use this file to discover all available pages before exploring further.
+
+# List Zero Trust Gateway locations
+
+Path: API Reference › Zero Trust › Gateway › Locations
+
+`GET /accounts/{account_id}/gateway/locations`
+
+URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/gateway/locations`
+
+List Zero Trust Gateway locations for an account.
+
+Accepted token permissions (at least one required): `Cloudflare Zero Trust Secure DNS Locations Write`, `Zero Trust Read`, `Zero Trust Write`.
+
+## Authentication
+
+- `api_email`, apiKey, in header, header `X-Auth-Email`
+- `api_key`, apiKey, in header, header `X-Auth-Key`
+- `api_token`, http bearer, header `Authorization`
+
+## Path parameters
+
+- `account_id` (`zero-trust-gateway-locations-list-zero-trust-gateway-locations.path.account_id`; string, required) — Specify the Cloudflare account identifier.
+  - example: `"699d98642c564d2e855e9661899b7252"`
+
+## Query parameters
+
+- `filter` (`zero-trust-gateway-locations-list-zero-trust-gateway-locations.query.filter`; array\<any of\>, optional) — Filter the returned locations by one or more `field:value` pairs. Repeat the parameter to apply multiple filters; they are combined with logical AND (a location must satisfy every filter to be returned). Supported fields and their matching behaviour: * `name` — case-insensitive substring match on the location name. * `id` — substring match on the location ID (UUID), with or without dashes. * `is_default` — whether it is the default for the account. Each entry must match one of the per-field patterns below: * the field must be one of `name`, `id`, or `is_default`; * `name`/`id` accept any value; * `is_default` only accepts `true` or `false`; any other value returns `400`
+  - example: `["is_default:true"]`
+  - any of the following: `string`, `string`, `string`
+- `search` (`zero-trust-gateway-locations-list-zero-trust-gateway-locations.query.search`; string, optional) — Case-insensitive substring match on the location name. When combined with `filter`, both must match (logical AND).
+- `order_by` (`zero-trust-gateway-locations-list-zero-trust-gateway-locations.query.order_by`; string, optional) — Field to sort the returned locations by. When omitted, the order of results is unspecified. Supported values: * `name` — sort alphabetically by location name. * `created_at` — sort by creation time; defaults to descending unless `direction` is set. * `updated_at` — sort by last-modified time; defaults to descending unless `direction` is set.
+  - one of `"name"`, `"created_at"`, `"updated_at"`
+- `direction` (`zero-trust-gateway-locations-list-zero-trust-gateway-locations.query.direction`; string, optional) — Sort direction. Only takes effect when `order_by` is also provided; it is ignored otherwise. When `direction` is omitted the effective direction is field-specific: `created_at` and `updated_at` default to descending (newest first); `name` defaults to ascending. * `asc` — ascending. * `desc` — descending.
+  - one of `"asc"`, `"desc"`
+
+## Code samples
+
+### cf CLI
+
+```cf
+cf zero-trust gateway locations list
+```
+
+### curl
+
+```bash
+curl https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/gateway/locations \
+    -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
+```
+
+### TypeScript
+
+```typescript
+import Cloudflare from 'cloudflare';
+
+const client = new Cloudflare({
+  apiToken: process.env['CLOUDFLARE_API_TOKEN'], // This is the default and can be omitted
+});
+
+// Automatically fetches more pages as needed.
+for await (const location of client.zeroTrust.gateway.locations.list({
+  account_id: '699d98642c564d2e855e9661899b7252',
+})) {
+  console.log(location.id);
+}
+```
+
+### Python
+
+```python
+import os
+from cloudflare import Cloudflare
+
+client = Cloudflare(
+    api_token=os.environ.get("CLOUDFLARE_API_TOKEN"),  # This is the default and can be omitted
+)
+page = client.zero_trust.gateway.locations.list(
+    account_id="699d98642c564d2e855e9661899b7252",
+)
+page = page.result[0]
+print(page.id)
+```
+
+### Go
+
+```go
+package main
+
+import (
+  "context"
+  "fmt"
+
+  "github.com/cloudflare/cloudflare-go"
+  "github.com/cloudflare/cloudflare-go/option"
+  "github.com/cloudflare/cloudflare-go/zero_trust"
+)
+
+func main() {
+  client := cloudflare.NewClient(
+    option.WithAPIToken("Sn3lZJTBX6kkg7OdcBUAxOO963GEIyGQqnFTOFYY"),
+  )
+  page, err := client.ZeroTrust.Gateway.Locations.List(context.TODO(), zero_trust.GatewayLocationListParams{
+    AccountID: cloudflare.F("699d98642c564d2e855e9661899b7252"),
+  })
+  if err != nil {
+    panic(err.Error())
+  }
+  fmt.Printf("%+v\n", page)
+}
+
+```
+
+### Terraform
+
+```terraform
+data "cloudflare_zero_trust_dns_location" "example_zero_trust_dns_location" {
+  account_id = "699d98642c564d2e855e9661899b7252"
+  location_id = "ed35569b41ce4d1facfe683550f54086"
+}
+
+data "cloudflare_zero_trust_dns_locations" "example_zero_trust_dns_locations" {
+  account_id = "699d98642c564d2e855e9661899b7252"
+  direction = "asc"
+  filter = ["string"]
+  order_by = "name"
+  search = "search"
+}
+```
+
+## Responses
+
+### 200
+
+Lists Zero Trust Gateway locations response.
+
+#### Example
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "success": true,
+  "result_info": {
+    "count": 1,
+    "page": 1,
+    "per_page": 20,
+    "total_count": 2000
+  },
+  "result": [
+    {
+      "client_default": false,
+      "created_at": "2014-01-01T05:20:00.12345Z",
+      "dns64_enabled": false,
+      "dns_destination_ips_id": "0e4a32c6-6fb8-4858-9296-98f51631e8e6",
+      "dns_destination_ipv6_block_id": "b08f7231-d458-495c-98ef-190604c9ee83",
+      "doh_subdomain": "oli3n9zkz5",
+      "ecs_support": false,
+      "endpoints": {
+        "doh": {
+          "enabled": true,
+          "networks": [
+            {
+              "network": "2001:85a3::/64"
+            }
+          ],
+          "require_token": true
+        },
+        "dot": {
+          "enabled": true,
+          "networks": [
+            {
+              "network": "2001:85a3::/64"
+            }
+          ]
+        },
+        "ipv4": {
+          "enabled": true
+        },
+        "ipv6": {
+          "enabled": true,
+          "networks": [
+            {
+              "network": "2001:85a3::/64"
+            }
+          ]
+        }
+      },
+      "id": "ed35569b41ce4d1facfe683550f54086",
+      "ip": "2001:0db8:85a3:0000:0000:8a2e:0370:7334",
+      "ipv4_destination": "172.64.36.1",
+      "ipv4_destination_backup": "172.64.36.2",
+      "max_ttl": {
+        "mode": "inherit"
+      },
+      "name": "Austin Office Location",
+      "networks": [
+        {
+          "network": "192.0.2.1/32"
+        }
+      ],
+      "updated_at": "2014-01-01T05:20:00.12345Z"
+    }
+  ]
+}
+```
+
+- `errors` (`zero-trust-gateway-locations-list-zero-trust-gateway-locations.response.200.errors`; array of object, required)
+  - example: `[]`
+  - `code` (`zero-trust-gateway-locations-list-zero-trust-gateway-locations.response.200.errors.code`; integer, required)
+    - minimum: `1000`
+  - `message` (`zero-trust-gateway-locations-list-zero-trust-gateway-locations.response.200.errors.message`; string, required)
+- `messages` (`zero-trust-gateway-locations-list-zero-trust-gateway-locations.response.200.messages`; array of object, required)
+  - example: `[]`
+  - `code` (`zero-trust-gateway-locations-list-zero-trust-gateway-locations.response.200.messages.code`; integer, required)
+    - minimum: `1000`
+  - `message` (`zero-trust-gateway-locations-list-zero-trust-gateway-locations.response.200.messages.message`; string, required)
+- `success` (`zero-trust-gateway-locations-list-zero-trust-gateway-locations.response.200.success`; boolean, required) — Indicate whether the API call was successful.
+  - one of `true` · example: `true`
+- `result_info` (`zero-trust-gateway-locations-list-zero-trust-gateway-locations.response.200.result_info`; object, optional)
+  - `count` (`zero-trust-gateway-locations-list-zero-trust-gateway-locations.response.200.result_info.count`; number, optional) — Indicate the total number of results for the requested service.
+    - example: `1`
+  - `page` (`zero-trust-gateway-locations-list-zero-trust-gateway-locations.response.200.result_info.page`; number, optional) — Indicate the current page within a paginated list of results.
+    - example: `1`
+  - `per_page` (`zero-trust-gateway-locations-list-zero-trust-gateway-locations.response.200.result_info.per_page`; number, optional) — Indicate the number of results per page.
+    - example: `20`
+  - `total_count` (`zero-trust-gateway-locations-list-zero-trust-gateway-locations.response.200.result_info.total_count`; number, optional) — Indicate the total results available without any search parameters.
+    - example: `2000`
+- `result` (`zero-trust-gateway-locations-list-zero-trust-gateway-locations.response.200.result`; array of object, optional)
+  - `client_default` (`zero-trust-gateway-locations-list-zero-trust-gateway-locations.response.200.result.client_default`; boolean, optional) — Indicate whether this location is the default location.
+    - default: `false` · example: `false`
+  - `created_at` (`zero-trust-gateway-locations-list-zero-trust-gateway-locations.response.200.result.created_at`; string, optional)
+    - format: `date-time` · example: `"2014-01-01T05:20:00.12345Z"`
+  - `dns64_enabled` (`zero-trust-gateway-locations-list-zero-trust-gateway-locations.response.200.result.dns64_enabled`; boolean, optional) — Enable DNS64 synthesis for DNS queries matched to this location. When updating a location, omitting this field resets it to false.
+    - default: `false` · example: `false`
+  - `dns_destination_ips_id` (`zero-trust-gateway-locations-list-zero-trust-gateway-locations.response.200.result.dns_destination_ips_id`; string, optional) — Indicate the identifier of the pair of IPv4 addresses assigned to this location.
+    - default: `"0e4a32c6-6fb8-4858-9296-98f51631e8e6"` · example: `"0e4a32c6-6fb8-4858-9296-98f51631e8e6"`
+  - `dns_destination_ipv6_block_id` (`zero-trust-gateway-locations-list-zero-trust-gateway-locations.response.200.result.dns_destination_ipv6_block_id`; string, optional, nullable) — Specify the UUID of the IPv6 block brought to the gateway so that this location's IPv6 address is allocated from the Bring Your Own IPv6 (BYOIPv6) block rather than the standard Cloudflare IPv6 block.
+    - example: `"b08f7231-d458-495c-98ef-190604c9ee83"`
+  - `doh_subdomain` (`zero-trust-gateway-locations-list-zero-trust-gateway-locations.response.200.result.doh_subdomain`; string, optional) — Specify the DNS over HTTPS domain that receives DNS requests. Gateway automatically generates this value.
+    - example: `"oli3n9zkz5"`
+  - `ecs_support` (`zero-trust-gateway-locations-list-zero-trust-gateway-locations.response.200.result.ecs_support`; boolean, optional) — Indicate whether the location must resolve EDNS queries.
+    - default: `false` · example: `false`
+  - `endpoints` (`zero-trust-gateway-locations-list-zero-trust-gateway-locations.response.200.result.endpoints`; object, optional, nullable) — Configure the destination endpoints for this location.
+    - `doh` (`zero-trust-gateway-locations-list-zero-trust-gateway-locations.response.200.result.endpoints.doh`; object, required)
+      - `enabled` (`zero-trust-gateway-locations-list-zero-trust-gateway-locations.response.200.result.endpoints.doh.enabled`; boolean, optional) — Indicate whether the DOH endpoint is enabled for this location.
+        - example: `true`
+      - `networks` (`zero-trust-gateway-locations-list-zero-trust-gateway-locations.response.200.result.endpoints.doh.networks`; array of object, optional, nullable) — Specify the list of allowed source IP network ranges for this endpoint. When the list is empty, the endpoint allows all source IPs. The list takes effect only if the endpoint is enabled for this location.
+        - `network` (`zero-trust-gateway-locations-list-zero-trust-gateway-locations.response.200.result.endpoints.doh.networks.network`; string, required) — Specify the IP address or IP CIDR.
+          - example: `"2001:85a3::/64"`
+      - `require_token` (`zero-trust-gateway-locations-list-zero-trust-gateway-locations.response.200.result.endpoints.doh.require_token`; boolean, optional) — Specify whether the DOH endpoint requires user identity authentication.
+        - example: `true`
+    - `dot` (`zero-trust-gateway-locations-list-zero-trust-gateway-locations.response.200.result.endpoints.dot`; object, required)
+      - `enabled` (`zero-trust-gateway-locations-list-zero-trust-gateway-locations.response.200.result.endpoints.dot.enabled`; boolean, optional) — Indicate whether the DOT endpoint is enabled for this location.
+        - example: `true`
+      - `networks` (`zero-trust-gateway-locations-list-zero-trust-gateway-locations.response.200.result.endpoints.dot.networks`; array of object, optional, nullable) — Specify the list of allowed source IP network ranges for this endpoint. When the list is empty, the endpoint allows all source IPs. The list takes effect only if the endpoint is enabled for this location.
+        - `network` (`zero-trust-gateway-locations-list-zero-trust-gateway-locations.response.200.result.endpoints.dot.networks.network`; string, required) — Specify the IP address or IP CIDR.
+          - example: `"2001:85a3::/64"`
+    - `ipv4` (`zero-trust-gateway-locations-list-zero-trust-gateway-locations.response.200.result.endpoints.ipv4`; object, required)
+      - `enabled` (`zero-trust-gateway-locations-list-zero-trust-gateway-locations.response.200.result.endpoints.ipv4.enabled`; boolean, optional) — Indicate whether the IPv4 endpoint is enabled for this location.
+        - example: `true`
+    - `ipv6` (`zero-trust-gateway-locations-list-zero-trust-gateway-locations.response.200.result.endpoints.ipv6`; object, required)
+      - `enabled` (`zero-trust-gateway-locations-list-zero-trust-gateway-locations.response.200.result.endpoints.ipv6.enabled`; boolean, optional) — Indicate whether the IPV6 endpoint is enabled for this location.
+        - example: `true`
+      - `networks` (`zero-trust-gateway-locations-list-zero-trust-gateway-locations.response.200.result.endpoints.ipv6.networks`; array of object, optional, nullable) — Specify the list of allowed source IPv6 network ranges for this endpoint. When the list is empty, the endpoint allows all source IPs. The list takes effect only if the endpoint is enabled for this location.
+        - `network` (`zero-trust-gateway-locations-list-zero-trust-gateway-locations.response.200.result.endpoints.ipv6.networks.network`; string, required) — Specify the IPv6 address or IPv6 CIDR.
+          - example: `"2001:85a3::/64"`
+  - `id` (`zero-trust-gateway-locations-list-zero-trust-gateway-locations.response.200.result.id`; string, optional)
+    - example: `"ed35569b41ce4d1facfe683550f54086"`
+  - `ip` (`zero-trust-gateway-locations-list-zero-trust-gateway-locations.response.200.result.ip`; string, optional) — Defines the automatically generated IPv6 destination IP assigned to this location. Gateway counts all DNS requests sent to this IP as requests under this location.
+    - example: `"2001:0db8:85a3:0000:0000:8a2e:0370:7334"`
+  - `ipv4_destination` (`zero-trust-gateway-locations-list-zero-trust-gateway-locations.response.200.result.ipv4_destination`; string, optional) — Show the primary destination IPv4 address from the pair identified dns_destination_ips_id. This field read-only.
+    - example: `"172.64.36.1"`
+  - `ipv4_destination_backup` (`zero-trust-gateway-locations-list-zero-trust-gateway-locations.response.200.result.ipv4_destination_backup`; string, optional) — Show the backup destination IPv4 address from the pair identified dns_destination_ips_id. This field read-only.
+    - example: `"172.64.36.2"`
+  - `max_ttl` (`zero-trust-gateway-locations-list-zero-trust-gateway-locations.response.200.result.max_ttl`; object, optional, nullable) — Controls how DNS response TTLs are capped for this location relative to the account `max_ttl_secs` setting. Omitting `max_ttl` on update resets it to `inherit`.
+    - default: `{"mode":"inherit"}`
+    - `mode` (`zero-trust-gateway-locations-list-zero-trust-gateway-locations.response.200.result.max_ttl.mode`; string, required) — `inherit` uses the account `max_ttl_secs`. `override` uses this location's `ttl_secs`. `disabled` leaves returned TTLs unchanged.
+      - one of `"inherit"`, `"override"`, `"disabled"` · example: `"override"`
+    - `ttl_secs` (`zero-trust-gateway-locations-list-zero-trust-gateway-locations.response.200.result.max_ttl.ttl_secs`; integer, optional, nullable) — Location-specific cap on DNS response TTLs, in seconds. Required when `mode` is `override`. Must be omitted when `mode` is `inherit` or `disabled`.
+      - maximum: `36000` · minimum: `60` · example: `3600`
+  - `name` (`zero-trust-gateway-locations-list-zero-trust-gateway-locations.response.200.result.name`; string, optional) — Specify the location name.
+    - example: `"Austin Office Location"`
+  - `networks` (`zero-trust-gateway-locations-list-zero-trust-gateway-locations.response.200.result.networks`; array of object, optional, nullable) — Specify the list of network ranges from which requests at this location originate. The list takes effect only if it is non-empty and the IPv4 endpoint is enabled for this location.
+    - `network` (`zero-trust-gateway-locations-list-zero-trust-gateway-locations.response.200.result.networks.network`; string, required) — Specify the IPv4 address or IPv4 CIDR. Limit IPv4 CIDRs to a maximum of /24.
+      - example: `"192.0.2.1/32"`
+  - `updated_at` (`zero-trust-gateway-locations-list-zero-trust-gateway-locations.response.200.result.updated_at`; string, optional)
+    - format: `date-time` · example: `"2014-01-01T05:20:00.12345Z"`
+
+### 4XX
+
+Lists Zero Trust Gateway locations response failure.
+
+#### Example
+
+```json
+{
+  "errors": [
+    {
+      "code": 7003,
+      "message": "No route for the URI"
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": false
+}
+```
+
+- `errors` (`zero-trust-gateway-locations-list-zero-trust-gateway-locations.response.4XX.errors`; array of object, required)
+  - example: `[{"code":7003,"message":"No route for the URI"}]`
+- `messages` (`zero-trust-gateway-locations-list-zero-trust-gateway-locations.response.4XX.messages`; array of object, required)
+  - example: `[]`
+  - `code` (`zero-trust-gateway-locations-list-zero-trust-gateway-locations.response.4XX.messages.code`; integer, required)
+    - minimum: `1000`
+  - `message` (`zero-trust-gateway-locations-list-zero-trust-gateway-locations.response.4XX.messages.message`; string, required)
+- `result` (`zero-trust-gateway-locations-list-zero-trust-gateway-locations.response.4XX.result`; object, required, nullable)
+  - one of `null`
+- `success` (`zero-trust-gateway-locations-list-zero-trust-gateway-locations.response.4XX.success`; boolean, required) — Indicate whether the API call was successful.
+  - one of `false` · example: `false`
+
+
+Source: https://docs.cf-api-docs.workers.dev/api/zero-trust/gateway/locations/methods/list/index.md

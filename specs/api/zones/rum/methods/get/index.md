@@ -1,0 +1,119 @@
+---
+title: "Get RUM status for a zone"
+version: "2027-04-01.air"
+---
+
+> Documentation Index
+> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Use this file to discover all available pages before exploring further.
+
+# Get RUM status for a zone
+
+Path: API Reference › Zones › RUM
+
+`GET /zones/{zone_id}/settings/rum`
+
+URL: `https://api.cloudflare.com/client/v4/zones/{zone_id}/settings/rum`
+
+Retrieves RUM status for a zone.
+
+Accepted token permissions (at least one required): `Workers Metadata Read-Only`, `Workers Editor`, `Workers Content Read-Only`, `Workers Admin`, `Zone Settings Write`, `Zone Settings Read`, `Workers Routes Write`, `Workers Routes Read`.
+
+## Authentication
+
+- `api_email`, apiKey, in header, header `X-Auth-Email`
+- `api_key`, apiKey, in header, header `X-Auth-Key`
+- `api_token`, http bearer, header `Authorization`
+
+## Path parameters
+
+- `zone_id` (`web-analytics-get-rum-status.path.zone_id`; string, required) — Identifier.
+  - maxLength: `32` · example: `"023e105f4ecef8ad9ca31a8372d0c353"`
+
+## Code samples
+
+### cf CLI
+
+```cf
+cf zones rum get
+```
+
+### curl
+
+```bash
+curl https://api.cloudflare.com/client/v4/zones/$ZONE_ID/settings/rum \
+    -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
+```
+
+## Responses
+
+### 200
+
+Rum Status.
+
+#### Example
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "success": true,
+  "result": {
+    "editable": true,
+    "id": "rum",
+    "value": "on"
+  }
+}
+```
+
+- `errors` (`web-analytics-get-rum-status.response.200.errors`; array of object, required)
+  - example: `[]`
+  - `code` (`web-analytics-get-rum-status.response.200.errors.code`; integer, required)
+    - minimum: `1000`
+  - `message` (`web-analytics-get-rum-status.response.200.errors.message`; string, required)
+- `messages` (`web-analytics-get-rum-status.response.200.messages`; array of object, required)
+  - example: `[]`
+  - `code` (`web-analytics-get-rum-status.response.200.messages.code`; integer, required)
+    - minimum: `1000`
+  - `message` (`web-analytics-get-rum-status.response.200.messages.message`; string, required)
+- `success` (`web-analytics-get-rum-status.response.200.success`; boolean, required) — Whether the API call was successful.
+  - example: `true`
+- `result` (`web-analytics-get-rum-status.response.200.result`; object, optional)
+  - `editable` (`web-analytics-get-rum-status.response.200.result.editable`; boolean, optional)
+    - example: `true`
+  - `id` (`web-analytics-get-rum-status.response.200.result.id`; string, optional)
+    - example: `"rum"`
+  - `value` (`web-analytics-get-rum-status.response.200.result.value`; string, optional) — Current state of RUM. Returns On, Off, or Manual.
+    - example: `"on"`
+
+### 4XX
+
+Failure response.
+
+#### Example
+
+```json
+{
+  "errors": [
+    {
+      "code": 7003,
+      "message": "No route for the URI"
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": false
+}
+```
+
+- `errors` (`web-analytics-get-rum-status.response.4XX.errors`; array of object, required)
+  - minLength: `1` · example: `[{"code":7003,"message":"No route for the URI"}]`
+- `messages` (`web-analytics-get-rum-status.response.4XX.messages`; array of object, required)
+  - example: `[]`
+- `result` (`web-analytics-get-rum-status.response.4XX.result`; object, required, nullable)
+  - one of `null`
+- `success` (`web-analytics-get-rum-status.response.4XX.success`; boolean, required) — Whether the API call was successful.
+  - one of `false` · example: `false`
+
+
+Source: https://docs.cf-api-docs.workers.dev/api/zones/rum/methods/get/index.md

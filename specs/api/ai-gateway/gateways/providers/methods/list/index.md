@@ -1,0 +1,217 @@
+---
+title: "List provider keys"
+version: "2027-04-01.air"
+---
+
+> Documentation Index
+> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Use this file to discover all available pages before exploring further.
+
+# List provider keys
+
+Path: API Reference › AI Gateway › Gateways › Providers
+
+`GET /accounts/{account_id}/ai-gateway/gateways/{gateway_id}/provider_configs`
+
+URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/provider_configs`
+
+Lists the provider keys stored for an AI Gateway. Responses show a masked preview of each key, never the key itself.
+
+Accepted token permissions (at least one required): `AI Gateway Write`, `AI Gateway Read`.
+
+## Authentication
+
+Requires one of the following:
+
+- `api_token`, http bearer, header `Authorization`
+- `api_email`, apiKey, in header, header `X-Auth-Email` **and** `api_key`, apiKey, in header, header `X-Auth-Key`
+
+## Path parameters
+
+- `account_id` (`aig-config-list-providers.path.account_id`; string, required)
+  - example: `"3ebbcb006d4d46d7bb6a8c7f14676cb0"`
+- `gateway_id` (`aig-config-list-providers.path.gateway_id`; string, required) — Unique identifier of the AI Gateway within the account.
+  - maxLength: `64` · minLength: `1` · pattern: `^[a-z0-9_]+(?:-[a-z0-9_]+)*$` · example: `"my-gateway"`
+
+## Query parameters
+
+- `page` (`aig-config-list-providers.query.page`; integer, optional)
+  - maximum: `9007199254740991` · minimum: `1` · default: `1`
+- `per_page` (`aig-config-list-providers.query.per_page`; integer, optional)
+  - maximum: `100` · minimum: `1` · default: `20`
+
+## Code samples
+
+### cf CLI
+
+```cf
+cf ai-gateway gateways providers list \
+    --gateway-id <gateway-id>
+```
+
+### curl
+
+```bash
+curl https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/ai-gateway/gateways/$GATEWAY_ID/provider_configs \
+    -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
+```
+
+### TypeScript
+
+```typescript
+import Cloudflare from 'cloudflare';
+
+const client = new Cloudflare({
+  apiToken: process.env['CLOUDFLARE_API_TOKEN'], // This is the default and can be omitted
+});
+
+// Automatically fetches more pages as needed.
+for await (const providerConfigListResponse of client.aiGateway.providerConfigs.list('my-gateway', {
+  account_id: '3ebbcb006d4d46d7bb6a8c7f14676cb0',
+})) {
+  console.log(providerConfigListResponse.id);
+}
+```
+
+### Python
+
+```python
+import os
+from cloudflare import Cloudflare
+
+client = Cloudflare(
+    api_token=os.environ.get("CLOUDFLARE_API_TOKEN"),  # This is the default and can be omitted
+)
+page = client.ai_gateway.provider_configs.list(
+    gateway_id="my-gateway",
+    account_id="3ebbcb006d4d46d7bb6a8c7f14676cb0",
+)
+page = page.result[0]
+print(page.id)
+```
+
+### Go
+
+```go
+package main
+
+import (
+  "context"
+  "fmt"
+
+  "github.com/cloudflare/cloudflare-go"
+  "github.com/cloudflare/cloudflare-go/ai_gateway"
+  "github.com/cloudflare/cloudflare-go/option"
+)
+
+func main() {
+  client := cloudflare.NewClient(
+    option.WithAPIToken("Sn3lZJTBX6kkg7OdcBUAxOO963GEIyGQqnFTOFYY"),
+  )
+  page, err := client.AIGateway.ProviderConfigs.List(
+    context.TODO(),
+    "my-gateway",
+    ai_gateway.ProviderConfigListParams{
+      AccountID: cloudflare.F("3ebbcb006d4d46d7bb6a8c7f14676cb0"),
+    },
+  )
+  if err != nil {
+    panic(err.Error())
+  }
+  fmt.Printf("%+v\n", page)
+}
+
+```
+
+## Responses
+
+### 200
+
+List objects
+
+#### Example
+
+```json
+{
+  "result": [
+    {
+      "alias": "string",
+      "aws_role": {
+        "oidc_audience": "string",
+        "oidc_issuer": "string",
+        "oidc_subject": "string",
+        "role_arn": "arn:aws:iam::111122223333:role/ai-gateway-bedrock",
+        "role_session_name": "string",
+        "sts_region": "us-east-1"
+      },
+      "default_config": true,
+      "gateway_id": "my-gateway",
+      "id": "string",
+      "last_used_at": "2019-08-24",
+      "modified_at": "2019-08-24T14:15:22Z",
+      "provider_slug": "string",
+      "rate_limit": 0,
+      "rate_limit_period": 60,
+      "secret_id": "string",
+      "secret_name": "string",
+      "secret_preview": "string"
+    }
+  ],
+  "success": true
+}
+```
+
+- `result` (`aig-config-list-providers.response.200.result`; array of object, required)
+  - `alias` (`aig-config-list-providers.response.200.result.alias`; string, required)
+  - `default_config` (`aig-config-list-providers.response.200.result.default_config`; boolean, required)
+  - `gateway_id` (`aig-config-list-providers.response.200.result.gateway_id`; string, required) — Unique identifier of the AI Gateway within the account.
+    - maxLength: `64` · minLength: `1` · pattern: `^[a-z0-9_]+(?:-[a-z0-9_]+)*$` · example: `"my-gateway"`
+  - `id` (`aig-config-list-providers.response.200.result.id`; string, required)
+  - `modified_at` (`aig-config-list-providers.response.200.result.modified_at`; string, required)
+    - format: `date-time`
+  - `provider_slug` (`aig-config-list-providers.response.200.result.provider_slug`; string, required) — The provider the key is for, such as `openai`. On a gateway whose `secret_name_format` is `internal_id`, a custom provider's keys are stored under its `id`, not `custom-<slug>`.
+  - `secret_id` (`aig-config-list-providers.response.200.result.secret_id`; string, required)
+  - `secret_preview` (`aig-config-list-providers.response.200.result.secret_preview`; string, required)
+  - `aws_role` (`aig-config-list-providers.response.200.result.aws_role`; object, optional) — The IAM role AI Gateway assumes for aws-bedrock requests, for a config that holds a role instead of a key.
+    - `oidc_audience` (`aig-config-list-providers.response.200.result.aws_role.oidc_audience`; string, required) — Audience of the IAM OpenID Connect provider. The trust policy requires it as `aud`.
+    - `oidc_issuer` (`aig-config-list-providers.response.200.result.aws_role.oidc_issuer`; string, required) — Issuer URL of the IAM OpenID Connect provider to create in your AWS account. The role trusts this provider.
+    - `oidc_subject` (`aig-config-list-providers.response.200.result.aws_role.oidc_subject`; string, required) — AI Gateway's identity at the issuer. The trust policy requires it as `sub`.
+    - `role_arn` (`aig-config-list-providers.response.200.result.aws_role.role_arn`; string, required) — ARN of the IAM role in your AWS account that AI Gateway assumes for requests. The role's trust policy must allow AI Gateway as the returned OIDC fields describe.
+      - pattern: `^arn:aws:iam::\d{12}:role\/[\w+=,.@/-]{1,512}$` · example: `"arn:aws:iam::111122223333:role/ai-gateway-bedrock"`
+    - `role_session_name` (`aig-config-list-providers.response.200.result.aws_role.role_session_name`; string, required) — Session name that AI Gateway uses for this account. The trust policy requires it as `sts:RoleSessionName`, so that only requests for this account can assume the role.
+    - `sts_region` (`aig-config-list-providers.response.200.result.aws_role.sts_region`; string, required) — AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region.
+      - pattern: `^[a-z]{2}(?:-[a-z]+)+-\d{1,2}$` · example: `"us-east-1"`
+  - `last_used_at` (`aig-config-list-providers.response.200.result.last_used_at`; string, optional, nullable) — UTC date (YYYY-MM-DD) the gateway last selected this key to authenticate a request to the provider, whether or not the request succeeded. Updated at most once a day. Null if the gateway has not used the key since this field was introduced.
+    - format: `date`
+  - `rate_limit` (`aig-config-list-providers.response.200.result.rate_limit`; number, optional)
+  - `rate_limit_period` (`aig-config-list-providers.response.200.result.rate_limit_period`; number, optional)
+    - default: `60`
+  - `secret_name` (`aig-config-list-providers.response.200.result.secret_name`; string, optional) — The name of the Secrets Store secret the gateway reads this config's key from, for example `my-gateway_openai_default` on a gateway whose `secret_name_format` is `id`, or `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default` on `internal_id`. A Google Vertex key also has two parts, named with `_part_1` and `_part_2` added on `id`, or `-part-1` and `-part-2` on `internal_id`. Absent for a config that holds no key.
+- `success` (`aig-config-list-providers.response.200.success`; boolean, required)
+
+### 400
+
+Bad Request
+
+#### Example
+
+```json
+{
+  "errors": [
+    {
+      "message": "string"
+    }
+  ],
+  "result": {},
+  "success": false
+}
+```
+
+- `errors` (`aig-config-list-providers.response.400.errors`; array of object, required)
+  - `message` (`aig-config-list-providers.response.400.errors.message`; string, required)
+- `result` (`aig-config-list-providers.response.400.result`; object, required)
+- `success` (`aig-config-list-providers.response.400.success`; boolean, required)
+  - example: `false`
+
+
+Source: https://docs.cf-api-docs.workers.dev/api/ai-gateway/gateways/providers/methods/list/index.md

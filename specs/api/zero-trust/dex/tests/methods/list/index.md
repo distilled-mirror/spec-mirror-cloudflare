@@ -1,0 +1,250 @@
+---
+title: "List Device DEX tests"
+version: "2027-04-01.air"
+---
+
+> Documentation Index
+> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Use this file to discover all available pages before exploring further.
+
+# List Device DEX tests
+
+Path: API Reference › Zero Trust › DEX › Tests
+
+`GET /accounts/{account_id}/dex/devices/dex_tests`
+
+URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/dex/devices/dex_tests`
+
+Fetch all DEX tests.
+
+Accepted token permissions (at least one required): `Cloudflare DEX Write`, `Cloudflare DEX Read`, `Zero Trust Report`, `Zero Trust Read`.
+
+## Authentication
+
+Requires one of the following:
+
+- `api_token`, http bearer, header `Authorization`
+- `api_email`, apiKey, in header, header `X-Auth-Email` **and** `api_key`, apiKey, in header, header `X-Auth-Key`
+
+## Path parameters
+
+- `account_id` (`device-dex-test-details.path.account_id`; string, required) — Unique Cloudflare account ID.
+  - maxLength: `32` · example: `"01a7362d577a6c3019a474fd6f485823"`
+
+## Query parameters
+
+- `page` (`device-dex-test-details.query.page`; number, optional) — Page number of paginated results.
+  - minimum: `1` · default: `1` · example: `1`
+- `per_page` (`device-dex-test-details.query.per_page`; number, optional) — Number of results per page.
+  - maximum: `50` · minimum: `1` · default: `10` · example: `10`
+- `testName` (`device-dex-test-details.query.testName`; string, optional) — Filter by test name.
+- `kind` (`device-dex-test-details.query.kind`; string, optional) — Filter by test type.
+  - one of `"http"`, `"traceroute"`
+
+## Code samples
+
+### cf CLI
+
+```cf
+cf zero-trust dex tests list
+```
+
+### curl
+
+```bash
+curl https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/dex/devices/dex_tests \
+    -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
+```
+
+### TypeScript
+
+```typescript
+import Cloudflare from 'cloudflare';
+
+const client = new Cloudflare({
+  apiToken: process.env['CLOUDFLARE_API_TOKEN'], // This is the default and can be omitted
+});
+
+// Automatically fetches more pages as needed.
+for await (const schemaHTTP of client.zeroTrust.devices.dexTests.list({
+  account_id: '01a7362d577a6c3019a474fd6f485823',
+})) {
+  console.log(schemaHTTP.test_id);
+}
+```
+
+### Python
+
+```python
+import os
+from cloudflare import Cloudflare
+
+client = Cloudflare(
+    api_token=os.environ.get("CLOUDFLARE_API_TOKEN"),  # This is the default and can be omitted
+)
+page = client.zero_trust.devices.dex_tests.list(
+    account_id="01a7362d577a6c3019a474fd6f485823",
+)
+page = page.result[0]
+print(page.test_id)
+```
+
+### Go
+
+```go
+package main
+
+import (
+  "context"
+  "fmt"
+
+  "github.com/cloudflare/cloudflare-go"
+  "github.com/cloudflare/cloudflare-go/option"
+  "github.com/cloudflare/cloudflare-go/zero_trust"
+)
+
+func main() {
+  client := cloudflare.NewClient(
+    option.WithAPIToken("Sn3lZJTBX6kkg7OdcBUAxOO963GEIyGQqnFTOFYY"),
+  )
+  page, err := client.ZeroTrust.Devices.DEXTests.List(context.TODO(), zero_trust.DeviceDEXTestListParams{
+    AccountID: cloudflare.F("01a7362d577a6c3019a474fd6f485823"),
+  })
+  if err != nil {
+    panic(err.Error())
+  }
+  fmt.Printf("%+v\n", page)
+}
+
+```
+
+### Terraform
+
+```terraform
+data "cloudflare_zero_trust_dex_test" "example_zero_trust_dex_test" {
+  account_id = "01a7362d577a6c3019a474fd6f485823"
+  dex_test_id = "372e67954025e0ba6aaa6d586b9e0b59"
+}
+
+data "cloudflare_zero_trust_dex_tests" "example_zero_trust_dex_tests" {
+  account_id = "01a7362d577a6c3019a474fd6f485823"
+  kind = "http"
+  test_name = "testName"
+}
+```
+
+## Responses
+
+### 200
+
+Device DEX test details response.
+
+#### Example
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "success": true,
+  "result": [
+    {
+      "created": "2023-10-11T00:00:00Z",
+      "data": {
+        "host": "https://dash.cloudflare.com",
+        "kind": "http",
+        "method": "GET"
+      },
+      "description": "Checks the dash endpoint every 30 minutes",
+      "enabled": true,
+      "interval": "30m",
+      "name": "HTTP dash health check",
+      "target_policies": [
+        {
+          "default": true,
+          "id": "f174e90a-fafe-4643-bbbc-4a0ed4fc8415",
+          "name": "string"
+        }
+      ],
+      "targeted": true,
+      "test_id": "372e67954025e0ba6aaa6d586b9e0b59",
+      "updated": "2023-10-11T00:00:00Z"
+    }
+  ]
+}
+```
+
+- `errors` (`device-dex-test-details.response.200.errors`; array of object, required)
+  - example: `[]`
+  - `code` (`device-dex-test-details.response.200.errors.code`; integer, required)
+    - minimum: `1000`
+  - `message` (`device-dex-test-details.response.200.errors.message`; string, required)
+  - `documentation_url` (`device-dex-test-details.response.200.errors.documentation_url`; string, optional)
+  - `source` (`device-dex-test-details.response.200.errors.source`; object, optional)
+    - `pointer` (`device-dex-test-details.response.200.errors.source.pointer`; string, optional)
+- `messages` (`device-dex-test-details.response.200.messages`; array of object, required)
+  - example: `[]`
+  - `code` (`device-dex-test-details.response.200.messages.code`; integer, required)
+    - minimum: `1000`
+  - `message` (`device-dex-test-details.response.200.messages.message`; string, required)
+  - `documentation_url` (`device-dex-test-details.response.200.messages.documentation_url`; string, optional)
+  - `source` (`device-dex-test-details.response.200.messages.source`; object, optional)
+    - `pointer` (`device-dex-test-details.response.200.messages.source.pointer`; string, optional)
+- `success` (`device-dex-test-details.response.200.success`; boolean, required) — Whether the API call was successful.
+  - one of `true` · example: `true`
+- `result` (`device-dex-test-details.response.200.result`; array of object, optional)
+  - `data` (`device-dex-test-details.response.200.result.data`; object, required) — The configuration object which contains the details for the WARP client to conduct the test.
+    - example: `{"host":"https://dash.cloudflare.com","kind":"http","method":"GET"}`
+    - `host` (`device-dex-test-details.response.200.result.data.host`; string, required) — The desired endpoint to test.
+      - example: `"https://dash.cloudflare.com"`
+    - `kind` (`device-dex-test-details.response.200.result.data.kind`; string, required) — The type of test.
+      - one of `"http"`, `"traceroute"` · example: `"http"`
+    - `method` (`device-dex-test-details.response.200.result.data.method`; string, optional) — The HTTP request method type.
+      - one of `"GET"` · example: `"GET"`
+  - `enabled` (`device-dex-test-details.response.200.result.enabled`; boolean, required) — Determines whether or not the test is active.
+    - example: `true`
+  - `interval` (`device-dex-test-details.response.200.result.interval`; string, required) — How often the test will run.
+    - example: `"30m"`
+  - `name` (`device-dex-test-details.response.200.result.name`; string, required) — The name of the DEX test. Must be unique.
+    - example: `"HTTP dash health check"`
+  - `created` (`device-dex-test-details.response.200.result.created`; string, optional) — Date the test was created, in RFC 3339 format.
+    - format: `date-time` · example: `"2023-10-11T00:00:00Z"`
+  - `description` (`device-dex-test-details.response.200.result.description`; string, optional) — Additional details about the test.
+    - example: `"Checks the dash endpoint every 30 minutes"`
+  - `target_policies` (`device-dex-test-details.response.200.result.target_policies`; array of object, optional) — DEX rules targeted by this test
+  - `targeted` (`device-dex-test-details.response.200.result.targeted`; boolean, optional)
+  - `test_id` (`device-dex-test-details.response.200.result.test_id`; string, optional) — The unique identifier for the test.
+    - maxLength: `32` · example: `"372e67954025e0ba6aaa6d586b9e0b59"`
+  - `updated` (`device-dex-test-details.response.200.result.updated`; string, optional) — Date the test was last updated, in RFC 3339 format.
+    - format: `date-time` · example: `"2023-10-11T00:00:00Z"`
+
+### 4XX
+
+Device DEX test response failure.
+
+#### Example
+
+```json
+{
+  "errors": [
+    {
+      "code": 7003,
+      "message": "No route for the URI"
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": false
+}
+```
+
+- `errors` (`device-dex-test-details.response.4XX.errors`; array of object, required)
+  - minLength: `1` · example: `[{"code":7003,"message":"No route for the URI"}]`
+- `messages` (`device-dex-test-details.response.4XX.messages`; array of object, required)
+  - example: `[]`
+- `result` (`device-dex-test-details.response.4XX.result`; object, required, nullable)
+  - one of `null`
+- `success` (`device-dex-test-details.response.4XX.success`; boolean, required) — Whether the API call was successful.
+  - one of `false` · example: `false`
+
+
+Source: https://docs.cf-api-docs.workers.dev/api/zero-trust/dex/tests/methods/list/index.md

@@ -1,0 +1,1026 @@
+---
+title: "Upload Workers for Platforms Script"
+version: "2027-04-01.air"
+---
+
+> Documentation Index
+> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Use this file to discover all available pages before exploring further.
+
+# Upload Workers for Platforms Script
+
+Path: API Reference › Workers For Platforms › Dispatch Namespaces › Scripts
+
+`PUT /accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}`
+
+URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/workers/dispatch/namespaces/{dispatch_namespace}/scripts/{script_name}`
+
+Upload Worker code and configuration to a Workers for Platforms dispatch
+namespace. For ES module and other module-based Workers, use
+`multipart/form-data` with a JSON `metadata` part whose `main_module`
+field names the entrypoint file. Upload each module as a separate file
+part; JavaScript ES module parts use the `application/javascript+module`
+content type.
+
+Raw `application/javascript` and `text/javascript` request bodies accept
+only legacy service-worker syntax using `addEventListener`. They do not
+accept ES module syntax such as `export default`. To upload a module
+Worker, use the multipart request format instead.
+
+Learn more about multipart metadata in the [documentation](https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/).
+
+Accepted token permissions (at least one required): `Workers Scripts Write`, `Workers Admin`, `Workers Namespace Admin`, `Workers Namespace Editor`.
+
+## Authentication
+
+Requires one of the following:
+
+- `api_token`, http bearer, header `Authorization`
+- `api_email`, apiKey, in header, header `X-Auth-Email` **and** `api_key`, apiKey, in header, header `X-Auth-Key`
+
+## Path parameters
+
+- `account_id` (`namespace-worker-script-upload-worker-module.path.account_id`; string, required) — Identifier.
+  - maxLength: `32` · example: `"023e105f4ecef8ad9ca31a8372d0c353"`
+- `dispatch_namespace` (`namespace-worker-script-upload-worker-module.path.dispatch_namespace`; string, required) — Name of the Workers for Platforms dispatch namespace.
+  - pattern: `^.+$` · example: `"my-dispatch-namespace"`
+- `script_name` (`namespace-worker-script-upload-worker-module.path.script_name`; string, required) — Name of the script.
+  - pattern: `^[a-z0-9_][a-z0-9-_]*$` · example: `"this-is_my_script-01"`
+
+## Query parameters
+
+- `bindings_inherit` (`namespace-worker-script-upload-worker-module.query.bindings_inherit`; string, optional) — When set to "strict", the upload will fail with error 10057 if any `inherit` type bindings cannot be resolved against the latest uploaded version of the script, which may not be the deployed version. Without this, unresolvable inherit bindings are silently dropped.
+  - one of `"strict"`
+
+## Request body (multipart/form-data)
+
+_Required._
+
+- `metadata` (`namespace-worker-script-upload-worker-module.metadata`; object, required) — JSON-encoded metadata about the uploaded parts and Worker configuration.
+  - `assets` (`namespace-worker-script-upload-worker-module.metadata.assets`; object, optional) — Configuration for assets within a Worker.
+    - `config` (`namespace-worker-script-upload-worker-module.metadata.assets.config`; object, optional) — Configuration for assets within a Worker.
+      - `_headers` (`namespace-worker-script-upload-worker-module.metadata.assets.config._headers`; string, optional) — The contents of a _headers file (used to attach custom headers on asset responses).
+        - example: `"/dashboard/*\nX-Frame-Options: DENY\n\n/static/*\nAccess-Control-Allow-Origin: *"`
+      - `_redirects` (`namespace-worker-script-upload-worker-module.metadata.assets.config._redirects`; string, optional) — The contents of a _redirects file (used to apply redirects or proxy paths ahead of asset serving).
+        - example: `"/foo /bar 301\n/news/* /blog/:splat"`
+      - `base_path` (`namespace-worker-script-upload-worker-module.metadata.assets.config.base_path`; string, optional, nullable) — The public URL path prefix under which assets are served. A null request value resets it to `/`; responses represent the root as `/`. All versions in a gradual deployment must use the same canonical value. To change it, first deploy the version containing the change at 100%.
+        - default: `"/"` · example: `"/docs/"`
+      - `html_handling` (`namespace-worker-script-upload-worker-module.metadata.assets.config.html_handling`; string, optional) — Determines the redirects and rewrites of requests for HTML content.
+        - one of `"auto-trailing-slash"`, `"force-trailing-slash"`, `"drop-trailing-slash"`, `"none"` · example: `"auto-trailing-slash"`
+      - `not_found_handling` (`namespace-worker-script-upload-worker-module.metadata.assets.config.not_found_handling`; string, optional) — Determines the response when a request does not match a static asset, and there is no Worker script.
+        - one of `"none"`, `"404-page"`, `"single-page-application"` · example: `"404-page"`
+      - `run_worker_first` (`namespace-worker-script-upload-worker-module.metadata.assets.config.run_worker_first`; one of, optional)
+        - one of the following:
+          - `array<string>` — Contains a list path rules to control routing to either the Worker or assets. Glob (*) and negative (!) rules are supported. Rules must start with either '/' or '!/'. At least one non-negative rule must be provided, and negative rules have higher precedence than non-negative rules.
+          - `boolean` — Enables routing to always invoke the Worker script ahead of all requests. When true, this is equivalent to `["/*"]` in the string array version of this field.
+      - `serve_directly` (`namespace-worker-script-upload-worker-module.metadata.assets.config.serve_directly`; boolean, optional, deprecated) — When true and the incoming request matches an asset, that will be served instead of invoking the Worker script. When false, requests will always invoke the Worker script.
+        - example: `true`
+    - `jwt` (`namespace-worker-script-upload-worker-module.metadata.assets.jwt`; string, optional) — Token provided upon successful upload of all files from a registered manifest.
+  - `bindings` (`namespace-worker-script-upload-worker-module.metadata.bindings`; workers\_bindings (array), optional) — List of bindings attached to a Worker. You can find more about bindings on our docs: https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings.
+    - example: `[{"name":"MY_ENV_VAR","text":"my_data","type":"plain_text"}]`
+    - one of the following:
+      - `workers_binding_kind_ai` (`ai`)
+        - `name` (`workers_binding_kind_ai.name`; string, required) — A JavaScript variable name for the binding.
+          - example: `"myBinding"`
+        - `type` (`workers_binding_kind_ai.type`; string, required) — The kind of resource that the binding provides.
+          - one of `"ai"`
+      - `workers_binding_kind_ai_search` (`ai_search`)
+        - `instance_name` (`workers_binding_kind_ai_search.instance_name`; string, required) — The user-chosen instance name. Must exist at deploy time. The worker can search, chat, update, and manage items/jobs on this instance.
+          - example: `"cloudflare-blog"`
+        - `name` (`workers_binding_kind_ai_search.name`; string, required) — A JavaScript variable name for the binding.
+          - example: `"myBinding"`
+        - `type` (`workers_binding_kind_ai_search.type`; string, required) — The kind of resource that the binding provides.
+          - one of `"ai_search"`
+        - `namespace` (`workers_binding_kind_ai_search.namespace`; string, optional) — The namespace the instance belongs to. Defaults to "default" if omitted. Customers who don't use namespaces can simply omit this field.
+          - example: `"production"`
+      - `workers_binding_kind_ai_search_namespace` (`ai_search_namespace`)
+        - `name` (`workers_binding_kind_ai_search_namespace.name`; string, required) — A JavaScript variable name for the binding.
+          - example: `"myBinding"`
+        - `namespace` (`workers_binding_kind_ai_search_namespace.namespace`; string, required) — The user-chosen namespace name. Must exist before deploy -- Wrangler handles auto-creation on deploy failure (R2 bucket pattern). The "default" namespace is auto-created by config-api for new accounts. Grants full access (CRUD + search + chat) to all instances within the namespace.
+          - example: `"production"`
+        - `type` (`workers_binding_kind_ai_search_namespace.type`; string, required) — The kind of resource that the binding provides.
+          - one of `"ai_search_namespace"`
+      - `workers_binding_kind_analytics_engine` (`analytics_engine`)
+        - `dataset` (`workers_binding_kind_analytics_engine.dataset`; string, required) — The name of the dataset to bind to.
+          - example: `"some_dataset"`
+        - `name` (`workers_binding_kind_analytics_engine.name`; string, required) — A JavaScript variable name for the binding.
+          - example: `"myBinding"`
+        - `type` (`workers_binding_kind_analytics_engine.type`; string, required) — The kind of resource that the binding provides.
+          - one of `"analytics_engine"`
+      - `workers_binding_kind_artifacts` (`artifacts`)
+        - `name` (`workers_binding_kind_artifacts.name`; string, required) — A JavaScript variable name for the binding.
+          - example: `"myBinding"`
+        - `namespace` (`workers_binding_kind_artifacts.namespace`; string, required) — The Artifacts namespace exposed to the Worker in the Worker's account. Must be 2-63 characters, start with an ASCII alphanumeric character, contain only ASCII alphanumeric characters, dots, underscores, and hyphens, and must not end with a hyphen. The namespace does not need to be created before binding it.
+          - maxLength: `63` · minLength: `2` · pattern: `^[a-zA-Z0-9]([a-zA-Z0-9._-]*[a-zA-Z0-9._])?$` · example: `"agent-workspace"`
+        - `type` (`workers_binding_kind_artifacts.type`; string, required) — The kind of resource that the binding provides.
+          - one of `"artifacts"`
+      - `workers_binding_kind_assets` (`assets`)
+        - `name` (`workers_binding_kind_assets.name`; string, required) — A JavaScript variable name for the binding.
+          - example: `"myBinding"`
+        - `type` (`workers_binding_kind_assets.type`; string, required) — The kind of resource that the binding provides.
+          - one of `"assets"`
+      - `workers_binding_kind_browser` (`browser`)
+        - `name` (`workers_binding_kind_browser.name`; string, required) — A JavaScript variable name for the binding.
+          - example: `"myBinding"`
+        - `type` (`workers_binding_kind_browser.type`; string, required) — The kind of resource that the binding provides.
+          - one of `"browser"`
+      - `workers_binding_kind_d1` (`d1`)
+        - `database_id` (`workers_binding_kind_d1.database_id`; string, required) — Identifier of the D1 database to bind to.
+          - example: `"xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"`
+        - `name` (`workers_binding_kind_d1.name`; string, required) — A JavaScript variable name for the binding.
+          - example: `"myBinding"`
+        - `type` (`workers_binding_kind_d1.type`; string, required) — The kind of resource that the binding provides.
+          - one of `"d1"`
+        - `id` (`workers_binding_kind_d1.id`; string, optional, deprecated) — Identifier of the D1 database to bind to.
+          - example: `"xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"`
+      - `workers_binding_kind_data_blob` (`data_blob`)
+        - `name` (`workers_binding_kind_data_blob.name`; string, required) — A JavaScript variable name for the binding.
+          - example: `"myBinding"`
+        - `part` (`workers_binding_kind_data_blob.part`; string, required) — The name of the file containing the data content. Only accepted for `service worker syntax` Workers.
+          - example: `"my-module.bin"`
+        - `type` (`workers_binding_kind_data_blob.type`; string, required, deprecated) — The kind of resource that the binding provides.
+          - one of `"data_blob"`
+      - `workers_binding_kind_dispatch_namespace` (`dispatch_namespace`)
+        - `name` (`workers_binding_kind_dispatch_namespace.name`; string, required) — A JavaScript variable name for the binding.
+          - example: `"myBinding"`
+        - `namespace` (`workers_binding_kind_dispatch_namespace.namespace`; string, required) — The name of the dispatch namespace.
+          - example: `"my-namespace"`
+        - `type` (`workers_binding_kind_dispatch_namespace.type`; string, required) — The kind of resource that the binding provides.
+          - one of `"dispatch_namespace"`
+        - `outbound` (`workers_binding_kind_dispatch_namespace.outbound`; object, optional) — Outbound worker.
+          - `params` (`workers_binding_kind_dispatch_namespace.outbound.params`; array of object, optional) — Pass information from the Dispatch Worker to the Outbound Worker through the parameters.
+            - `name` (`workers_binding_kind_dispatch_namespace.outbound.params.name`; string, required) — Name of the parameter.
+              - example: `"customer_name"`
+          - `worker` (`workers_binding_kind_dispatch_namespace.outbound.worker`; object, optional) — Outbound worker.
+            - `entrypoint` (`workers_binding_kind_dispatch_namespace.outbound.worker.entrypoint`; string, optional) — Entrypoint to invoke on the outbound worker.
+            - `environment` (`workers_binding_kind_dispatch_namespace.outbound.worker.environment`; string, optional) — Environment of the outbound worker.
+            - `service` (`workers_binding_kind_dispatch_namespace.outbound.worker.service`; string, optional) — Name of the outbound worker.
+      - `workers_binding_kind_durable_object_namespace` (`durable_object_namespace`)
+        - `name` (`workers_binding_kind_durable_object_namespace.name`; string, required) — A JavaScript variable name for the binding.
+          - example: `"myBinding"`
+        - `type` (`workers_binding_kind_durable_object_namespace.type`; string, required) — The kind of resource that the binding provides.
+          - one of `"durable_object_namespace"`
+        - `class_name` (`workers_binding_kind_durable_object_namespace.class_name`; string, optional) — The exported class name of the Durable Object.
+          - example: `"MyDurableObject"`
+        - `dispatch_namespace` (`workers_binding_kind_durable_object_namespace.dispatch_namespace`; string, optional) — The dispatch namespace the Durable Object script belongs to.
+          - example: `"my-dispatch-namespace"`
+        - `environment` (`workers_binding_kind_durable_object_namespace.environment`; string, optional) — The environment of the script_name to bind to.
+          - example: `"production"`
+        - `namespace_id` (`workers_binding_kind_durable_object_namespace.namespace_id`; string, optional) — Namespace identifier tag.
+          - maxLength: `32` · example: `"0f2ac74b498b48028cb68387c421e279"`
+        - `script_name` (`workers_binding_kind_durable_object_namespace.script_name`; string, optional) — The script where the Durable Object is defined, if it is external to this Worker.
+          - example: `"my-other-worker"`
+      - `workers_binding_kind_flagship` (`flagship`)
+        - `app_id` (`workers_binding_kind_flagship.app_id`; string, required) — ID of the Flagship app to bind to for feature flag evaluation.
+          - maxLength: `128` · example: `"app-12345678-1234-1234-1234-123456789012"`
+        - `name` (`workers_binding_kind_flagship.name`; string, required) — A JavaScript variable name for the binding.
+          - example: `"myBinding"`
+        - `type` (`workers_binding_kind_flagship.type`; string, required) — The kind of resource that the binding provides.
+          - one of `"flagship"`
+      - `workers_binding_kind_hyperdrive` (`hyperdrive`)
+        - `id` (`workers_binding_kind_hyperdrive.id`; string, required) — Identifier of the Hyperdrive connection to bind to.
+          - example: `"57b7076f58be42419276f058a8968187"`
+        - `name` (`workers_binding_kind_hyperdrive.name`; string, required) — A JavaScript variable name for the binding.
+          - example: `"myBinding"`
+        - `type` (`workers_binding_kind_hyperdrive.type`; string, required) — The kind of resource that the binding provides.
+          - one of `"hyperdrive"`
+      - `workers_binding_kind_images` (`images`)
+        - `name` (`workers_binding_kind_images.name`; string, required) — A JavaScript variable name for the binding.
+          - example: `"myBinding"`
+        - `type` (`workers_binding_kind_images.type`; string, required) — The kind of resource that the binding provides.
+          - one of `"images"`
+      - `workers_binding_kind_inherit` (`inherit`)
+        - `name` (`workers_binding_kind_inherit.name`; string, required) — The name of the inherited binding.
+          - example: `"MY_BINDING"`
+        - `type` (`workers_binding_kind_inherit.type`; string, required) — The kind of resource that the binding provides.
+          - one of `"inherit"`
+        - `old_name` (`workers_binding_kind_inherit.old_name`; string, optional) — The old name of the inherited binding. If set, the binding will be renamed from `old_name` to `name` in the new version. If not set, the binding will keep the same name between versions.
+          - example: `"MY_OLD_BINDING"`
+        - `version_id` (`workers_binding_kind_inherit.version_id`; string, optional) — Identifier for the version to inherit the binding from. This can be a version ID, or the literal "latest" to inherit from the most recently uploaded version, which may not be the deployed version. Defaults to "latest". Only the Workers API version endpoints under `/accounts/{account_id}/workers/workers/{worker_id}/versions` accept a version ID. Other endpoints, including script upload and script version upload, accept only "latest" and reject a version ID with error 10057.
+          - default: `"latest"` · example: `"latest"`
+      - `workers_binding_kind_json` (`json`)
+        - `json` (`workers_binding_kind_json.json`; object, required) — JSON data to use.
+        - `name` (`workers_binding_kind_json.name`; string, required) — A JavaScript variable name for the binding.
+          - example: `"myBinding"`
+        - `type` (`workers_binding_kind_json.type`; string, required) — The kind of resource that the binding provides.
+          - one of `"json"`
+      - `workers_binding_kind_k2` (`k2`)
+        - `name` (`workers_binding_kind_k2.name`; string, required) — A JavaScript variable name for the binding.
+          - example: `"myBinding"`
+        - `stream` (`workers_binding_kind_k2.stream`; string, required) — ID of a K2 stream owned by the account deploying the Worker.
+          - pattern: `^[a-f0-9]{32}$` · example: `"0123456789abcdef0123456789abcdef"`
+        - `type` (`workers_binding_kind_k2.type`; string, required) — The kind of resource that the binding provides.
+          - one of `"k2"`
+      - `workers_binding_kind_kv_namespace` (`kv_namespace`)
+        - `name` (`workers_binding_kind_kv_namespace.name`; string, required) — A JavaScript variable name for the binding.
+          - example: `"myBinding"`
+        - `namespace_id` (`workers_binding_kind_kv_namespace.namespace_id`; string, required) — Namespace identifier tag.
+          - maxLength: `32` · example: `"0f2ac74b498b48028cb68387c421e279"`
+        - `type` (`workers_binding_kind_kv_namespace.type`; string, required) — The kind of resource that the binding provides.
+          - one of `"kv_namespace"`
+      - `workers_binding_kind_media` (`media`)
+        - `name` (`workers_binding_kind_media.name`; string, required) — A JavaScript variable name for the binding.
+          - example: `"myBinding"`
+        - `type` (`workers_binding_kind_media.type`; string, required) — The kind of resource that the binding provides.
+          - one of `"media"`
+      - `workers_binding_kind_messaging` (`messaging`)
+        - `name` (`workers_binding_kind_messaging.name`; string, required) — A JavaScript variable name for the binding.
+          - example: `"myBinding"`
+        - `namespace` (`workers_binding_kind_messaging.namespace`; string, required) — The Messaging namespace to bind to.
+          - example: `"production"`
+        - `type` (`workers_binding_kind_messaging.type`; string, required) — The kind of resource that the binding provides.
+          - one of `"messaging"`
+      - `workers_binding_kind_mtls_certificate` (`mtls_certificate`)
+        - `certificate_id` (`workers_binding_kind_mtls_certificate.certificate_id`; string, required) — Identifier of the certificate to bind to.
+          - example: `"efwu2n6s-q69d-2kr9-184j-4913e8h391k6"`
+        - `name` (`workers_binding_kind_mtls_certificate.name`; string, required) — A JavaScript variable name for the binding.
+          - example: `"myBinding"`
+        - `type` (`workers_binding_kind_mtls_certificate.type`; string, required) — The kind of resource that the binding provides.
+          - one of `"mtls_certificate"`
+      - `workers_binding_kind_pipelines` (`pipelines`)
+        - `name` (`workers_binding_kind_pipelines.name`; string, required) — A JavaScript variable name for the binding.
+          - example: `"myBinding"`
+        - `pipeline` (`workers_binding_kind_pipelines.pipeline`; string, required) — Name of the Pipeline to bind to.
+          - example: `"my-pipeline"`
+        - `type` (`workers_binding_kind_pipelines.type`; string, required) — The kind of resource that the binding provides.
+          - one of `"pipelines"`
+      - `workers_binding_kind_plain_text` (`plain_text`)
+        - `name` (`workers_binding_kind_plain_text.name`; string, required) — A JavaScript variable name for the binding.
+          - example: `"myBinding"`
+        - `text` (`workers_binding_kind_plain_text.text`; string, required) — The text value to use.
+          - example: `"Hello, world!"`
+        - `type` (`workers_binding_kind_plain_text.type`; string, required) — The kind of resource that the binding provides.
+          - one of `"plain_text"`
+      - `workers_binding_kind_queue` (`queue`)
+        - `name` (`workers_binding_kind_queue.name`; string, required) — A JavaScript variable name for the binding.
+          - example: `"myBinding"`
+        - `queue_name` (`workers_binding_kind_queue.queue_name`; string, required) — Name of the Queue to bind to.
+          - example: `"my-queue"`
+        - `type` (`workers_binding_kind_queue.type`; string, required) — The kind of resource that the binding provides.
+          - one of `"queue"`
+      - `workers_binding_kind_r2_bucket` (`r2_bucket`)
+        - `bucket_name` (`workers_binding_kind_r2_bucket.bucket_name`; string, required) — R2 bucket to bind to.
+          - example: `"my-r2-bucket"`
+        - `name` (`workers_binding_kind_r2_bucket.name`; string, required) — A JavaScript variable name for the binding.
+          - example: `"myBinding"`
+        - `type` (`workers_binding_kind_r2_bucket.type`; string, required) — The kind of resource that the binding provides.
+          - one of `"r2_bucket"`
+        - `jurisdiction` (`workers_binding_kind_r2_bucket.jurisdiction`; string, optional) — The [jurisdiction](https://developers.cloudflare.com/r2/reference/data-location/#jurisdictional-restrictions) of the R2 bucket.
+          - one of `"eu"`, `"fedramp"`, `"fedramp-high"`, `"us"` · example: `"eu"`
+      - `workers_binding_kind_ratelimit` (`ratelimit`)
+        - `name` (`workers_binding_kind_ratelimit.name`; string, required) — A JavaScript variable name for the binding.
+          - example: `"myBinding"`
+        - `namespace_id` (`workers_binding_kind_ratelimit.namespace_id`; string, required) — Identifier of the rate limit namespace to bind to.
+          - example: `"1234"`
+        - `simple` (`workers_binding_kind_ratelimit.simple`; object, required) — The rate limit configuration.
+          - `limit` (`workers_binding_kind_ratelimit.simple.limit`; number, required) — The limit (requests per period).
+            - example: `100`
+          - `period` (`workers_binding_kind_ratelimit.simple.period`; integer, required) — The period in seconds.
+            - example: `60`
+          - `mitigation_timeout` (`workers_binding_kind_ratelimit.simple.mitigation_timeout`; integer, optional) — Duration in seconds to apply the mitigation action after the rate limit is exceeded. Valid values are 0 (disabled), 10, or multiples of 60 up to 86400. Must be greater than or equal to the period when non-zero.
+            - example: `60`
+        - `type` (`workers_binding_kind_ratelimit.type`; string, required) — The kind of resource that the binding provides.
+          - one of `"ratelimit"`
+      - `workers_binding_kind_secret_key` (`secret_key`)
+        - `algorithm` (`workers_binding_kind_secret_key.algorithm`; object, required) — Algorithm-specific key parameters. [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#algorithm).
+        - `format` (`workers_binding_kind_secret_key.format`; string, required) — Data format of the key. [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#format).
+          - one of `"raw"`, `"pkcs8"`, `"spki"`, `"jwk"` · example: `"raw"`
+        - `name` (`workers_binding_kind_secret_key.name`; string, required) — A JavaScript variable name for the binding.
+          - example: `"myBinding"`
+        - `type` (`workers_binding_kind_secret_key.type`; string, required) — The kind of resource that the binding provides.
+          - one of `"secret_key"`
+        - `usages` (`workers_binding_kind_secret_key.usages`; array of string, required) — Allowed operations with the key. [Learn more](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#keyUsages).
+          - one of `"encrypt"`, `"decrypt"`, `"sign"`, `"verify"`, `"deriveKey"`, `"deriveBits"`, `"wrapKey"`, `"unwrapKey"` · example: `["encrypt","decrypt"]`
+        - `key_base64` (`workers_binding_kind_secret_key.key_base64`; string, optional) — Base64-encoded key data. Required if `format` is "raw", "pkcs8", or "spki".
+        - `key_jwk` (`workers_binding_kind_secret_key.key_jwk`; object, optional) — Key data in [JSON Web Key](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/importKey#json_web_key) format. Required if `format` is "jwk".
+      - `workers_binding_kind_secret_text` (`secret_text`)
+        - `name` (`workers_binding_kind_secret_text.name`; string, required) — A JavaScript variable name for the binding.
+          - example: `"myBinding"`
+        - `text` (`workers_binding_kind_secret_text.text`; string, required) — The secret value to use.
+          - example: `"My secret."`
+        - `type` (`workers_binding_kind_secret_text.type`; string, required) — The kind of resource that the binding provides.
+          - one of `"secret_text"`
+      - `workers_binding_kind_secrets_store_secret` (`secrets_store_secret`)
+        - `name` (`workers_binding_kind_secrets_store_secret.name`; string, required) — A JavaScript variable name for the binding.
+          - example: `"myBinding"`
+        - `secret_name` (`workers_binding_kind_secrets_store_secret.secret_name`; string, required) — Name of the secret in the store.
+          - example: `"my_secret"`
+        - `store_id` (`workers_binding_kind_secrets_store_secret.store_id`; string, required) — ID of the store containing the secret.
+          - example: `"8c8b1387108e49be85669169793e7bd2"`
+        - `type` (`workers_binding_kind_secrets_store_secret.type`; string, required) — The kind of resource that the binding provides.
+          - one of `"secrets_store_secret"`
+      - `workers_binding_kind_send_email` (`send_email`)
+        - `name` (`workers_binding_kind_send_email.name`; string, required) — A JavaScript variable name for the binding.
+          - example: `"myBinding"`
+        - `type` (`workers_binding_kind_send_email.type`; string, required) — The kind of resource that the binding provides.
+          - one of `"send_email"`
+        - `allowed_destination_addresses` (`workers_binding_kind_send_email.allowed_destination_addresses`; array of string, optional) — List of allowed destination addresses.
+          - format: `email` · example: `["user1@example.com","user2@example.com"]`
+        - `allowed_sender_addresses` (`workers_binding_kind_send_email.allowed_sender_addresses`; array of string, optional) — List of allowed sender addresses.
+          - format: `email` · example: `["user1@example.com","user2@example.com"]`
+        - `destination_address` (`workers_binding_kind_send_email.destination_address`; string, optional) — Destination address for the email.
+          - format: `email` · example: `"user@example.com"`
+      - `workers_binding_kind_service` (`service`)
+        - `name` (`workers_binding_kind_service.name`; string, required) — A JavaScript variable name for the binding.
+          - example: `"myBinding"`
+        - `service` (`workers_binding_kind_service.service`; string, required) — Name of Worker to bind to.
+          - example: `"my-worker"`
+        - `type` (`workers_binding_kind_service.type`; string, required) — The kind of resource that the binding provides.
+          - one of `"service"`
+        - `entrypoint` (`workers_binding_kind_service.entrypoint`; string, optional) — Entrypoint to invoke on the target Worker.
+          - example: `"MyHandler"`
+        - `environment` (`workers_binding_kind_service.environment`; string, optional) — Optional environment if the Worker utilizes one.
+          - default: `"production"` · example: `"production"`
+      - `workers_binding_kind_text_blob` (`text_blob`)
+        - `name` (`workers_binding_kind_text_blob.name`; string, required) — A JavaScript variable name for the binding.
+          - example: `"myBinding"`
+        - `part` (`workers_binding_kind_text_blob.part`; string, required) — The name of the file containing the text content. Only accepted for `service worker syntax` Workers.
+          - example: `"my-module.txt"`
+        - `type` (`workers_binding_kind_text_blob.type`; string, required, deprecated) — The kind of resource that the binding provides.
+          - one of `"text_blob"`
+      - `workers_binding_kind_vectorize` (`vectorize`)
+        - `index_name` (`workers_binding_kind_vectorize.index_name`; string, required) — Name of the Vectorize index to bind to.
+          - example: `"my-index-name"`
+        - `name` (`workers_binding_kind_vectorize.name`; string, required) — A JavaScript variable name for the binding.
+          - example: `"myBinding"`
+        - `type` (`workers_binding_kind_vectorize.type`; string, required) — The kind of resource that the binding provides.
+          - one of `"vectorize"`
+      - `workers_binding_kind_version_metadata` (`version_metadata`)
+        - `name` (`workers_binding_kind_version_metadata.name`; string, required) — A JavaScript variable name for the binding.
+          - example: `"myBinding"`
+        - `type` (`workers_binding_kind_version_metadata.type`; string, required) — The kind of resource that the binding provides.
+          - one of `"version_metadata"`
+      - `workers_binding_kind_vpc_network` (`vpc_network`)
+        - `name` (`workers_binding_kind_vpc_network.name`; string, required) — A JavaScript variable name for the binding.
+          - example: `"myBinding"`
+        - `type` (`workers_binding_kind_vpc_network.type`; string, required) — The kind of resource that the binding provides.
+          - one of `"vpc_network"`
+        - `identity` (`workers_binding_kind_vpc_network.identity`; string, optional) — Enables Gateway identity for the binding. Requires network_id to be "cf1:network" and cannot be combined with tunnel_id or an explicit "cf1:vnet:<UUID>" network_id.
+          - one of `"runtime-email-alpha"`
+        - `network_id` (`workers_binding_kind_vpc_network.network_id`; string, optional) — Identifier of the network to bind to. Use "cf1:network" to select the account's default virtual network at runtime, or "cf1:vnet:<UUID>" to select an explicit virtual network in the Worker's account. Mutually exclusive with tunnel_id.
+          - example: `"cf1:network"`
+        - `tunnel_id` (`workers_binding_kind_vpc_network.tunnel_id`; string, optional) — UUID of the Cloudflare Tunnel to bind to. Mutually exclusive with network_id.
+          - example: `"abcd1234-5678-90ef-ghij-klmnopqrstuv"`
+      - `workers_binding_kind_vpc_service` (`vpc_service`)
+        - `name` (`workers_binding_kind_vpc_service.name`; string, required) — A JavaScript variable name for the binding.
+          - example: `"myBinding"`
+        - `service_id` (`workers_binding_kind_vpc_service.service_id`; string, required) — Identifier of the VPC service to bind to.
+          - example: `"8c8b1387108e49be85669169793e7bd2"`
+        - `type` (`workers_binding_kind_vpc_service.type`; string, required) — The kind of resource that the binding provides.
+          - one of `"vpc_service"`
+      - `workers_binding_kind_wasm_module` (`wasm_module`)
+        - `name` (`workers_binding_kind_wasm_module.name`; string, required) — A JavaScript variable name for the binding.
+          - example: `"myBinding"`
+        - `part` (`workers_binding_kind_wasm_module.part`; string, required) — The name of the file containing the WebAssembly module content. Only accepted for `service worker syntax` Workers.
+          - example: `"my-module.wasm"`
+        - `type` (`workers_binding_kind_wasm_module.type`; string, required, deprecated) — The kind of resource that the binding provides.
+          - one of `"wasm_module"`
+      - `workers_binding_kind_worker_loader` (`worker_loader`)
+        - `name` (`workers_binding_kind_worker_loader.name`; string, required) — A JavaScript variable name for the binding.
+          - example: `"myBinding"`
+        - `type` (`workers_binding_kind_worker_loader.type`; string, required) — The kind of resource that the binding provides.
+          - one of `"worker_loader"`
+      - `workers_binding_kind_workflow` (`workflow`)
+        - `name` (`workers_binding_kind_workflow.name`; string, required) — A JavaScript variable name for the binding.
+          - example: `"myBinding"`
+        - `type` (`workers_binding_kind_workflow.type`; string, required) — The kind of resource that the binding provides.
+          - one of `"workflow"`
+        - `workflow_name` (`workers_binding_kind_workflow.workflow_name`; string, required) — Name of the Workflow to bind to.
+          - example: `"my-workflow"`
+        - `class_name` (`workers_binding_kind_workflow.class_name`; string, optional) — Class name of the Workflow. Should only be provided if the Workflow belongs to this script.
+          - example: `"my-workflow"`
+        - `script_name` (`workers_binding_kind_workflow.script_name`; string, optional) — Script name that contains the Workflow. If not provided, defaults to this script name.
+          - example: `"my-workflow"`
+    - discriminator: `type`
+  - `body_part` (`namespace-worker-script-upload-worker-module.metadata.body_part`; string, optional) — Name of the uploaded file that contains the script (e.g. the file adding a listener to the `fetch` event). Indicates a `service worker syntax` Worker.
+    - example: `"worker.js"`
+  - `cache_options` (`namespace-worker-script-upload-worker-module.metadata.cache_options`; object, optional) — Global CacheW configuration for the Worker. When caching is on, the platform provisions a `cloudflare.app` zone for the Worker. A `type: worker` entry in the `exports` map can override this value for a single entrypoint.
+    - `enabled` (`namespace-worker-script-upload-worker-module.metadata.cache_options.enabled`; boolean, required) — Whether caching is enabled for this Worker.
+      - default: `false` · example: `true`
+    - `cross_version_cache` (`namespace-worker-script-upload-worker-module.metadata.cache_options.cross_version_cache`; boolean, optional) — Whether cached responses are shared across Worker version uploads. This is independent of `enabled`. It can stay true while caching is off, so the preference survives turning caching off and back on.
+      - default: `false` · example: `true`
+  - `code_update_strategy` (`namespace-worker-script-upload-worker-module.metadata.code_update_strategy`; one of, optional) — Choose whether to apply Durable Object code updates immediately or defer them. When omitted, the default strategy applies.
+    - one of the following:
+      - `workers_code_update_strategy`
+        - one of the following:
+          - `object`
+            - `mode` (`workers_code_update_strategy.1.mode`; string, required) — Apply Durable Object code updates immediately.
+              - one of `"immediate"`
+          - `object`
+            - `mode` (`workers_code_update_strategy.2.mode`; string, required) — Allow active Durable Objects to hibernate before updating their code.
+              - one of `"deferred"`
+            - `max_delay` (`workers_code_update_strategy.2.max_delay`; number, optional, nullable) — Set the maximum number of seconds to wait before forcing the update. When omitted, the default maximum delay applies.
+              - maximum: `86400` · minimum: `0`
+      - `object`: one of `null`
+  - `compatibility_date` (`namespace-worker-script-upload-worker-module.metadata.compatibility_date`; string, optional) — Date indicating targeted support in the Workers runtime. Backwards incompatible fixes to the runtime following this date will not affect this Worker.
+    - example: `"2021-01-01T00:00:00Z"`
+  - `compatibility_flags` (`namespace-worker-script-upload-worker-module.metadata.compatibility_flags`; array of string, optional) — Flags that enable or disable certain features in the Workers runtime. Used to enable upcoming features or opt in or out of specific changes not included in a `compatibility_date`.
+    - default: `[]` · example: `["nodejs_compat"]`
+  - `exports` (`namespace-worker-script-upload-worker-module.metadata.exports`; map of one of, optional) — Declarative exports for the Worker. Worker entrypoint entries (`type: worker`) carry cache configuration for that entrypoint.
+    - example: `{"Admin":{"cache":{"enabled":true},"type":"worker"},"Counter":{"storage":"sqlite","type":"durable-object"},"OldCounter":{"renamed_to":"Counter","state":"renamed","type":"durable-object"},"default":{"cache":{"enabled":false},"type":"worker"}}`
+  - `keep_assets` (`namespace-worker-script-upload-worker-module.metadata.keep_assets`; boolean, optional) — Retain assets which exist for a previously uploaded Worker version; used in lieu of providing a completion token. An explicit `assets` upload takes precedence over `keep_assets`.
+    - example: `false`
+  - `keep_bindings` (`namespace-worker-script-upload-worker-module.metadata.keep_bindings`; array of string, optional) — List of binding types to keep from previous_upload.
+  - `limits` (`namespace-worker-script-upload-worker-module.metadata.limits`; object, optional) — Limits to apply for this Worker.
+    - `cpu_ms` (`namespace-worker-script-upload-worker-module.metadata.limits.cpu_ms`; integer, optional) — The amount of CPU time this Worker can use in milliseconds.
+      - example: `50`
+    - `subrequests` (`namespace-worker-script-upload-worker-module.metadata.limits.subrequests`; integer, optional) — The number of subrequests this Worker can make per request.
+      - example: `1000`
+  - `logpush` (`namespace-worker-script-upload-worker-module.metadata.logpush`; boolean, optional) — Whether Logpush is turned on for the Worker.
+    - default: `false` · example: `false`
+  - `main_module` (`namespace-worker-script-upload-worker-module.metadata.main_module`; string, optional) — Name of the uploaded file that contains the main module (e.g. the file exporting a `fetch` handler). Indicates a `module syntax` Worker.
+    - example: `"worker.js"`
+  - `migrations` (`namespace-worker-script-upload-worker-module.metadata.migrations`; one of, optional) — Migrations to apply for Durable Objects associated with this Worker.
+    - every option has:
+      - `new_tag` (`<option>.new_tag`; string, optional) — Tag to set as the latest migration tag.
+        - example: `"v2"`
+      - `old_tag` (`<option>.old_tag`; string, optional) — Tag used to verify against the latest migration tag for this Worker. If they don't match, the upload is rejected.
+        - example: `"v1"`
+    - one of the following, each adding:
+      - `workers_single_step_migrations`
+        - `deleted_classes` (`workers_single_step_migrations.deleted_classes`; array of string, optional) — A list of classes to delete Durable Object namespaces from.
+        - `new_classes` (`workers_single_step_migrations.new_classes`; array of string, optional) — A list of classes to create Durable Object namespaces from.
+        - `new_sqlite_classes` (`workers_single_step_migrations.new_sqlite_classes`; array of string, optional) — A list of classes to create Durable Object namespaces with SQLite from.
+        - `renamed_classes` (`workers_single_step_migrations.renamed_classes`; array of object, optional) — A list of classes with Durable Object namespaces that were renamed.
+          - `from` (`workers_single_step_migrations.renamed_classes.from`; string, optional)
+          - `to` (`workers_single_step_migrations.renamed_classes.to`; string, optional)
+        - `transferred_classes` (`workers_single_step_migrations.transferred_classes`; array of object, optional) — A list of transfers for Durable Object namespaces from a different Worker and class to a class defined in this Worker.
+          - `from` (`workers_single_step_migrations.transferred_classes.from`; string, optional)
+          - `from_script` (`workers_single_step_migrations.transferred_classes.from_script`; string, optional)
+          - `to` (`workers_single_step_migrations.transferred_classes.to`; string, optional)
+      - `workers_multiple_step_migrations`
+        - `steps` (`workers_multiple_step_migrations.steps`; array of object, optional) — Migrations to apply in order.
+          - `deleted_classes` (`workers_multiple_step_migrations.steps.deleted_classes`; array of string, optional) — A list of classes to delete Durable Object namespaces from.
+          - `new_classes` (`workers_multiple_step_migrations.steps.new_classes`; array of string, optional) — A list of classes to create Durable Object namespaces from.
+          - `new_sqlite_classes` (`workers_multiple_step_migrations.steps.new_sqlite_classes`; array of string, optional) — A list of classes to create Durable Object namespaces with SQLite from.
+          - `renamed_classes` (`workers_multiple_step_migrations.steps.renamed_classes`; array of object, optional) — A list of classes with Durable Object namespaces that were renamed.
+            - `from` (`workers_multiple_step_migrations.steps.renamed_classes.from`; string, optional)
+            - `to` (`workers_multiple_step_migrations.steps.renamed_classes.to`; string, optional)
+          - `transferred_classes` (`workers_multiple_step_migrations.steps.transferred_classes`; array of object, optional) — A list of transfers for Durable Object namespaces from a different Worker and class to a class defined in this Worker.
+            - `from` (`workers_multiple_step_migrations.steps.transferred_classes.from`; string, optional)
+            - `from_script` (`workers_multiple_step_migrations.steps.transferred_classes.from_script`; string, optional)
+            - `to` (`workers_multiple_step_migrations.steps.transferred_classes.to`; string, optional)
+  - `observability` (`namespace-worker-script-upload-worker-module.metadata.observability`; object, optional) — Observability settings for the Worker.
+    - `enabled` (`namespace-worker-script-upload-worker-module.metadata.observability.enabled`; boolean, required) — Whether observability is enabled for the Worker.
+      - example: `true`
+    - `head_sampling_rate` (`namespace-worker-script-upload-worker-module.metadata.observability.head_sampling_rate`; number, optional, nullable) — The sampling rate for incoming requests. From 0 to 1 (1 = 100%, 0.1 = 10%). Default is 1.
+      - example: `0.1`
+    - `issues` (`namespace-worker-script-upload-worker-module.metadata.observability.issues`; object, optional, nullable) — Real-time Issues settings for the Worker.
+      - `enabled` (`namespace-worker-script-upload-worker-module.metadata.observability.issues.enabled`; boolean, optional) — Whether real-time Issues are enabled for the Worker.
+        - example: `true`
+    - `logs` (`namespace-worker-script-upload-worker-module.metadata.observability.logs`; object, optional, nullable) — Log settings for the Worker.
+      - `enabled` (`namespace-worker-script-upload-worker-module.metadata.observability.logs.enabled`; boolean, required) — Whether logs are enabled for the Worker.
+        - example: `true`
+      - `invocation_logs` (`namespace-worker-script-upload-worker-module.metadata.observability.logs.invocation_logs`; boolean, required) — Whether [invocation logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/#invocation-logs) are enabled for the Worker.
+        - example: `true`
+      - `destinations` (`namespace-worker-script-upload-worker-module.metadata.observability.logs.destinations`; array of string, optional) — A list of destinations where logs will be exported to.
+        - example: `["cloudflare"]`
+      - `head_sampling_rate` (`namespace-worker-script-upload-worker-module.metadata.observability.logs.head_sampling_rate`; number, optional, nullable) — The sampling rate for logs. From 0 to 1 (1 = 100%, 0.1 = 10%). Default is 1.
+        - example: `0.1`
+      - `persist` (`namespace-worker-script-upload-worker-module.metadata.observability.logs.persist`; boolean, optional) — Whether log persistence is enabled for the Worker.
+        - default: `true` · example: `true`
+    - `redact_query_string` (`namespace-worker-script-upload-worker-module.metadata.observability.redact_query_string`; boolean, optional) — Whether query strings are removed from request URLs in logs and traces.
+      - default: `false` · example: `false`
+    - `traces` (`namespace-worker-script-upload-worker-module.metadata.observability.traces`; object, optional, nullable) — Trace settings for the Worker.
+      - `destinations` (`namespace-worker-script-upload-worker-module.metadata.observability.traces.destinations`; array of string, optional) — A list of destinations where traces will be exported to.
+        - example: `["cloudflare"]`
+      - `enabled` (`namespace-worker-script-upload-worker-module.metadata.observability.traces.enabled`; boolean, optional) — Whether traces are enabled for the Worker.
+        - example: `true`
+      - `head_sampling_rate` (`namespace-worker-script-upload-worker-module.metadata.observability.traces.head_sampling_rate`; number, optional, nullable) — The sampling rate for traces. From 0 to 1 (1 = 100%, 0.1 = 10%). Default is 1.
+        - example: `0.1`
+      - `persist` (`namespace-worker-script-upload-worker-module.metadata.observability.traces.persist`; boolean, optional) — Whether trace persistence is enabled for the Worker.
+        - default: `true` · example: `true`
+      - `propagation_policy` (`namespace-worker-script-upload-worker-module.metadata.observability.traces.propagation_policy`; string, optional, nullable) — Controls how inbound trace context (traceparent/tracestate) headers on incoming requests are handled. "authenticated" honors inbound trace context only when accompanied by a valid trace auth token. "accept" unconditionally accepts inbound trace context. Requires the trace propagation feature to be enabled. Returns null when the trace propagation feature is not enabled for the account.
+        - one of `"authenticated"`, `"accept"`, `null`
+  - `package_dependencies` (`namespace-worker-script-upload-worker-module.metadata.package_dependencies`; array of object, optional) — The list of npm packages that were installed and used when this Worker version was built.
+    - `installedVersion` (`namespace-worker-script-upload-worker-module.metadata.package_dependencies.installedVersion`; string, required) — The exact version that was resolved and installed by the package manager.
+      - example: `"4.17.22"`
+    - `name` (`namespace-worker-script-upload-worker-module.metadata.package_dependencies.name`; string, required) — The npm package name.
+      - example: `"lodash"`
+    - `packageJsonVersion` (`namespace-worker-script-upload-worker-module.metadata.package_dependencies.packageJsonVersion`; string, required) — The version constraint as written in package.json.
+      - example: `"^4.17.21"`
+  - `placement` (`namespace-worker-script-upload-worker-module.metadata.placement`; workers\_placement\_info, optional) — Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or one of region/hostname/host.
+    - one of the following:
+      - `object`
+        - `mode` (`namespace-worker-script-upload-worker-module.metadata.placement.1.mode`; string, required) — Enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement).
+          - one of `"smart"`
+      - `object`
+        - `region` (`namespace-worker-script-upload-worker-module.metadata.placement.2.region`; string, required) — Cloud region for targeted placement in format 'provider:region'.
+          - example: `"aws:us-east-1"`
+      - `object`
+        - `hostname` (`namespace-worker-script-upload-worker-module.metadata.placement.3.hostname`; string, required) — HTTP hostname for targeted placement.
+          - example: `"api.example.com"`
+      - `object`
+        - `host` (`namespace-worker-script-upload-worker-module.metadata.placement.4.host`; string, required) — TCP host and port for targeted placement.
+          - example: `"db.example.com:5432"`
+      - `object`
+        - `mode` (`namespace-worker-script-upload-worker-module.metadata.placement.5.mode`; string, required) — Targeted placement mode.
+          - one of `"targeted"`
+        - `region` (`namespace-worker-script-upload-worker-module.metadata.placement.5.region`; string, required) — Cloud region for targeted placement in format 'provider:region'.
+          - example: `"aws:us-east-1"`
+      - `object`
+        - `hostname` (`namespace-worker-script-upload-worker-module.metadata.placement.6.hostname`; string, required) — HTTP hostname for targeted placement.
+          - example: `"api.example.com"`
+        - `mode` (`namespace-worker-script-upload-worker-module.metadata.placement.6.mode`; string, required) — Targeted placement mode.
+          - one of `"targeted"`
+      - `object`
+        - `host` (`namespace-worker-script-upload-worker-module.metadata.placement.7.host`; string, required) — TCP host and port for targeted placement.
+          - example: `"db.example.com:5432"`
+        - `mode` (`namespace-worker-script-upload-worker-module.metadata.placement.7.mode`; string, required) — Targeted placement mode.
+          - one of `"targeted"`
+      - `object`
+        - `mode` (`namespace-worker-script-upload-worker-module.metadata.placement.8.mode`; string, required) — Targeted placement mode.
+          - one of `"targeted"`
+        - `target` (`namespace-worker-script-upload-worker-module.metadata.placement.8.target`; array of workers\_placement\_target, required) — Array of placement targets (currently limited to single target).
+          - one of the following:
+            - `object`
+              - `region` (`namespace-worker-script-upload-worker-module.metadata.placement.8.target.1.region`; string, required) — Cloud region in format 'provider:region'.
+                - example: `"aws:us-east-1"`
+            - `object`
+              - `hostname` (`namespace-worker-script-upload-worker-module.metadata.placement.8.target.2.hostname`; string, required) — HTTP hostname for targeted placement.
+                - example: `"api.example.com"`
+            - `object`
+              - `host` (`namespace-worker-script-upload-worker-module.metadata.placement.8.target.3.host`; string, required) — TCP host:port for targeted placement.
+                - example: `"db.example.com:5432"`
+  - `tags` (`namespace-worker-script-upload-worker-module.metadata.tags`; array of string, optional) — List of strings to use as tags for this Worker.
+  - `tail_consumers` (`namespace-worker-script-upload-worker-module.metadata.tail_consumers`; array of object, optional, nullable) — List of Workers that will consume logs from the attached Worker.
+    - `service` (`namespace-worker-script-upload-worker-module.metadata.tail_consumers.service`; string, required) — Name of Worker that is to be the consumer.
+      - example: `"my-log-consumer"`
+    - `environment` (`namespace-worker-script-upload-worker-module.metadata.tail_consumers.environment`; string, optional) — Optional environment if the Worker utilizes one.
+      - example: `"production"`
+    - `namespace` (`namespace-worker-script-upload-worker-module.metadata.tail_consumers.namespace`; string, optional) — Optional dispatch namespace the script belongs to.
+      - example: `"my-namespace"`
+  - `usage_model` (`namespace-worker-script-upload-worker-module.metadata.usage_model`; string, optional) — Usage model for the Worker invocations.
+    - one of `"standard"`, `"bundled"`, `"unbound"` · default: `"standard"` · example: `"standard"`
+- `files` (`namespace-worker-script-upload-worker-module.files`; array of string, optional) — An array of modules (often JavaScript files) comprising a Worker script. At least one module must be present and referenced in the metadata as `main_module` or `body_part` by filename.<br/>Possible Content-Type(s) are: `application/javascript+module`, `text/javascript+module`, `application/javascript`, `text/javascript`, `text/x-python`, `text/x-python-requirement`, `application/wasm`, `text/plain`, `application/octet-stream`, `application/source-map`.
+  - format: `binary`
+
+## Example request
+
+```text
+{
+  "files": [
+    "<files>",
+    "<files>"
+  ],
+  "metadata": {
+    "compatibility_date": {},
+    "compatibility_flags": [
+      "nodejs_compat"
+    ],
+    "main_module": "worker.js"
+  }
+}
+```
+
+## Request body (text/javascript)
+
+Type: `string`
+
+- example: `"addEventListener('fetch', (event) => event.respondWith(new Response('OK')))"`
+
+### Example
+
+```text
+addEventListener('fetch', (event) => event.respondWith(new Response('OK')))
+```
+
+## Request body (application/javascript)
+
+Type: `string`
+
+- example: `"addEventListener('fetch', (event) => event.respondWith(new Response('OK')))"`
+
+### Example
+
+```text
+addEventListener('fetch', (event) => event.respondWith(new Response('OK')))
+```
+
+## Code samples
+
+### curl
+
+```bash
+curl -X PUT https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/workers/dispatch/namespaces/$DISPATCH_NAMESPACE/scripts/$SCRIPT_NAME \
+    -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+    -H 'Content-Type: application/javascript' \
+    --data-raw 'addEventListener('"'"'fetch'"'"', (event) => event.respondWith(new Response('"'"'OK'"'"')))'
+```
+
+### TypeScript
+
+```typescript
+import Cloudflare from 'cloudflare';
+
+const client = new Cloudflare({
+  apiToken: process.env['CLOUDFLARE_API_TOKEN'], // This is the default and can be omitted
+});
+
+const script = await client.workersForPlatforms.dispatch.namespaces.scripts.update(
+  'this-is_my_script-01',
+  {
+    account_id: '023e105f4ecef8ad9ca31a8372d0c353',
+    dispatch_namespace: 'my-dispatch-namespace',
+    metadata: {},
+  },
+);
+
+console.log(script.id);
+```
+
+### Python
+
+```python
+import os
+from cloudflare import Cloudflare
+
+client = Cloudflare(
+    api_token=os.environ.get("CLOUDFLARE_API_TOKEN"),  # This is the default and can be omitted
+)
+script = client.workers_for_platforms.dispatch.namespaces.scripts.update(
+    script_name="this-is_my_script-01",
+    account_id="023e105f4ecef8ad9ca31a8372d0c353",
+    dispatch_namespace="my-dispatch-namespace",
+    metadata={},
+)
+print(script.id)
+```
+
+### Go
+
+```go
+package main
+
+import (
+  "context"
+  "fmt"
+
+  "github.com/cloudflare/cloudflare-go"
+  "github.com/cloudflare/cloudflare-go/option"
+  "github.com/cloudflare/cloudflare-go/workers_for_platforms"
+)
+
+func main() {
+  client := cloudflare.NewClient(
+    option.WithAPIToken("Sn3lZJTBX6kkg7OdcBUAxOO963GEIyGQqnFTOFYY"),
+  )
+  script, err := client.WorkersForPlatforms.Dispatch.Namespaces.Scripts.Update(
+    context.TODO(),
+    "my-dispatch-namespace",
+    "this-is_my_script-01",
+    workers_for_platforms.DispatchNamespaceScriptUpdateParams{
+      AccountID: cloudflare.F("023e105f4ecef8ad9ca31a8372d0c353"),
+      Metadata: cloudflare.F(workers_for_platforms.DispatchNamespaceScriptUpdateParamsMetadata{
+
+      }),
+    },
+  )
+  if err != nil {
+    panic(err.Error())
+  }
+  fmt.Printf("%+v\n", script.ID)
+}
+
+```
+
+## Responses
+
+### 200
+
+Upload Worker response.
+
+#### Example
+
+```json
+{
+  "errors": [],
+  "messages": [],
+  "success": true,
+  "result": {
+    "cache_options": {
+      "cross_version_cache": true,
+      "enabled": true
+    },
+    "compatibility_date": "2021-01-01T00:00:00Z",
+    "compatibility_flags": [
+      "nodejs_compat"
+    ],
+    "created_on": "2022-05-05T05:15:11.602148Z",
+    "etag": "777f24a43bef5f69174aa69ceaf1dea67968d510a31d1vw3e49d34a0187c06d1",
+    "exports": {
+      "Admin": {
+        "cache": {
+          "enabled": true
+        },
+        "type": "worker"
+      },
+      "Counter": {
+        "storage": "sqlite",
+        "type": "durable-object"
+      },
+      "OldCounter": {
+        "renamed_to": "Counter",
+        "state": "renamed",
+        "type": "durable-object"
+      },
+      "default": {
+        "cache": {
+          "enabled": false
+        },
+        "type": "worker"
+      }
+    },
+    "handlers": [
+      "fetch",
+      "scheduled"
+    ],
+    "has_assets": false,
+    "has_modules": false,
+    "id": "this-is_my_script-01",
+    "last_deployed_from": "wrangler",
+    "logpush": false,
+    "migration_tag": "v1",
+    "modified_on": "2022-05-20T19:02:56.446492Z",
+    "named_handlers": [
+      {
+        "handlers": [
+          "class"
+        ],
+        "name": "MyDurableObject"
+      }
+    ],
+    "observability": {
+      "enabled": true,
+      "head_sampling_rate": 0.1,
+      "issues": {
+        "enabled": true
+      },
+      "logs": {
+        "destinations": [
+          "cloudflare"
+        ],
+        "enabled": true,
+        "head_sampling_rate": 0.1,
+        "invocation_logs": true,
+        "persist": true
+      },
+      "redact_query_string": false,
+      "traces": {
+        "destinations": [
+          "cloudflare"
+        ],
+        "enabled": true,
+        "head_sampling_rate": 0.1,
+        "persist": true,
+        "propagation_policy": "authenticated"
+      }
+    },
+    "placement": {
+      "mode": "smart",
+      "last_analyzed_at": "2025-01-01T00:00:00Z",
+      "status": "SUCCESS"
+    },
+    "placement_mode": "string",
+    "placement_status": "string",
+    "tag": "e8f70fdbc8b1fb0b8ddb1af166186758",
+    "tags": [
+      "my-team",
+      "my-public-api"
+    ],
+    "tail_consumers": [
+      {
+        "environment": "production",
+        "namespace": "my-namespace",
+        "service": "my-log-consumer"
+      }
+    ],
+    "usage_model": "standard",
+    "entry_point": "index.js",
+    "startup_time_ms": 10
+  }
+}
+```
+
+- `errors` (`namespace-worker-script-upload-worker-module.response.200.errors`; array of object, required)
+  - example: `[]`
+  - `code` (`namespace-worker-script-upload-worker-module.response.200.errors.code`; integer, required)
+    - minimum: `1000`
+  - `message` (`namespace-worker-script-upload-worker-module.response.200.errors.message`; string, required)
+  - `documentation_url` (`namespace-worker-script-upload-worker-module.response.200.errors.documentation_url`; string, optional)
+  - `source` (`namespace-worker-script-upload-worker-module.response.200.errors.source`; object, optional)
+    - `pointer` (`namespace-worker-script-upload-worker-module.response.200.errors.source.pointer`; string, optional)
+- `messages` (`namespace-worker-script-upload-worker-module.response.200.messages`; array of object, required)
+  - example: `[]`
+  - `code` (`namespace-worker-script-upload-worker-module.response.200.messages.code`; integer, required)
+    - minimum: `1000`
+  - `message` (`namespace-worker-script-upload-worker-module.response.200.messages.message`; string, required)
+  - `documentation_url` (`namespace-worker-script-upload-worker-module.response.200.messages.documentation_url`; string, optional)
+  - `source` (`namespace-worker-script-upload-worker-module.response.200.messages.source`; object, optional)
+    - `pointer` (`namespace-worker-script-upload-worker-module.response.200.messages.source.pointer`; string, optional)
+- `success` (`namespace-worker-script-upload-worker-module.response.200.success`; boolean, required) — Whether the API call was successful.
+  - one of `true` · example: `true`
+- `result` (`namespace-worker-script-upload-worker-module.response.200.result`; object, required)
+  - `startup_time_ms` (`namespace-worker-script-upload-worker-module.response.200.result.startup_time_ms`; integer, required)
+    - example: `10`
+  - `cache_options` (`namespace-worker-script-upload-worker-module.response.200.result.cache_options`; object, optional) — Global CacheW configuration for the Worker. When caching is on, the platform provisions a `cloudflare.app` zone for the Worker. A `type: worker` entry in the `exports` map can override this value for a single entrypoint.
+    - `enabled` (`namespace-worker-script-upload-worker-module.response.200.result.cache_options.enabled`; boolean, required) — Whether caching is enabled for this Worker.
+      - default: `false` · example: `true`
+    - `cross_version_cache` (`namespace-worker-script-upload-worker-module.response.200.result.cache_options.cross_version_cache`; boolean, optional) — Whether cached responses are shared across Worker version uploads. This is independent of `enabled`. It can stay true while caching is off, so the preference survives turning caching off and back on.
+      - default: `false` · example: `true`
+  - `compatibility_date` (`namespace-worker-script-upload-worker-module.response.200.result.compatibility_date`; string, optional) — Date indicating targeted support in the Workers runtime. Backwards incompatible fixes to the runtime following this date will not affect this Worker.
+    - example: `"2021-01-01T00:00:00Z"`
+  - `compatibility_flags` (`namespace-worker-script-upload-worker-module.response.200.result.compatibility_flags`; array of string, optional) — Flags that enable or disable certain features in the Workers runtime. Used to enable upcoming features or opt in or out of specific changes not included in a `compatibility_date`.
+    - default: `[]` · example: `["nodejs_compat"]`
+  - `created_on` (`namespace-worker-script-upload-worker-module.response.200.result.created_on`; string, optional) — When the script was created.
+    - format: `date-time` · example: `"2017-01-01T00:00:00Z"`
+  - `etag` (`namespace-worker-script-upload-worker-module.response.200.result.etag`; string, optional) — Hashed script content, can be used in a If-None-Match header when updating.
+    - example: `"ea95132c15732412d22c1476fa83f27a"`
+  - `exports` (`namespace-worker-script-upload-worker-module.response.200.result.exports`; map of one of, optional) — Declarative exports for the Worker's most recent version, including Durable Object classes (with their `storage` backend) and named Worker entrypoints. Tombstoned lifecycle entries are omitted, so only live exports (`created` and `expecting-transfer`) are returned.
+    - example: `{"Admin":{"cache":{"enabled":true},"type":"worker"},"Counter":{"storage":"sqlite","type":"durable-object"},"OldCounter":{"renamed_to":"Counter","state":"renamed","type":"durable-object"},"default":{"cache":{"enabled":false},"type":"worker"}}`
+  - `handlers` (`namespace-worker-script-upload-worker-module.response.200.result.handlers`; array of string, optional) — The names of handlers exported as part of the default export.
+    - example: `["fetch","scheduled"]`
+  - `has_assets` (`namespace-worker-script-upload-worker-module.response.200.result.has_assets`; boolean, optional) — Whether a Worker contains assets.
+    - example: `false`
+  - `has_modules` (`namespace-worker-script-upload-worker-module.response.200.result.has_modules`; boolean, optional) — Whether a Worker contains modules.
+    - example: `false`
+  - `id` (`namespace-worker-script-upload-worker-module.response.200.result.id`; string, optional) — The name used to identify the script.
+    - example: `"my-workers-script"`
+  - `last_deployed_from` (`namespace-worker-script-upload-worker-module.response.200.result.last_deployed_from`; string, optional) — The client most recently used to deploy this Worker.
+    - example: `"wrangler"`
+  - `logpush` (`namespace-worker-script-upload-worker-module.response.200.result.logpush`; boolean, optional) — Whether Logpush is turned on for the Worker.
+    - default: `false` · example: `false`
+  - `migration_tag` (`namespace-worker-script-upload-worker-module.response.200.result.migration_tag`; string, optional) — The tag of the Durable Object migration that was most recently applied for this Worker.
+    - example: `"v1"`
+  - `modified_on` (`namespace-worker-script-upload-worker-module.response.200.result.modified_on`; string, optional) — When the script was last modified.
+    - format: `date-time` · example: `"2017-01-01T00:00:00Z"`
+  - `named_handlers` (`namespace-worker-script-upload-worker-module.response.200.result.named_handlers`; array of object, optional) — Named exports, such as Durable Object class implementations and named entrypoints.
+    - `handlers` (`namespace-worker-script-upload-worker-module.response.200.result.named_handlers.handlers`; array of string, optional) — The names of handlers exported as part of the named export.
+      - example: `["class"]`
+    - `name` (`namespace-worker-script-upload-worker-module.response.200.result.named_handlers.name`; string, optional) — The name of the export.
+      - example: `"MyDurableObject"`
+  - `observability` (`namespace-worker-script-upload-worker-module.response.200.result.observability`; object, optional) — Observability settings for the Worker.
+    - `enabled` (`namespace-worker-script-upload-worker-module.response.200.result.observability.enabled`; boolean, required) — Whether observability is enabled for the Worker.
+      - example: `true`
+    - `head_sampling_rate` (`namespace-worker-script-upload-worker-module.response.200.result.observability.head_sampling_rate`; number, optional, nullable) — The sampling rate for incoming requests. From 0 to 1 (1 = 100%, 0.1 = 10%). Default is 1.
+      - example: `0.1`
+    - `issues` (`namespace-worker-script-upload-worker-module.response.200.result.observability.issues`; object, optional, nullable) — Real-time Issues settings for the Worker.
+      - `enabled` (`namespace-worker-script-upload-worker-module.response.200.result.observability.issues.enabled`; boolean, optional) — Whether real-time Issues are enabled for the Worker.
+        - example: `true`
+    - `logs` (`namespace-worker-script-upload-worker-module.response.200.result.observability.logs`; object, optional, nullable) — Log settings for the Worker.
+      - `enabled` (`namespace-worker-script-upload-worker-module.response.200.result.observability.logs.enabled`; boolean, required) — Whether logs are enabled for the Worker.
+        - example: `true`
+      - `invocation_logs` (`namespace-worker-script-upload-worker-module.response.200.result.observability.logs.invocation_logs`; boolean, required) — Whether [invocation logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/#invocation-logs) are enabled for the Worker.
+        - example: `true`
+      - `destinations` (`namespace-worker-script-upload-worker-module.response.200.result.observability.logs.destinations`; array of string, optional) — A list of destinations where logs will be exported to.
+        - example: `["cloudflare"]`
+      - `head_sampling_rate` (`namespace-worker-script-upload-worker-module.response.200.result.observability.logs.head_sampling_rate`; number, optional, nullable) — The sampling rate for logs. From 0 to 1 (1 = 100%, 0.1 = 10%). Default is 1.
+        - example: `0.1`
+      - `persist` (`namespace-worker-script-upload-worker-module.response.200.result.observability.logs.persist`; boolean, optional) — Whether log persistence is enabled for the Worker.
+        - default: `true` · example: `true`
+    - `redact_query_string` (`namespace-worker-script-upload-worker-module.response.200.result.observability.redact_query_string`; boolean, optional) — Whether query strings are removed from request URLs in logs and traces.
+      - default: `false` · example: `false`
+    - `traces` (`namespace-worker-script-upload-worker-module.response.200.result.observability.traces`; object, optional, nullable) — Trace settings for the Worker.
+      - `destinations` (`namespace-worker-script-upload-worker-module.response.200.result.observability.traces.destinations`; array of string, optional) — A list of destinations where traces will be exported to.
+        - example: `["cloudflare"]`
+      - `enabled` (`namespace-worker-script-upload-worker-module.response.200.result.observability.traces.enabled`; boolean, optional) — Whether traces are enabled for the Worker.
+        - example: `true`
+      - `head_sampling_rate` (`namespace-worker-script-upload-worker-module.response.200.result.observability.traces.head_sampling_rate`; number, optional, nullable) — The sampling rate for traces. From 0 to 1 (1 = 100%, 0.1 = 10%). Default is 1.
+        - example: `0.1`
+      - `persist` (`namespace-worker-script-upload-worker-module.response.200.result.observability.traces.persist`; boolean, optional) — Whether trace persistence is enabled for the Worker.
+        - default: `true` · example: `true`
+      - `propagation_policy` (`namespace-worker-script-upload-worker-module.response.200.result.observability.traces.propagation_policy`; string, optional, nullable) — Controls how inbound trace context (traceparent/tracestate) headers on incoming requests are handled. "authenticated" honors inbound trace context only when accompanied by a valid trace auth token. "accept" unconditionally accepts inbound trace context. Requires the trace propagation feature to be enabled. Returns null when the trace propagation feature is not enabled for the account.
+        - one of `"authenticated"`, `"accept"`, `null`
+  - `placement` (`namespace-worker-script-upload-worker-module.response.200.result.placement`; workers\_placement\_info, optional) — Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or one of region/hostname/host.
+    - `last_analyzed_at` (`namespace-worker-script-upload-worker-module.response.200.result.placement.last_analyzed_at`; string, optional) — The last time the script was analyzed for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement).
+      - format: `date-time` · example: `"2025-01-01T00:00:00Z"`
+    - `status` (`namespace-worker-script-upload-worker-module.response.200.result.placement.status`; string, optional) — Status of [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement).
+      - one of `"SUCCESS"`, `"UNSUPPORTED_APPLICATION"`, `"INSUFFICIENT_INVOCATIONS"`
+    - and one of the following:
+      - `object`
+        - `mode` (`namespace-worker-script-upload-worker-module.response.200.result.placement.1.mode`; string, required) — Enables [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement).
+          - one of `"smart"`
+      - `object`
+        - `region` (`namespace-worker-script-upload-worker-module.response.200.result.placement.2.region`; string, required) — Cloud region for targeted placement in format 'provider:region'.
+          - example: `"aws:us-east-1"`
+      - `object`
+        - `hostname` (`namespace-worker-script-upload-worker-module.response.200.result.placement.3.hostname`; string, required) — HTTP hostname for targeted placement.
+          - example: `"api.example.com"`
+      - `object`
+        - `host` (`namespace-worker-script-upload-worker-module.response.200.result.placement.4.host`; string, required) — TCP host and port for targeted placement.
+          - example: `"db.example.com:5432"`
+      - `object`
+        - `mode` (`namespace-worker-script-upload-worker-module.response.200.result.placement.5.mode`; string, required) — Targeted placement mode.
+          - one of `"targeted"`
+        - `region` (`namespace-worker-script-upload-worker-module.response.200.result.placement.5.region`; string, required) — Cloud region for targeted placement in format 'provider:region'.
+          - example: `"aws:us-east-1"`
+      - `object`
+        - `hostname` (`namespace-worker-script-upload-worker-module.response.200.result.placement.6.hostname`; string, required) — HTTP hostname for targeted placement.
+          - example: `"api.example.com"`
+        - `mode` (`namespace-worker-script-upload-worker-module.response.200.result.placement.6.mode`; string, required) — Targeted placement mode.
+          - one of `"targeted"`
+      - `object`
+        - `host` (`namespace-worker-script-upload-worker-module.response.200.result.placement.7.host`; string, required) — TCP host and port for targeted placement.
+          - example: `"db.example.com:5432"`
+        - `mode` (`namespace-worker-script-upload-worker-module.response.200.result.placement.7.mode`; string, required) — Targeted placement mode.
+          - one of `"targeted"`
+      - `object`
+        - `mode` (`namespace-worker-script-upload-worker-module.response.200.result.placement.8.mode`; string, required) — Targeted placement mode.
+          - one of `"targeted"`
+        - `target` (`namespace-worker-script-upload-worker-module.response.200.result.placement.8.target`; array of workers\_placement\_target, required) — Array of placement targets (currently limited to single target).
+          - one of the following:
+            - `object`
+              - `region` (`namespace-worker-script-upload-worker-module.response.200.result.placement.8.target.1.region`; string, required) — Cloud region in format 'provider:region'.
+                - example: `"aws:us-east-1"`
+            - `object`
+              - `hostname` (`namespace-worker-script-upload-worker-module.response.200.result.placement.8.target.2.hostname`; string, required) — HTTP hostname for targeted placement.
+                - example: `"api.example.com"`
+            - `object`
+              - `host` (`namespace-worker-script-upload-worker-module.response.200.result.placement.8.target.3.host`; string, required) — TCP host:port for targeted placement.
+                - example: `"db.example.com:5432"`
+  - `placement_mode` (`namespace-worker-script-upload-worker-module.response.200.result.placement_mode`; string, optional, deprecated) — Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or one of region/hostname/host.
+    - one of `"smart"`, `"targeted"`
+  - `placement_status` (`namespace-worker-script-upload-worker-module.response.200.result.placement_status`; string, optional, deprecated) — Status of [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement).
+    - one of `"SUCCESS"`, `"UNSUPPORTED_APPLICATION"`, `"INSUFFICIENT_INVOCATIONS"`
+  - `tag` (`namespace-worker-script-upload-worker-module.response.200.result.tag`; string, optional) — The immutable ID of the script.
+    - example: `"e8f70fdbc8b1fb0b8ddb1af166186758"`
+  - `tags` (`namespace-worker-script-upload-worker-module.response.200.result.tags`; array of string, optional, nullable) — Tags associated with the Worker.
+    - maxLength: `1024` · pattern: `^[^,&]*$` · example: `["my-team","my-public-api"]`
+  - `tail_consumers` (`namespace-worker-script-upload-worker-module.response.200.result.tail_consumers`; array of object, optional, nullable) — List of Workers that will consume logs from the attached Worker.
+    - `service` (`namespace-worker-script-upload-worker-module.response.200.result.tail_consumers.service`; string, required) — Name of Worker that is to be the consumer.
+      - example: `"my-log-consumer"`
+    - `environment` (`namespace-worker-script-upload-worker-module.response.200.result.tail_consumers.environment`; string, optional) — Optional environment if the Worker utilizes one.
+      - example: `"production"`
+    - `namespace` (`namespace-worker-script-upload-worker-module.response.200.result.tail_consumers.namespace`; string, optional) — Optional dispatch namespace the script belongs to.
+      - example: `"my-namespace"`
+  - `usage_model` (`namespace-worker-script-upload-worker-module.response.200.result.usage_model`; string, optional) — Usage model for the Worker invocations.
+    - one of `"standard"`, `"bundled"`, `"unbound"` · default: `"standard"` · example: `"standard"`
+  - `entry_point` (`namespace-worker-script-upload-worker-module.response.200.result.entry_point`; string, optional) — The entry point for the script.
+    - example: `"index.js"`
+
+### 4XX
+
+Upload Worker response failure. When the upload uses the
+declarative `exports` field and one or more entries fail
+reconciliation, the response is the exports reconciliation
+error envelope (error code 100402) with per-class detail in
+`errors[].meta.details`.
+
+#### Example
+
+```json
+{
+  "errors": [
+    {
+      "code": 7003,
+      "message": "No route for the URI"
+    }
+  ],
+  "messages": [],
+  "result": null,
+  "success": false
+}
+```
+
+Every option has:
+
+- `result` (`<option>.result`; object, required, nullable)
+  - one of `null`
+
+Any of the following, each adding:
+
+- `workers_api-response-common-failure`
+  - `errors` (`workers_api-response-common-failure.errors`; array of object, required)
+    - minLength: `1` · example: `[{"code":7003,"message":"No route for the URI"}]`
+  - `messages` (`workers_api-response-common-failure.messages`; array of object, required)
+    - example: `[]`
+  - `success` (`workers_api-response-common-failure.success`; boolean, required) — Whether the API call was successful.
+    - one of `false` · example: `false`
+- `workers_exports_reconciliation_error_response`
+  - `errors` (`workers_exports_reconciliation_error_response.errors`; array of object, required)
+    - `code` (`workers_exports_reconciliation_error_response.errors.code`; integer, required)
+      - one of `100402` · example: `100402`
+    - `message` (`workers_exports_reconciliation_error_response.errors.message`; string, required) — Aggregate, multi-line, human-readable summary of every per-class reconciliation failure.
+    - `meta` (`workers_exports_reconciliation_error_response.errors.meta`; object, required)
+      - `details` (`workers_exports_reconciliation_error_response.errors.meta.details`; array of object, required) — Structured per-class reconciliation failures, sorted by class name.
+        - `class` (`workers_exports_reconciliation_error_response.errors.meta.details.class`; string, required) — The class name the error is about.
+        - `message` (`workers_exports_reconciliation_error_response.errors.meta.details.message`; string, required) — Human-readable explanation.
+        - `scenario` (`workers_exports_reconciliation_error_response.errors.meta.details.scenario`; string, required) — Stable, machine-readable tag identifying which reconciliation scenario produced an error, warning, or info entry. Clients may branch on this value instead of parsing `message`.
+          - one of `"code_class_not_in_exports"`, `"provisioned_class_missing_from_config"`, `"config_export_not_in_code"`, `"config_references_nonexistent_class"`, `"orphaned_provisioned_namespace"`, `"storage_type_mismatch"`, `"free_tier_requires_sqlite"`, `"invalid_export"`, `"tombstone_delete_class_still_in_code"`, `"tombstone_delete_blocked_by_external_bindings"`, `"tombstone_renamed_to_occupied"`, `"transferred_pending_not_found"`, `"transferred_target_missing"`, `"transferred_target_mismatch"`, `"phase_one_transfer_source_missing"`, `"phase_one_transfer_source_namespace_missing"`, `"phase_one_transfer_target_class_provisioned"`, `"phase_one_transfer_after_commit_mismatch"`, `"phase_one_transfer_duplicate"`, `"phase_one_transfer_target_in_dispatch_namespace"`, `"phase_one_transfer_source_in_dispatch_namespace"`, `"transferred_source_in_dispatch_namespace"`, `"transferred_target_in_dispatch_namespace"`, `"container_undeclared_reference"`, `"container_class_not_durable_object"`, `"container_wiring_inconsistent"`, `"container_multiple_durable_objects"`, `"transfer_container_parity_mismatch"`, `"transfer_container_parity_mismatch_on_commit"`, `"tombstone_class_still_in_code"`, `"stale_tombstone"`, `"transfer_receive_already_applied"`, `"transfer_receive_cleanup_complete"`
+        - `namespace_id` (`workers_exports_reconciliation_error_response.errors.meta.details.namespace_id`; string, optional) — The provisioned namespace the error relates to, when applicable.
+          - format: `uuid`
+        - `referencing_scripts` (`workers_exports_reconciliation_error_response.errors.meta.details.referencing_scripts`; array of string, optional) — Other Workers in the account whose bindings block the operation (e.g. a `deleted` tombstone blocked by external bindings).
+        - `suggestion` (`workers_exports_reconciliation_error_response.errors.meta.details.suggestion`; string, optional) — An actionable hint for resolving the error, when available.
+  - `messages` (`workers_exports_reconciliation_error_response.messages`; array of object, required)
+    - example: `[]`
+    - `code` (`workers_exports_reconciliation_error_response.messages.code`; integer, required)
+      - minimum: `1000`
+    - `message` (`workers_exports_reconciliation_error_response.messages.message`; string, required)
+    - `documentation_url` (`workers_exports_reconciliation_error_response.messages.documentation_url`; string, optional)
+    - `source` (`workers_exports_reconciliation_error_response.messages.source`; object, optional)
+      - `pointer` (`workers_exports_reconciliation_error_response.messages.source.pointer`; string, optional)
+  - `success` (`workers_exports_reconciliation_error_response.success`; boolean, required)
+    - one of `false` · example: `false`
+
+
+Source: https://docs.cf-api-docs.workers.dev/api/workers-for-platforms/dispatch-namespaces/scripts/methods/update/index.md
