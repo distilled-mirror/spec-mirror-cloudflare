@@ -15,7 +15,7 @@ Path: API Reference › Flagship › Apps › Flags
 
 URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/flagship/apps/{app_id}/flags/{flag_key}`
 
-Applies a partial update to lightweight flag fields: `enabled`, `description`, `metadata`, and `default_variation`. Only fields present in the request body are modified; omitted fields are preserved. `metadata: null` or an empty object clears metadata. `default_variation` must exist in the current `variations`. Structural changes to `variations` and `rules` use PUT. A changelog entry is appended when the flag content actually changes.
+Applies a partial update to lightweight flag fields: `enabled`, `public`, `description`, `metadata`, and `default_variation`. Only fields present in the request body are modified; omitted fields are preserved. `metadata: null` or an empty object clears metadata. `default_variation` must exist in the current `variations`. Structural changes to `variations` and `rules` use PUT. A changelog entry is appended when the flag content actually changes.
 
 Accepted token permissions (at least one required): `Flagship Write`.
 
@@ -42,6 +42,7 @@ _Required._
   - maxLength: `512`
 - `enabled` (`flagship_patch_flag.enabled`; boolean, optional) — When false, the flag bypasses all rules and always serves `default_variation`.
 - `metadata` (`flagship_patch_flag.metadata`; map of any of, optional, nullable) — Key-value metadata associated with the flag. `null` or an empty object clears existing metadata; omission semantics depend on the endpoint (PUT clears it, PATCH preserves it).
+- `public` (`flagship_patch_flag.public`; boolean, optional) — When true, anyone who knows the account, app, and flag key can evaluate this flag without credentials, including from a browser, on the `/public/evaluate` and `/public/ofrep` routes. The regular `/evaluate` routes still require auth. Only the evaluation result and flag metadata are exposed; rules stay private. Defaults to false; omission semantics depend on the endpoint (PUT makes the flag private, PATCH preserves it).
 
 ## Example request
 
@@ -53,7 +54,8 @@ _Required._
   "metadata": {
     "property1": true,
     "property2": true
-  }
+  },
+  "public": true
 }
 ```
 
@@ -104,6 +106,7 @@ Updated flag.
       "property1": true,
       "property2": true
     },
+    "public": true,
     "rules": [
       {
         "conditions": [
@@ -143,6 +146,7 @@ Updated flag.
   - `enabled` (`flagship_patch_flag.response.200.result.enabled`; boolean, required) — When false, the flag bypasses all rules and always serves `default_variation`.
   - `key` (`flagship_patch_flag.response.200.result.key`; string, required) — Unique identifier for the flag within an app. Used in all evaluation and SDK calls.
     - maxLength: `64` · minLength: `1` · pattern: `^[a-zA-Z0-9_-]+$`
+  - `public` (`flagship_patch_flag.response.200.result.public`; boolean, required) — Whether the flag can be evaluated without credentials.
   - `rules` (`flagship_patch_flag.response.200.result.rules`; array of object, required) — Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`.
     - `conditions` (`flagship_patch_flag.response.200.result.rules.conditions`; array of flagship\_Condition, required) — Conditions the context must satisfy for this rule to match. An empty array matches all contexts.
       - any of the following:

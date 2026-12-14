@@ -111,6 +111,7 @@ Managed topics and organization types
           "technologies"
         ],
         "question_template": "string",
+        "recommended_event_source": "operational",
         "recommended_sectors": [
           "aerospace"
         ],
@@ -174,6 +175,8 @@ Managed topics and organization types
     - `profile_context` (`get_PirTopicList.response.200.result.topics.profile_context`; array of string, required) — Inherited facts this topic emphasizes: listed as Highly relevant and available to its event rules. Every PIR inherits every fact.
       - one of `"technologies"`, `"key_suppliers"`
     - `question_template` (`get_PirTopicList.response.200.result.topics.question_template`; string, required) — English question; only `{targets}` and `{regions}` are substituted.
+    - `recommended_event_source` (`get_PirTopicList.response.200.result.topics.recommended_event_source`; string, required) — The `definition.event_source` to pre-select when setting up a PIR on this topic, such as `analytics` for a topic built on telemetry. A hint only: a definition without `event_source` is still `operational`.
+      - one of `"operational"`, `"analytics"`
     - `recommended_sectors` (`get_PirTopicList.response.200.result.topics.recommended_sectors`; array of string, required)
       - one of `"aerospace"`, `"agriculture"`, `"automotive"`, `"chemical"`, `"commercial"`, `"communications"`, `"construction"`, `"defense"`, `"education"`, `"energy"`, `"entertainment"`, `"financial-services"`, `"government-local"`, `"government-national"`, `"government-public-services"`, `"government-regional"`, `"healthcare"`, `"hospitality-leisure"`, `"infrastructure"`, `"insurance"`, `"manufacturing"`, `"mining"`, `"non-profit"`, `"pharmaceuticals"`, `"professional-services"`, `"retail"`, `"technology"`, `"telecommunications"`, `"transportation"`, `"utilities"`
     - `relevance_criteria` (`get_PirTopicList.response.200.result.topics.relevance_criteria`; array of object, required)

@@ -170,6 +170,25 @@ Flag or app not found.
 - `errorDetails` (`flagship_ofrep_evaluate_flag.response.404.errorDetails`; string, optional) — Human-readable description of the failure.
 - `key` (`flagship_ofrep_evaluate_flag.response.404.key`; string, optional) — Key of the flag that failed. Omitted on request-level errors.
 
+### 413
+
+Request body exceeds 64 KiB.
+
+#### Example
+
+```json
+{
+  "errorCode": "PROVIDER_NOT_READY",
+  "errorDetails": "string",
+  "key": "string"
+}
+```
+
+- `errorCode` (`flagship_ofrep_evaluate_flag.response.413.errorCode`; string, required) — OpenFeature error code for the failed evaluation.
+  - one of `"PROVIDER_NOT_READY"`, `"FLAG_NOT_FOUND"`, `"PARSE_ERROR"`, `"TYPE_MISMATCH"`, `"TARGETING_KEY_MISSING"`, `"INVALID_CONTEXT"`, `"GENERAL"`
+- `errorDetails` (`flagship_ofrep_evaluate_flag.response.413.errorDetails`; string, optional) — Human-readable description of the failure.
+- `key` (`flagship_ofrep_evaluate_flag.response.413.key`; string, optional) — Key of the flag that failed. Omitted on request-level errors.
+
 ### 500
 
 Evaluation error.

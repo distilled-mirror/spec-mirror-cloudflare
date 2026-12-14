@@ -187,6 +187,7 @@ Flag details.
       "property1": true,
       "property2": true
     },
+    "public": true,
     "rules": [
       {
         "conditions": [
@@ -226,6 +227,7 @@ Flag details.
   - `enabled` (`flagship_get_flag.response.200.result.enabled`; boolean, required) — When false, the flag bypasses all rules and always serves `default_variation`.
   - `key` (`flagship_get_flag.response.200.result.key`; string, required) — Unique identifier for the flag within an app. Used in all evaluation and SDK calls.
     - maxLength: `64` · minLength: `1` · pattern: `^[a-zA-Z0-9_-]+$`
+  - `public` (`flagship_get_flag.response.200.result.public`; boolean, required) — Whether the flag can be evaluated without credentials.
   - `rules` (`flagship_get_flag.response.200.result.rules`; array of object, required) — Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`.
     - `conditions` (`flagship_get_flag.response.200.result.rules.conditions`; array of flagship\_Condition, required) — Conditions the context must satisfy for this rule to match. An empty array matches all contexts.
       - any of the following:

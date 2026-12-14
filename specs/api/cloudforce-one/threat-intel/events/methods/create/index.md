@@ -49,6 +49,8 @@ Accepted token permissions (at least one required): `Cloudforce One Write`, `Clo
   - example: `"Flying Yeti"`
 - `attackerCountry` (`post_EventCreate.attackerCountry`; string, optional)
   - example: `"CN"`
+- `datasetAttributes` (`post_EventCreate.datasetAttributes`; object, optional) — Dataset-specific attributes as a JSON object, at most 16 KiB when serialized. Accepted only for datasets that support event attributes.
+  - example: `{"attack_steps":["discovery","mapping"],"user_agents":["Mozilla/5.0 (compatible; ExampleScanner/1.0)"]}`
 - `datasetId` (`post_EventCreate.datasetId`; string, optional)
   - example: `"durableObjectName"`
 - `indicator` (`post_EventCreate.indicator`; string, optional)
@@ -84,6 +86,15 @@ Accepted token permissions (at least one required): `Cloudforce One Write`, `Clo
   "attacker": "Flying Yeti",
   "attackerCountry": "CN",
   "category": "Domain Resolution",
+  "datasetAttributes": {
+    "attack_steps": [
+      "discovery",
+      "mapping"
+    ],
+    "user_agents": [
+      "Mozilla/5.0 (compatible; ExampleScanner/1.0)"
+    ]
+  },
   "datasetId": "durableObjectName",
   "date": "2022-04-01T00:00:00Z",
   "event": "An attacker registered the domain domain.com",

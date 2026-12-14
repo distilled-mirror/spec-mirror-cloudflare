@@ -15,7 +15,7 @@ Path: API Reference › Flagship › Apps › Ofrep
 
 URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/flagship/apps/{app_id}/ofrep/v1/evaluate/flags`
 
-Evaluates every flag in the app following the [OpenFeature Remote Evaluation Protocol](https://github.com/open-feature/protocol) (OFREP) bulk contract. A flag with an invalid config appears as a failure entry rather than failing the request. Send the returned `ETag` in `If-None-Match` to receive `304` when the evaluated results are unchanged; a rollout whose targeting attribute is missing re-buckets randomly on each request, so it does not stay cached. Request-level failures omit `key` from the OFREP error body.
+Evaluates every flag in the app following the [OpenFeature Remote Evaluation Protocol](https://github.com/open-feature/protocol) (OFREP) bulk contract. A flag with an invalid config appears as a failure entry rather than failing the request. Send the returned `ETag` in `If-None-Match` to receive `304` when the evaluated results and `metadata.version` are unchanged; pass an SSE event version as `flagConfigEtag` to refetch with `200` even if the HTTP validator matches. A rollout whose targeting attribute is missing re-buckets randomly on each request, so it does not stay cached. Request-level failures omit `key` from the OFREP error body.
 
 Accepted token permissions (at least one required): `Flagship Read`, `Flagship Write`, `Flagship Evaluate`.
 
@@ -31,9 +31,16 @@ Requires one of the following:
 - `account_id` (`flagship_ofrep_evaluate_flags.path.account_id`; string, required) — Cloudflare account ID that owns the Flagship app.
 - `app_id` (`flagship_ofrep_evaluate_flags.path.app_id`; string, required) — Flagship app ID returned when the app was created.
 
+## Query parameters
+
+- `flagConfigEtag` (`flagship_ofrep_evaluate_flags.query.flagConfigEtag`; string, optional) — Configuration version from a `refetchEvaluation` SSE event; forces a fresh 200 response even if `If-None-Match` matches.
+  - pattern: `^[0-9a-f]{64}$`
+
 ## Header parameters
 
 - `If-None-Match` (`flagship_ofrep_evaluate_flags.header.If-None-Match`; string, optional) — Previously returned ETag, or `*`.
+- `Flagship-Event-Stream` (`flagship_ofrep_evaluate_flags.header.Flagship-Event-Stream`; string, optional) — Set to `sse` to request a single-use ticketed configuration stream in `eventStreams`.
+  - one of `"sse"`
 
 ## Request body
 
@@ -71,6 +78,13 @@ Evaluation results for every flag.
 
 ```json
 {
+  "eventStreams": [
+    {
+      "inactivityDelaySec": 0,
+      "type": "sse",
+      "url": "http://example.com"
+    }
+  ],
   "flags": [
     {
       "key": "string",
@@ -82,7 +96,10 @@ Evaluation results for every flag.
       "value": "string",
       "variant": "string"
     }
-  ]
+  ],
+  "metadata": {
+    "version": "string"
+  }
 }
 ```
 
@@ -112,6 +129,16 @@ Evaluation results for every flag.
         - one of `"PROVIDER_NOT_READY"`, `"FLAG_NOT_FOUND"`, `"PARSE_ERROR"`, `"TYPE_MISMATCH"`, `"TARGETING_KEY_MISSING"`, `"INVALID_CONTEXT"`, `"GENERAL"`
       - `errorDetails` (`flagship_OfrepEvaluationFailure.errorDetails`; string, optional) — Human-readable description of the failure.
       - `key` (`flagship_OfrepEvaluationFailure.key`; string, optional) — Key of the flag that failed. Omitted on request-level errors.
+- `metadata` (`flagship_ofrep_evaluate_flags.response.200.metadata`; object, required)
+  - `version` (`flagship_ofrep_evaluate_flags.response.200.metadata.version`; string, required) — Hash of the configuration used for this response.
+    - pattern: `^[0-9a-f]{64}$`
+- `eventStreams` (`flagship_ofrep_evaluate_flags.response.200.eventStreams`; array of object, optional) — Stream advertised when `Flagship-Event-Stream: sse` is requested and a ticket is available.
+  - `inactivityDelaySec` (`flagship_ofrep_evaluate_flags.response.200.eventStreams.inactivityDelaySec`; integer, required)
+    - minimum: `0`
+  - `type` (`flagship_ofrep_evaluate_flags.response.200.eventStreams.type`; string, required)
+    - one of `"sse"`
+  - `url` (`flagship_ofrep_evaluate_flags.response.200.eventStreams.url`; string, required) — Single-use, ticket-authenticated SSE URL.
+    - format: `uri`
 
 ### 304
 
@@ -119,7 +146,7 @@ Evaluated results have not changed.
 
 ### 400
 
-Malformed JSON, non-object body, or invalid context.
+Malformed JSON, non-object body, invalid context, or invalid `flagConfigEtag`.
 
 #### Example
 
@@ -188,6 +215,25 @@ App not found.
   - one of `"PROVIDER_NOT_READY"`, `"FLAG_NOT_FOUND"`, `"PARSE_ERROR"`, `"TYPE_MISMATCH"`, `"TARGETING_KEY_MISSING"`, `"INVALID_CONTEXT"`, `"GENERAL"`
 - `errorDetails` (`flagship_ofrep_evaluate_flags.response.404.errorDetails`; string, optional) — Human-readable description of the failure.
 - `key` (`flagship_ofrep_evaluate_flags.response.404.key`; string, optional) — Key of the flag that failed. Omitted on request-level errors.
+
+### 413
+
+Request body exceeds 64 KiB.
+
+#### Example
+
+```json
+{
+  "errorCode": "PROVIDER_NOT_READY",
+  "errorDetails": "string",
+  "key": "string"
+}
+```
+
+- `errorCode` (`flagship_ofrep_evaluate_flags.response.413.errorCode`; string, required) — OpenFeature error code for the failed evaluation.
+  - one of `"PROVIDER_NOT_READY"`, `"FLAG_NOT_FOUND"`, `"PARSE_ERROR"`, `"TYPE_MISMATCH"`, `"TARGETING_KEY_MISSING"`, `"INVALID_CONTEXT"`, `"GENERAL"`
+- `errorDetails` (`flagship_ofrep_evaluate_flags.response.413.errorDetails`; string, optional) — Human-readable description of the failure.
+- `key` (`flagship_ofrep_evaluate_flags.response.413.key`; string, optional) — Key of the flag that failed. Omitted on request-level errors.
 
 ### 500
 

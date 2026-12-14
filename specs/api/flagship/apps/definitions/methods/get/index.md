@@ -15,7 +15,7 @@ Path: API Reference › Flagship › Apps › Definitions
 
 URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/flagship/apps/{app_id}/definitions`
 
-Returns an app's evaluation-only flag definitions for SDKs that evaluate locally. Send the returned `ETag` in `If-None-Match` to avoid downloading unchanged definitions.
+Returns an app's evaluation-only flag definitions for SDKs that evaluate locally. Send the returned `ETag` in `If-None-Match` to avoid downloading unchanged definitions. After a stream notification, pass its version as `flagConfigEtag` to refetch even if `If-None-Match` matches.
 
 Accepted token permissions (at least one required): `Flagship Read`, `Flagship Write`.
 
@@ -31,9 +31,16 @@ Requires one of the following:
 - `account_id` (`flagship_get_definitions.path.account_id`; string, required) — Cloudflare account ID that owns the Flagship app.
 - `app_id` (`flagship_get_definitions.path.app_id`; string, required) — Flagship app ID returned when the app was created.
 
+## Query parameters
+
+- `flagConfigEtag` (`flagship_get_definitions.query.flagConfigEtag`; string, optional) — Configuration version from a `refetchEvaluation` SSE event; forces a fresh 200 response even if `If-None-Match` matches.
+  - pattern: `^[0-9a-f]{64}$`
+
 ## Header parameters
 
 - `If-None-Match` (`flagship_get_definitions.header.If-None-Match`; string, optional) — Previously returned ETag, or `*`.
+- `Flagship-Event-Stream` (`flagship_get_definitions.header.Flagship-Event-Stream`; string, optional) — Set to `sse` to request a single-use ticketed configuration stream in `eventStreams`.
+  - one of `"sse"`
 
 ## Code samples
 
@@ -60,6 +67,13 @@ Evaluation-only flag definitions.
 
 ```json
 {
+  "eventStreams": [
+    {
+      "inactivityDelaySec": 0,
+      "type": "sse",
+      "url": "http://example.com"
+    }
+  ],
   "flags": {
     "property1": {
       "default_variation": "string",
@@ -69,6 +83,7 @@ Evaluation-only flag definitions.
         "property1": true,
         "property2": true
       },
+      "public": true,
       "rules": [
         {
           "conditions": [
@@ -98,6 +113,7 @@ Evaluation-only flag definitions.
         "property1": true,
         "property2": true
       },
+      "public": true,
       "rules": [
         {
           "conditions": [
@@ -119,15 +135,45 @@ Evaluation-only flag definitions.
         "property2": "string"
       }
     }
+  },
+  "metadata": {
+    "version": "string"
   }
 }
 ```
 
 - `flags` (`flagship_get_definitions.response.200.flags`; map of object, required)
+- `metadata` (`flagship_get_definitions.response.200.metadata`; object, required)
+  - `version` (`flagship_get_definitions.response.200.metadata.version`; string, required) — Hash of the configuration used for this response.
+    - pattern: `^[0-9a-f]{64}$`
+- `eventStreams` (`flagship_get_definitions.response.200.eventStreams`; array of object, optional) — Stream advertised when `Flagship-Event-Stream: sse` is requested and a ticket is available.
+  - `inactivityDelaySec` (`flagship_get_definitions.response.200.eventStreams.inactivityDelaySec`; integer, required)
+    - minimum: `0`
+  - `type` (`flagship_get_definitions.response.200.eventStreams.type`; string, required)
+    - one of `"sse"`
+  - `url` (`flagship_get_definitions.response.200.eventStreams.url`; string, required) — Single-use, ticket-authenticated SSE URL.
+    - format: `uri`
 
 ### 304
 
 Definitions have not changed.
+
+### 400
+
+Invalid `flagConfigEtag`.
+
+#### Example
+
+```json
+{
+  "error": "string",
+  "success": false
+}
+```
+
+- `error` (`flagship_get_definitions.response.400.error`; string, required)
+- `success` (`flagship_get_definitions.response.400.success`; boolean, required)
+  - one of `false`
 
 ### 401
 

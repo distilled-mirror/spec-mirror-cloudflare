@@ -15,7 +15,7 @@ Path: API Reference › Flagship › Apps › Flags
 
 URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/flagship/apps/{app_id}/flags`
 
-Creates a flag. Returns 409 if the key already exists. `type` is always inferred from variation values; legacy request-side values are ignored. Optional `metadata` can be attached at creation.
+Creates a flag. Returns 409 if the key already exists. `type` is always inferred from variation values; legacy request-side values are ignored. Optional `metadata` can be attached at creation, and `public: true` lets anyone evaluate the flag without credentials, on the `/public/evaluate` and `/public/ofrep` routes only.
 
 Accepted token permissions (at least one required): `Flagship Write`.
 
@@ -79,6 +79,7 @@ _Required._
 - `description` (`flagship_create_flag.description`; string, optional, nullable) — Optional operator-facing description. It does not affect flag evaluation.
   - maxLength: `512`
 - `metadata` (`flagship_create_flag.metadata`; map of any of, optional, nullable) — Key-value metadata associated with the flag. `null` or an empty object clears existing metadata; omission semantics depend on the endpoint (PUT clears it, PATCH preserves it).
+- `public` (`flagship_create_flag.public`; boolean, optional) — When true, anyone who knows the account, app, and flag key can evaluate this flag without credentials, including from a browser, on the `/public/evaluate` and `/public/ofrep` routes. The regular `/evaluate` routes still require auth. Only the evaluation result and flag metadata are exposed; rules stay private. Defaults to false; omission semantics depend on the endpoint (PUT makes the flag private, PATCH preserves it).
 - `type` (`flagship_create_flag.type`; string, optional, deprecated) — Deprecated compatibility field. Omit it; the API ignores this value and infers the type from the flag's variations.
   - one of `"boolean"`, `"string"`, `"number"`, `"json"`
 
@@ -94,6 +95,7 @@ _Required._
     "property1": true,
     "property2": true
   },
+  "public": true,
   "rules": [
     {
       "conditions": [
@@ -319,6 +321,7 @@ Flag created.
       "property1": true,
       "property2": true
     },
+    "public": true,
     "rules": [
       {
         "conditions": [
@@ -358,6 +361,7 @@ Flag created.
   - `enabled` (`flagship_create_flag.response.201.result.enabled`; boolean, required) — When false, the flag bypasses all rules and always serves `default_variation`.
   - `key` (`flagship_create_flag.response.201.result.key`; string, required) — Unique identifier for the flag within an app. Used in all evaluation and SDK calls.
     - maxLength: `64` · minLength: `1` · pattern: `^[a-zA-Z0-9_-]+$`
+  - `public` (`flagship_create_flag.response.201.result.public`; boolean, required) — Whether the flag can be evaluated without credentials.
   - `rules` (`flagship_create_flag.response.201.result.rules`; array of object, required) — Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`.
     - `conditions` (`flagship_create_flag.response.201.result.rules.conditions`; array of flagship\_Condition, required) — Conditions the context must satisfy for this rule to match. An empty array matches all contexts.
       - any of the following:

@@ -31,7 +31,7 @@ Accepted token permissions (at least one required): `Cloudforce One Write`, `Clo
 
 ## Request body
 
-- `indicators` (`post_IndicatorCreateBulk.indicators`; array of object, required)
+- `indicators` (`post_IndicatorCreateBulk.indicators`; array of object, required) — Indicators to create, at least 1. Accounts outside Cloudforce One may send up to 100 per request.
   - `indicatorType` (`post_IndicatorCreateBulk.indicators.indicatorType`; string, required)
     - example: `"domain"`
   - `value` (`post_IndicatorCreateBulk.indicators.value`; string, required)

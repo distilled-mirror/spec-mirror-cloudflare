@@ -156,6 +156,7 @@ Paginated flag changelog.
           "property1": true,
           "property2": true
         },
+        "public": true,
         "rules": [
           {
             "conditions": [
@@ -201,6 +202,7 @@ Paginated flag changelog.
       - `enabled` (`<option>.after.enabled`; boolean, required) — When false, the flag bypasses all rules and always serves `default_variation`.
       - `key` (`<option>.after.key`; string, required) — Unique identifier for the flag within an app. Used in all evaluation and SDK calls.
         - maxLength: `64` · minLength: `1` · pattern: `^[a-zA-Z0-9_-]+$`
+      - `public` (`<option>.after.public`; boolean, required) — Whether the flag can be evaluated without credentials.
       - `rules` (`<option>.after.rules`; array of object, required) — Targeting rules evaluated in ascending `priority`; the first matching rule wins. An empty array means the flag always serves `default_variation`.
         - `conditions` (`<option>.after.rules.conditions`; array of flagship\_Condition, required) — Conditions the context must satisfy for this rule to match. An empty array matches all contexts.
           - any of the following: `flagship_BaseCondition`, `flagship_LogicalCondition`

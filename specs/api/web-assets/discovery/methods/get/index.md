@@ -193,8 +193,8 @@ Retrieve discovered operations on a zone, rendered as OpenAPI schemas response f
     }
   ],
   "messages": [],
-  "success": false,
-  "result": null
+  "result": null,
+  "success": false
 }
 ```
 
@@ -202,10 +202,10 @@ Retrieve discovered operations on a zone, rendered as OpenAPI schemas response f
   - minLength: `1` · example: `[{"code":7003,"message":"No route for the URI"}]`
 - `messages` (`api-shield-api-discovery-retrieve-discovered-operations-on-a-zone-as-openapi.response.4XX.messages`; array of object, required)
   - example: `[]`
-- `success` (`api-shield-api-discovery-retrieve-discovered-operations-on-a-zone-as-openapi.response.4XX.success`; boolean, required) — Whether the API call was successful.
-  - one of `false` · example: `false`
 - `result` (`api-shield-api-discovery-retrieve-discovered-operations-on-a-zone-as-openapi.response.4XX.result`; object, required, nullable)
   - one of `null`
+- `success` (`api-shield-api-discovery-retrieve-discovered-operations-on-a-zone-as-openapi.response.4XX.success`; boolean, required) — Whether the API call was successful.
+  - one of `false` · example: `false`
 
 
 Source: https://docs.cf-api-docs.workers.dev/api/web-assets/discovery/methods/get/index.md
