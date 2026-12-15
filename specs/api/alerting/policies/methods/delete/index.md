@@ -245,13 +245,7 @@ Delete a Notification policy response failure
     }
   ],
   "messages": [],
-  "success": false,
-  "result_info": {
-    "count": 1,
-    "page": 1,
-    "per_page": 20,
-    "total_count": 2000
-  }
+  "success": false
 }
 ```
 
@@ -261,15 +255,6 @@ Delete a Notification policy response failure
   - example: `[]`
 - `success` (`notification-policies-delete-a-notification-policy.response.4XX.success`; boolean, required) — Whether the API call was successful
   - one of `false` · example: `false`
-- `result_info` (`notification-policies-delete-a-notification-policy.response.4XX.result_info`; object, optional)
-  - `count` (`notification-policies-delete-a-notification-policy.response.4XX.result_info.count`; number, optional) — Total number of results for the requested service
-    - example: `1`
-  - `page` (`notification-policies-delete-a-notification-policy.response.4XX.result_info.page`; number, optional) — Current page within paginated list of results
-    - example: `1`
-  - `per_page` (`notification-policies-delete-a-notification-policy.response.4XX.result_info.per_page`; number, optional) — Number of results per page of results
-    - example: `20`
-  - `total_count` (`notification-policies-delete-a-notification-policy.response.4XX.result_info.total_count`; number, optional) — Total results available without any search parameters
-    - example: `2000`
 
 
 Source: https://docs.cf-api-docs.workers.dev/api/alerting/policies/methods/delete/index.md

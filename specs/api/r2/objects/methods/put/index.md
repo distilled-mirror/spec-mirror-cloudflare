@@ -31,7 +31,7 @@ Accepted token permissions (at least one required): `Auto Rag Write Run Engine`,
   - maxLength: `32` · example: `"023e105f4ecef8ad9ca31a8372d0c353"`
 - `bucket_name` (`r2-put-object.path.bucket_name`; string, required) — Name of the bucket.
   - maxLength: `64` · minLength: `3` · pattern: `^[a-z0-9][a-z0-9-]*[a-z0-9]` · example: `"example-bucket"`
-- `object_key` (`r2-put-object.path.object_key`; string, required) — The key (name) to assign to the object. May contain slashes for path-like keys. Slashes (`/`) within the key MUST be sent literally and MUST NOT be percent-encoded (i.e. `%2F`); other reserved characters should be percent-encoded as usual.
+- `object_key` (`r2-put-object.path.object_key`; string, required) — The key (name) to assign to the object. May contain slashes for path-like keys. A slash (`/`) can be sent literally or percent-encoded as `%2F`; both address the same key. A key with `.` or `..` segments (such as `a/../b`) must have its slashes encoded, because URL parsing resolves those segments, and a key that is exactly `.` or `..` can't be used on this route. Percent-encode other reserved characters, including `?` (`%3F`), `#` (`%23`) and `%` (`%25`). A `+` is a literal plus sign.
   - example: `"path/to/my-object.txt"`
 
 ## Header parameters

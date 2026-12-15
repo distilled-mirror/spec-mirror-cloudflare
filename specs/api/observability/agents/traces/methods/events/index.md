@@ -218,6 +218,12 @@ Successful request
         "truncated": true
       },
       "dataset": "string",
+      "links": [
+        {
+          "spanId": "string",
+          "traceId": "string"
+        }
+      ],
       "source": "string",
       "timestamp": 0
     }
@@ -331,6 +337,9 @@ Successful request
           - `message` (`agents.traces.events.response.200.result.$workers.2.diagnosticsChannelEvents.message`; string, required)
           - `timestamp` (`agents.traces.events.response.200.result.$workers.2.diagnosticsChannelEvents.timestamp`; number, required)
         - `dispatchNamespace` (`agents.traces.events.response.200.result.$workers.2.dispatchNamespace`; string, optional)
+  - `links` (`agents.traces.events.response.200.result.links`; array of object, optional) — Span links recorded on this span: the spans it points at, usually in another trace. Empty when it has none; absent where links aren't read, such as live tail.
+    - `spanId` (`agents.traces.events.response.200.result.links.spanId`; string, required) — Span ID of the linked span.
+    - `traceId` (`agents.traces.events.response.200.result.links.traceId`; string, required) — Trace ID of the linked span.
 - `result_info` (`agents.traces.events.response.200.result_info`; object, required)
   - `count` (`agents.traces.events.response.200.result_info.count`; integer, required) — Items returned on this page. Not a total: a page can be short or empty while more results remain.
     - minimum: `0`

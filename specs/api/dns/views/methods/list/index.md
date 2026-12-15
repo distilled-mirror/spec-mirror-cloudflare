@@ -247,15 +247,8 @@ List Internal DNS Views response failure
     }
   ],
   "messages": [],
-  "success": false,
-  "result_info": {
-    "count": 1,
-    "page": 1,
-    "per_page": 20,
-    "total_count": 2000,
-    "total_pages": 100
-  },
-  "result": null
+  "result": null,
+  "success": false
 }
 ```
 
@@ -263,21 +256,10 @@ List Internal DNS Views response failure
   - minLength: `1` · example: `[{"code":7003,"message":"No route for the URI"}]`
 - `messages` (`dns-views-for-an-account-list-internal-dns-views.response.4XX.messages`; array of object, required)
   - example: `[]`
-- `success` (`dns-views-for-an-account-list-internal-dns-views.response.4XX.success`; boolean, required) — Whether the API call was successful.
-  - one of `false` · example: `false`
 - `result` (`dns-views-for-an-account-list-internal-dns-views.response.4XX.result`; object, required, nullable)
   - one of `null`
-- `result_info` (`dns-views-for-an-account-list-internal-dns-views.response.4XX.result_info`; object, optional)
-  - `count` (`dns-views-for-an-account-list-internal-dns-views.response.4XX.result_info.count`; number, optional) — Total number of results for the requested service.
-    - example: `1`
-  - `page` (`dns-views-for-an-account-list-internal-dns-views.response.4XX.result_info.page`; number, optional) — Current page within paginated list of results.
-    - example: `1`
-  - `per_page` (`dns-views-for-an-account-list-internal-dns-views.response.4XX.result_info.per_page`; number, optional) — Number of results per page of results.
-    - example: `20`
-  - `total_count` (`dns-views-for-an-account-list-internal-dns-views.response.4XX.result_info.total_count`; number, optional) — Total results available without any search parameters.
-    - example: `2000`
-  - `total_pages` (`dns-views-for-an-account-list-internal-dns-views.response.4XX.result_info.total_pages`; number, optional) — The number of total pages in the entire result set.
-    - example: `100`
+- `success` (`dns-views-for-an-account-list-internal-dns-views.response.4XX.success`; boolean, required) — Whether the API call was successful.
+  - one of `false` · example: `false`
 
 
 Source: https://docs.cf-api-docs.workers.dev/api/dns/views/methods/list/index.md

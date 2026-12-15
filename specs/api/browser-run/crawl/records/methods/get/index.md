@@ -33,7 +33,7 @@ Accepted token permissions (at least one required): `AI Search Index Engine`, `A
 - `record_id` (`brapi-get_CrawlRecordAsset.path.record_id`; integer, required) — Crawl record ID.
   - minimum: `0`
 - `format` (`brapi-get_CrawlRecordAsset.path.format`; string, required) — Crawl output format to download.
-  - one of `"html"`, `"markdown"`, `"json"`
+  - one of `"html"`, `"markdown"`, `"json"`, `"links"`, `"screenshot"`, `"pdf"`, `"scrape"`, `"accessibilityTree"`
 
 ## Code samples
 
@@ -48,7 +48,7 @@ curl https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/browser-rendering
 
 ### 200
 
-Streams the stored asset as UTF-8 text.
+Streams the stored asset in its native content type.
 
 #### Body (application/json)
 
@@ -81,6 +81,46 @@ string
 ```
 
 #### Body (text/plain)
+
+Type: `string`
+
+##### Example
+
+```text
+string
+```
+
+#### Body (application/pdf)
+
+Type: `string`
+
+##### Example
+
+```text
+string
+```
+
+#### Body (image/jpeg)
+
+Type: `string`
+
+##### Example
+
+```text
+string
+```
+
+#### Body (image/png)
+
+Type: `string`
+
+##### Example
+
+```text
+string
+```
+
+#### Body (image/webp)
 
 Type: `string`
 

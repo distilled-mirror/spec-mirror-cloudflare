@@ -138,7 +138,7 @@ Requires one of the following:
   - `headers` (`aig-config-create-gateway.otel.headers`; map of string, required)
   - `url` (`aig-config-create-gateway.otel.url`; string, required)
     - format: `uri` · maxLength: `2048`
-  - `authorization` (`aig-config-create-gateway.otel.authorization`; string, optional) — Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`.
+  - `authorization` (`aig-config-create-gateway.otel.authorization`; string, optional) — Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`. Saving a gateway checks that the secret exists, except when creating one on `internal_id`: its secret can only be created once the gateway has its internal ID. Until the secret exists, the gateway sends nothing to this destination.
     - maxLength: `256`
   - `content_type` (`aig-config-create-gateway.otel.content_type`; string, optional)
     - one of `"json"`, `"protobuf"` · default: `"json"`
@@ -723,7 +723,7 @@ Returns the created Object
     - `headers` (`aig-config-create-gateway.response.200.result.otel.headers`; map of string, required)
     - `url` (`aig-config-create-gateway.response.200.result.otel.url`; string, required)
       - format: `uri` · maxLength: `2048`
-    - `authorization` (`aig-config-create-gateway.response.200.result.otel.authorization`; string, optional) — Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`.
+    - `authorization` (`aig-config-create-gateway.response.200.result.otel.authorization`; string, optional) — Names the Secrets Store secret that holds the collector's Authorization header value: `<id>_otel_<authorization>` on a gateway whose `secret_name_format` is `id`, `cf-aig-<internal_id>-otel-<authorization>` on `internal_id`. Saving a gateway checks that the secret exists, except when creating one on `internal_id`: its secret can only be created once the gateway has its internal ID. Until the secret exists, the gateway sends nothing to this destination.
       - maxLength: `256`
     - `content_type` (`aig-config-create-gateway.response.200.result.otel.content_type`; string, optional)
       - one of `"json"`, `"protobuf"` · default: `"json"`

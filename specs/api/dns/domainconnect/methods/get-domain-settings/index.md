@@ -11,9 +11,9 @@ version: "2027-04-01.air"
 
 Path: API Reference › DNS › Domainconnect
 
-`GET /v2/{domain}/settings`
+`GET /dns/domainconnect/v2/{domain}/settings`
 
-URL: `https://api.cloudflare.com/client/v4/v2/{domain}/settings`
+URL: `https://api.cloudflare.com/client/v4/dns/domainconnect/v2/{domain}/settings`
 
 Checks whether a domain is in Quicksilver and returns its settings.
 
@@ -30,7 +30,7 @@ Checks whether a domain is in Quicksilver and returns its settings.
 ### curl
 
 ```bash
-curl https://api.cloudflare.com/client/v4/v2/$DOMAIN/settings \
+curl https://api.cloudflare.com/client/v4/dns/domainconnect/v2/$DOMAIN/settings \
     -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
 ```
 

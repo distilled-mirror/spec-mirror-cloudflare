@@ -387,6 +387,8 @@ Get an Access application response
       - `allowed_idps` (`access-applications-get-an-access-application.response.200.result.2.allowed_idps`; array of string, optional) — The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account.
       - `app_launcher_visible` (`access-applications-get-an-access-application.response.200.result.2.app_launcher_visible`; boolean, optional) — Displays the application in the App Launcher.
         - default: `true` · example: `true`
+      - `assertion_alg` (`access-applications-get-an-access-application.response.200.result.2.assertion_alg`; string, optional) — The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.
+        - one of `"RS256"`, `"ML-DSA-44"` · example: `"ML-DSA-44"`
       - `auto_redirect_to_identity` (`access-applications-get-an-access-application.response.200.result.2.auto_redirect_to_identity`; boolean, optional) — When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.
         - default: `false`
       - `cors_headers` (`access-applications-get-an-access-application.response.200.result.2.cors_headers`; object, optional)
@@ -598,6 +600,8 @@ Get an Access application response
       - `allowed_idps` (`access-applications-get-an-access-application.response.200.result.3.allowed_idps`; array of string, optional) — The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account.
       - `app_launcher_visible` (`access-applications-get-an-access-application.response.200.result.3.app_launcher_visible`; boolean, optional) — Displays the application in the App Launcher.
         - default: `true` · example: `true`
+      - `assertion_alg` (`access-applications-get-an-access-application.response.200.result.3.assertion_alg`; string, optional) — The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.
+        - one of `"RS256"`, `"ML-DSA-44"` · example: `"ML-DSA-44"`
       - `auto_redirect_to_identity` (`access-applications-get-an-access-application.response.200.result.3.auto_redirect_to_identity`; boolean, optional) — When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.
         - default: `false`
       - `custom_pages` (`access-applications-get-an-access-application.response.200.result.3.custom_pages`; array of string, optional) — The custom pages that will be displayed when applicable for this application
@@ -698,6 +702,8 @@ Get an Access application response
       - `allowed_idps` (`access-applications-get-an-access-application.response.200.result.4.allowed_idps`; array of string, optional) — The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account.
       - `app_launcher_visible` (`access-applications-get-an-access-application.response.200.result.4.app_launcher_visible`; boolean, optional) — Displays the application in the App Launcher.
         - default: `true` · example: `true`
+      - `assertion_alg` (`access-applications-get-an-access-application.response.200.result.4.assertion_alg`; string, optional) — The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.
+        - one of `"RS256"`, `"ML-DSA-44"` · example: `"ML-DSA-44"`
       - `auto_redirect_to_identity` (`access-applications-get-an-access-application.response.200.result.4.auto_redirect_to_identity`; boolean, optional) — When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.
         - default: `false`
       - `cors_headers` (`access-applications-get-an-access-application.response.200.result.4.cors_headers`; object, optional)
@@ -917,6 +923,8 @@ Get an Access application response
       - `allowed_idps` (`access-applications-get-an-access-application.response.200.result.5.allowed_idps`; array of string, optional) — The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account.
       - `app_launcher_visible` (`access-applications-get-an-access-application.response.200.result.5.app_launcher_visible`; boolean, optional) — Displays the application in the App Launcher.
         - default: `true` · example: `true`
+      - `assertion_alg` (`access-applications-get-an-access-application.response.200.result.5.assertion_alg`; string, optional) — The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.
+        - one of `"RS256"`, `"ML-DSA-44"` · example: `"ML-DSA-44"`
       - `auto_redirect_to_identity` (`access-applications-get-an-access-application.response.200.result.5.auto_redirect_to_identity`; boolean, optional) — When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.
         - default: `false`
       - `cors_headers` (`access-applications-get-an-access-application.response.200.result.5.cors_headers`; object, optional)
@@ -1128,6 +1136,8 @@ Get an Access application response
       - `type` (`access-applications-get-an-access-application.response.200.result.6.type`; string, required) — The application type.
         - one of `"self_hosted"`, `"end_user"`, `"saas"`, `"ssh"`, `"vnc"`, `"app_launcher"`, `"warp"`, `"biso"`, `"bookmark"`, `"dash_sso"`, `"infrastructure"`, `"rdp"`, `"mcp"`, `"mcp_portal"`, `"proxy_endpoint"` · example: `"app_launcher"`
       - `allowed_idps` (`access-applications-get-an-access-application.response.200.result.6.allowed_idps`; array of string, optional) — The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account.
+      - `assertion_alg` (`access-applications-get-an-access-application.response.200.result.6.assertion_alg`; string, optional) — The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.
+        - one of `"RS256"`, `"ML-DSA-44"` · example: `"ML-DSA-44"`
       - `auto_redirect_to_identity` (`access-applications-get-an-access-application.response.200.result.6.auto_redirect_to_identity`; boolean, optional) — When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.
         - default: `false`
       - `custom_deny_url` (`access-applications-get-an-access-application.response.200.result.6.custom_deny_url`; string, optional) — The custom URL a user is redirected to when they are denied access to the application when failing identity-based rules.
@@ -1222,6 +1232,8 @@ Get an Access application response
       - `type` (`access-applications-get-an-access-application.response.200.result.7.type`; string, required) — The application type.
         - one of `"self_hosted"`, `"end_user"`, `"saas"`, `"ssh"`, `"vnc"`, `"app_launcher"`, `"warp"`, `"biso"`, `"bookmark"`, `"dash_sso"`, `"infrastructure"`, `"rdp"`, `"mcp"`, `"mcp_portal"`, `"proxy_endpoint"` · example: `"warp"`
       - `allowed_idps` (`access-applications-get-an-access-application.response.200.result.7.allowed_idps`; array of string, optional) — The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account.
+      - `assertion_alg` (`access-applications-get-an-access-application.response.200.result.7.assertion_alg`; string, optional) — The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.
+        - one of `"RS256"`, `"ML-DSA-44"` · example: `"ML-DSA-44"`
       - `auto_redirect_to_identity` (`access-applications-get-an-access-application.response.200.result.7.auto_redirect_to_identity`; boolean, optional) — When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.
         - default: `false`
       - `custom_deny_url` (`access-applications-get-an-access-application.response.200.result.7.custom_deny_url`; string, optional) — The custom URL a user is redirected to when they are denied access to the application when failing identity-based rules.
@@ -1291,6 +1303,8 @@ Get an Access application response
       - `type` (`access-applications-get-an-access-application.response.200.result.8.type`; string, required) — The application type.
         - one of `"self_hosted"`, `"end_user"`, `"saas"`, `"ssh"`, `"vnc"`, `"app_launcher"`, `"warp"`, `"biso"`, `"bookmark"`, `"dash_sso"`, `"infrastructure"`, `"rdp"`, `"mcp"`, `"mcp_portal"`, `"proxy_endpoint"` · example: `"biso"`
       - `allowed_idps` (`access-applications-get-an-access-application.response.200.result.8.allowed_idps`; array of string, optional) — The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account.
+      - `assertion_alg` (`access-applications-get-an-access-application.response.200.result.8.assertion_alg`; string, optional) — The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.
+        - one of `"RS256"`, `"ML-DSA-44"` · example: `"ML-DSA-44"`
       - `auto_redirect_to_identity` (`access-applications-get-an-access-application.response.200.result.8.auto_redirect_to_identity`; boolean, optional) — When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.
         - default: `false`
       - `custom_deny_url` (`access-applications-get-an-access-application.response.200.result.8.custom_deny_url`; string, optional) — The custom URL a user is redirected to when they are denied access to the application when failing identity-based rules.
@@ -1360,6 +1374,8 @@ Get an Access application response
       - `type` (`access-applications-get-an-access-application.response.200.result.9.type`; string, required) — The application type.
         - one of `"self_hosted"`, `"end_user"`, `"saas"`, `"ssh"`, `"vnc"`, `"app_launcher"`, `"warp"`, `"biso"`, `"bookmark"`, `"dash_sso"`, `"infrastructure"`, `"rdp"`, `"mcp"`, `"mcp_portal"`, `"proxy_endpoint"` · example: `"proxy_endpoint"`
       - `allowed_idps` (`access-applications-get-an-access-application.response.200.result.9.allowed_idps`; array of string, optional) — The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account.
+      - `assertion_alg` (`access-applications-get-an-access-application.response.200.result.9.assertion_alg`; string, optional) — The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.
+        - one of `"RS256"`, `"ML-DSA-44"` · example: `"ML-DSA-44"`
       - `auto_redirect_to_identity` (`access-applications-get-an-access-application.response.200.result.9.auto_redirect_to_identity`; boolean, optional) — When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.
         - default: `false`
       - `custom_deny_url` (`access-applications-get-an-access-application.response.200.result.9.custom_deny_url`; string, optional) — The custom URL a user is redirected to when they are denied access to the application when failing identity-based rules.
@@ -1428,6 +1444,8 @@ Get an Access application response
     - `Bookmark application` (`access-applications-get-an-access-application.response.200.result.10`)
       - `app_launcher_visible` (`access-applications-get-an-access-application.response.200.result.10.app_launcher_visible`; boolean, optional) — Displays the application in the App Launcher.
         - default: `true` · example: `true`
+      - `assertion_alg` (`access-applications-get-an-access-application.response.200.result.10.assertion_alg`; string, optional) — The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.
+        - one of `"RS256"`, `"ML-DSA-44"` · example: `"ML-DSA-44"`
       - `domain` (`access-applications-get-an-access-application.response.200.result.10.domain`; string, optional) — The URL or domain of the bookmark.
         - example: `"https://mybookmark.com"`
       - `logo_url` (`access-applications-get-an-access-application.response.200.result.10.logo_url`; string, optional) — The image URL for the logo shown in the App Launcher dashboard.
@@ -1524,6 +1542,8 @@ Get an Access application response
         - `target_attributes` (`access-applications-get-an-access-application.response.200.result.11.target_criteria.target_attributes`; map of array\<string\>, optional, deprecated) — Contains a map of target attribute keys to target attribute values.
           - example: `{"hostname":["test-server","production-server"]}`
         - and one of the following: `object`, `object`
+      - `assertion_alg` (`access-applications-get-an-access-application.response.200.result.11.assertion_alg`; string, optional) — The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.
+        - one of `"RS256"`, `"ML-DSA-44"` · example: `"ML-DSA-44"`
       - `mfa_config` (`access-applications-get-an-access-application.response.200.result.11.mfa_config`; object, optional) — Configures multi-factor authentication (MFA) settings for infrastructure applications.
         - `allowed_authenticators` (`access-applications-get-an-access-application.response.200.result.11.mfa_config.allowed_authenticators`; array of string, optional) — Lists the MFA methods that users can authenticate with. For infrastructure applications, supported values are `piv_key` and `ssh_fido2_key`.
           - one of `"piv_key"`, `"ssh_fido2_key"` · example: `["piv_key","ssh_fido2_key"]`
@@ -1561,6 +1581,12 @@ Get an Access application response
             - `usernames` (`access-applications-get-an-access-application.response.200.result.11.policies.connection_rules.ssh.usernames`; array of string, required) — Contains the Unix usernames that may be used when connecting over SSH.
               - example: `["root","ubuntu"]`
             - `allow_email_alias` (`access-applications-get-an-access-application.response.200.result.11.policies.connection_rules.ssh.allow_email_alias`; boolean, optional) — Enables using Identity Provider email alias as SSH username.
+            - `capabilities` (`access-applications-get-an-access-application.response.200.result.11.policies.connection_rules.ssh.capabilities`; object, optional, nullable) — Sets the SSH actions the policy allows. Omit this field to allow shell, exec and SFTP. Actions you leave out of the object default to false. Set at least one to true. An update that omits this field resets the policy to shell, exec and SFTP.
+              - example: `{"exec":true,"local_port_forwarding":false,"sftp":false,"shell":true}`
+              - `exec` (`access-applications-get-an-access-application.response.200.result.11.policies.connection_rules.ssh.capabilities.exec`; boolean, optional) — Allows remote command execution, including rsync and legacy scp.
+              - `local_port_forwarding` (`access-applications-get-an-access-application.response.200.result.11.policies.connection_rules.ssh.capabilities.local_port_forwarding`; boolean, optional) — Allows local and dynamic port forwarding (`ssh -L` and `ssh -D`). The target opens the forwarded connections, subject to its sshd settings.
+              - `sftp` (`access-applications-get-an-access-application.response.200.result.11.policies.connection_rules.ssh.capabilities.sftp`; boolean, optional) — Allows SFTP. On OpenSSH 9.0 and later, scp uses SFTP unless you pass `-O`.
+              - `shell` (`access-applications-get-an-access-application.response.200.result.11.policies.connection_rules.ssh.capabilities.shell`; boolean, optional) — Allows an interactive shell.
         - `mfa_config` (`access-applications-get-an-access-application.response.200.result.11.policies.mfa_config`; object, optional) — Configures multi-factor authentication (MFA) settings for infrastructure applications.
           - `allowed_authenticators` (`access-applications-get-an-access-application.response.200.result.11.policies.mfa_config.allowed_authenticators`; array of string, optional) — Lists the MFA methods that users can authenticate with. For infrastructure applications, supported values are `piv_key` and `ssh_fido2_key`.
             - one of `"piv_key"`, `"ssh_fido2_key"` · example: `["piv_key","ssh_fido2_key"]`
@@ -1609,6 +1635,8 @@ Get an Access application response
       - `allowed_idps` (`access-applications-get-an-access-application.response.200.result.12.allowed_idps`; array of string, optional) — The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account.
       - `app_launcher_visible` (`access-applications-get-an-access-application.response.200.result.12.app_launcher_visible`; boolean, optional) — Displays the application in the App Launcher.
         - default: `true` · example: `true`
+      - `assertion_alg` (`access-applications-get-an-access-application.response.200.result.12.assertion_alg`; string, optional) — The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.
+        - one of `"RS256"`, `"ML-DSA-44"` · example: `"ML-DSA-44"`
       - `auto_redirect_to_identity` (`access-applications-get-an-access-application.response.200.result.12.auto_redirect_to_identity`; boolean, optional) — When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.
         - default: `false`
       - `cors_headers` (`access-applications-get-an-access-application.response.200.result.12.cors_headers`; object, optional)
@@ -1822,6 +1850,8 @@ Get an Access application response
       - `allow_authenticate_via_warp` (`access-applications-get-an-access-application.response.200.result.13.allow_authenticate_via_warp`; boolean, optional) — When set to true, users can authenticate to this application using their WARP session. When set to false this application will always require direct IdP authentication. This setting always overrides the organization setting for WARP authentication.
         - example: `true`
       - `allowed_idps` (`access-applications-get-an-access-application.response.200.result.13.allowed_idps`; array of string, optional) — The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account.
+      - `assertion_alg` (`access-applications-get-an-access-application.response.200.result.13.assertion_alg`; string, optional) — The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.
+        - one of `"RS256"`, `"ML-DSA-44"` · example: `"ML-DSA-44"`
       - `auto_redirect_to_identity` (`access-applications-get-an-access-application.response.200.result.13.auto_redirect_to_identity`; boolean, optional) — When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.
         - default: `false`
       - `custom_deny_message` (`access-applications-get-an-access-application.response.200.result.13.custom_deny_message`; string, optional) — The custom error message shown to a user when they are denied access to the application.
@@ -1999,6 +2029,8 @@ Get an Access application response
       - `allow_authenticate_via_warp` (`access-applications-get-an-access-application.response.200.result.14.allow_authenticate_via_warp`; boolean, optional) — When set to true, users can authenticate to this application using their WARP session. When set to false this application will always require direct IdP authentication. This setting always overrides the organization setting for WARP authentication.
         - example: `true`
       - `allowed_idps` (`access-applications-get-an-access-application.response.200.result.14.allowed_idps`; array of string, optional) — The identity providers your users can select when connecting to this application. Defaults to all IdPs configured in your account.
+      - `assertion_alg` (`access-applications-get-an-access-application.response.200.result.14.assertion_alg`; string, optional) — The algorithm Access uses to sign the JWT sent to the origin. Uses `RS256` when omitted. Setting a value requires post-quantum signing keys to be provisioned for the account.
+        - one of `"RS256"`, `"ML-DSA-44"` · example: `"ML-DSA-44"`
       - `auto_redirect_to_identity` (`access-applications-get-an-access-application.response.200.result.14.auto_redirect_to_identity`; boolean, optional) — When set to `true`, users skip the identity provider selection step during login. You must specify only one identity provider in allowed_idps.
         - default: `false`
       - `custom_deny_message` (`access-applications-get-an-access-application.response.200.result.14.custom_deny_message`; string, optional) — The custom error message shown to a user when they are denied access to the application.

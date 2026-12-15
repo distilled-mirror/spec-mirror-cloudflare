@@ -314,6 +314,30 @@ Some mitigation appeals were accepted while others were invalid or cannot be app
   - `scheduled_removal_date` (`RequestReview.response.207.result.scheduled_removal_date`; string, optional) — Date when the mitigation is scheduled to be removed. Present only when a removal is scheduled, for example after an approved counter notice. Time in RFC 3339 format (https://www.rfc-editor.org/rfc/rfc3339.html)
     - format: `date-time` · example: `"2009-11-10T23:00:00Z"`
 
+### 400
+
+The request was rejected before any appeal was created: the path parameters or body are malformed,
+no mitigation was selected, a mitigation appeal has a missing or unsupported
+reason (it must be `removed` or `misclassified`), the report does not support
+this appeal, or the report-level appeal is invalid or incomplete.
+
+#### Example
+
+```json
+{
+  "errors": [
+    {
+      "message": "string"
+    }
+  ],
+  "success": true
+}
+```
+
+- `success` (`RequestReview.response.400.success`; boolean, required)
+- `errors` (`RequestReview.response.400.errors`; array of object, optional)
+  - `message` (`RequestReview.response.400.errors.message`; string, required)
+
 ### 401
 
 The request is not authorized. Missing or invalid credentials may be

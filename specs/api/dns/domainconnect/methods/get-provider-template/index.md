@@ -11,9 +11,9 @@ version: "2027-04-01.air"
 
 Path: API Reference › DNS › Domainconnect
 
-`GET /v2/domainTemplates/providers/{provider}/services/{service}`
+`GET /dns/domainconnect/v2/domainTemplates/providers/{provider}/services/{service}`
 
-URL: `https://api.cloudflare.com/client/v4/v2/domainTemplates/providers/{provider}/services/{service}`
+URL: `https://api.cloudflare.com/client/v4/dns/domainconnect/v2/domainTemplates/providers/{provider}/services/{service}`
 
 Providers are the external parties that are configured to interact with Cloudflare.
 
@@ -35,7 +35,7 @@ Providers are the external parties that are configured to interact with Cloudfla
 ### curl
 
 ```bash
-curl https://api.cloudflare.com/client/v4/v2/domainTemplates/providers/$PROVIDER/services/$SERVICE \
+curl https://api.cloudflare.com/client/v4/dns/domainconnect/v2/domainTemplates/providers/$PROVIDER/services/$SERVICE \
     -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
 ```
 

@@ -265,12 +265,24 @@ Get the parsed graph for a specific workflow version.
               - `timeout` (`wor-describe-workflow-versions-graph.response.200.result.graph.workflow.nodes.5.config.timeout`; any of, required) — Duration as milliseconds (number) or human-readable string.
                 - any of the following: `number`, `string`
             - `name` (`wor-describe-workflow-versions-graph.response.200.result.graph.workflow.nodes.5.name`; string, required)
-            - `options` (`wor-describe-workflow-versions-graph.response.200.result.graph.workflow.nodes.5.options`; object, required) — Statically known step.runner() options. A null field is not statically known (a non-literal value, an options object passed as a variable, or a field a spread may set).
+            - `options` (`wor-describe-workflow-versions-graph.response.200.result.graph.workflow.nodes.5.options`; object, required) — Statically known step.runner() options. A null field is not statically known (a non-literal value, an options object passed as a variable, or a field a spread may set). cache is absent from graphs stored before it was added. env is never included.
               - `allow_failure` (`wor-describe-workflow-versions-graph.response.200.result.graph.workflow.nodes.5.options.allow_failure`; boolean, required, nullable)
               - `command` (`wor-describe-workflow-versions-graph.response.200.result.graph.workflow.nodes.5.options.command`; string, required, nullable)
               - `image` (`wor-describe-workflow-versions-graph.response.200.result.graph.workflow.nodes.5.options.image`; string, required, nullable)
               - `instance_size` (`wor-describe-workflow-versions-graph.response.200.result.graph.workflow.nodes.5.options.instance_size`; string, required, nullable)
               - `outputs` (`wor-describe-workflow-versions-graph.response.200.result.graph.workflow.nodes.5.options.outputs`; array of string, required)
+              - `cache` (`wor-describe-workflow-versions-graph.response.200.result.graph.workflow.nodes.5.options.cache`; one of, optional, nullable) — The step.runner() cache option: off (false or unset), manual (true or { key }; key is null when unset or not a literal) or auto ("auto").
+                - one of the following:
+                  - `object`
+                    - `mode` (`wor-describe-workflow-versions-graph.response.200.result.graph.workflow.nodes.5.options.cache.1.mode`; string, required)
+                      - one of `"off"`
+                  - `object`
+                    - `key` (`wor-describe-workflow-versions-graph.response.200.result.graph.workflow.nodes.5.options.cache.2.key`; string, required, nullable)
+                    - `mode` (`wor-describe-workflow-versions-graph.response.200.result.graph.workflow.nodes.5.options.cache.2.mode`; string, required)
+                      - one of `"manual"`
+                  - `object`
+                    - `mode` (`wor-describe-workflow-versions-graph.response.200.result.graph.workflow.nodes.5.options.cache.3.mode`; string, required)
+                      - one of `"auto"`
             - `type` (`wor-describe-workflow-versions-graph.response.200.result.graph.workflow.nodes.5.type`; string, required)
               - one of `"step_runner"`
             - `resolves` (`wor-describe-workflow-versions-graph.response.200.result.graph.workflow.nodes.5.resolves`; number, optional)

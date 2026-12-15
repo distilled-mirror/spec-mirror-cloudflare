@@ -260,13 +260,7 @@ List tunnel routes response failure
   ],
   "messages": [],
   "result": null,
-  "success": false,
-  "result_info": {
-    "count": 1,
-    "page": 1,
-    "per_page": 20,
-    "total_count": 2000
-  }
+  "success": false
 }
 ```
 
@@ -278,15 +272,6 @@ List tunnel routes response failure
   - one of `null`
 - `success` (`tunnel-route-list-tunnel-routes.response.4XX.success`; boolean, required) — Whether the API call was successful
   - one of `false` · example: `false`
-- `result_info` (`tunnel-route-list-tunnel-routes.response.4XX.result_info`; object, optional)
-  - `count` (`tunnel-route-list-tunnel-routes.response.4XX.result_info.count`; number, optional) — Total number of results for the requested service
-    - example: `1`
-  - `page` (`tunnel-route-list-tunnel-routes.response.4XX.result_info.page`; number, optional) — Current page within paginated list of results
-    - example: `1`
-  - `per_page` (`tunnel-route-list-tunnel-routes.response.4XX.result_info.per_page`; number, optional) — Number of results per page of results
-    - example: `20`
-  - `total_count` (`tunnel-route-list-tunnel-routes.response.4XX.result_info.total_count`; number, optional) — Total results available without any search parameters
-    - example: `2000`
 
 
 Source: https://docs.cf-api-docs.workers.dev/api/network/routes/cidr/methods/list/index.md

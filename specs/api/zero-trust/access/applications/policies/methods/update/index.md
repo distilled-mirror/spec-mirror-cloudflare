@@ -98,6 +98,12 @@ Any of the following, each adding:
       - `usernames` (`access_infra_policy_req.connection_rules.ssh.usernames`; array of string, required) — Contains the Unix usernames that may be used when connecting over SSH.
         - example: `["root","ubuntu"]`
       - `allow_email_alias` (`access_infra_policy_req.connection_rules.ssh.allow_email_alias`; boolean, optional) — Enables using Identity Provider email alias as SSH username.
+      - `capabilities` (`access_infra_policy_req.connection_rules.ssh.capabilities`; object, optional, nullable) — Sets the SSH actions the policy allows. Omit this field to allow shell, exec and SFTP. Actions you leave out of the object default to false. Set at least one to true. An update that omits this field resets the policy to shell, exec and SFTP.
+        - example: `{"exec":true,"local_port_forwarding":false,"sftp":false,"shell":true}`
+        - `exec` (`access_infra_policy_req.connection_rules.ssh.capabilities.exec`; boolean, optional) — Allows remote command execution, including rsync and legacy scp.
+        - `local_port_forwarding` (`access_infra_policy_req.connection_rules.ssh.capabilities.local_port_forwarding`; boolean, optional) — Allows local and dynamic port forwarding (`ssh -L` and `ssh -D`). The target opens the forwarded connections, subject to its sshd settings.
+        - `sftp` (`access_infra_policy_req.connection_rules.ssh.capabilities.sftp`; boolean, optional) — Allows SFTP. On OpenSSH 9.0 and later, scp uses SFTP unless you pass `-O`.
+        - `shell` (`access_infra_policy_req.connection_rules.ssh.capabilities.shell`; boolean, optional) — Allows an interactive shell.
   - `mfa_config` (`access_infra_policy_req.mfa_config`; object, optional) — Configures multi-factor authentication (MFA) settings for infrastructure applications.
     - `allowed_authenticators` (`access_infra_policy_req.mfa_config.allowed_authenticators`; array of string, optional) — Lists the MFA methods that users can authenticate with. For infrastructure applications, supported values are `piv_key` and `ssh_fido2_key`.
       - one of `"piv_key"`, `"ssh_fido2_key"` · example: `["piv_key","ssh_fido2_key"]`
@@ -403,6 +409,12 @@ Update an Access application policy response.
           - `usernames` (`access_infra_policy_resp.connection_rules.ssh.usernames`; array of string, required) — Contains the Unix usernames that may be used when connecting over SSH.
             - example: `["root","ubuntu"]`
           - `allow_email_alias` (`access_infra_policy_resp.connection_rules.ssh.allow_email_alias`; boolean, optional) — Enables using Identity Provider email alias as SSH username.
+          - `capabilities` (`access_infra_policy_resp.connection_rules.ssh.capabilities`; object, optional, nullable) — Sets the SSH actions the policy allows. Omit this field to allow shell, exec and SFTP. Actions you leave out of the object default to false. Set at least one to true. An update that omits this field resets the policy to shell, exec and SFTP.
+            - example: `{"exec":true,"local_port_forwarding":false,"sftp":false,"shell":true}`
+            - `exec` (`access_infra_policy_resp.connection_rules.ssh.capabilities.exec`; boolean, optional) — Allows remote command execution, including rsync and legacy scp.
+            - `local_port_forwarding` (`access_infra_policy_resp.connection_rules.ssh.capabilities.local_port_forwarding`; boolean, optional) — Allows local and dynamic port forwarding (`ssh -L` and `ssh -D`). The target opens the forwarded connections, subject to its sshd settings.
+            - `sftp` (`access_infra_policy_resp.connection_rules.ssh.capabilities.sftp`; boolean, optional) — Allows SFTP. On OpenSSH 9.0 and later, scp uses SFTP unless you pass `-O`.
+            - `shell` (`access_infra_policy_resp.connection_rules.ssh.capabilities.shell`; boolean, optional) — Allows an interactive shell.
       - `mfa_config` (`access_infra_policy_resp.mfa_config`; object, optional) — Configures multi-factor authentication (MFA) settings for infrastructure applications.
         - `allowed_authenticators` (`access_infra_policy_resp.mfa_config.allowed_authenticators`; array of string, optional) — Lists the MFA methods that users can authenticate with. For infrastructure applications, supported values are `piv_key` and `ssh_fido2_key`.
           - one of `"piv_key"`, `"ssh_fido2_key"` · example: `["piv_key","ssh_fido2_key"]`

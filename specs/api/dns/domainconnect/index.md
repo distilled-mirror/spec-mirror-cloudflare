@@ -13,10 +13,8 @@ Path: API Reference › DNS
 
 ## Operations
 
-- [Request domain connect validation](https://docs.cf-api-docs.workers.dev/api/dns/domainconnect/methods/post-verify/) — `POST /v1/verify`
-- [Serve a provider template](https://docs.cf-api-docs.workers.dev/api/dns/domainconnect/methods/get-provider-template/) — `GET /v2/domainTemplates/providers/{provider}/services/{service}`
-- [Serve a provider configuration](https://docs.cf-api-docs.workers.dev/api/dns/domainconnect/methods/get-provider-configuration/) — `GET /v2/provconf/{provider}/{service}/{account}`
-- [Provide settings if domain is served by Cloudflare](https://docs.cf-api-docs.workers.dev/api/dns/domainconnect/methods/get-domain-settings/) — `GET /v2/{domain}/settings`
+- [Serve a provider template](https://docs.cf-api-docs.workers.dev/api/dns/domainconnect/methods/get-provider-template/) — `GET /dns/domainconnect/v2/domainTemplates/providers/{provider}/services/{service}`
+- [Provide settings if domain is served by Cloudflare](https://docs.cf-api-docs.workers.dev/api/dns/domainconnect/methods/get-domain-settings/) — `GET /dns/domainconnect/v2/{domain}/settings`
 
 
 Source: https://docs.cf-api-docs.workers.dev/api/dns/domainconnect/index.md

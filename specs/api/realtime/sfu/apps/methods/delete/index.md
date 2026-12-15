@@ -11,13 +11,11 @@ version: "2027-04-01.air"
 
 Path: API Reference › Realtime › SFU › Apps
 
-`DELETE /accounts/{account_id}/calls/apps/{app_id}`
+`DELETE /accounts/{account_id}/realtime/sfu_apps/{app_id}`
 
-URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/calls/apps/{app_id}`
+URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/realtime/sfu_apps/{app_id}`
 
 Deletes a Realtime SFU app.
-
-Accepted token permissions (at least one required): `Realtime Admin`, `Realtime`, `Calls Write`.
 
 ## Authentication
 
@@ -25,98 +23,18 @@ Accepted token permissions (at least one required): `Realtime Admin`, `Realtime`
 
 ## Path parameters
 
-- `app_id` (`calls-apps-delete-app.path.app_id`; string, required) — A Cloudflare-generated unique identifier for a item.
+- `app_id` (`realtime-sfu-apps-delete.path.app_id`; string, required) — A Cloudflare-generated unique identifier for a item.
   - maxLength: `32` · minLength: `32` · example: `"2a95132c15732412d22c1476fa83f27a"`
-- `account_id` (`calls-apps-delete-app.path.account_id`; string, required) — The account identifier tag.
+- `account_id` (`realtime-sfu-apps-delete.path.account_id`; string, required) — The account identifier tag.
   - maxLength: `32` · example: `"023e105f4ecef8ad9ca31a8372d0c353"`
 
 ## Code samples
 
-### cf CLI
-
-```cf
-cf realtime sfu apps delete <app-id>
-```
-
 ### curl
 
 ```bash
-curl -X DELETE https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/calls/apps/$APP_ID \
+curl -X DELETE https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/realtime/sfu_apps/$APP_ID \
     -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
-```
-
-### TypeScript
-
-```typescript
-import Cloudflare from 'cloudflare';
-
-const client = new Cloudflare({
-  apiToken: process.env['CLOUDFLARE_API_TOKEN'], // This is the default and can be omitted
-});
-
-const sfu = await client.calls.sfu.delete('2a95132c15732412d22c1476fa83f27a', {
-  account_id: '023e105f4ecef8ad9ca31a8372d0c353',
-});
-
-console.log(sfu.uid);
-```
-
-### Python
-
-```python
-import os
-from cloudflare import Cloudflare
-
-client = Cloudflare(
-    api_token=os.environ.get("CLOUDFLARE_API_TOKEN"),  # This is the default and can be omitted
-)
-sfu = client.calls.sfu.delete(
-    app_id="2a95132c15732412d22c1476fa83f27a",
-    account_id="023e105f4ecef8ad9ca31a8372d0c353",
-)
-print(sfu.uid)
-```
-
-### Go
-
-```go
-package main
-
-import (
-  "context"
-  "fmt"
-
-  "github.com/cloudflare/cloudflare-go"
-  "github.com/cloudflare/cloudflare-go/calls"
-  "github.com/cloudflare/cloudflare-go/option"
-)
-
-func main() {
-  client := cloudflare.NewClient(
-    option.WithAPIToken("Sn3lZJTBX6kkg7OdcBUAxOO963GEIyGQqnFTOFYY"),
-  )
-  sfu, err := client.Calls.SFU.Delete(
-    context.TODO(),
-    "2a95132c15732412d22c1476fa83f27a",
-    calls.SFUDeleteParams{
-      AccountID: cloudflare.F("023e105f4ecef8ad9ca31a8372d0c353"),
-    },
-  )
-  if err != nil {
-    panic(err.Error())
-  }
-  fmt.Printf("%+v\n", sfu.UID)
-}
-
-```
-
-### Terraform
-
-```terraform
-resource "cloudflare_calls_sfu_app" "example_calls_sfu_app" {
-  account_id = "023e105f4ecef8ad9ca31a8372d0c353"
-  name = "production-realtime-app"
-}
 ```
 
 ## Responses
@@ -141,32 +59,32 @@ Delete app response
 }
 ```
 
-- `errors` (`calls-apps-delete-app.response.200.errors`; array of object, required)
+- `errors` (`realtime-sfu-apps-delete.response.200.errors`; array of object, required)
   - example: `[]`
-  - `code` (`calls-apps-delete-app.response.200.errors.code`; integer, required)
+  - `code` (`realtime-sfu-apps-delete.response.200.errors.code`; integer, required)
     - minimum: `1000`
-  - `message` (`calls-apps-delete-app.response.200.errors.message`; string, required)
-  - `documentation_url` (`calls-apps-delete-app.response.200.errors.documentation_url`; string, optional)
-  - `source` (`calls-apps-delete-app.response.200.errors.source`; object, optional)
-    - `pointer` (`calls-apps-delete-app.response.200.errors.source.pointer`; string, optional)
-- `messages` (`calls-apps-delete-app.response.200.messages`; array of object, required)
+  - `message` (`realtime-sfu-apps-delete.response.200.errors.message`; string, required)
+  - `documentation_url` (`realtime-sfu-apps-delete.response.200.errors.documentation_url`; string, optional)
+  - `source` (`realtime-sfu-apps-delete.response.200.errors.source`; object, optional)
+    - `pointer` (`realtime-sfu-apps-delete.response.200.errors.source.pointer`; string, optional)
+- `messages` (`realtime-sfu-apps-delete.response.200.messages`; array of object, required)
   - example: `[]`
-  - `code` (`calls-apps-delete-app.response.200.messages.code`; integer, required)
+  - `code` (`realtime-sfu-apps-delete.response.200.messages.code`; integer, required)
     - minimum: `1000`
-  - `message` (`calls-apps-delete-app.response.200.messages.message`; string, required)
-  - `documentation_url` (`calls-apps-delete-app.response.200.messages.documentation_url`; string, optional)
-  - `source` (`calls-apps-delete-app.response.200.messages.source`; object, optional)
-    - `pointer` (`calls-apps-delete-app.response.200.messages.source.pointer`; string, optional)
-- `success` (`calls-apps-delete-app.response.200.success`; boolean, required) — Whether the API call was successful.
+  - `message` (`realtime-sfu-apps-delete.response.200.messages.message`; string, required)
+  - `documentation_url` (`realtime-sfu-apps-delete.response.200.messages.documentation_url`; string, optional)
+  - `source` (`realtime-sfu-apps-delete.response.200.messages.source`; object, optional)
+    - `pointer` (`realtime-sfu-apps-delete.response.200.messages.source.pointer`; string, optional)
+- `success` (`realtime-sfu-apps-delete.response.200.success`; boolean, required) — Whether the API call was successful.
   - one of `true` · example: `true`
-- `result` (`calls-apps-delete-app.response.200.result`; object, optional)
-  - `created` (`calls-apps-delete-app.response.200.result.created`; string, required) — The date and time the item was created.
+- `result` (`realtime-sfu-apps-delete.response.200.result`; object, optional)
+  - `created` (`realtime-sfu-apps-delete.response.200.result.created`; string, required) — The date and time the item was created.
     - format: `date-time` · example: `"2014-01-02T02:20:00Z"`
-  - `modified` (`calls-apps-delete-app.response.200.result.modified`; string, required) — The date and time the item was last modified.
+  - `modified` (`realtime-sfu-apps-delete.response.200.result.modified`; string, required) — The date and time the item was last modified.
     - format: `date-time` · example: `"2014-01-02T02:20:00Z"`
-  - `name` (`calls-apps-delete-app.response.200.result.name`; string, required) — A short description of a Realtime SFU app, not shown to end users.
+  - `name` (`realtime-sfu-apps-delete.response.200.result.name`; string, required) — A short description of a Realtime SFU app, not shown to end users.
     - default: `""` · example: `"production-realtime-app"`
-  - `uid` (`calls-apps-delete-app.response.200.result.uid`; string, required) — A Cloudflare-generated unique identifier for a item.
+  - `uid` (`realtime-sfu-apps-delete.response.200.result.uid`; string, required) — A Cloudflare-generated unique identifier for a item.
     - maxLength: `32` · minLength: `32` · example: `"2a95132c15732412d22c1476fa83f27a"`
 
 ### 4XX

@@ -855,6 +855,8 @@ A ruleset response.
             - one of `"none"`, `"standard"` · example: `"standard"`
           - `rocket_loader` (`rulesets_SetConfigRule.action_parameters.rocket_loader`; boolean, optional) — Whether to enable Rocket Loader.
             - example: `true`
+          - `search_for_agents` (`rulesets_SetConfigRule.action_parameters.search_for_agents`; boolean, optional) — Whether to enable Search for Agents. Does not provision or link an AI Search instance. Configure an AI Search instance for the hostname separately.
+            - example: `true`
           - `security_level` (`rulesets_SetConfigRule.action_parameters.security_level`; string, optional) — The Security Level to configure.
             - one of `"off"`, `"essentially_off"`, `"low"`, `"medium"`, `"high"`, `"under_attack"` · example: `"off"`
           - `server_side_excludes` (`rulesets_SetConfigRule.action_parameters.server_side_excludes`; boolean, optional) — Whether to enable Server-Side Excludes.

@@ -313,6 +313,12 @@ Successful request
             "truncated": true
           },
           "dataset": "string",
+          "links": [
+            {
+              "spanId": "string",
+              "traceId": "string"
+            }
+          ],
           "source": "string",
           "timestamp": 0
         }
@@ -412,6 +418,12 @@ Successful request
             "truncated": true
           },
           "dataset": "string",
+          "links": [
+            {
+              "spanId": "string",
+              "traceId": "string"
+            }
+          ],
           "source": "string",
           "timestamp": 0
         }
@@ -486,6 +498,12 @@ Successful request
             "truncated": true
           },
           "dataset": "string",
+          "links": [
+            {
+              "spanId": "string",
+              "traceId": "string"
+            }
+          ],
           "source": "string",
           "timestamp": 0
         }
@@ -866,6 +884,9 @@ Successful request
               - `message` (`shared.query.get.response.200.result.events.events.$workers.2.diagnosticsChannelEvents.message`; string, required)
               - `timestamp` (`shared.query.get.response.200.result.events.events.$workers.2.diagnosticsChannelEvents.timestamp`; number, required)
             - `dispatchNamespace` (`shared.query.get.response.200.result.events.events.$workers.2.dispatchNamespace`; string, optional)
+      - `links` (`shared.query.get.response.200.result.events.events.links`; array of object, optional) — Span links recorded on this span: the spans it points at, usually in another trace. Empty when it has none; absent where links aren't read, such as live tail.
+        - `spanId` (`shared.query.get.response.200.result.events.events.links.spanId`; string, required) — Span ID of the linked span.
+        - `traceId` (`shared.query.get.response.200.result.events.events.links.traceId`; string, required) — Trace ID of the linked span.
     - `fields` (`shared.query.get.response.200.result.events.fields`; array of object, optional) — List of fields discovered in the matched events. Useful for building dynamic UIs.
       - `key` (`shared.query.get.response.200.result.events.fields.key`; string, required) — Field name present in the matched events.
       - `type` (`shared.query.get.response.200.result.events.fields.type`; string, required) — Data type of the field (string, number, or boolean).

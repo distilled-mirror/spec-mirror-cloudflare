@@ -272,13 +272,7 @@ List Tunnels response failure
   ],
   "messages": [],
   "result": null,
-  "success": false,
-  "result_info": {
-    "count": 1,
-    "page": 1,
-    "per_page": 20,
-    "total_count": 2000
-  }
+  "success": false
 }
 ```
 
@@ -290,15 +284,6 @@ List Tunnels response failure
   - one of `null`
 - `success` (`cloudflare-tunnel-list-all-tunnels.response.4XX.success`; boolean, required) — Whether the API call was successful
   - one of `false` · example: `false`
-- `result_info` (`cloudflare-tunnel-list-all-tunnels.response.4XX.result_info`; object, optional)
-  - `count` (`cloudflare-tunnel-list-all-tunnels.response.4XX.result_info.count`; number, optional) — Total number of results for the requested service
-    - example: `1`
-  - `page` (`cloudflare-tunnel-list-all-tunnels.response.4XX.result_info.page`; number, optional) — Current page within paginated list of results
-    - example: `1`
-  - `per_page` (`cloudflare-tunnel-list-all-tunnels.response.4XX.result_info.per_page`; number, optional) — Number of results per page of results
-    - example: `20`
-  - `total_count` (`cloudflare-tunnel-list-all-tunnels.response.4XX.result_info.total_count`; number, optional) — Total results available without any search parameters
-    - example: `2000`
 
 
 Source: https://docs.cf-api-docs.workers.dev/api/tunnels/methods/list-all/index.md

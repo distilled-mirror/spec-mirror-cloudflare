@@ -21,9 +21,5 @@ Path: API Reference › Accounts
 - [Look up applications in a rule sentence](https://docs.cf-api-docs.workers.dev/api/accounts/applications/methods/lookup/) — `POST /accounts/{account_id}/resource-library/applications/lookup`
 - [Get application references](https://docs.cf-api-docs.workers.dev/api/accounts/applications/methods/references/) — `GET /accounts/{account_id}/resource-library/applications/{id}/references`
 
-## Sections
-
-- [Tags](https://docs.cf-api-docs.workers.dev/api/accounts/applications/tags/)
-
 
 Source: https://docs.cf-api-docs.workers.dev/api/accounts/applications/index.md

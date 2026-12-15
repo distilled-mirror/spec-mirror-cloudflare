@@ -201,16 +201,7 @@ Get a webhook response failure
     }
   ],
   "messages": [],
-  "success": false,
-  "result": {
-    "created_at": "2020-10-26T18:25:04.532316Z",
-    "id": "b115d5ec15c641ee8b7692c449b5227b",
-    "last_failure": "2020-10-26T18:25:04.532316Z",
-    "last_success": "2020-10-26T18:25:04.532316Z",
-    "name": "Slack Webhook",
-    "type": "slack",
-    "url": "https://hooks.slack.com/services/Ds3fdBFbV/456464Gdd"
-  }
+  "success": false
 }
 ```
 
@@ -220,21 +211,6 @@ Get a webhook response failure
   - example: `[]`
 - `success` (`notification-webhooks-get-a-webhook.response.4XX.success`; boolean, required) — Whether the API call was successful
   - one of `false` · example: `false`
-- `result` (`notification-webhooks-get-a-webhook.response.4XX.result`; object, optional)
-  - `created_at` (`notification-webhooks-get-a-webhook.response.4XX.result.created_at`; string, optional) — Timestamp of when the webhook destination was created.
-    - format: `date-time` · example: `"2020-10-26T18:25:04.532316Z"`
-  - `id` (`notification-webhooks-get-a-webhook.response.4XX.result.id`; string, optional) — The unique identifier of a webhook
-    - maxLength: `32` · example: `"b115d5ec15c641ee8b7692c449b5227b"`
-  - `last_failure` (`notification-webhooks-get-a-webhook.response.4XX.result.last_failure`; string, optional) — Timestamp of the last time an attempt to dispatch a notification to this webhook failed.
-    - format: `date-time` · example: `"2020-10-26T18:25:04.532316Z"`
-  - `last_success` (`notification-webhooks-get-a-webhook.response.4XX.result.last_success`; string, optional) — Timestamp of the last time Cloudflare was able to successfully dispatch a notification using this webhook.
-    - format: `date-time` · example: `"2020-10-26T18:25:04.532316Z"`
-  - `name` (`notification-webhooks-get-a-webhook.response.4XX.result.name`; string, optional) — The name of the webhook destination. This will be included in the request body when you receive a webhook notification.
-    - example: `"Slack Webhook"`
-  - `type` (`notification-webhooks-get-a-webhook.response.4XX.result.type`; string, optional) — Type of webhook endpoint.
-    - one of `"datadog"`, `"discord"`, `"feishu"`, `"gchat"`, `"generic"`, `"opsgenie"`, `"slack"`, `"splunk"` · example: `"slack"`
-  - `url` (`notification-webhooks-get-a-webhook.response.4XX.result.url`; string, optional) — The POST endpoint to call when dispatching a notification.
-    - example: `"https://hooks.slack.com/services/Ds3fdBFbV/456464Gdd"`
 
 
 Source: https://docs.cf-api-docs.workers.dev/api/alerting/destinations/webhooks/methods/get/index.md

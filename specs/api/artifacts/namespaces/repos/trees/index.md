@@ -13,6 +13,7 @@ Path: API Reference › Artifacts › Namespaces › Repos
 
 ## Operations
 
+- [List a Git tree by ref and path](https://docs.cf-api-docs.workers.dev/api/artifacts/namespaces/repos/trees/methods/list/) — `GET /accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/tree`
 - [Read a Git tree](https://docs.cf-api-docs.workers.dev/api/artifacts/namespaces/repos/trees/methods/get/) — `GET /accounts/{account_id}/artifacts/namespaces/{namespace}/repos/{name}/tree/{hash}`
 
 

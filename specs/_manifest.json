@@ -1,6 +1,6 @@
 {
   "source": "https://developers.cloudflare.com/api/llms.txt",
-  "count": 5132,
+  "count": 5143,
   "pages": [
     {
       "page": "https://developers.cloudflare.com/api/abuse-reports/appeals",
@@ -89,14 +89,6 @@
     {
       "page": "https://developers.cloudflare.com/api/accounts/applications/methods/update",
       "markdown": "https://developers.cloudflare.com/api/accounts/applications/methods/update/index.md"
-    },
-    {
-      "page": "https://developers.cloudflare.com/api/accounts/applications/tags",
-      "markdown": "https://developers.cloudflare.com/api/accounts/applications/tags/index.md"
-    },
-    {
-      "page": "https://developers.cloudflare.com/api/accounts/applications/tags/methods/update",
-      "markdown": "https://developers.cloudflare.com/api/accounts/applications/tags/methods/update/index.md"
     },
     {
       "page": "https://developers.cloudflare.com/api/accounts/billing/history",
@@ -2259,6 +2251,14 @@
       "markdown": "https://developers.cloudflare.com/api/artifacts/namespaces/repos/raw/methods/get/index.md"
     },
     {
+      "page": "https://developers.cloudflare.com/api/artifacts/namespaces/repos/refs",
+      "markdown": "https://developers.cloudflare.com/api/artifacts/namespaces/repos/refs/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/artifacts/namespaces/repos/refs/methods/list",
+      "markdown": "https://developers.cloudflare.com/api/artifacts/namespaces/repos/refs/methods/list/index.md"
+    },
+    {
       "page": "https://developers.cloudflare.com/api/artifacts/namespaces/repos/tokens",
       "markdown": "https://developers.cloudflare.com/api/artifacts/namespaces/repos/tokens/index.md"
     },
@@ -2273,6 +2273,10 @@
     {
       "page": "https://developers.cloudflare.com/api/artifacts/namespaces/repos/trees/methods/get",
       "markdown": "https://developers.cloudflare.com/api/artifacts/namespaces/repos/trees/methods/get/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/artifacts/namespaces/repos/trees/methods/list",
+      "markdown": "https://developers.cloudflare.com/api/artifacts/namespaces/repos/trees/methods/list/index.md"
     },
     {
       "page": "https://developers.cloudflare.com/api/artifacts/namespaces/tokens",
@@ -5659,16 +5663,8 @@
       "markdown": "https://developers.cloudflare.com/api/dns/domainconnect/methods/get-domain-settings/index.md"
     },
     {
-      "page": "https://developers.cloudflare.com/api/dns/domainconnect/methods/get-provider-configuration",
-      "markdown": "https://developers.cloudflare.com/api/dns/domainconnect/methods/get-provider-configuration/index.md"
-    },
-    {
       "page": "https://developers.cloudflare.com/api/dns/domainconnect/methods/get-provider-template",
       "markdown": "https://developers.cloudflare.com/api/dns/domainconnect/methods/get-provider-template/index.md"
-    },
-    {
-      "page": "https://developers.cloudflare.com/api/dns/domainconnect/methods/post-verify",
-      "markdown": "https://developers.cloudflare.com/api/dns/domainconnect/methods/post-verify/index.md"
     },
     {
       "page": "https://developers.cloudflare.com/api/dns",
@@ -13371,6 +13367,30 @@
       "markdown": "https://developers.cloudflare.com/api/realtime/sfu/apps/index.md"
     },
     {
+      "page": "https://developers.cloudflare.com/api/realtime/sfu/apps/legacy",
+      "markdown": "https://developers.cloudflare.com/api/realtime/sfu/apps/legacy/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/realtime/sfu/apps/legacy/methods/create",
+      "markdown": "https://developers.cloudflare.com/api/realtime/sfu/apps/legacy/methods/create/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/realtime/sfu/apps/legacy/methods/delete",
+      "markdown": "https://developers.cloudflare.com/api/realtime/sfu/apps/legacy/methods/delete/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/realtime/sfu/apps/legacy/methods/get",
+      "markdown": "https://developers.cloudflare.com/api/realtime/sfu/apps/legacy/methods/get/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/realtime/sfu/apps/legacy/methods/list",
+      "markdown": "https://developers.cloudflare.com/api/realtime/sfu/apps/legacy/methods/list/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/realtime/sfu/apps/legacy/methods/update",
+      "markdown": "https://developers.cloudflare.com/api/realtime/sfu/apps/legacy/methods/update/index.md"
+    },
+    {
       "page": "https://developers.cloudflare.com/api/realtime/sfu/apps/methods/create",
       "markdown": "https://developers.cloudflare.com/api/realtime/sfu/apps/methods/create/index.md"
     },
@@ -13401,6 +13421,30 @@
     {
       "page": "https://developers.cloudflare.com/api/realtime/turn/keys",
       "markdown": "https://developers.cloudflare.com/api/realtime/turn/keys/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/realtime/turn/keys/legacy",
+      "markdown": "https://developers.cloudflare.com/api/realtime/turn/keys/legacy/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/realtime/turn/keys/legacy/methods/create",
+      "markdown": "https://developers.cloudflare.com/api/realtime/turn/keys/legacy/methods/create/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/realtime/turn/keys/legacy/methods/delete",
+      "markdown": "https://developers.cloudflare.com/api/realtime/turn/keys/legacy/methods/delete/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/realtime/turn/keys/legacy/methods/get",
+      "markdown": "https://developers.cloudflare.com/api/realtime/turn/keys/legacy/methods/get/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/realtime/turn/keys/legacy/methods/list",
+      "markdown": "https://developers.cloudflare.com/api/realtime/turn/keys/legacy/methods/list/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/realtime/turn/keys/legacy/methods/update",
+      "markdown": "https://developers.cloudflare.com/api/realtime/turn/keys/legacy/methods/update/index.md"
     },
     {
       "page": "https://developers.cloudflare.com/api/realtime/turn/keys/methods/create",
@@ -20535,6 +20579,10 @@
   "missing": [],
   "failed": [],
   "unlisted": [
+    "api/accounts/applications/tags/index.md",
+    "api/accounts/applications/tags/methods/update/index.md",
+    "api/dns/domainconnect/methods/get-provider-configuration/index.md",
+    "api/dns/domainconnect/methods/post-verify/index.md",
     "api/resources/$shared/index.md",
     "api/resources/abuse_reports/index.md",
     "api/resources/abuse_reports/methods/create/index.md",

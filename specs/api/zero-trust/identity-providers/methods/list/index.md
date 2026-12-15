@@ -158,6 +158,10 @@ List Access identity providers response
       "config": {
         "client_id": "<your client id>",
         "client_secret": "<your client secret>",
+        "scopes": [
+          "openid",
+          "email"
+        ],
         "claims": [
           "email_verified",
           "preferred_username",
@@ -273,6 +277,8 @@ List Access identity providers response
           - example: `"<your client id>"`
         - `client_secret` (`access_azureAD.config.client_secret`; string, optional) — Your OAuth Client Secret
           - example: `"<your client secret>"`
+        - `scopes` (`access_azureAD.config.scopes`; array of string, optional) — OAuth scopes to request. If omitted or empty, Cloudflare requests the default scopes for this identity provider. If set, the list must include openid and is used exactly as sent, so email and profile may be removed. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set.
+          - example: `["openid","email"]`
         - `claims` (`access_azureAD.config.claims`; array of string, optional) — Custom claims
           - example: `["email_verified","preferred_username","custom_claim_name"]`
         - `email_claim_name` (`access_azureAD.config.email_claim_name`; string, optional) — The claim name for email in the id_token response.
@@ -291,6 +297,8 @@ List Access identity providers response
           - example: `"<your client id>"`
         - `client_secret` (`access_centrify.config.client_secret`; string, optional) — Your OAuth Client Secret
           - example: `"<your client secret>"`
+        - `scopes` (`access_centrify.config.scopes`; array of string, optional) — OAuth scopes to request. If omitted or empty, Cloudflare requests the default scopes for this identity provider. If set, the list must include openid and is used exactly as sent, so email and profile may be removed. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set.
+          - example: `["openid","email"]`
         - `claims` (`access_centrify.config.claims`; array of string, optional) — Custom claims
           - example: `["email_verified","preferred_username","custom_claim_name"]`
         - `email_claim_name` (`access_centrify.config.email_claim_name`; string, optional) — The claim name for email in the id_token response.
@@ -370,7 +378,7 @@ List Access identity providers response
         - `certs_url` (`access_oidc.config.certs_url`; string, optional) — The jwks_uri endpoint of your IdP to allow the IdP keys to sign the tokens
           - example: `"https://www.googleapis.com/oauth2/v3/certs"`
         - `pkce_enabled` (`access_oidc.config.pkce_enabled`; boolean, optional) — Enable Proof Key for Code Exchange (PKCE)
-        - `scopes` (`access_oidc.config.scopes`; array of string, optional) — OAuth scopes
+        - `scopes` (`access_oidc.config.scopes`; array of string, optional) — OAuth scopes. If omitted or empty, defaults to openid, email, and profile. If the list includes openid, it is stored exactly as sent, so email and profile may be removed. If the list does not include openid, openid, email, and profile are added. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set.
           - example: `["openid","email","profile"]`
         - `token_url` (`access_oidc.config.token_url`; string, optional) — The token_endpoint URL of your IdP. Updates that change its origin (scheme, host, or port) require client_secret in the request. Path-only changes do not require client_secret.
           - example: `"https://accounts.google.com/o/oauth2/token"`
@@ -392,6 +400,8 @@ List Access identity providers response
           - example: `"<your client id>"`
         - `client_secret` (`access_okta.config.client_secret`; string, optional) — Your OAuth Client Secret
           - example: `"<your client secret>"`
+        - `scopes` (`access_okta.config.scopes`; array of string, optional) — OAuth scopes to request. If omitted or empty, Cloudflare requests the default scopes for this identity provider. If set, the list must include openid and is used exactly as sent, so email and profile may be removed. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set.
+          - example: `["openid","email"]`
         - `claims` (`access_okta.config.claims`; array of string, optional) — Custom claims
           - example: `["email_verified","preferred_username","custom_claim_name"]`
         - `email_claim_name` (`access_okta.config.email_claim_name`; string, optional) — The claim name for email in the id_token response.
@@ -408,6 +418,8 @@ List Access identity providers response
           - example: `"<your client id>"`
         - `client_secret` (`access_onelogin.config.client_secret`; string, optional) — Your OAuth Client Secret
           - example: `"<your client secret>"`
+        - `scopes` (`access_onelogin.config.scopes`; array of string, optional) — OAuth scopes to request. If omitted or empty, Cloudflare requests the default scopes for this identity provider. If set, the list must include openid and is used exactly as sent, so email and profile may be removed. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set.
+          - example: `["openid","email"]`
         - `claims` (`access_onelogin.config.claims`; array of string, optional) — Custom claims
           - example: `["email_verified","preferred_username","custom_claim_name"]`
         - `email_claim_name` (`access_onelogin.config.email_claim_name`; string, optional) — The claim name for email in the id_token response.
@@ -422,6 +434,8 @@ List Access identity providers response
           - example: `"<your client id>"`
         - `client_secret` (`access_pingone.config.client_secret`; string, optional) — Your OAuth Client Secret
           - example: `"<your client secret>"`
+        - `scopes` (`access_pingone.config.scopes`; array of string, optional) — OAuth scopes to request. If omitted or empty, Cloudflare requests the default scopes for this identity provider. If set, the list must include openid and is used exactly as sent, so email and profile may be removed. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set.
+          - example: `["openid","email"]`
         - `claims` (`access_pingone.config.claims`; array of string, optional) — Custom claims
           - example: `["email_verified","preferred_username","custom_claim_name"]`
         - `email_claim_name` (`access_pingone.config.email_claim_name`; string, optional) — The claim name for email in the id_token response.

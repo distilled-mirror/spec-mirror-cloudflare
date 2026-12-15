@@ -23,11 +23,12 @@ Path: API Reference › Artifacts › Namespaces
 
 ## Sections
 
+- [Trees](https://docs.cf-api-docs.workers.dev/api/artifacts/namespaces/repos/trees/)
+- [Refs](https://docs.cf-api-docs.workers.dev/api/artifacts/namespaces/repos/refs/)
 - [Tokens](https://docs.cf-api-docs.workers.dev/api/artifacts/namespaces/repos/tokens/)
 - [Files](https://docs.cf-api-docs.workers.dev/api/artifacts/namespaces/repos/files/)
 - [Blobs](https://docs.cf-api-docs.workers.dev/api/artifacts/namespaces/repos/blobs/)
 - [Commits](https://docs.cf-api-docs.workers.dev/api/artifacts/namespaces/repos/commits/)
-- [Trees](https://docs.cf-api-docs.workers.dev/api/artifacts/namespaces/repos/trees/)
 - [Raw](https://docs.cf-api-docs.workers.dev/api/artifacts/namespaces/repos/raw/)
 - [Logs](https://docs.cf-api-docs.workers.dev/api/artifacts/namespaces/repos/logs/)
 

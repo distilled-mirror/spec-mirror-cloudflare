@@ -205,17 +205,7 @@ Update Silences response failure
     }
   ],
   "messages": [],
-  "success": false,
-  "result": [
-    {
-      "created_at": "2022-01-01T00:00:00Z",
-      "end_time": "2022-01-01T00:00:00Z",
-      "id": "f878e90c23f44126ae3cfc399f646977",
-      "policy_id": "0da2b59ef118439d8097bdfb215203c9",
-      "start_time": "2022-01-01T00:00:00Z",
-      "updated_at": "2022-01-01T00:00:00Z"
-    }
-  ]
+  "success": false
 }
 ```
 
@@ -225,19 +215,6 @@ Update Silences response failure
   - example: `[]`
 - `success` (`notification-silences-update-silences.response.4XX.success`; boolean, required) — Whether the API call was successful
   - one of `false` · example: `false`
-- `result` (`notification-silences-update-silences.response.4XX.result`; array of object, optional)
-  - `created_at` (`notification-silences-update-silences.response.4XX.result.created_at`; string, optional) — When the silence was created.
-    - example: `"2022-01-01T00:00:00Z"`
-  - `end_time` (`notification-silences-update-silences.response.4XX.result.end_time`; string, optional) — When the silence ends.
-    - example: `"2022-01-01T00:00:00Z"`
-  - `id` (`notification-silences-update-silences.response.4XX.result.id`; string, optional) — Silence ID
-    - maxLength: `32` · example: `"f878e90c23f44126ae3cfc399f646977"`
-  - `policy_id` (`notification-silences-update-silences.response.4XX.result.policy_id`; string, optional) — The unique identifier of a notification policy
-    - maxLength: `32` · example: `"0da2b59ef118439d8097bdfb215203c9"`
-  - `start_time` (`notification-silences-update-silences.response.4XX.result.start_time`; string, optional) — When the silence starts.
-    - example: `"2022-01-01T00:00:00Z"`
-  - `updated_at` (`notification-silences-update-silences.response.4XX.result.updated_at`; string, optional) — When the silence was modified.
-    - example: `"2022-01-01T00:00:00Z"`
 
 
 Source: https://docs.cf-api-docs.workers.dev/api/alerting/silences/methods/update/index.md

@@ -343,8 +343,8 @@ Show DNS Settings response failure
     }
   ],
   "messages": [],
-  "success": false,
-  "result": null
+  "result": null,
+  "success": false
 }
 ```
 
@@ -352,10 +352,10 @@ Show DNS Settings response failure
   - minLength: `1` · example: `[{"code":7003,"message":"No route for the URI"}]`
 - `messages` (`dns-settings-for-an-account-list-dns-settings.response.4XX.messages`; array of object, required)
   - example: `[]`
-- `success` (`dns-settings-for-an-account-list-dns-settings.response.4XX.success`; boolean, required) — Whether the API call was successful.
-  - one of `false` · example: `false`
 - `result` (`dns-settings-for-an-account-list-dns-settings.response.4XX.result`; object, required, nullable)
   - one of `null`
+- `success` (`dns-settings-for-an-account-list-dns-settings.response.4XX.success`; boolean, required) — Whether the API call was successful.
+  - one of `false` · example: `false`
 
 
 Source: https://docs.cf-api-docs.workers.dev/api/dns/settings/account/methods/get/index.md

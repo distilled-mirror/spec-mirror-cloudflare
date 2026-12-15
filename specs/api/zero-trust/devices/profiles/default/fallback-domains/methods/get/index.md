@@ -28,6 +28,13 @@ Fetches a list of domains to bypass Gateway DNS resolution. These domains will u
 - `account_id` (`devices-get-local-domain-fallback-list.path.account_id`; string, required)
   - example: `"699d98642c564d2e855e9661899b7252"`
 
+## Query parameters
+
+- `page` (`devices-get-local-domain-fallback-list.query.page`; integer, optional) — Page number, starting at 1. Defaults to 1 when pagination is requested. Omit both page and per_page to return all entries.
+  - minimum: `1`
+- `per_page` (`devices-get-local-domain-fallback-list.query.per_page`; integer, optional) — Number of entries per page. Defaults to 30 when pagination is requested. Omit both page and per_page to return all entries.
+  - minimum: `1`
+
 ## Code samples
 
 ### curl

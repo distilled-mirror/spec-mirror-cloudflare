@@ -30,6 +30,13 @@ Fetches the list of routes excluded from the WARP client's tunnel for a specific
 - `account_id` (`devices-get-split-tunnel-exclude-list-for-a-device-settings-policy.path.account_id`; string, required)
   - example: `"699d98642c564d2e855e9661899b7252"`
 
+## Query parameters
+
+- `page` (`devices-get-split-tunnel-exclude-list-for-a-device-settings-policy.query.page`; integer, optional) — Page number, starting at 1. Defaults to 1 when pagination is requested. Omit both page and per_page to return all entries.
+  - minimum: `1`
+- `per_page` (`devices-get-split-tunnel-exclude-list-for-a-device-settings-policy.query.per_page`; integer, optional) — Number of entries per page. Defaults to 30 when pagination is requested. Omit both page and per_page to return all entries.
+  - minimum: `1`
+
 ## Code samples
 
 ### curl

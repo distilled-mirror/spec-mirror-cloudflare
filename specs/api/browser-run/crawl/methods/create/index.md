@@ -55,12 +55,6 @@ Every option has:
     - `string`: one of `"ai-train"`
 - `depth` (`<option>.depth`; number, optional) — Maximum number of levels deep the crawler will traverse from the starting URL.
   - maximum: `100000` · minimum: `1` · default: `100000`
-- `formats` (`<option>.formats`; array\<any of\>, optional) — Formats to return. Default is `html`.
-  - default: `["html"]`
-  - any of the following:
-    - `string`: one of `"html"`
-    - `string`: one of `"markdown"`
-    - `string`: one of `"json"`
 - `jsonOptions` (`<option>.jsonOptions`; object, optional) — Options for JSON extraction.
   - `custom_ai` (`<option>.jsonOptions.custom_ai`; array of object, optional) — Optional list of custom AI models to use for the request. The models will be tried in the order provided, and in case a model returns an error, the next one will be used as fallback.
     - `model` (`<option>.jsonOptions.custom_ai.model`; string, required) — AI model to use for the request. Must be formed as `<provider>/<model_name>`, e.g. `workers-ai/@cf/meta/llama-3.3-70b-instruct-fp8-fast`.
@@ -163,7 +157,12 @@ Any of the following, each adding:
         - `string`: one of `"NonSecure"`
         - `string`: one of `"Secure"`
     - `url` (`brapi-post_Crawl.1.cookies.url`; string, optional)
+  - `elements` (`brapi-post_Crawl.1.elements`; array of object, optional) — CSS selectors to extract when `formats` includes `scrape`.
+    - `selector` (`brapi-post_Crawl.1.elements.selector`; string, required)
+      - maxLength: `500` · minLength: `1`
   - `emulateMediaType` (`brapi-post_Crawl.1.emulateMediaType`; string, optional)
+  - `formats` (`brapi-post_Crawl.1.formats`; array of string, optional) — Formats to return. Default is `html`. `links` returns the links found on the page that the crawler can follow. Browser captures (screenshot, pdf, scrape, accessibilityTree) require `render`.
+    - one of `"html"`, `"markdown"`, `"json"`, `"links"`, `"screenshot"`, `"pdf"`, `"scrape"`, `"accessibilityTree"` · default: `["html"]`
   - `gotoOptions` (`brapi-post_Crawl.1.gotoOptions`; object, optional) — Check [options](https://pptr.dev/api/puppeteer.gotooptions).
     - default: `{}`
     - `referer` (`brapi-post_Crawl.1.gotoOptions.referer`; string, optional)
@@ -183,6 +182,44 @@ Any of the following, each adding:
             - `string`: one of `"domcontentloaded"`
             - `string`: one of `"networkidle0"`
             - `string`: one of `"networkidle2"`
+  - `interestingOnly` (`brapi-post_Crawl.1.interestingOnly`; boolean, optional)
+  - `pdfOptions` (`brapi-post_Crawl.1.pdfOptions`; object, optional)
+    - `displayHeaderFooter` (`brapi-post_Crawl.1.pdfOptions.displayHeaderFooter`; boolean, optional) — Whether to show the header and footer.
+      - default: `false`
+    - `footerTemplate` (`brapi-post_Crawl.1.pdfOptions.footerTemplate`; string, optional) — HTML template for the print footer.
+    - `format` (`brapi-post_Crawl.1.pdfOptions.format`; string, optional) — Paper format. Takes priority over width and height if set.
+      - one of `"letter"`, `"legal"`, `"tabloid"`, `"ledger"`, `"a0"`, `"a1"`, `"a2"`, `"a3"`, `"a4"`, `"a5"`, `"a6"` · default: `"letter"`
+    - `headerTemplate` (`brapi-post_Crawl.1.pdfOptions.headerTemplate`; string, optional) — HTML template for the print header.
+    - `height` (`brapi-post_Crawl.1.pdfOptions.height`; any of, optional) — Sets the height of paper. Can be a number or string with unit.
+      - any of the following: `string`, `number`
+    - `landscape` (`brapi-post_Crawl.1.pdfOptions.landscape`; boolean, optional) — Whether to print in landscape orientation.
+      - default: `false`
+    - `margin` (`brapi-post_Crawl.1.pdfOptions.margin`; object, optional) — Set the PDF margins. Useful when setting header and footer.
+      - `bottom` (`brapi-post_Crawl.1.pdfOptions.margin.bottom`; any of, optional)
+        - any of the following: `string`, `number`
+      - `left` (`brapi-post_Crawl.1.pdfOptions.margin.left`; any of, optional)
+        - any of the following: `string`, `number`
+      - `right` (`brapi-post_Crawl.1.pdfOptions.margin.right`; any of, optional)
+        - any of the following: `string`, `number`
+      - `top` (`brapi-post_Crawl.1.pdfOptions.margin.top`; any of, optional)
+        - any of the following: `string`, `number`
+    - `omitBackground` (`brapi-post_Crawl.1.pdfOptions.omitBackground`; boolean, optional) — Hides default white background and allows generating pdfs with transparency.
+      - default: `false`
+    - `outline` (`brapi-post_Crawl.1.pdfOptions.outline`; boolean, optional) — Generate document outline.
+      - default: `false`
+    - `pageRanges` (`brapi-post_Crawl.1.pdfOptions.pageRanges`; string, optional) — Paper ranges to print, e.g. '1-5, 8, 11-13'.
+    - `preferCSSPageSize` (`brapi-post_Crawl.1.pdfOptions.preferCSSPageSize`; boolean, optional) — Give CSS @page size priority over other size declarations.
+      - default: `false`
+    - `printBackground` (`brapi-post_Crawl.1.pdfOptions.printBackground`; boolean, optional) — Set to true to print background graphics.
+      - default: `false`
+    - `scale` (`brapi-post_Crawl.1.pdfOptions.scale`; number, optional) — Scales the rendering of the web page. Amount must be between 0.1 and 2.
+      - maximum: `2` · minimum: `0.1` · default: `1`
+    - `tagged` (`brapi-post_Crawl.1.pdfOptions.tagged`; boolean, optional) — Generate tagged (accessible) PDF.
+      - default: `true`
+    - `timeout` (`brapi-post_Crawl.1.pdfOptions.timeout`; number, optional) — Timeout in milliseconds.
+      - default: `30000`
+    - `width` (`brapi-post_Crawl.1.pdfOptions.width`; any of, optional) — Sets the width of paper. Can be a number or string with unit.
+      - any of the following: `string`, `number`
   - `rejectRequestPattern` (`brapi-post_Crawl.1.rejectRequestPattern`; array of string, optional) — Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'.
   - `rejectResourceTypes` (`brapi-post_Crawl.1.rejectResourceTypes`; array\<any of\>, optional) — Block undesired requests that match the provided resource types, eg. 'image' or 'script'.
     - any of the following:
@@ -206,6 +243,28 @@ Any of the following, each adding:
       - `string`: one of `"other"`
   - `render` (`brapi-post_Crawl.1.render`; boolean, optional) — Whether to render the page or fetch static content. True by default.
     - one of `true` · default: `true`
+  - `root` (`brapi-post_Crawl.1.root`; string, optional)
+  - `screenshotOptions` (`brapi-post_Crawl.1.screenshotOptions`; object, optional)
+    - `captureBeyondViewport` (`brapi-post_Crawl.1.screenshotOptions.captureBeyondViewport`; boolean, optional)
+    - `clip` (`brapi-post_Crawl.1.screenshotOptions.clip`; object, optional)
+      - `height` (`brapi-post_Crawl.1.screenshotOptions.clip.height`; number, required)
+      - `width` (`brapi-post_Crawl.1.screenshotOptions.clip.width`; number, required)
+      - `x` (`brapi-post_Crawl.1.screenshotOptions.clip.x`; number, required)
+      - `y` (`brapi-post_Crawl.1.screenshotOptions.clip.y`; number, required)
+      - `scale` (`brapi-post_Crawl.1.screenshotOptions.clip.scale`; number, optional)
+    - `fromSurface` (`brapi-post_Crawl.1.screenshotOptions.fromSurface`; boolean, optional)
+    - `fullPage` (`brapi-post_Crawl.1.screenshotOptions.fullPage`; boolean, optional)
+    - `omitBackground` (`brapi-post_Crawl.1.screenshotOptions.omitBackground`; boolean, optional)
+    - `optimizeForSpeed` (`brapi-post_Crawl.1.screenshotOptions.optimizeForSpeed`; boolean, optional)
+    - `quality` (`brapi-post_Crawl.1.screenshotOptions.quality`; number, optional)
+    - `type` (`brapi-post_Crawl.1.screenshotOptions.type`; any of, optional)
+      - default: `"png"`
+      - any of the following:
+        - `string`: one of `"png"`
+        - `string`: one of `"jpeg"`
+        - `string`: one of `"webp"`
+  - `scrollPage` (`brapi-post_Crawl.1.scrollPage`; boolean, optional)
+  - `selector` (`brapi-post_Crawl.1.selector`; string, optional)
   - `setExtraHTTPHeaders` (`brapi-post_Crawl.1.setExtraHTTPHeaders`; map of string, optional)
   - `setJavaScriptEnabled` (`brapi-post_Crawl.1.setJavaScriptEnabled`; boolean, optional)
   - `viewport` (`brapi-post_Crawl.1.viewport`; object, optional) — Check [options](https://pptr.dev/api/puppeteer.page.setviewport).
@@ -229,6 +288,8 @@ Any of the following, each adding:
 - `object` (`brapi-post_Crawl.2`)
   - `render` (`brapi-post_Crawl.2.render`; boolean, required) — Whether to render the page or fetch static content. True by default.
     - one of `false`
+  - `formats` (`brapi-post_Crawl.2.formats`; array of string, optional) — Formats to return. Default is `html`. `links` returns the links found on the page that the crawler can follow.
+    - one of `"html"`, `"markdown"`, `"json"`, `"links"` · default: `["html"]`
 
 ## Example requests
 

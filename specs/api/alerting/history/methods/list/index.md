@@ -242,64 +242,7 @@ List History response failure
     }
   ],
   "messages": [],
-  "success": false,
-  "result_info": {
-    "count": 1,
-    "page": 1,
-    "per_page": 20,
-    "total_count": 2000
-  },
-  "result": [
-    {
-      "alert_body": {
-        "data": {
-          "custom_csr_id": "",
-          "expires_on": null,
-          "hosts": [],
-          "id": "11111111111",
-          "issuer": "",
-          "method": "txt",
-          "serial_number": "",
-          "settings": null,
-          "signature": "",
-          "status": "",
-          "type": "",
-          "uploaded_on": null,
-          "validation_errors": [],
-          "validation_records": [
-            {
-              "cname": "",
-              "cname_target": "",
-              "emails": [],
-              "http_body": "",
-              "http_url": "",
-              "txt_name": "_acme-challenge.example.com",
-              "txt_value": "11111111111"
-            }
-          ]
-        },
-        "metadata": {
-          "account": null,
-          "event": {
-            "created_at": null,
-            "id": "",
-            "type": "ssl.certificate.validation.failed"
-          },
-          "zone": {
-            "id": "11111111111"
-          }
-        }
-      },
-      "alert_type": "universal_ssl_event_type",
-      "description": "Universal Certificate validation status, issuance, renewal, and expiration notices.",
-      "id": "f174e90a-fafe-4643-bbbc-4a0ed4fc8415",
-      "mechanism": "test@example.com",
-      "mechanism_type": "email",
-      "name": "SSL Notification Event Policy",
-      "policy_id": "35040955-3102-4710-938c-0f4eaf736e25",
-      "sent": "2021-10-08T17:52:17.571336Z"
-    }
-  ]
+  "success": false
 }
 ```
 
@@ -309,28 +252,6 @@ List History response failure
   - example: `[]`
 - `success` (`notification-history-list-history.response.4XX.success`; boolean, required) — Whether the API call was successful
   - one of `false` · example: `false`
-- `result_info` (`notification-history-list-history.response.4XX.result_info`; object, optional)
-  - example: `{"count":1,"page":1,"per_page":20}`
-- `result` (`notification-history-list-history.response.4XX.result`; array of object, optional)
-  - example: `[{"alert_body":{"data":{"custom_csr_id":"","expires_on":null,"hosts":[],"id":"11111111111","issuer":"","method":"txt","serial_number":"","settings":null,"signature":"","status":"","type":"","uploaded_on":null,"validation_errors":[],"validation_records":[{"cname":"","cname_target":"","emails":[],"http_body":"","http_url":"","txt_name":"_acme-challenge.example.com","txt_value":"11111111111"}]},"metadata":{"account":null,"event":{"created_at":null,"id":"","type":"ssl.certificate.validation.failed"},"zone":{"id":"11111111111"}}},"alert_type":"universal_ssl_event_type","description":"Universal Certificate validation status, issuance, renewal, and expiration notices.","id":"f174e90a-fafe-4643-bbbc-4a0ed4fc8415","mechanism":"test@example.com","mechanism_type":"email","name":"SSL Notification Event Policy","policy_id":"35040955-3102-4710-938c-0f4eaf736e25","sent":"2021-10-08T17:52:17.571336Z"}]`
-  - `alert_body` (`notification-history-list-history.response.4XX.result.alert_body`; string, optional) — Message body included in the notification sent.
-    - example: `"SSL certificate has expired"`
-  - `alert_type` (`notification-history-list-history.response.4XX.result.alert_type`; string, optional) — Type of notification that has been dispatched.
-    - example: `"universal_ssl_event_type"`
-  - `description` (`notification-history-list-history.response.4XX.result.description`; string, optional) — Description of the notification policy (if present).
-    - example: `"Universal Certificate validation status, issuance, renewal, and expiration notices"`
-  - `id` (`notification-history-list-history.response.4XX.result.id`; string, optional) — UUID
-    - maxLength: `32` · example: `"f174e90afafe4643bbbc4a0ed4fc8415"`
-  - `mechanism` (`notification-history-list-history.response.4XX.result.mechanism`; string, optional) — The mechanism to which the notification has been dispatched.
-    - example: `"test@example.com"`
-  - `mechanism_type` (`notification-history-list-history.response.4XX.result.mechanism_type`; string, optional) — The type of mechanism to which the notification has been dispatched. This can be email/pagerduty/webhook based on the mechanism configured.
-    - one of `"email"`, `"pagerduty"`, `"webhook"` · example: `"email"`
-  - `name` (`notification-history-list-history.response.4XX.result.name`; string, optional) — Name of the policy.
-    - example: `"SSL Notification Event Policy"`
-  - `policy_id` (`notification-history-list-history.response.4XX.result.policy_id`; string, optional) — The unique identifier of a notification policy
-    - maxLength: `32` · example: `"0da2b59ef118439d8097bdfb215203c9"`
-  - `sent` (`notification-history-list-history.response.4XX.result.sent`; string, optional) — Timestamp of when the notification was dispatched in ISO 8601 format.
-    - format: `date-time` · example: `"2021-10-08T17:52:17.571336Z"`
 
 
 Source: https://docs.cf-api-docs.workers.dev/api/alerting/history/methods/list/index.md

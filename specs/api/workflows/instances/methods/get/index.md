@@ -196,6 +196,13 @@ Get all logs and status from the instance.
     ],
     "success": true,
     "trigger": {
+      "event": {
+        "source": {
+          "namespace": "default",
+          "repo_name": "my-repo"
+        },
+        "type": "cf.artifacts.repo.pushed"
+      },
       "source": "unknown"
     },
     "versionId": "14707576-2549-4848-82ed-f68f8a1b47c7"
@@ -308,6 +315,11 @@ Get all logs and status from the instance.
   - `trigger` (`wor-describe-workflow-instance.response.200.result.trigger`; object, required)
     - `source` (`wor-describe-workflow-instance.response.200.result.trigger.source`; string, required)
       - one of `"unknown"`, `"api"`, `"binding"`, `"event"`, `"cron"`
+    - `event` (`wor-describe-workflow-instance.response.200.result.trigger.event`; object, optional) — Describes the event that created the instance, for an event trigger.
+      - `source` (`wor-describe-workflow-instance.response.200.result.trigger.event.source`; map of any of, required) — Lists the fields of the event source that trigger filters match on, named as in trigger filters.
+        - example: `{"namespace":"default","repo_name":"my-repo"}`
+      - `type` (`wor-describe-workflow-instance.response.200.result.trigger.event.type`; string, required) — Specifies the type of the event that created the instance.
+        - maxLength: `128` · example: `"cf.artifacts.repo.pushed"`
   - `versionId` (`wor-describe-workflow-instance.response.200.result.versionId`; string, required)
     - format: `uuid`
   - `schedule` (`wor-describe-workflow-instance.response.200.result.schedule`; object, optional)

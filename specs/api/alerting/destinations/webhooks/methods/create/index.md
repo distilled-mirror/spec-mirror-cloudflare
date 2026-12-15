@@ -200,10 +200,7 @@ Create a webhook response failure
     }
   ],
   "messages": [],
-  "success": false,
-  "result": {
-    "id": "f174e90afafe4643bbbc4a0ed4fc8415"
-  }
+  "success": false
 }
 ```
 
@@ -213,9 +210,6 @@ Create a webhook response failure
   - example: `[]`
 - `success` (`notification-webhooks-create-a-webhook.response.4XX.success`; boolean, required) — Whether the API call was successful
   - one of `false` · example: `false`
-- `result` (`notification-webhooks-create-a-webhook.response.4XX.result`; object, optional)
-  - `id` (`notification-webhooks-create-a-webhook.response.4XX.result.id`; string, optional) — UUID
-    - maxLength: `32` · example: `"f174e90afafe4643bbbc4a0ed4fc8415"`
 
 
 Source: https://docs.cf-api-docs.workers.dev/api/alerting/destinations/webhooks/methods/create/index.md

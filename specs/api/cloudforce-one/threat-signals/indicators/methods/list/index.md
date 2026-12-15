@@ -33,6 +33,8 @@ Accepted token permissions (at least one required): `Cloudforce One Write`, `Clo
   - format: `uuid`
 - `article_id` (`rssArticleIndicatorList.query.article_id`; string, optional) — Article UUID filter. Omit to include indicators from every article.
   - format: `uuid`
+- `value` (`rssArticleIndicatorList.query.value`; string, optional) — Exact indicator value filter, for example `evil.example` or a full URL. Unlike `search`, it matches the whole value only.
+  - maxLength: `2048` · minLength: `1`
 - `search` (`rssArticleIndicatorList.query.search`; string, optional) — NFC-normalized and trimmed, case-insensitive literal substring search of indicator values. Requires 3–500 Unicode code points; the upper code-point bound is described here because OpenAPI string length cannot precisely express it without imposing UTF-16 semantics.
 - `per_page` (`rssArticleIndicatorList.query.per_page`; integer, optional) — Number of indicators per cursor page, from 1 to 100. Defaults to 20.
   - maximum: `100` · minimum: `1` · default: `20`
@@ -40,7 +42,7 @@ Accepted token permissions (at least one required): `Cloudforce One Write`, `Clo
   - pattern: `^-?(id)$` · default: `"id"`
 - `include_total` (`rssArticleIndicatorList.query.include_total`; boolean, optional) — When true on the first page, count matching indicators and return an exact total. Defaults to false; cursor pages do not recalculate totals.
   - default: `false`
-- `cursor` (`rssArticleIndicatorList.query.cursor`; string, optional) — Opaque cursor from the previous response's `pagination.cursor`. When provided, page size, ordering, and filters come from the cursor. Sending `per_page`, `sort`, `include_total`, `feed_id`, `article_id`, or `search` alongside it returns a 400 `CursorFilterConflictError`.
+- `cursor` (`rssArticleIndicatorList.query.cursor`; string, optional) — Opaque cursor from the previous response's `pagination.cursor`. When provided, page size, ordering, and filters come from the cursor. Sending `per_page`, `sort`, `include_total`, `feed_id`, `article_id`, `value`, or `search` alongside it returns a 400 `CursorFilterConflictError`.
   - minLength: `1`
 
 ## Code samples
@@ -139,9 +141,14 @@ Threat Signals response.
         "article_id": "e4aad634-3311-4e79-b165-3911549b3b29",
         "article_title": "string",
         "dataset_id": "string",
+        "event": {
+          "id": "string",
+          "published_at": "string"
+        },
         "feed_display_name": "string",
         "feed_id": "9369c69c-ec8e-4e41-ac71-b17373635837",
         "id": "497f6eca-6276-4993-bfeb-53cbbbba6f08",
+        "observed_at": "string",
         "type": "string",
         "value": "string"
       }
@@ -168,11 +175,15 @@ Threat Signals response.
       - format: `uuid`
     - `article_title` (`rssArticleIndicatorList.response.200.result.indicators.article_title`; string, required, nullable)
     - `dataset_id` (`rssArticleIndicatorList.response.200.result.indicators.dataset_id`; string, required, nullable) — Threat Events dataset identifier for navigating from this indicator. Null when the account feeds dataset mapping is unavailable.
+    - `event` (`rssArticleIndicatorList.response.200.result.indicators.event`; object, required, nullable) — Beta. The Threat Event that carried this indicator for this article, and when. Null when none did or it is not recorded.
+      - `id` (`rssArticleIndicatorList.response.200.result.indicators.event.id`; string, required)
+      - `published_at` (`rssArticleIndicatorList.response.200.result.indicators.event.published_at`; string, required)
     - `feed_display_name` (`rssArticleIndicatorList.response.200.result.indicators.feed_display_name`; string, required, nullable)
     - `feed_id` (`rssArticleIndicatorList.response.200.result.indicators.feed_id`; string, required)
       - format: `uuid`
     - `id` (`rssArticleIndicatorList.response.200.result.indicators.id`; string, required)
       - format: `uuid`
+    - `observed_at` (`rssArticleIndicatorList.response.200.result.indicators.observed_at`; string, required, nullable) — Beta. When this article first mentioned the indicator; reprocessing keeps it. Null when not recorded.
     - `type` (`rssArticleIndicatorList.response.200.result.indicators.type`; string, required)
     - `value` (`rssArticleIndicatorList.response.200.result.indicators.value`; string, required)
   - `pagination` (`rssArticleIndicatorList.response.200.result.pagination`; object, required)

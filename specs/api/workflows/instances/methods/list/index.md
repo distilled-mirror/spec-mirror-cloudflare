@@ -155,6 +155,16 @@ List of workflow instances.
       "modified_on": "2019-08-24T14:15:22Z",
       "started_on": "2019-08-24T14:15:22Z",
       "status": "queued",
+      "trigger": {
+        "event": {
+          "source": {
+            "namespace": "default",
+            "repo_name": "my-repo"
+          },
+          "type": "cf.artifacts.repo.pushed"
+        },
+        "source": "unknown"
+      },
       "trigger_source": "unknown",
       "version_id": "9e94c502-ca41-4342-a7f7-af96b444512c",
       "workflow_id": "03e70e31-d7a4-4401-a629-6a4b6096cdfe"
@@ -195,6 +205,14 @@ List of workflow instances.
     - format: `uuid`
   - `workflow_id` (`wor-list-workflow-instances.response.200.result.workflow_id`; string, required)
     - format: `uuid`
+  - `trigger` (`wor-list-workflow-instances.response.200.result.trigger`; object, optional)
+    - `source` (`wor-list-workflow-instances.response.200.result.trigger.source`; string, required)
+      - one of `"unknown"`, `"api"`, `"binding"`, `"event"`, `"cron"`
+    - `event` (`wor-list-workflow-instances.response.200.result.trigger.event`; object, optional) — Describes the event that created the instance, for an event trigger.
+      - `source` (`wor-list-workflow-instances.response.200.result.trigger.event.source`; map of any of, required) — Lists the fields of the event source that trigger filters match on, named as in trigger filters.
+        - example: `{"namespace":"default","repo_name":"my-repo"}`
+      - `type` (`wor-list-workflow-instances.response.200.result.trigger.event.type`; string, required) — Specifies the type of the event that created the instance.
+        - maxLength: `128` · example: `"cf.artifacts.repo.pushed"`
   - `trigger_source` (`wor-list-workflow-instances.response.200.result.trigger_source`; string, optional)
     - one of `"unknown"`, `"api"`, `"binding"`, `"event"`, `"cron"`
 - `success` (`wor-list-workflow-instances.response.200.success`; boolean, required)

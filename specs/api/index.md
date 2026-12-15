@@ -112,10 +112,6 @@ Accounts API
 
 7 endpoints
 
-#### [Tags](https://docs.cf-api-docs.workers.dev/api/accounts/applications/tags/)
-
-1 endpoint
-
 ### [Logs](https://docs.cf-api-docs.workers.dev/api/accounts/logs/)
 
 #### [Audit](https://docs.cf-api-docs.workers.dev/api/accounts/logs/audit/)
@@ -578,6 +574,14 @@ Artifacts API
 
 7 endpoints
 
+##### [Trees](https://docs.cf-api-docs.workers.dev/api/artifacts/namespaces/repos/trees/)
+
+2 endpoints
+
+##### [Refs](https://docs.cf-api-docs.workers.dev/api/artifacts/namespaces/repos/refs/)
+
+1 endpoint
+
 ##### [Tokens](https://docs.cf-api-docs.workers.dev/api/artifacts/namespaces/repos/tokens/)
 
 1 endpoint
@@ -591,10 +595,6 @@ Artifacts API
 1 endpoint
 
 ##### [Commits](https://docs.cf-api-docs.workers.dev/api/artifacts/namespaces/repos/commits/)
-
-1 endpoint
-
-##### [Trees](https://docs.cf-api-docs.workers.dev/api/artifacts/namespaces/repos/trees/)
 
 1 endpoint
 
@@ -1548,7 +1548,7 @@ DNS API
 
 ### [Domainconnect](https://docs.cf-api-docs.workers.dev/api/dns/domainconnect/)
 
-4 endpoints
+2 endpoints
 
 ### [Settings](https://docs.cf-api-docs.workers.dev/api/dns/settings/)
 
@@ -3722,9 +3722,17 @@ Realtime API
 
 5 endpoints
 
+##### [Legacy](https://docs.cf-api-docs.workers.dev/api/realtime/sfu/apps/legacy/)
+
+5 endpoints
+
 ### [TURN](https://docs.cf-api-docs.workers.dev/api/realtime/turn/)
 
 #### [Keys](https://docs.cf-api-docs.workers.dev/api/realtime/turn/keys/)
+
+5 endpoints
+
+##### [Legacy](https://docs.cf-api-docs.workers.dev/api/realtime/turn/keys/legacy/)
 
 5 endpoints
 

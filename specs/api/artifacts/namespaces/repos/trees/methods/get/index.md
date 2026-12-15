@@ -85,6 +85,7 @@ Tree entries.
       "hash": "string",
       "mode": "string",
       "name": "string",
+      "size": 9007199254740991,
       "type": "tree"
     }
   ],
@@ -120,6 +121,8 @@ Tree entries.
   - `name` (`artifacts_repos_tree_get.response.200.result.name`; string, required)
   - `type` (`artifacts_repos_tree_get.response.200.result.type`; string, required)
     - one of `"tree"`, `"blob"`, `"symlink"`, `"gitlink"`, `"exec"`
+  - `size` (`artifacts_repos_tree_get.response.200.result.size`; integer, optional) — Uncompressed blob byte size when available without full decompression; omitted for trees, gitlinks, loose blobs, and entries beyond the per-request size lookup cap.
+    - maximum: `9007199254740991` · minimum: `0`
 - `success` (`artifacts_repos_tree_get.response.200.success`; boolean, required)
   - one of `true`
 - `result_info` (`artifacts_repos_tree_get.response.200.result_info`; any of, optional)

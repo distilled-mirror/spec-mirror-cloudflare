@@ -218,8 +218,8 @@ Update Internal DNS View response failure
     }
   ],
   "messages": [],
-  "success": false,
-  "result": null
+  "result": null,
+  "success": false
 }
 ```
 
@@ -227,10 +227,10 @@ Update Internal DNS View response failure
   - minLength: `1` · example: `[{"code":7003,"message":"No route for the URI"}]`
 - `messages` (`dns-views-for-an-account-update-internal-dns-view.response.4XX.messages`; array of object, required)
   - example: `[]`
-- `success` (`dns-views-for-an-account-update-internal-dns-view.response.4XX.success`; boolean, required) — Whether the API call was successful.
-  - one of `false` · example: `false`
 - `result` (`dns-views-for-an-account-update-internal-dns-view.response.4XX.result`; object, required, nullable)
   - one of `null`
+- `success` (`dns-views-for-an-account-update-internal-dns-view.response.4XX.success`; boolean, required) — Whether the API call was successful.
+  - one of `false` · example: `false`
 
 
 Source: https://docs.cf-api-docs.workers.dev/api/dns/views/methods/edit/index.md
