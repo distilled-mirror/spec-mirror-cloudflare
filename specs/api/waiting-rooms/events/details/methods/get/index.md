@@ -136,13 +136,13 @@ Preview active event details response
     "custom_page_html": "{{#waitTimeKnown}} {{waitTime}} mins {{/waitTimeKnown}} {{^waitTimeKnown}} Event is prequeueing / Queue all enabled {{/waitTimeKnown}}",
     "description": "Production event - DO NOT MODIFY",
     "disable_session_renewal": false,
-    "event_end_time": "2021-09-28T17:00:00Z",
-    "event_start_time": "2021-09-28T15:30:00Z",
+    "event_end_time": "2021-09-28T17:00:00.000Z",
+    "event_start_time": "2021-09-28T15:30:00.000Z",
     "id": "25756b2dfe6e378a06b033b670413757",
     "modified_on": "2014-01-01T05:20:00.12345Z",
     "name": "production_webinar_event",
     "new_users_per_minute": 0,
-    "prequeue_start_time": "2021-09-28T15:00:00Z",
+    "prequeue_start_time": "2021-09-28T15:00:00.000Z",
     "queueing_method": "random",
     "session_duration": 0,
     "shuffle_at_event_start": false,
@@ -179,9 +179,9 @@ Preview active event details response
   - `disable_session_renewal` (`waiting-room-preview-active-event-details.response.200.result.disable_session_renewal`; boolean, optional)
     - example: `false`
   - `event_end_time` (`waiting-room-preview-active-event-details.response.200.result.event_end_time`; string, optional) — An ISO 8601 timestamp that marks the end of the event.
-    - example: `"2021-09-28T17:00:00Z"`
+    - example: `"2021-09-28T17:00:00.000Z"`
   - `event_start_time` (`waiting-room-preview-active-event-details.response.200.result.event_start_time`; string, optional) — An ISO 8601 timestamp that marks the start of the event. At this time, queued users will be processed with the event's configuration. The start time must be at least one minute before `event_end_time`.
-    - example: `"2021-09-28T15:30:00Z"`
+    - example: `"2021-09-28T15:30:00.000Z"`
   - `id` (`waiting-room-preview-active-event-details.response.200.result.id`; string, optional)
     - example: `"25756b2dfe6e378a06b033b670413757"`
   - `modified_on` (`waiting-room-preview-active-event-details.response.200.result.modified_on`; string, optional)
@@ -190,7 +190,7 @@ Preview active event details response
     - example: `"production_webinar_event"`
   - `new_users_per_minute` (`waiting-room-preview-active-event-details.response.200.result.new_users_per_minute`; integer, optional)
   - `prequeue_start_time` (`waiting-room-preview-active-event-details.response.200.result.prequeue_start_time`; string, optional, nullable) — An ISO 8601 timestamp that marks when to begin queueing all users before the event starts. The prequeue must start at least five minutes before `event_start_time`.
-    - example: `"2021-09-28T15:00:00Z"`
+    - example: `"2021-09-28T15:00:00.000Z"`
   - `queueing_method` (`waiting-room-preview-active-event-details.response.200.result.queueing_method`; string, optional)
     - example: `"random"`
   - `session_duration` (`waiting-room-preview-active-event-details.response.200.result.session_duration`; integer, optional)

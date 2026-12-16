@@ -33,7 +33,7 @@ Accepted token permissions (at least one required): `User Details Write`, `User 
 - `userAgentCategory` (`radar-get-robots-txt-top-user-agents-by-directive.query.userAgentCategory`; string, optional) — Filters results by user agent category.
   - one of `"AI"` · default: `"AI"` · example: `"AI"`
 - `date` (`radar-get-robots-txt-top-user-agents-by-directive.query.date`; array of string, optional) — Filters results by the specified array of dates.
-  - example: `"2022-09-19T00:00:00Z"`
+  - example: `"2022-09-19"`
 - `domainCategory` (`radar-get-robots-txt-top-user-agents-by-directive.query.domainCategory`; array of string, optional) — Filters results by domain category.
   - example: `["News & Media"]`
 - `directive` (`radar-get-robots-txt-top-user-agents-by-directive.query.directive`; string, optional) — Filters results by robots.txt directive.

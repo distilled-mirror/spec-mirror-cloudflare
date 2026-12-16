@@ -82,7 +82,7 @@ List D1 index recommendations response
         {
           "database_id": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
           "database_name": "orders-prod",
-          "generated_at": "2026-11-20T10:32:00Z",
+          "generated_at": "2026-11-20T10:32:00.000Z",
           "id": "9f8a7b6c-5d4e-4a21-9234-6f7890abcdef",
           "impacted_queries": [
             {
@@ -92,8 +92,8 @@ List D1 index recommendations response
           ],
           "priority": "high",
           "query_window": {
-            "from": "2026-11-19T10:00:00Z",
-            "to": "2026-11-20T10:00:00Z"
+            "from": "2026-11-19T10:00:00.000Z",
+            "to": "2026-11-20T10:00:00.000Z"
           },
           "reasoning": "Two query patterns filter OrderDetail by OrderId and scan the whole table.",
           "suggestions": [
@@ -134,7 +134,7 @@ List D1 index recommendations response
       - `database_name` (`d1-list-insights-recommendations.response.200.result.recommendations.items.database_name`; string, required) — The current name of the database.
         - example: `"orders-prod"`
       - `generated_at` (`d1-list-insights-recommendations.response.200.result.recommendations.items.generated_at`; string, required) — When D1 generated the recommendation.
-        - format: `date-time` · example: `"2026-11-20T10:32:00Z"`
+        - format: `date-time` · example: `"2026-11-20T10:32:00.000Z"`
       - `id` (`d1-list-insights-recommendations.response.200.result.recommendations.items.id`; string, required) — Recommendation identifier.
         - format: `uuid` · example: `"9f8a7b6c-5d4e-4a21-9234-6f7890abcdef"`
       - `impacted_queries` (`d1-list-insights-recommendations.response.200.result.recommendations.items.impacted_queries`; array of object, required) — The queries the change is expected to speed up, with their usage in `query_window`.
@@ -153,9 +153,9 @@ List D1 index recommendations response
         - one of `"high"`, `"low"`
       - `query_window` (`d1-list-insights-recommendations.response.200.result.recommendations.items.query_window`; object, required) — The window of query usage the recommendation is based on, in UTC. `from` is inclusive, `to` is exclusive.
         - `from` (`d1-list-insights-recommendations.response.200.result.recommendations.items.query_window.from`; string, required) — Start of the window (inclusive).
-          - format: `date-time` · example: `"2026-11-19T10:00:00Z"`
+          - format: `date-time` · example: `"2026-11-19T10:00:00.000Z"`
         - `to` (`d1-list-insights-recommendations.response.200.result.recommendations.items.query_window.to`; string, required) — End of the window (exclusive).
-          - format: `date-time` · example: `"2026-11-20T10:00:00Z"`
+          - format: `date-time` · example: `"2026-11-20T10:00:00.000Z"`
       - `reasoning` (`d1-list-insights-recommendations.response.200.result.recommendations.items.reasoning`; string, required) — Why the change is recommended.
         - example: `"Two query patterns filter OrderDetail by OrderId and scan the whole table."`
       - `suggestions` (`d1-list-insights-recommendations.response.200.result.recommendations.items.suggestions`; array of object, required) — The changes to make.

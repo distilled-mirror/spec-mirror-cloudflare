@@ -56,7 +56,7 @@ Returns the raw event data.
 ```json
 {
   "accountId": 1234,
-  "created": "1970-01-01T00:00:00Z",
+  "created": "1970-01-01T00:00:00.000Z",
   "data": "{\"foo\": \"bar\"}",
   "id": 1,
   "source": "https://example.com",
@@ -67,7 +67,7 @@ Returns the raw event data.
 - `accountId` (`get_EventRawReadDS.response.200.accountId`; number, required)
   - example: `1234`
 - `created` (`get_EventRawReadDS.response.200.created`; string, required)
-  - example: `"1970-01-01T00:00:00Z"`
+  - example: `"1970-01-01T00:00:00.000Z"`
 - `data` (`get_EventRawReadDS.response.200.data`; string, required)
   - example: `"{\"foo\": \"bar\"}"`
 - `id` (`get_EventRawReadDS.response.200.id`; number, required)

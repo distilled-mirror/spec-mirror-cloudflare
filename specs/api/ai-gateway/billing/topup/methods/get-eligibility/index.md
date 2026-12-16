@@ -78,7 +78,7 @@ Eligibility read.
       "stopped_reason": "payment_declined"
     },
     "contract_version": 2,
-    "evaluated_at": "2026-11-18T12:00:00Z",
+    "evaluated_at": "2026-11-18T12:00:00.000Z",
     "manual_topup": {
       "available": true,
       "default_payment_method_id": "pm_123",
@@ -144,7 +144,7 @@ Eligibility read.
   - `contract_version` (`aig-billing-get-topup-eligibility.response.200.result.contract_version`; number, required) — Response contract version. Always `2`.
     - one of `2` · example: `2`
   - `evaluated_at` (`aig-billing-get-topup-eligibility.response.200.result.evaluated_at`; string, required) — When eligibility was evaluated, as an ISO 8601 timestamp.
-    - format: `date-time` · example: `"2026-11-18T12:00:00Z"`
+    - format: `date-time` · example: `"2026-11-18T12:00:00.000Z"`
   - `manual_topup` (`aig-billing-get-topup-eligibility.response.200.result.manual_topup`; object, required) — Manual top-up availability.
     - `available` (`aig-billing-get-topup-eligibility.response.200.result.manual_topup.available`; boolean, required) — Whether a manual top-up can be made now. True only when `status` is `ready`.
     - `default_payment_method_id` (`aig-billing-get-topup-eligibility.response.200.result.manual_topup.default_payment_method_id`; string, required, nullable) — Payment method to preselect: the default when it can pay, otherwise the first that can. Null when none can.

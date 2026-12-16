@@ -148,7 +148,7 @@ List Bucket Jobs response.
           "isBucketClear": true,
           "prefix": ""
         },
-        "startTime": "2026-07-20T12:00:00Z",
+        "startTime": "2026-07-20T12:00:00.000Z",
         "status": "RUNNING"
       }
     ],

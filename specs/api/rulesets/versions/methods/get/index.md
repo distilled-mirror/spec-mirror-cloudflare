@@ -144,7 +144,7 @@ A ruleset response.
   "result": {
     "description": "A description for my ruleset.",
     "id": "string",
-    "last_updated": "2000-01-01T00:00:00Z",
+    "last_updated": "2000-01-01T00:00:00.000000Z",
     "name": "string",
     "version": "string",
     "kind": "root",
@@ -173,7 +173,7 @@ A ruleset response.
         },
         "expression": "string",
         "id": "string",
-        "last_updated": "2000-01-01T00:00:00Z",
+        "last_updated": "2000-01-01T00:00:00.000000Z",
         "logging": {
           "enabled": true
         },
@@ -219,7 +219,7 @@ A ruleset response.
   - `id` (`getAccountRulesetVersion.response.200.result.id`; string, required) — The unique ID of the ruleset.
     - pattern: `^[0-9a-f]{32}$` · example: `"2f2feab2026849078ba485f918791bdc"`
   - `last_updated` (`getAccountRulesetVersion.response.200.result.last_updated`; string, required) — The timestamp of when the ruleset was last modified.
-    - format: `date-time` · example: `"2000-01-01T00:00:00Z"`
+    - format: `date-time` · example: `"2000-01-01T00:00:00.000000Z"`
   - `name` (`getAccountRulesetVersion.response.200.result.name`; string, required)
   - `version` (`getAccountRulesetVersion.response.200.result.version`; string, required) — The version of the ruleset.
     - pattern: `^[0-9]+$` · example: `"1"`
@@ -235,7 +235,7 @@ A ruleset response.
     - `ref` (`getAccountRulesetVersion.response.200.result.rules.ref`; string, required)
     - every option also has:
       - `last_updated` (`<option>.last_updated`; string, required) — The timestamp of when the rule was last modified.
-        - format: `date-time` · example: `"2000-01-01T00:00:00Z"`
+        - format: `date-time` · example: `"2000-01-01T00:00:00.000000Z"`
       - `version` (`<option>.version`; string, required) — The version of the rule.
         - pattern: `^[0-9]+$` · example: `"1"`
       - `categories` (`<option>.categories`; array of string, optional) — The categories of the rule.

@@ -35,7 +35,7 @@ Accepted token permissions (at least one required): `User Details Write`, `User 
 - `domainCategory` (`radar-get-ranking-top-domains.query.domainCategory`; array of string, optional) — Filters results by domain category.
   - example: `["News & Media"]`
 - `date` (`radar-get-ranking-top-domains.query.date`; array of string, optional) — Filters results by the specified array of dates.
-  - example: `"2022-09-19T00:00:00Z"`
+  - example: `"2022-09-19"`
 - `rankingType` (`radar-get-ranking-top-domains.query.rankingType`; string, optional) — The ranking type.
   - one of `"POPULAR"`, `"TRENDING_RISE"`, `"TRENDING_STEADY"` · default: `"POPULAR"` · example: `"POPULAR"`
 - `format` (`radar-get-ranking-top-domains.query.format`; string, optional) — Format in which results will be returned.

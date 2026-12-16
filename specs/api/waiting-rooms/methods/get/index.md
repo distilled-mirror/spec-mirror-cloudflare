@@ -192,8 +192,8 @@ Waiting room details response
     "modified_on": "2014-01-01T05:20:00.12345Z",
     "name": "production_webinar",
     "new_users_per_minute": 200,
-    "next_event_prequeue_start_time": "2021-09-28T15:00:00Z",
-    "next_event_start_time": "2021-09-28T15:00:00Z",
+    "next_event_prequeue_start_time": "2021-09-28T15:00:00.000Z",
+    "next_event_start_time": "2021-09-28T15:00:00.000Z",
     "path": "/shop/checkout",
     "queue_all": true,
     "queueing_method": "fifo",
@@ -262,9 +262,9 @@ Waiting room details response
   - `new_users_per_minute` (`waiting-room-waiting-room-details.response.200.result.new_users_per_minute`; integer, optional) — Sets the number of new users that will be let into the route every minute. This value is used as baseline for the number of users that are let in per minute. So it is possible that there is a little more or little less traffic coming to the route based on the traffic patterns at that time around the world.
     - maximum: `2147483647` · minimum: `200`
   - `next_event_prequeue_start_time` (`waiting-room-waiting-room-details.response.200.result.next_event_prequeue_start_time`; string, optional, nullable) — An ISO 8601 timestamp that marks when the next event will begin queueing.
-    - example: `"2021-09-28T15:00:00Z"`
+    - example: `"2021-09-28T15:00:00.000Z"`
   - `next_event_start_time` (`waiting-room-waiting-room-details.response.200.result.next_event_start_time`; string, optional, nullable) — An ISO 8601 timestamp that marks when the next event will start.
-    - example: `"2021-09-28T15:00:00Z"`
+    - example: `"2021-09-28T15:00:00.000Z"`
   - `path` (`waiting-room-waiting-room-details.response.200.result.path`; string, optional) — Sets the path within the host to enable the waiting room on. The waiting room will be enabled for all subpaths as well. If there are two waiting rooms on the same subpath, the waiting room for the most specific path will be chosen. Wildcards and query parameters are not supported.
     - default: `"/"` · example: `"/shop/checkout"`
   - `queue_all` (`waiting-room-waiting-room-details.response.200.result.queue_all`; boolean, optional) — If queue_all is `true`, all the traffic that is coming to a route will be sent to the waiting room. No new traffic can get to the route once this field is set and estimated time will become unavailable.

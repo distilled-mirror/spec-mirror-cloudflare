@@ -162,7 +162,7 @@ Successful response.
         2
       ],
       "timestamps": [
-        "2022-09-02T00:00:00Z"
+        "2022-09-02"
       ]
     }
   },
@@ -206,7 +206,7 @@ Successful response.
       - `value` (`radar-get-ranking-internet-services-timeseries.response.200.result.meta.units.value`; string, required)
         - example: `"requests"`
   - `serie_0` (`radar-get-ranking-internet-services-timeseries.response.200.result.serie_0`; object, required)
-    - example: `{"Google":[2],"timestamps":["2022-09-02T00:00:00Z"]}`
+    - example: `{"Google":[2],"timestamps":["2022-09-02"]}`
     - `timestamps` (`radar-get-ranking-internet-services-timeseries.response.200.result.serie_0.timestamps`; array of string, required)
       - format: `date-time`
 - `success` (`radar-get-ranking-internet-services-timeseries.response.200.success`; boolean, required)

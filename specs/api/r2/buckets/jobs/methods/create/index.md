@@ -214,7 +214,7 @@ The created job.
   "errors": [],
   "messages": [],
   "result": {
-    "endTime": "2026-07-20T12:00:00Z",
+    "endTime": "2026-07-20T12:00:00.000Z",
     "id": "69f94626-a3fe-47bc-9615-e791b4d53c53",
     "jobType": "prefixDelete",
     "prefixDelete": {
@@ -222,7 +222,7 @@ The created job.
       "isBucketClear": true,
       "prefix": ""
     },
-    "startTime": "2026-07-20T12:00:00Z",
+    "startTime": "2026-07-20T12:00:00.000Z",
     "status": "COMPLETED"
   },
   "success": true

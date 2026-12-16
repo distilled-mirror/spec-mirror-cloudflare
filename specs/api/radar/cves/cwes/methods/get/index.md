@@ -124,7 +124,7 @@ Successful response.
           "strategy": "string"
         }
       ],
-      "modified": "2025-04-03T00:00:00Z",
+      "modified": "2025-04-03",
       "name": "Deserialization of Untrusted Data",
       "notes": [
         {
@@ -198,7 +198,7 @@ Successful response.
         }
       ],
       "status": "string",
-      "submitted": "2006-07-19T00:00:00Z",
+      "submitted": "2006-07-19",
       "taxonomyMappings": [
         {
           "fit": "string",
@@ -255,7 +255,7 @@ Successful response.
       - `effectivenessNotes` (`radar-get-cve-cwe.response.200.result.cwe.mitigations.effectivenessNotes`; string, optional) — More about how effective it is.
       - `strategy` (`radar-get-cve-cwe.response.200.result.cwe.mitigations.strategy`; string, optional) — The strategy, e.g. `Input Validation`.
     - `modified` (`radar-get-cve-cwe.response.200.result.cwe.modified`; string, optional) — When MITRE last changed it, `YYYY-MM-DD`.
-      - example: `"2025-04-03T00:00:00Z"`
+      - example: `"2025-04-03"`
     - `notes` (`radar-get-cve-cwe.response.200.result.cwe.notes`; array of object, optional) — MITRE's notes.
       - `text` (`radar-get-cve-cwe.response.200.result.cwe.notes.text`; string, required) — The note.
       - `type` (`radar-get-cve-cwe.response.200.result.cwe.notes.type`; string, optional) — e.g. `Relationship`, `Terminology`.
@@ -298,7 +298,7 @@ Successful response.
       - `nature` (`radar-get-cve-cwe.response.200.result.cwe.relatedWeaknesses.nature`; string, required) — e.g. `ChildOf`, `CanPrecede`.
       - `view` (`radar-get-cve-cwe.response.200.result.cwe.relatedWeaknesses.view`; string, optional) — The view the relationship is in, e.g. `1000`.
     - `submitted` (`radar-get-cve-cwe.response.200.result.cwe.submitted`; string, optional) — When MITRE added it, `YYYY-MM-DD`.
-      - example: `"2006-07-19T00:00:00Z"`
+      - example: `"2006-07-19"`
     - `taxonomyMappings` (`radar-get-cve-cwe.response.200.result.cwe.taxonomyMappings`; array of object, optional) — Entries in other taxonomies it maps to.
       - `taxonomy` (`radar-get-cve-cwe.response.200.result.cwe.taxonomyMappings.taxonomy`; string, required) — The taxonomy.
         - example: `"OWASP Top Ten 2004"`

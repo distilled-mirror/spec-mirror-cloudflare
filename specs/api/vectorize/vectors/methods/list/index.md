@@ -135,7 +135,7 @@ List Vectors Response
   "messages": [],
   "result": {
     "count": 100,
-    "cursorExpirationTimestamp": "2025-08-12T20:32:52.469144957Z",
+    "cursorExpirationTimestamp": "2025-08-12T20:32:52.469144957+00:00",
     "isTruncated": true,
     "nextCursor": "suUTaDY5PFUiRweVccnzyt9n75suNPbXHPshvCzue5mHjtj7Letjvzlza9eGj099",
     "totalCount": 500,
@@ -170,7 +170,7 @@ List Vectors Response
     - `id` (`vectorize-list-vectors.response.200.result.vectors.id`; string, required) — Identifier for a Vector
       - maxLength: `64` · example: `"some-vector-id-023e105f4ecef8ad9ca31a8372d0c353"`
   - `cursorExpirationTimestamp` (`vectorize-list-vectors.response.200.result.cursorExpirationTimestamp`; string, optional, nullable) — When the cursor expires as an ISO8601 string
-    - format: `date-time` · example: `"2025-08-12T20:32:52.469144957Z"`
+    - format: `date-time` · example: `"2025-08-12T20:32:52.469144957+00:00"`
   - `nextCursor` (`vectorize-list-vectors.response.200.result.nextCursor`; string, optional, nullable) — Cursor for the next page of results
     - example: `"suUTaDY5PFUiRweVccnzyt9n75suNPbXHPshvCzue5mHjtj7Letjvzlza9eGj099"`
 - `success` (`vectorize-list-vectors.response.200.success`; boolean, required) — Whether the API call was successful

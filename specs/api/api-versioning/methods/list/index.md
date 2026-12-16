@@ -42,22 +42,22 @@ Release calendar response.
     {
       "train": "epoch",
       "version": "2026-10-01.epoch",
-      "version_date": "2026-10-01T00:00:00Z"
+      "version_date": "2026-10-01"
     },
     {
       "train": "epoch",
       "version": "2026-11-01.epoch",
-      "version_date": "2026-11-01T00:00:00Z"
+      "version_date": "2026-11-01"
     },
     {
       "train": "epoch",
       "version": "2026-12-01.epoch",
-      "version_date": "2026-12-01T00:00:00Z"
+      "version_date": "2026-12-01"
     },
     {
       "train": "rolling",
       "version": "2026-12-01.rolling",
-      "version_date": "2026-12-01T00:00:00Z"
+      "version_date": "2026-12-01"
     }
   ],
   "success": true

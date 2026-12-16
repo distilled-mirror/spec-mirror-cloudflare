@@ -71,7 +71,7 @@ Accepted token permissions (at least one required): `Cloudforce One Write`.
 - `confidence` (`patch_TagUpdate.confidence`; integer, optional) — Overall tag confidence (1-10). Omit to preserve existing.
   - maximum: `10` · minimum: `1` · example: `8`
 - `dateOfDiscovery` (`patch_TagUpdate.dateOfDiscovery`; string, optional) — Date of discovery (ISO YYYY-MM-DD). Omit to preserve existing.
-  - pattern: `^\d{4}-\d{2}-\d{2}$` · example: `"2024-01-15T00:00:00Z"`
+  - pattern: `^\d{4}-\d{2}-\d{2}$` · example: `"2024-01-15"`
 - `description` (`patch_TagUpdate.description`; string, optional)
 - `externalReferenceLinks` (`patch_TagUpdate.externalReferenceLinks`; array of string, optional)
 - `externalReferences` (`patch_TagUpdate.externalReferences`; array of object, optional) — Structured external references ({ url, description }). Public: returned to all accounts.
@@ -161,7 +161,7 @@ Accepted token permissions (at least one required): `Cloudforce One Write`.
   "attributionOrganization": "string",
   "categoryUuid": "12345678-1234-1234-1234-1234567890ab",
   "confidence": 8,
-  "dateOfDiscovery": "2024-01-15T00:00:00Z",
+  "dateOfDiscovery": "2024-01-15",
   "description": "string",
   "externalReferenceLinks": [
     "string"
@@ -206,7 +206,7 @@ cf cloudforce-one threat-intel tags edit <tag-uuid>
 curl -X PATCH https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/cloudforce-one/events/tags/$TAG_UUID \
     -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
     -H 'Content-Type: application/json' \
-    -d '{"categoryUuid":"12345678-1234-1234-1234-1234567890ab","confidence":8,"dateOfDiscovery":"2024-01-15T00:00:00Z","tlp":"amber","value":"APT28"}'
+    -d '{"categoryUuid":"12345678-1234-1234-1234-1234567890ab","confidence":8,"dateOfDiscovery":"2024-01-15","tlp":"amber","value":"APT28"}'
 ```
 
 ### TypeScript
@@ -318,7 +318,7 @@ Returns the updated tag.
   "categoryUuid": "12345678-1234-1234-1234-1234567890ab",
   "confidence": 8,
   "createdAt": "string",
-  "dateOfDiscovery": "2024-01-15T00:00:00Z",
+  "dateOfDiscovery": "2024-01-15",
   "description": "string",
   "externalReferenceLinks": [
     "string"
@@ -420,7 +420,7 @@ Returns the updated tag.
   - maximum: `10` · minimum: `1` · example: `8`
 - `createdAt` (`patch_TagUpdate.response.200.createdAt`; string, optional)
 - `dateOfDiscovery` (`patch_TagUpdate.response.200.dateOfDiscovery`; string, optional)
-  - example: `"2024-01-15T00:00:00Z"`
+  - example: `"2024-01-15"`
 - `description` (`patch_TagUpdate.response.200.description`; string, optional)
 - `externalReferenceLinks` (`patch_TagUpdate.response.200.externalReferenceLinks`; array of string, optional)
 - `externalReferences` (`patch_TagUpdate.response.200.externalReferences`; array of object, optional) — Structured external references ({ url, description }). Public: returned to all accounts.

@@ -73,7 +73,7 @@ Successful request
       "unit": "events"
     },
     "plan": "free",
-    "resets_at": "2026-10-30T00:00:00Z",
+    "resets_at": "2026-10-30T00:00:00.000Z",
     "sample_rate": 0.01,
     "status": "normal"
   },
@@ -94,7 +94,7 @@ Successful request
   - `plan` (`observability.usage_limit.get.response.200.result.plan`; string, required) — free: the account has no Workers Paid or Enterprise plan. paid: it has one of them.
     - one of `"free"`, `"paid"`
   - `resets_at` (`observability.usage_limit.get.response.200.result.resets_at`; string, required, nullable) — When a limited free account starts keeping events again, at the daily limit reset. null otherwise, including for paid accounts, which are brought back in stages.
-    - format: `date-time` · example: `"2026-10-30T00:00:00Z"`
+    - format: `date-time` · example: `"2026-10-30T00:00:00.000Z"`
   - `sample_rate` (`observability.usage_limit.get.response.200.result.sample_rate`; number, required) — Share of the account's events being kept, from 0 to 1.
     - maximum: `1` · minimum: `0` · example: `0.01`
   - `status` (`observability.usage_limit.get.response.200.result.status`; string, required) — Whether telemetry is being dropped, and why. More values may be added; treat unknown values like normal. - normal: every event is kept. - limited: the account passed its daily limit and keeps only sample_rate of its events. A free account keeps none until resets_at; a paid one keeps about 10 events a second and is brought back in stages after 00:00 UTC. - restricted: the account keeps only sample_rate of its events for another reason. Contact support.

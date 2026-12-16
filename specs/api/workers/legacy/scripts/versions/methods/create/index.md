@@ -386,7 +386,7 @@ _Required._
     - `cross_version_cache` (`worker-versions-upload-version.metadata.cache_options.cross_version_cache`; boolean, optional) — Whether cached responses are shared across Worker version uploads. This is independent of `enabled`. It can stay true while caching is off, so the preference survives turning caching off and back on.
       - default: `false` · example: `true`
   - `compatibility_date` (`worker-versions-upload-version.metadata.compatibility_date`; string, optional) — Date indicating targeted support in the Workers runtime. Backwards incompatible fixes to the runtime following this date will not affect this Worker.
-    - example: `"2021-01-01T00:00:00Z"`
+    - example: `"2021-01-01"`
   - `compatibility_flags` (`worker-versions-upload-version.metadata.compatibility_flags`; array of string, optional) — Flags that enable or disable certain features in the Workers runtime. Used to enable upcoming features or opt in or out of specific changes not included in a `compatibility_date`.
     - default: `[]` · example: `["nodejs_compat"]`
   - `exports` (`worker-versions-upload-version.metadata.exports`; map of one of, optional) — Declarative exports for this version. Worker entrypoint entries (`type: worker`) carry cache configuration for that entrypoint.
@@ -434,7 +434,7 @@ _Required._
       "cross_version_cache": true,
       "enabled": true
     },
-    "compatibility_date": "2021-01-01T00:00:00Z",
+    "compatibility_date": "2021-01-01",
     "compatibility_flags": [
       "nodejs_compat"
     ],
@@ -1003,7 +1003,7 @@ Upload Version response.
           - example: `"MyClass"`
     - `script_runtime` (`worker-versions-upload-version.response.200.result.resources.script_runtime`; object, optional) — Runtime configuration for the Worker.
       - `compatibility_date` (`worker-versions-upload-version.response.200.result.resources.script_runtime.compatibility_date`; string, optional) — Date indicating targeted support in the Workers runtime. Backwards incompatible fixes to the runtime following this date will not affect this Worker.
-        - example: `"2022-11-08T00:00:00Z"`
+        - example: `"2022-11-08"`
       - `compatibility_flags` (`worker-versions-upload-version.response.200.result.resources.script_runtime.compatibility_flags`; array of string, optional) — Lists the flags this version sets explicitly to enable or disable Workers runtime features. Excludes behavior that `compatibility_date` enables. Responses omit the field when the list is empty, so a missing field means the version sets zero flags.
         - default: `[]`
       - `exports` (`worker-versions-upload-version.response.200.result.resources.script_runtime.exports`; map of one of, optional) — Declarative exports for this version, including Durable Object classes (with their `storage` backend) and named Worker entrypoints. Tombstoned lifecycle entries are omitted, so only live exports (`created` and `expecting-transfer`) are returned.

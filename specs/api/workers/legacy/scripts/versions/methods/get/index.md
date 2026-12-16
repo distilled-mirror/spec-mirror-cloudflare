@@ -513,7 +513,7 @@ Get Version Detail response.
           - example: `"MyClass"`
     - `script_runtime` (`worker-versions-get-version-detail.response.200.result.resources.script_runtime`; object, optional) — Runtime configuration for the Worker.
       - `compatibility_date` (`worker-versions-get-version-detail.response.200.result.resources.script_runtime.compatibility_date`; string, optional) — Date indicating targeted support in the Workers runtime. Backwards incompatible fixes to the runtime following this date will not affect this Worker.
-        - example: `"2022-11-08T00:00:00Z"`
+        - example: `"2022-11-08"`
       - `compatibility_flags` (`worker-versions-get-version-detail.response.200.result.resources.script_runtime.compatibility_flags`; array of string, optional) — Lists the flags this version sets explicitly to enable or disable Workers runtime features. Excludes behavior that `compatibility_date` enables. Responses omit the field when the list is empty, so a missing field means the version sets zero flags.
         - default: `[]`
       - `exports` (`worker-versions-get-version-detail.response.200.result.resources.script_runtime.exports`; map of one of, optional) — Declarative exports for this version, including Durable Object classes (with their `storage` backend) and named Worker entrypoints. Tombstoned lifecycle entries are omitted, so only live exports (`created` and `expecting-transfer`) are returned.

@@ -239,7 +239,7 @@ Invalid request body
 
 ### 401
 
-Authentication required
+Authentication or required permission missing
 
 #### Example
 
@@ -274,7 +274,7 @@ Authentication required
 
 ### 403
 
-Insufficient permissions or NEL feature not enabled
+NEL feature not enabled
 
 #### Example
 

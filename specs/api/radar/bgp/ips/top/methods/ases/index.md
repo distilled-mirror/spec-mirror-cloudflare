@@ -120,7 +120,7 @@ Successful response.
 ```json
 {
   "result": {
-    "anchorTs": "2026-04-18T16:00:00Z",
+    "anchorTs": "2026-04-18T16:00:00.000Z",
     "asns": [
       {
         "asn": 749,
@@ -137,7 +137,7 @@ Successful response.
 
 - `result` (`radar-get-bgp-ips-top-ases.response.200.result`; object, required)
   - `anchorTs` (`radar-get-bgp-ips-top-ases.response.200.result.anchorTs`; string, required)
-    - format: `date-time` · example: `"2026-04-18T16:00:00Z"`
+    - format: `date-time` · example: `"2026-04-18T16:00:00.000Z"`
   - `asns` (`radar-get-bgp-ips-top-ases.response.200.result.asns`; array of object, required)
     - `asn` (`radar-get-bgp-ips-top-ases.response.200.result.asns.asn`; integer, required)
       - example: `749`

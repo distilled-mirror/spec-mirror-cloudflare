@@ -133,7 +133,7 @@ Get Bucket Job response.
   "errors": [],
   "messages": [],
   "result": {
-    "endTime": "2026-07-20T12:14:31Z",
+    "endTime": "2026-07-20T12:14:31.000Z",
     "id": "7f24658b-31d7-4b91-9a12-cb5a2c99b294",
     "jobType": "prefixDelete",
     "prefixDelete": {
@@ -141,7 +141,7 @@ Get Bucket Job response.
       "isBucketClear": true,
       "prefix": ""
     },
-    "startTime": "2026-07-20T12:00:00Z",
+    "startTime": "2026-07-20T12:00:00.000Z",
     "status": "COMPLETED"
   },
   "success": true

@@ -37,7 +37,7 @@ Requires one of the following:
 ## Query parameters
 
 - `hold_after` (`zones-0-hold-delete.query.hold_after`; string, optional) — If `hold_after` is provided, the hold will be temporarily disabled, then automatically re-enabled by the system at the time specified in this RFC3339-formatted timestamp. Otherwise, the hold will be disabled indefinitely. `hold_after` cannot be provided for CDN-only zones.
-  - example: `"2023-01-31T15:56:36Z"`
+  - example: `"2023-01-31T15:56:36+00:00"`
 
 ## Code samples
 

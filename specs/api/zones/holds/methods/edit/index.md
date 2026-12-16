@@ -40,7 +40,7 @@ Requires one of the following:
 _Required._
 
 - `hold_after` (`zones-0-hold-patch.hold_after`; string, optional, nullable) — If `hold_after` is provided and future-dated, the hold will be temporarily disabled, then automatically re-enabled by the system at the time specified in this RFC3339-formatted timestamp. A past-dated `hold_after` value will have no effect on an existing, enabled hold. Providing an empty string will set its value to the current time. Providing `null` will disable the hold indefinitely.
-  - default: `""` · example: `"2023-01-31T15:56:36Z"`
+  - default: `""` · example: `"2023-01-31T15:56:36+00:00"`
 - `include_subdomains` (`zones-0-hold-patch.include_subdomains`; boolean, optional) — If `true`, the zone hold will extend to block any subdomain of the given zone, as well as SSL4SaaS Custom Hostnames. For example, a zone hold on a zone with the hostname 'example.com' and include_subdomains=true will block 'example.com', 'staging.example.com', 'api.staging.example.com', etc.
   - default: `false` · example: `true`
 
@@ -48,7 +48,7 @@ _Required._
 
 ```json
 {
-  "hold_after": "2023-01-31T15:56:36Z",
+  "hold_after": "2023-01-31T15:56:36+00:00",
   "include_subdomains": true
 }
 ```
@@ -67,7 +67,7 @@ cf zones holds edit
 curl -X PATCH https://api.cloudflare.com/client/v4/zones/$ZONE_ID/hold \
     -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
     -H 'Content-Type: application/json' \
-    -d '{"hold_after":"2023-01-31T15:56:36Z","include_subdomains":true}'
+    -d '{"hold_after":"2023-01-31T15:56:36+00:00","include_subdomains":true}'
 ```
 
 ### TypeScript

@@ -33,7 +33,7 @@ Accepted token permissions (at least one required): `User Details Write`, `User 
 - `userAgentCategory` (`radar-get-robots-txt-top-domain-categories-by-files-parsed.query.userAgentCategory`; string, optional) — Filters results by user agent category.
   - one of `"AI"` · default: `"AI"` · example: `"AI"`
 - `date` (`radar-get-robots-txt-top-domain-categories-by-files-parsed.query.date`; array of string, optional) — Filters results by the specified array of dates.
-  - example: `"2022-09-19T00:00:00Z"`
+  - example: `"2022-09-19"`
 - `format` (`radar-get-robots-txt-top-domain-categories-by-files-parsed.query.format`; string, optional) — Format in which results will be returned.
   - one of `"JSON"`, `"CSV"` · example: `"json"`
 

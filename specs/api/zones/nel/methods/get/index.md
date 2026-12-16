@@ -167,7 +167,7 @@ NEL setting response
 
 ### 401
 
-Authentication required
+Authentication or required permission missing
 
 #### Example
 
@@ -199,41 +199,6 @@ Authentication required
 - `success` (`nel-settings-get.response.401.success`; boolean, required) — Whether the API call was successful.
   - example: `false`
 - `result` (`nel-settings-get.response.401.result`; object, optional, nullable) — Always null for error responses.
-
-### 403
-
-Insufficient permissions
-
-#### Example
-
-```json
-{
-  "errors": [
-    {
-      "code": 1010,
-      "message": "auth.forbidden"
-    }
-  ],
-  "messages": [],
-  "result": null,
-  "success": false
-}
-```
-
-- `errors` (`nel-settings-get.response.403.errors`; array of object, required)
-  - `code` (`nel-settings-get.response.403.errors.code`; integer, required) — Error or message code.
-    - example: `1001`
-  - `message` (`nel-settings-get.response.403.errors.message`; string, required) — Human-readable message.
-    - example: `"missing_value"`
-- `messages` (`nel-settings-get.response.403.messages`; array of object, required)
-  - example: `[]`
-  - `code` (`nel-settings-get.response.403.messages.code`; integer, required) — Error or message code.
-    - example: `1001`
-  - `message` (`nel-settings-get.response.403.messages.message`; string, required) — Human-readable message.
-    - example: `"missing_value"`
-- `success` (`nel-settings-get.response.403.success`; boolean, required) — Whether the API call was successful.
-  - example: `false`
-- `result` (`nel-settings-get.response.403.result`; object, optional, nullable) — Always null for error responses.
 
 ### 500
 

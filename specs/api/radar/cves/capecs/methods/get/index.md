@@ -109,7 +109,7 @@ Successful response.
       "mitigations": [
         "string"
       ],
-      "modified": "2025-04-03T00:00:00Z",
+      "modified": "2025-04-03",
       "name": "Object Injection",
       "notes": [
         {
@@ -154,7 +154,7 @@ Successful response.
         }
       ],
       "status": "string",
-      "submitted": "2006-07-19T00:00:00Z",
+      "submitted": "2006-07-19",
       "taxonomyMappings": [
         {
           "fit": "string",
@@ -200,7 +200,7 @@ Successful response.
     - `likelihood` (`radar-get-cve-capec.response.200.result.capec.likelihood`; string, optional) — Likelihood of attack.
     - `mitigations` (`radar-get-cve-capec.response.200.result.capec.mitigations`; array of string, optional) — Ways to prevent it.
     - `modified` (`radar-get-cve-capec.response.200.result.capec.modified`; string, optional) — When MITRE last changed it, `YYYY-MM-DD`.
-      - example: `"2025-04-03T00:00:00Z"`
+      - example: `"2025-04-03"`
     - `notes` (`radar-get-cve-capec.response.200.result.capec.notes`; array of object, optional) — MITRE's notes.
       - `text` (`radar-get-cve-capec.response.200.result.capec.notes.text`; string, required) — The note.
       - `type` (`radar-get-cve-capec.response.200.result.capec.notes.type`; string, optional) — e.g. `Relationship`, `Terminology`.
@@ -226,7 +226,7 @@ Successful response.
       - `description` (`radar-get-cve-capec.response.200.result.capec.skills.description`; string, optional) — The skill.
       - `level` (`radar-get-cve-capec.response.200.result.capec.skills.level`; string, optional) — MITRE's level, e.g. `High`, `Medium`, `Low`.
     - `submitted` (`radar-get-cve-capec.response.200.result.capec.submitted`; string, optional) — When MITRE added it, `YYYY-MM-DD`.
-      - example: `"2006-07-19T00:00:00Z"`
+      - example: `"2006-07-19"`
     - `taxonomyMappings` (`radar-get-cve-capec.response.200.result.capec.taxonomyMappings`; array of object, optional) — Entries in other taxonomies it maps to.
       - `taxonomy` (`radar-get-cve-capec.response.200.result.capec.taxonomyMappings.taxonomy`; string, required) — The taxonomy.
         - example: `"OWASP Top Ten 2004"`

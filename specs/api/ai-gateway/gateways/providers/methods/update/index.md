@@ -1,5 +1,5 @@
 ---
-title: "Rotate a provider key"
+title: "Update a provider config"
 version: "2027-04-01.air"
 ---
 
@@ -7,7 +7,7 @@ version: "2027-04-01.air"
 > Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-# Rotate a provider key
+# Update a provider config
 
 Path: API Reference › AI Gateway › Gateways › Providers
 
@@ -15,7 +15,7 @@ Path: API Reference › AI Gateway › Gateways › Providers
 
 URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/provider_configs/{id}`
 
-Replaces the stored API key of a provider key configuration. Only the key can change.
+Replaces the stored API key of a provider key configuration, or changes the identity settings of one that holds an IAM role. Nothing else can change.
 
 Accepted token permissions (at least one required): `AI Gateway Write`.
 
@@ -36,12 +36,21 @@ Requires one of the following:
 
 ## Request body
 
-- `secret` (`aig-config-update-providers.secret`; string, required) — Provider API key to store in the Secrets Store configured on the gateway.
+- `aws_role` (`aig-config-update-providers.aws_role`; object, optional) — Identity settings to change on a config that holds an IAM role. A setting left out keeps its value. The role ARN and STS region cannot change.
+  - `identity_tracking` (`aig-config-update-providers.aws_role.identity_tracking`; boolean, optional) — Whether AI Gateway tells AWS who made each request. When on, AI Gateway assumes the role a second time with the request's identity as source identity and session tags, so CloudTrail and cost reports show each user. This needs the trust policy to let the role assume itself. When off, every request uses the session named in `role_session_name`. Defaults to on.
+    - example: `true`
+  - `source_identity` (`aig-config-update-providers.aws_role.source_identity`; string, optional) — The source identity and session name that AI Gateway sends AWS when the Cloudflare Access principal is a user: the user's ID (`uuid`) or email address (`email`). When the principal is a service token, AI Gateway sends its common name (the Client ID) instead. A value longer than 64 characters is cut to 64. A user value with characters that AWS does not accept is replaced by the user's ID. Defaults to `uuid`.
+    - one of `"uuid"`, `"email"` · example: `"uuid"`
+- `secret` (`aig-config-update-providers.secret`; string, optional) — Provider API key to store in the Secrets Store configured on the gateway. Required for a config that holds a key.
 
 ## Example request
 
 ```json
 {
+  "aws_role": {
+    "identity_tracking": true,
+    "source_identity": "uuid"
+  },
   "secret": "string"
 }
 ```
@@ -62,7 +71,7 @@ cf ai-gateway gateways providers update <id> \
 curl -X PUT https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/ai-gateway/gateways/$GATEWAY_ID/provider_configs/$ID \
     -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
     -H 'Content-Type: application/json' \
-    -d '{"secret":"<secret>"}'
+    -d '{}'
 ```
 
 ## Responses
@@ -78,11 +87,13 @@ Returns the updated Object
   "result": {
     "alias": "string",
     "aws_role": {
+      "identity_tracking": true,
       "oidc_audience": "string",
       "oidc_issuer": "string",
       "oidc_subject": "string",
       "role_arn": "arn:aws:iam::111122223333:role/ai-gateway-bedrock",
       "role_session_name": "string",
+      "source_identity": "uuid",
       "sts_region": "us-east-1"
     },
     "default_config": true,
@@ -113,12 +124,16 @@ Returns the updated Object
   - `secret_id` (`aig-config-update-providers.response.200.result.secret_id`; string, required)
   - `secret_preview` (`aig-config-update-providers.response.200.result.secret_preview`; string, required)
   - `aws_role` (`aig-config-update-providers.response.200.result.aws_role`; object, optional) — The IAM role AI Gateway assumes for aws-bedrock requests, for a config that holds a role instead of a key.
+    - `identity_tracking` (`aig-config-update-providers.response.200.result.aws_role.identity_tracking`; boolean, required) — Whether AI Gateway tells AWS who made each request. When on, AI Gateway assumes the role a second time with the request's identity as source identity and session tags, so CloudTrail and cost reports show each user. This needs the trust policy to let the role assume itself. When off, every request uses the session named in `role_session_name`. Defaults to on.
+      - example: `true`
     - `oidc_audience` (`aig-config-update-providers.response.200.result.aws_role.oidc_audience`; string, required) — Audience of the IAM OpenID Connect provider. The trust policy requires it as `aud`.
     - `oidc_issuer` (`aig-config-update-providers.response.200.result.aws_role.oidc_issuer`; string, required) — Issuer URL of the IAM OpenID Connect provider to create in your AWS account. The role trusts this provider.
     - `oidc_subject` (`aig-config-update-providers.response.200.result.aws_role.oidc_subject`; string, required) — AI Gateway's identity at the issuer. The trust policy requires it as `sub`.
     - `role_arn` (`aig-config-update-providers.response.200.result.aws_role.role_arn`; string, required) — ARN of the IAM role in your AWS account that AI Gateway assumes for requests. The role's trust policy must allow AI Gateway as the returned OIDC fields describe.
       - pattern: `^arn:aws:iam::\d{12}:role\/[\w+=,.@/-]{1,512}$` · example: `"arn:aws:iam::111122223333:role/ai-gateway-bedrock"`
     - `role_session_name` (`aig-config-update-providers.response.200.result.aws_role.role_session_name`; string, required) — Session name that AI Gateway uses for this account. The trust policy requires it as `sts:RoleSessionName`, so that only requests for this account can assume the role.
+    - `source_identity` (`aig-config-update-providers.response.200.result.aws_role.source_identity`; string, required) — The source identity and session name that AI Gateway sends AWS when the Cloudflare Access principal is a user: the user's ID (`uuid`) or email address (`email`). When the principal is a service token, AI Gateway sends its common name (the Client ID) instead. A value longer than 64 characters is cut to 64. A user value with characters that AWS does not accept is replaced by the user's ID. Defaults to `uuid`.
+      - one of `"uuid"`, `"email"` · example: `"uuid"`
     - `sts_region` (`aig-config-update-providers.response.200.result.aws_role.sts_region`; string, required) — AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region.
       - pattern: `^[a-z]{2}(?:-[a-z]+)+-\d{1,2}$` · example: `"us-east-1"`
   - `last_used_at` (`aig-config-update-providers.response.200.result.last_used_at`; string, optional, nullable) — UTC date (YYYY-MM-DD) the gateway last selected this key to authenticate a request to the provider, whether or not the request succeeded. Updated at most once a day. Null if the gateway has not used the key since this field was introduced.

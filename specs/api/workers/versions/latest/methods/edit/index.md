@@ -420,7 +420,7 @@ JSON Merge Patch to apply to the latest version. An empty object creates a new v
   - `cross_version_cache` (`patchLatestWorkerVersion.cache_options.cross_version_cache`; boolean, optional) — Whether cached responses are shared across Worker version uploads. This is independent of `enabled`. It can stay true while caching is off, so the preference survives turning caching off and back on.
     - default: `false` · example: `true`
 - `compatibility_date` (`patchLatestWorkerVersion.compatibility_date`; string, optional) — Date indicating targeted support in the Workers runtime. Backwards incompatible fixes to the runtime following this date will not affect this Worker.
-  - example: `"2021-01-01T00:00:00Z"`
+  - example: `"2021-01-01"`
 - `compatibility_flags` (`patchLatestWorkerVersion.compatibility_flags`; array of string, optional) — Enables or disables specific Workers runtime features, such as upcoming features or changes outside the `compatibility_date`. Responses list only the flags this version sets explicitly and exclude behavior that `compatibility_date` enables. Responses omit the field when the list is empty, so a missing field means the version sets zero flags.
   - default: `[]` · example: `["nodejs_compat"]`
 - `containers` (`patchLatestWorkerVersion.containers`; array of object, optional) — List of containers attached to a Worker. Containers can only be attached to Durable Object classes of this Worker script.
@@ -555,7 +555,7 @@ JSON Merge Patch to apply to the latest version. An empty object creates a new v
     "cross_version_cache": true,
     "enabled": true
   },
-  "compatibility_date": "2021-01-01T00:00:00Z",
+  "compatibility_date": "2021-01-01",
   "compatibility_flags": [
     "nodejs_compat"
   ],
@@ -1027,7 +1027,7 @@ JSON Merge Patch to apply to the latest version. An empty object creates a new v
   - `cross_version_cache` (`patchLatestWorkerVersion.application-merge-patch-json.cache_options.cross_version_cache`; boolean, optional) — Whether cached responses are shared across Worker version uploads. This is independent of `enabled`. It can stay true while caching is off, so the preference survives turning caching off and back on.
     - default: `false` · example: `true`
 - `compatibility_date` (`patchLatestWorkerVersion.application-merge-patch-json.compatibility_date`; string, optional) — Date indicating targeted support in the Workers runtime. Backwards incompatible fixes to the runtime following this date will not affect this Worker.
-  - example: `"2021-01-01T00:00:00Z"`
+  - example: `"2021-01-01"`
 - `compatibility_flags` (`patchLatestWorkerVersion.application-merge-patch-json.compatibility_flags`; array of string, optional) — Enables or disables specific Workers runtime features, such as upcoming features or changes outside the `compatibility_date`. Responses list only the flags this version sets explicitly and exclude behavior that `compatibility_date` enables. Responses omit the field when the list is empty, so a missing field means the version sets zero flags.
   - default: `[]` · example: `["nodejs_compat"]`
 - `containers` (`patchLatestWorkerVersion.application-merge-patch-json.containers`; array of object, optional) — List of containers attached to a Worker. Containers can only be attached to Durable Object classes of this Worker script.
@@ -1162,7 +1162,7 @@ JSON Merge Patch to apply to the latest version. An empty object creates a new v
     "cross_version_cache": true,
     "enabled": true
   },
-  "compatibility_date": "2021-01-01T00:00:00Z",
+  "compatibility_date": "2021-01-01",
   "compatibility_flags": [
     "nodejs_compat"
   ],
@@ -1304,7 +1304,7 @@ Patch version success.
       "cross_version_cache": true,
       "enabled": true
     },
-    "compatibility_date": "2021-01-01T00:00:00Z",
+    "compatibility_date": "2021-01-01",
     "compatibility_flags": [
       "nodejs_compat"
     ],
@@ -1843,7 +1843,7 @@ Patch version success.
     - `cross_version_cache` (`patchLatestWorkerVersion.response.200.result.cache_options.cross_version_cache`; boolean, optional) — Whether cached responses are shared across Worker version uploads. This is independent of `enabled`. It can stay true while caching is off, so the preference survives turning caching off and back on.
       - default: `false` · example: `true`
   - `compatibility_date` (`patchLatestWorkerVersion.response.200.result.compatibility_date`; string, optional) — Date indicating targeted support in the Workers runtime. Backwards incompatible fixes to the runtime following this date will not affect this Worker.
-    - example: `"2021-01-01T00:00:00Z"`
+    - example: `"2021-01-01"`
   - `compatibility_flags` (`patchLatestWorkerVersion.response.200.result.compatibility_flags`; array of string, optional) — Enables or disables specific Workers runtime features, such as upcoming features or changes outside the `compatibility_date`. Responses list only the flags this version sets explicitly and exclude behavior that `compatibility_date` enables. Responses omit the field when the list is empty, so a missing field means the version sets zero flags.
     - default: `[]` · example: `["nodejs_compat"]`
   - `containers` (`patchLatestWorkerVersion.response.200.result.containers`; array of object, optional) — List of containers attached to a Worker. Containers can only be attached to Durable Object classes of this Worker script.

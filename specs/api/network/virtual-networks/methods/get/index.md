@@ -148,7 +148,7 @@ A virtual network response
   "result": {
     "comment": "Staging VPC for data science",
     "created_at": "2021-01-25T18:22:34.317854Z",
-    "deleted_at": "2009-11-10T23:00:00Z",
+    "deleted_at": "2009-11-10T23:00:00.000000Z",
     "id": "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415",
     "is_default_network": true,
     "name": "us-east-1-vpc"
@@ -181,7 +181,7 @@ A virtual network response
   - `name` (`tunnel-virtual-network-get.response.200.result.name`; string, required) — A user-friendly name for the virtual network.
     - maxLength: `256` · example: `"us-east-1-vpc"`
   - `deleted_at` (`tunnel-virtual-network-get.response.200.result.deleted_at`; string, optional) — Timestamp of when the resource was deleted. If `null`, the resource has not been deleted.
-    - format: `date-time` · example: `"2009-11-10T23:00:00Z"`
+    - format: `date-time` · example: `"2009-11-10T23:00:00.000000Z"`
 - `success` (`tunnel-virtual-network-get.response.200.success`; boolean, required) — Whether the API call was successful
   - one of `true` · example: `true`
 

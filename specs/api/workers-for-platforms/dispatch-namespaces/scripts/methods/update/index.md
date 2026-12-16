@@ -413,7 +413,7 @@ _Required._
               - maximum: `86400` · minimum: `0`
       - `object`: one of `null`
   - `compatibility_date` (`namespace-worker-script-upload-worker-module.metadata.compatibility_date`; string, optional) — Date indicating targeted support in the Workers runtime. Backwards incompatible fixes to the runtime following this date will not affect this Worker.
-    - example: `"2021-01-01T00:00:00Z"`
+    - example: `"2021-01-01"`
   - `compatibility_flags` (`namespace-worker-script-upload-worker-module.metadata.compatibility_flags`; array of string, optional) — Flags that enable or disable certain features in the Workers runtime. Used to enable upcoming features or opt in or out of specific changes not included in a `compatibility_date`.
     - default: `[]` · example: `["nodejs_compat"]`
   - `exports` (`namespace-worker-script-upload-worker-module.metadata.exports`; map of one of, optional) — Declarative exports for the Worker. Worker entrypoint entries (`type: worker`) carry cache configuration for that entrypoint.
@@ -702,7 +702,7 @@ Upload Worker response.
       "cross_version_cache": true,
       "enabled": true
     },
-    "compatibility_date": "2021-01-01T00:00:00Z",
+    "compatibility_date": "2021-01-01",
     "compatibility_flags": [
       "nodejs_compat"
     ],
@@ -829,7 +829,7 @@ Upload Worker response.
     - `cross_version_cache` (`namespace-worker-script-upload-worker-module.response.200.result.cache_options.cross_version_cache`; boolean, optional) — Whether cached responses are shared across Worker version uploads. This is independent of `enabled`. It can stay true while caching is off, so the preference survives turning caching off and back on.
       - default: `false` · example: `true`
   - `compatibility_date` (`namespace-worker-script-upload-worker-module.response.200.result.compatibility_date`; string, optional) — Date indicating targeted support in the Workers runtime. Backwards incompatible fixes to the runtime following this date will not affect this Worker.
-    - example: `"2021-01-01T00:00:00Z"`
+    - example: `"2021-01-01"`
   - `compatibility_flags` (`namespace-worker-script-upload-worker-module.response.200.result.compatibility_flags`; array of string, optional) — Flags that enable or disable certain features in the Workers runtime. Used to enable upcoming features or opt in or out of specific changes not included in a `compatibility_date`.
     - default: `[]` · example: `["nodejs_compat"]`
   - `created_on` (`namespace-worker-script-upload-worker-module.response.200.result.created_on`; string, optional) — When the script was created.

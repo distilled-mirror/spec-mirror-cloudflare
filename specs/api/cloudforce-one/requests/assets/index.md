@@ -21,5 +21,9 @@ Path: API Reference › Cloudforce One › Requests
 - [Upload asset to request (Customer)](https://docs.cf-api-docs.workers.dev/api/cloudforce-one/requests/assets/methods/upload/) — `POST /accounts/{account_id}/cloudforce-one/v2/requests/{project_type}/{request_id}/assets/upload`
 - [Download asset (Customer)](https://docs.cf-api-docs.workers.dev/api/cloudforce-one/requests/assets/methods/download/) — `GET /accounts/{account_id}/cloudforce-one/v2/requests/{project_type}/{request_id}/assets/{asset_id}/download`
 
+## Sections
+
+- [Multipart](https://docs.cf-api-docs.workers.dev/api/cloudforce-one/requests/assets/multipart/)
+
 
 Source: https://docs.cf-api-docs.workers.dev/api/cloudforce-one/requests/assets/index.md

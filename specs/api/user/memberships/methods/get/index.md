@@ -61,7 +61,7 @@ Get User Membership response
   "success": true,
   "result": {
     "account": {
-      "created_on": "2014-03-01T12:21:02Z",
+      "created_on": "2014-03-01T12:21:02.0000Z",
       "id": "023e105f4ecef8ad9ca31a8372d0c353",
       "legacy_flags": {
         "enterprise_zone_quota": {
@@ -169,7 +169,7 @@ Get User Membership response
     - `type` (`user-memberships-get.response.200.result.account.type`; unknown, required)
       - one of `"standard"`, `"enterprise"`
     - `created_on` (`user-memberships-get.response.200.result.account.created_on`; string, optional) — Timestamp for the creation of the account
-      - format: `date-time` · example: `"2014-03-01T12:21:02Z"`
+      - format: `date-time` · example: `"2014-03-01T12:21:02.0000Z"`
     - `legacy_flags` (`user-memberships-get.response.200.result.account.legacy_flags`; object, optional) — Legacy account flags.
       - `enterprise_zone_quota` (`user-memberships-get.response.200.result.account.legacy_flags.enterprise_zone_quota`; object, optional) — Enterprise zone quota for standard and enterprise accounts. Accounts without a quota have a maximum of 0.
         - `available` (`user-memberships-get.response.200.result.account.legacy_flags.enterprise_zone_quota.available`; integer, optional) — Number of additional Enterprise zones available. Returns 0 if the quota is not allocated or is exhausted.

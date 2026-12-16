@@ -136,7 +136,7 @@ Search results
         "uniqIPs": 1
       },
       "task": {
-        "time": "2024-09-30T23:54:02.881Z",
+        "time": "2024-09-30T23:54:02.881000+00:00",
         "url": "https://example.com",
         "uuid": "9626f773-9ffb-4cfb-89d3-30b120fc8011",
         "visibility": "public"
@@ -174,7 +174,7 @@ Search results
       - example: `1`
   - `task` (`urlscanner-search-scans-v2.response.200.results.task`; object, required)
     - `time` (`urlscanner-search-scans-v2.response.200.results.task.time`; string, required)
-      - example: `"2024-09-30T23:54:02.881Z"`
+      - example: `"2024-09-30T23:54:02.881000+00:00"`
     - `url` (`urlscanner-search-scans-v2.response.200.results.task.url`; string, required)
       - example: `"https://example.com"`
     - `uuid` (`urlscanner-search-scans-v2.response.200.results.task.uuid`; string, required)

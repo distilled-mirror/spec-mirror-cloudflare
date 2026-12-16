@@ -133,7 +133,7 @@ Successful Response
   "messages": [],
   "result": {
     "hold": true,
-    "hold_after": "2023-01-31T15:56:36Z",
+    "hold_after": "2023-01-31T15:56:36+00:00",
     "include_subdomains": false
   },
   "success": true
@@ -154,7 +154,7 @@ Successful Response
   - `hold` (`zones-0-hold-get.response.200.result.hold`; boolean, optional)
     - example: `true`
   - `hold_after` (`zones-0-hold-get.response.200.result.hold_after`; string, optional)
-    - example: `"2023-01-31T15:56:36Z"`
+    - example: `"2023-01-31T15:56:36+00:00"`
   - `include_subdomains` (`zones-0-hold-get.response.200.result.include_subdomains`; boolean, optional)
     - example: `false`
 - `success` (`zones-0-hold-get.response.200.success`; boolean, required) — Whether the API call was successful

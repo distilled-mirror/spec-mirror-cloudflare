@@ -120,7 +120,6 @@ OK
   "result": {
     "billing_method": "manual",
     "cf_verified": true,
-    "default_price_usd_microcents": 100000,
     "enabled": true,
     "id": "string",
     "name": "string"
@@ -178,9 +177,7 @@ OK
   - `billing_method` (`pay-per-crawl.getPPUBuyerConfiguration.response.200.result.billing_method`; string, required) — How the operator pays for billable usage. manual until the account's Stripe onboarding is OK, then stripe, which it stays. Derived by DARIC and read-only.
     - one of `"manual"`, `"stripe"`
   - `cf_verified` (`pay-per-crawl.getPPUBuyerConfiguration.response.200.result.cf_verified`; boolean, required) — Whether Cloudflare has verified the operator. Set by Cloudflare only.
-  - `default_price_usd_microcents` (`pay-per-crawl.getPPUBuyerConfiguration.response.200.result.default_price_usd_microcents`; integer, required, nullable) — Default price of one use in microcents. 1 USD = 100,000,000 microcents. Null until the buyer sets one.
-    - maximum: `999999900000` · minimum: `100000`
-  - `enabled` (`pay-per-crawl.getPPUBuyerConfiguration.response.200.result.enabled`; boolean, required)
+  - `enabled` (`pay-per-crawl.getPPUBuyerConfiguration.response.200.result.enabled`; boolean, required) — Whether Cloudflare has enabled the operator. Set by Cloudflare only.
   - `id` (`pay-per-crawl.getPPUBuyerConfiguration.response.200.result.id`; string, required) — Stable pay-per-use buyer identifier, which deals and the publisher's usage stats name.
     - pattern: `^[0-9a-f]{32}$`
   - `name` (`pay-per-crawl.getPPUBuyerConfiguration.response.200.result.name`; string, required)

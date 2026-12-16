@@ -63,7 +63,7 @@ _Required._
     - `build_image_major_version` (`pages-project-update-project.deployment_configs.preview.build_image_major_version`; integer, optional) — The major version of the build image to use for Pages Functions. Version 1 is retired and its projects are moved to version 3. Once a project's builds have been moved, a request that sets version 1 is rejected.
       - default: `3` · example: `3`
     - `compatibility_date` (`pages-project-update-project.deployment_configs.preview.compatibility_date`; string, optional) — Compatibility date used for Pages Functions.
-      - example: `"2025-01-01T00:00:00Z"`
+      - example: `"2025-01-01"`
     - `compatibility_flags` (`pages-project-update-project.deployment_configs.preview.compatibility_flags`; array of string, optional) — Compatibility flags used for Pages Functions.
       - example: `["url_standard"]`
     - `d1_databases` (`pages-project-update-project.deployment_configs.preview.d1_databases`; map of object, optional) — D1 databases used for Pages Functions.
@@ -111,7 +111,7 @@ _Required._
     - `build_image_major_version` (`pages-project-update-project.deployment_configs.production.build_image_major_version`; integer, optional) — The major version of the build image to use for Pages Functions. Version 1 is retired and its projects are moved to version 3. Once a project's builds have been moved, a request that sets version 1 is rejected.
       - default: `3` · example: `3`
     - `compatibility_date` (`pages-project-update-project.deployment_configs.production.compatibility_date`; string, optional) — Compatibility date used for Pages Functions.
-      - example: `"2025-01-01T00:00:00Z"`
+      - example: `"2025-01-01"`
     - `compatibility_flags` (`pages-project-update-project.deployment_configs.production.compatibility_flags`; array of string, optional) — Compatibility flags used for Pages Functions.
       - example: `["url_standard"]`
     - `d1_databases` (`pages-project-update-project.deployment_configs.production.d1_databases`; map of object, optional) — D1 databases used for Pages Functions.
@@ -181,7 +181,7 @@ _Required._
 {
   "deployment_configs": {
     "production": {
-      "compatibility_date": "2022-01-01T00:00:00Z",
+      "compatibility_date": "2022-01-01",
       "compatibility_flags": [
         "url_standard"
       ],
@@ -214,7 +214,7 @@ cf pages edit <project-name>
 curl -X PATCH https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/pages/projects/$PROJECT_NAME \
     -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
     -H 'Content-Type: application/json' \
-    -d '{"deployment_configs":{"production":{"compatibility_date":"2022-01-01T00:00:00Z","compatibility_flags":["url_standard"],"env_vars":{"NODE_VERSION":{"value":"22"},"delete_this_env_var":null,"secret_var":{"type":"secret_text","value":"A_CMS_API_TOKEN"}}}}}'
+    -d '{"deployment_configs":{"production":{"compatibility_date":"2022-01-01","compatibility_flags":["url_standard"],"env_vars":{"NODE_VERSION":{"value":"22"},"delete_this_env_var":null,"secret_var":{"type":"secret_text","value":"A_CMS_API_TOKEN"}}}}}'
 ```
 
 ### TypeScript
@@ -642,7 +642,7 @@ Update project response.
           "BROWSER": {}
         },
         "build_image_major_version": 3,
-        "compatibility_date": "2025-01-01T00:00:00Z",
+        "compatibility_date": "2025-01-01",
         "compatibility_flags": [
           "url_standard"
         ],
@@ -729,7 +729,7 @@ Update project response.
           "BROWSER": {}
         },
         "build_image_major_version": 3,
-        "compatibility_date": "2025-01-01T00:00:00Z",
+        "compatibility_date": "2025-01-01",
         "compatibility_flags": [
           "url_standard"
         ],
@@ -1071,7 +1071,7 @@ Update project response.
       - `build_image_major_version` (`pages-project-update-project.response.200.result.deployment_configs.preview.build_image_major_version`; integer, required) — The major version of the build image to use for Pages Functions. Version 1 is retired and its projects are moved to version 3. Once a project's builds have been moved, this is the version the builds run on and `build_image_auto_upgrade` is set on the project.
         - example: `3`
       - `compatibility_date` (`pages-project-update-project.response.200.result.deployment_configs.preview.compatibility_date`; string, required) — Compatibility date used for Pages Functions.
-        - example: `"2025-01-01T00:00:00Z"`
+        - example: `"2025-01-01"`
       - `compatibility_flags` (`pages-project-update-project.response.200.result.deployment_configs.preview.compatibility_flags`; array of string, required) — Compatibility flags used for Pages Functions.
         - example: `["url_standard"]`
       - `env_vars` (`pages-project-update-project.response.200.result.deployment_configs.preview.env_vars`; map of one of, required, nullable) — Environment variables used for builds and Pages Functions.
@@ -1119,7 +1119,7 @@ Update project response.
       - `build_image_major_version` (`pages-project-update-project.response.200.result.deployment_configs.production.build_image_major_version`; integer, required) — The major version of the build image to use for Pages Functions. Version 1 is retired and its projects are moved to version 3. Once a project's builds have been moved, this is the version the builds run on and `build_image_auto_upgrade` is set on the project.
         - example: `3`
       - `compatibility_date` (`pages-project-update-project.response.200.result.deployment_configs.production.compatibility_date`; string, required) — Compatibility date used for Pages Functions.
-        - example: `"2025-01-01T00:00:00Z"`
+        - example: `"2025-01-01"`
       - `compatibility_flags` (`pages-project-update-project.response.200.result.deployment_configs.production.compatibility_flags`; array of string, required) — Compatibility flags used for Pages Functions.
         - example: `["url_standard"]`
       - `env_vars` (`pages-project-update-project.response.200.result.deployment_configs.production.env_vars`; map of one of, required, nullable) — Environment variables used for builds and Pages Functions.

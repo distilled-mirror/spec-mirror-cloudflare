@@ -15,7 +15,7 @@ Path: API Reference › Pay Per Use › Publisher › Configuration
 
 URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/pay-per-use/publisher/configuration`
 
-Returns the publisher's own configuration, including its stable publisher ID, the one deals and usage reports name, plus its display name and enabled state. The account needs the pay-per-use publisher entitlement.
+Returns the publisher's own configuration, including its stable publisher ID (the one deals and usage reports name), its display name and enabled state, its ordered suggested prices, and the domains, description and labels Cloudflare manages for its buyer-catalog listing. The account needs the pay-per-use publisher entitlement.
 
 Accepted token permissions (at least one required): `Observability Write`, `Observability Read`, `Account Security Insights Partner Integrations Write`, `Account Security Insights Partner Integrations Read`, `Workers Metadata Read-Only`, `Workers Editor`, `Workers Content Read-Only`, `Workers Admin`, `Account Abuse Protection PII Read`, `Workers R2 Storage Metadata Read`, `AI Search Index Engine`, `Account Security Center Insights Write`, `Account Security Center Insights Read`, `Auto Rag Write Run Engine`, `Trust and Safety Write`, `Trust and Safety Read`, `DNS View Write`, `DNS View Read`, `SCIM Provisioning`, `Load Balancers Account Write`, `Load Balancers Account Read`, `Zero Trust: PII Read`, `DDoS Botnet Feed Write`, `DDoS Botnet Feed Read`, `Workers R2 Storage Write`, `Workers R2 Storage Read`, `DDoS Protection Write`, `DDoS Protection Read`, `Workers Tail Read`, `Workers KV Storage Write`, `Workers KV Storage Read`, `Workers Scripts Write`, `Workers Scripts Read`, `Load Balancing: Monitors and Pools Write`, `Load Balancing: Monitors and Pools Read`, `Account Firewall Access Rules Write`, `Account Firewall Access Rules Read`, `DNS Firewall Write`, `DNS Firewall Read`, `Billing Write`, `Billing Read`, `Account Settings Write`, `Account Settings Read`.
 
@@ -56,19 +56,48 @@ Publisher configuration returned successfully
 ```json
 {
   "result": {
+    "description": "string",
     "display_name": "string",
+    "domains": [
+      "string"
+    ],
     "enabled": true,
-    "id": "string"
+    "id": "string",
+    "labels": [
+      "string"
+    ],
+    "suggested_prices": [
+      {
+        "content_type": "string",
+        "description": "string",
+        "price_usd_microcents": 100000,
+        "unit": "string"
+      }
+    ]
   },
   "success": true
 }
 ```
 
 - `result` (`pay-per-crawl.getPPUPublisherConfiguration.response.200.result`; object, required) — The publisher's own configuration.
+  - `description` (`pay-per-crawl.getPPUPublisherConfiguration.response.200.result.description`; string, required, nullable) — Plain-text description shown in the buyer catalog, or null when it is not set.
+    - maxLength: `5000`
   - `display_name` (`pay-per-crawl.getPPUPublisherConfiguration.response.200.result.display_name`; string, required) — The publisher's display name.
+  - `domains` (`pay-per-crawl.getPPUPublisherConfiguration.response.200.result.domains`; array of string, required) — The domains the publisher covers, sorted. Cloudflare manages this coverage for the publisher.
   - `enabled` (`pay-per-crawl.getPPUPublisherConfiguration.response.200.result.enabled`; boolean, required) — Whether Pay Per Use is enabled for the publisher.
   - `id` (`pay-per-crawl.getPPUPublisherConfiguration.response.200.result.id`; string, required) — Stable pay-per-use publisher identifier, which deals and usage reports name.
     - pattern: `^[0-9a-f]{32}$`
+  - `labels` (`pay-per-crawl.getPPUPublisherConfiguration.response.200.result.labels`; array of string, required) — Sorted labels that classify the publisher, such as its category and topics.
+    - maxLength: `64` · pattern: `^[a-z][a-z0-9_.-]{0,63}$`
+  - `suggested_prices` (`pay-per-crawl.getPPUPublisherConfiguration.response.200.result.suggested_prices`; array of object, required) — Ordered non-binding prices shown to buyers.
+    - `content_type` (`pay-per-crawl.getPPUPublisherConfiguration.response.200.result.suggested_prices.content_type`; string, required) — Lowercase content-type label slug or publisher-defined content type.
+      - maxLength: `64` · minLength: `1`
+    - `price_usd_microcents` (`pay-per-crawl.getPPUPublisherConfiguration.response.200.result.suggested_prices.price_usd_microcents`; integer, required) — Suggested USD price for one unit. 1 USD = 100,000,000 microcents.
+      - format: `int64` · maximum: `999999900000` · minimum: `100000`
+    - `unit` (`pay-per-crawl.getPPUPublisherConfiguration.response.200.result.suggested_prices.unit`; string, required) — Lowercase pricing-unit label slug or publisher-defined unit.
+      - maxLength: `64` · minLength: `1`
+    - `description` (`pay-per-crawl.getPPUPublisherConfiguration.response.200.result.suggested_prices.description`; string, optional) — Optional explanation of publisher-defined dimensions.
+      - maxLength: `255` · minLength: `1`
 - `success` (`pay-per-crawl.getPPUPublisherConfiguration.response.200.success`; boolean, required) — Whether the request succeeded. Always true for this response.
 
 ### 403

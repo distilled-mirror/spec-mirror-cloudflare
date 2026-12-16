@@ -58,10 +58,10 @@ The requested namespace.
   "errors": [],
   "messages": [],
   "result": {
-    "created_at": "2025-09-21T14:30:00Z",
+    "created_at": "2025-09-21T14:30:00.000Z",
     "id": "01JSGCEXAMP1E0000000000000",
     "name": "support-agent",
-    "updated_at": "2025-09-21T14:30:00Z"
+    "updated_at": "2025-09-21T14:30:00.000Z"
   },
   "success": true
 }
@@ -89,13 +89,13 @@ The requested namespace.
       - example: `"/name"`
 - `result` (`agent-memory-namespace-get.response.200.result`; object, required)
   - `created_at` (`agent-memory-namespace-get.response.200.result.created_at`; string, required) — Time the namespace was created.
-    - format: `date-time` · example: `"2025-09-21T14:30:00Z"`
+    - format: `date-time` · example: `"2025-09-21T14:30:00.000Z"`
   - `id` (`agent-memory-namespace-get.response.200.result.id`; string, required) — Unique identifier of the namespace.
     - example: `"01JSGCEXAMP1E0000000000000"`
   - `name` (`agent-memory-namespace-get.response.200.result.name`; string, required) — Namespace name.
     - example: `"support-agent"`
   - `updated_at` (`agent-memory-namespace-get.response.200.result.updated_at`; string, required) — Time the namespace was last updated.
-    - format: `date-time` · example: `"2025-09-21T14:30:00Z"`
+    - format: `date-time` · example: `"2025-09-21T14:30:00.000Z"`
 - `success` (`agent-memory-namespace-get.response.200.success`; boolean, required) — Always true for a successful response.
   - one of `true`
 

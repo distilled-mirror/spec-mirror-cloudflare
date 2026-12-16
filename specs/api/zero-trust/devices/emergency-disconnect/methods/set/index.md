@@ -143,7 +143,7 @@ Set Global WARP disconnect state response.
   "messages": [],
   "result": {
     "disconnect": false,
-    "timestamp": "1970-01-01T00:00:00Z"
+    "timestamp": "1970-01-01T00:00:00.000Z"
   },
   "success": true
 }
@@ -163,7 +163,7 @@ Set Global WARP disconnect state response.
   - `disconnect` (`devices-resilience-set-global-warp-override.response.200.result.disconnect`; boolean, optional) — Disconnects all devices on the account using Global WARP override.
     - example: `false`
   - `timestamp` (`devices-resilience-set-global-warp-override.response.200.result.timestamp`; string, optional) — When the Global WARP override state was updated.
-    - format: `date-time` · example: `"1970-01-01T00:00:00Z"`
+    - format: `date-time` · example: `"1970-01-01T00:00:00.000Z"`
 - `success` (`devices-resilience-set-global-warp-override.response.200.success`; boolean, required) — Whether the API call was successful.
   - one of `true` · example: `true`
 

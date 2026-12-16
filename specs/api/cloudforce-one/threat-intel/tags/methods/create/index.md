@@ -72,7 +72,7 @@ Accepted token permissions (at least one required): `Cloudforce One Write`, `Clo
 - `confidence` (`post_TagCreate.confidence`; integer, optional) — Overall tag confidence (1-10). Optional.
   - maximum: `10` · minimum: `1` · example: `8`
 - `dateOfDiscovery` (`post_TagCreate.dateOfDiscovery`; string, optional) — Date of discovery (ISO YYYY-MM-DD). Optional.
-  - pattern: `^\d{4}-\d{2}-\d{2}$` · example: `"2024-01-15T00:00:00Z"`
+  - pattern: `^\d{4}-\d{2}-\d{2}$` · example: `"2024-01-15"`
 - `description` (`post_TagCreate.description`; string, optional)
   - example: `"A suspected state-sponsored group."`
 - `externalReferenceLinks` (`post_TagCreate.externalReferenceLinks`; array of string, optional)
@@ -161,7 +161,7 @@ Accepted token permissions (at least one required): `Cloudforce One Write`, `Clo
   "attributionOrganization": "string",
   "categoryUuid": "12345678-1234-1234-1234-1234567890ab",
   "confidence": 8,
-  "dateOfDiscovery": "2024-01-15T00:00:00Z",
+  "dateOfDiscovery": "2024-01-15",
   "description": "A suspected state-sponsored group.",
   "externalReferenceLinks": [
     "string"
@@ -317,7 +317,7 @@ Returns the created tag.
   "categoryUuid": "12345678-1234-1234-1234-1234567890ab",
   "confidence": 8,
   "createdAt": "string",
-  "dateOfDiscovery": "2024-01-15T00:00:00Z",
+  "dateOfDiscovery": "2024-01-15",
   "description": "string",
   "externalReferenceLinks": [
     "string"
@@ -419,7 +419,7 @@ Returns the created tag.
   - maximum: `10` · minimum: `1` · example: `8`
 - `createdAt` (`post_TagCreate.response.200.createdAt`; string, optional)
 - `dateOfDiscovery` (`post_TagCreate.response.200.dateOfDiscovery`; string, optional)
-  - example: `"2024-01-15T00:00:00Z"`
+  - example: `"2024-01-15"`
 - `description` (`post_TagCreate.response.200.description`; string, optional)
 - `externalReferenceLinks` (`post_TagCreate.response.200.externalReferenceLinks`; array of string, optional)
 - `externalReferences` (`post_TagCreate.response.200.externalReferences`; array of object, optional) — Structured external references ({ url, description }). Public: returned to all accounts.

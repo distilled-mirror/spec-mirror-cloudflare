@@ -1,6 +1,6 @@
 {
   "source": "https://developers.cloudflare.com/api/llms.txt",
-  "count": 5143,
+  "count": 5130,
   "pages": [
     {
       "page": "https://developers.cloudflare.com/api/abuse-reports/appeals",
@@ -3745,6 +3745,26 @@
     {
       "page": "https://developers.cloudflare.com/api/cloudforce-one/requests/assets/methods/upload",
       "markdown": "https://developers.cloudflare.com/api/cloudforce-one/requests/assets/methods/upload/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/cloudforce-one/requests/assets/multipart",
+      "markdown": "https://developers.cloudflare.com/api/cloudforce-one/requests/assets/multipart/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/cloudforce-one/requests/assets/multipart/methods/complete",
+      "markdown": "https://developers.cloudflare.com/api/cloudforce-one/requests/assets/multipart/methods/complete/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/cloudforce-one/requests/assets/multipart/methods/create",
+      "markdown": "https://developers.cloudflare.com/api/cloudforce-one/requests/assets/multipart/methods/create/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/cloudforce-one/requests/assets/multipart/methods/delete",
+      "markdown": "https://developers.cloudflare.com/api/cloudforce-one/requests/assets/multipart/methods/delete/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/cloudforce-one/requests/assets/multipart/methods/upload",
+      "markdown": "https://developers.cloudflare.com/api/cloudforce-one/requests/assets/multipart/methods/upload/index.md"
     },
     {
       "page": "https://developers.cloudflare.com/api/cloudforce-one/requests/constants",
@@ -10479,14 +10499,6 @@
       "markdown": "https://developers.cloudflare.com/api/pay-per-use/deals/methods/list/index.md"
     },
     {
-      "page": "https://developers.cloudflare.com/api/pay-per-use/enabled-domains",
-      "markdown": "https://developers.cloudflare.com/api/pay-per-use/enabled-domains/index.md"
-    },
-    {
-      "page": "https://developers.cloudflare.com/api/pay-per-use/enabled-domains/methods/list",
-      "markdown": "https://developers.cloudflare.com/api/pay-per-use/enabled-domains/methods/list/index.md"
-    },
-    {
       "page": "https://developers.cloudflare.com/api/pay-per-use/enabled-publishers",
       "markdown": "https://developers.cloudflare.com/api/pay-per-use/enabled-publishers/index.md"
     },
@@ -10497,34 +10509,6 @@
     {
       "page": "https://developers.cloudflare.com/api/pay-per-use",
       "markdown": "https://developers.cloudflare.com/api/pay-per-use/index.md"
-    },
-    {
-      "page": "https://developers.cloudflare.com/api/pay-per-use/pricing",
-      "markdown": "https://developers.cloudflare.com/api/pay-per-use/pricing/index.md"
-    },
-    {
-      "page": "https://developers.cloudflare.com/api/pay-per-use/pricing/methods/list-operators",
-      "markdown": "https://developers.cloudflare.com/api/pay-per-use/pricing/methods/list-operators/index.md"
-    },
-    {
-      "page": "https://developers.cloudflare.com/api/pay-per-use/pricing/methods/opt-out-operator-price",
-      "markdown": "https://developers.cloudflare.com/api/pay-per-use/pricing/methods/opt-out-operator-price/index.md"
-    },
-    {
-      "page": "https://developers.cloudflare.com/api/pay-per-use/pricing/methods/set-operator-price",
-      "markdown": "https://developers.cloudflare.com/api/pay-per-use/pricing/methods/set-operator-price/index.md"
-    },
-    {
-      "page": "https://developers.cloudflare.com/api/pay-per-use/proposals",
-      "markdown": "https://developers.cloudflare.com/api/pay-per-use/proposals/index.md"
-    },
-    {
-      "page": "https://developers.cloudflare.com/api/pay-per-use/proposals/methods/decide",
-      "markdown": "https://developers.cloudflare.com/api/pay-per-use/proposals/methods/decide/index.md"
-    },
-    {
-      "page": "https://developers.cloudflare.com/api/pay-per-use/proposals/methods/list",
-      "markdown": "https://developers.cloudflare.com/api/pay-per-use/proposals/methods/list/index.md"
     },
     {
       "page": "https://developers.cloudflare.com/api/pay-per-use/publisher/balance",
@@ -10581,42 +10565,6 @@
     {
       "page": "https://developers.cloudflare.com/api/pay-per-use/usage-reports/methods/submit",
       "markdown": "https://developers.cloudflare.com/api/pay-per-use/usage-reports/methods/submit/index.md"
-    },
-    {
-      "page": "https://developers.cloudflare.com/api/pay-per-use/usage-stats",
-      "markdown": "https://developers.cloudflare.com/api/pay-per-use/usage-stats/index.md"
-    },
-    {
-      "page": "https://developers.cloudflare.com/api/pay-per-use/usage-stats/methods/get-account",
-      "markdown": "https://developers.cloudflare.com/api/pay-per-use/usage-stats/methods/get-account/index.md"
-    },
-    {
-      "page": "https://developers.cloudflare.com/api/pay-per-use/zones/configuration",
-      "markdown": "https://developers.cloudflare.com/api/pay-per-use/zones/configuration/index.md"
-    },
-    {
-      "page": "https://developers.cloudflare.com/api/pay-per-use/zones/configuration/methods/edit",
-      "markdown": "https://developers.cloudflare.com/api/pay-per-use/zones/configuration/methods/edit/index.md"
-    },
-    {
-      "page": "https://developers.cloudflare.com/api/pay-per-use/zones/configuration/methods/get",
-      "markdown": "https://developers.cloudflare.com/api/pay-per-use/zones/configuration/methods/get/index.md"
-    },
-    {
-      "page": "https://developers.cloudflare.com/api/pay-per-use/zones/eligibility",
-      "markdown": "https://developers.cloudflare.com/api/pay-per-use/zones/eligibility/index.md"
-    },
-    {
-      "page": "https://developers.cloudflare.com/api/pay-per-use/zones/eligibility/methods/bulk-edit",
-      "markdown": "https://developers.cloudflare.com/api/pay-per-use/zones/eligibility/methods/bulk-edit/index.md"
-    },
-    {
-      "page": "https://developers.cloudflare.com/api/pay-per-use/zones/eligibility/methods/get",
-      "markdown": "https://developers.cloudflare.com/api/pay-per-use/zones/eligibility/methods/get/index.md"
-    },
-    {
-      "page": "https://developers.cloudflare.com/api/pay-per-use/zones",
-      "markdown": "https://developers.cloudflare.com/api/pay-per-use/zones/index.md"
     },
     {
       "page": "https://developers.cloudflare.com/api/pipelines",
@@ -20583,6 +20531,24 @@
     "api/accounts/applications/tags/methods/update/index.md",
     "api/dns/domainconnect/methods/get-provider-configuration/index.md",
     "api/dns/domainconnect/methods/post-verify/index.md",
+    "api/pay-per-use/enabled-domains/index.md",
+    "api/pay-per-use/enabled-domains/methods/list/index.md",
+    "api/pay-per-use/pricing/index.md",
+    "api/pay-per-use/pricing/methods/list-operators/index.md",
+    "api/pay-per-use/pricing/methods/opt-out-operator-price/index.md",
+    "api/pay-per-use/pricing/methods/set-operator-price/index.md",
+    "api/pay-per-use/proposals/index.md",
+    "api/pay-per-use/proposals/methods/decide/index.md",
+    "api/pay-per-use/proposals/methods/list/index.md",
+    "api/pay-per-use/usage-stats/index.md",
+    "api/pay-per-use/usage-stats/methods/get-account/index.md",
+    "api/pay-per-use/zones/configuration/index.md",
+    "api/pay-per-use/zones/configuration/methods/edit/index.md",
+    "api/pay-per-use/zones/configuration/methods/get/index.md",
+    "api/pay-per-use/zones/eligibility/index.md",
+    "api/pay-per-use/zones/eligibility/methods/bulk-edit/index.md",
+    "api/pay-per-use/zones/eligibility/methods/get/index.md",
+    "api/pay-per-use/zones/index.md",
     "api/resources/$shared/index.md",
     "api/resources/abuse_reports/index.md",
     "api/resources/abuse_reports/methods/create/index.md",

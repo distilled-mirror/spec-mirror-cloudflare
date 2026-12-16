@@ -425,7 +425,7 @@ JSON Merge Patch to apply to the latest preview deployment. An empty object crea
   - `cross_version_cache` (`workers.previews.deployments.patchLatest.cache_options.cross_version_cache`; boolean, optional) — Whether cached responses are shared across Worker version uploads. This is independent of `enabled`. It can stay true while caching is off, so the preference survives turning caching off and back on.
     - default: `false` · example: `true`
 - `compatibility_date` (`workers.previews.deployments.patchLatest.compatibility_date`; string, optional) — Date indicating targeted support in the Workers runtime. Backwards incompatible fixes to the runtime following this date will not affect this Worker.
-  - example: `"2021-01-01T00:00:00Z"`
+  - example: `"2021-01-01"`
 - `compatibility_flags` (`workers.previews.deployments.patchLatest.compatibility_flags`; array of string, optional) — Flags that enable or disable certain features in the Workers runtime. Used to enable upcoming features or opt in or out of specific changes not included in a `compatibility_date`.
   - default: `[]` · example: `["nodejs_compat"]`
 - `containers` (`workers.previews.deployments.patchLatest.containers`; array of object, optional) — List of containers attached to a Worker. Containers can only be attached to Durable Object classes of this Worker script.
@@ -558,7 +558,7 @@ JSON Merge Patch to apply to the latest preview deployment. An empty object crea
     "cross_version_cache": true,
     "enabled": true
   },
-  "compatibility_date": "2021-01-01T00:00:00Z",
+  "compatibility_date": "2021-01-01",
   "compatibility_flags": [
     "nodejs_compat"
   ],
@@ -1033,7 +1033,7 @@ JSON Merge Patch to apply to the latest preview deployment. An empty object crea
   - `cross_version_cache` (`workers.previews.deployments.patchLatest.application-merge-patch-json.cache_options.cross_version_cache`; boolean, optional) — Whether cached responses are shared across Worker version uploads. This is independent of `enabled`. It can stay true while caching is off, so the preference survives turning caching off and back on.
     - default: `false` · example: `true`
 - `compatibility_date` (`workers.previews.deployments.patchLatest.application-merge-patch-json.compatibility_date`; string, optional) — Date indicating targeted support in the Workers runtime. Backwards incompatible fixes to the runtime following this date will not affect this Worker.
-  - example: `"2021-01-01T00:00:00Z"`
+  - example: `"2021-01-01"`
 - `compatibility_flags` (`workers.previews.deployments.patchLatest.application-merge-patch-json.compatibility_flags`; array of string, optional) — Flags that enable or disable certain features in the Workers runtime. Used to enable upcoming features or opt in or out of specific changes not included in a `compatibility_date`.
   - default: `[]` · example: `["nodejs_compat"]`
 - `containers` (`workers.previews.deployments.patchLatest.application-merge-patch-json.containers`; array of object, optional) — List of containers attached to a Worker. Containers can only be attached to Durable Object classes of this Worker script.
@@ -1166,7 +1166,7 @@ JSON Merge Patch to apply to the latest preview deployment. An empty object crea
     "cross_version_cache": true,
     "enabled": true
   },
-  "compatibility_date": "2021-01-01T00:00:00Z",
+  "compatibility_date": "2021-01-01",
   "compatibility_flags": [
     "nodejs_compat"
   ],
@@ -1257,7 +1257,7 @@ JSON Merge Patch to apply to the latest preview deployment. An empty object crea
 curl -X PATCH https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/workers/workers/$WORKER_ID/previews/$PREVIEW_ID/deployments/latest \
     -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
     -H 'Content-Type: application/json' \
-    -d '{"bindings":[{"name":"MY_ENV_VAR","text":"my_data","type":"plain_text"}],"compatibility_date":"2021-01-01T00:00:00Z","compatibility_flags":["nodejs_compat"],"containers":[{"class_name":"MyDurableObject"}],"env":{"MY_ENV_VAR":{"text":"my_data","type":"plain_text"}},"exports":{"Admin":{"cache":{"enabled":true},"type":"worker"},"Counter":{"storage":"sqlite","type":"durable-object"},"OldCounter":{"renamed_to":"Counter","state":"renamed","type":"durable-object"},"default":{"cache":{"enabled":false},"type":"worker"}},"main_module":"index.js","usage_model":"standard"}'
+    -d '{"bindings":[{"name":"MY_ENV_VAR","text":"my_data","type":"plain_text"}],"compatibility_date":"2021-01-01","compatibility_flags":["nodejs_compat"],"containers":[{"class_name":"MyDurableObject"}],"env":{"MY_ENV_VAR":{"text":"my_data","type":"plain_text"}},"exports":{"Admin":{"cache":{"enabled":true},"type":"worker"},"Counter":{"storage":"sqlite","type":"durable-object"},"OldCounter":{"renamed_to":"Counter","state":"renamed","type":"durable-object"},"default":{"cache":{"enabled":false},"type":"worker"}},"main_module":"index.js","usage_model":"standard"}'
 ```
 
 ## Responses
@@ -1304,7 +1304,7 @@ Patch Preview Deployment success.
       "cross_version_cache": true,
       "enabled": true
     },
-    "compatibility_date": "2021-01-01T00:00:00Z",
+    "compatibility_date": "2021-01-01",
     "compatibility_flags": [
       "nodejs_compat"
     ],
@@ -1846,7 +1846,7 @@ Patch Preview Deployment success.
     - `cross_version_cache` (`workers.previews.deployments.patchLatest.response.200.result.cache_options.cross_version_cache`; boolean, optional) — Whether cached responses are shared across Worker version uploads. This is independent of `enabled`. It can stay true while caching is off, so the preference survives turning caching off and back on.
       - default: `false` · example: `true`
   - `compatibility_date` (`workers.previews.deployments.patchLatest.response.200.result.compatibility_date`; string, optional) — Date indicating targeted support in the Workers runtime. Backwards incompatible fixes to the runtime following this date will not affect this Worker.
-    - example: `"2021-01-01T00:00:00Z"`
+    - example: `"2021-01-01"`
   - `compatibility_flags` (`workers.previews.deployments.patchLatest.response.200.result.compatibility_flags`; array of string, optional) — Flags that enable or disable certain features in the Workers runtime. Used to enable upcoming features or opt in or out of specific changes not included in a `compatibility_date`.
     - default: `[]` · example: `["nodejs_compat"]`
   - `containers` (`workers.previews.deployments.patchLatest.response.200.result.containers`; array of object, optional) — List of containers attached to a Worker. Containers can only be attached to Durable Object classes of this Worker script.

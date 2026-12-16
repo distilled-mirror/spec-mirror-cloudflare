@@ -150,11 +150,11 @@ Get WHOIS Record response.
     "billing_province": "string",
     "billing_referral_url": "string",
     "billing_street": "string",
-    "created_date": "2009-02-17T22:07:54Z",
+    "created_date": "2009-02-17T22:07:54.000Z",
     "created_date_raw": "2009-02-17T22:07:54Z",
     "dnssec": true,
     "domain": "cloudflare.com",
-    "expiration_date": "2033-02-17T22:07:54Z",
+    "expiration_date": "2033-02-17T22:07:54.000Z",
     "expiration_date_raw": "2033-02-17T22:07:54Z",
     "extension": "com",
     "found": true,
@@ -219,7 +219,7 @@ Get WHOIS Record response.
     "technical_province": "string",
     "technical_referral_url": "string",
     "technical_street": "string",
-    "updated_date": "2024-01-09T16:45:28Z",
+    "updated_date": "2024-01-09T16:45:28.000Z",
     "updated_date_raw": "2024-01-09T16:45:28Z",
     "whois_server": "whois.cloudflare.com"
   }
@@ -289,11 +289,11 @@ Get WHOIS Record response.
   - `billing_referral_url` (`whois-record-get-whois-record.response.200.result.billing_referral_url`; string, optional)
   - `billing_street` (`whois-record-get-whois-record.response.200.result.billing_street`; string, optional)
   - `created_date` (`whois-record-get-whois-record.response.200.result.created_date`; string, optional)
-    - format: `date-time` · example: `"2009-02-17T22:07:54Z"`
+    - format: `date-time` · example: `"2009-02-17T22:07:54.000Z"`
   - `created_date_raw` (`whois-record-get-whois-record.response.200.result.created_date_raw`; string, optional)
     - example: `"2009-02-17T22:07:54Z"`
   - `expiration_date` (`whois-record-get-whois-record.response.200.result.expiration_date`; string, optional)
-    - format: `date-time` · example: `"2033-02-17T22:07:54Z"`
+    - format: `date-time` · example: `"2033-02-17T22:07:54.000Z"`
   - `expiration_date_raw` (`whois-record-get-whois-record.response.200.result.expiration_date_raw`; string, optional)
     - example: `"2033-02-17T22:07:54Z"`
   - `id` (`whois-record-get-whois-record.response.200.result.id`; string, optional)
@@ -343,7 +343,7 @@ Get WHOIS Record response.
   - `technical_referral_url` (`whois-record-get-whois-record.response.200.result.technical_referral_url`; string, optional)
   - `technical_street` (`whois-record-get-whois-record.response.200.result.technical_street`; string, optional)
   - `updated_date` (`whois-record-get-whois-record.response.200.result.updated_date`; string, optional)
-    - format: `date-time` · example: `"2024-01-09T16:45:28Z"`
+    - format: `date-time` · example: `"2024-01-09T16:45:28.000Z"`
   - `updated_date_raw` (`whois-record-get-whois-record.response.200.result.updated_date_raw`; string, optional)
     - example: `"2024-01-09T16:45:28Z"`
   - `whois_server` (`whois-record-get-whois-record.response.200.result.whois_server`; string, optional)

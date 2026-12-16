@@ -128,7 +128,7 @@ Publisher balance returned successfully
       - format: `int64` · minimum: `0`
     - `month` (`pay-per-crawl.getPPUPublisherBalance.response.200.result.statements.month`; string, required) — Complete UTC month in YYYY-MM form.
       - pattern: `^[0-9]{4}-(0[1-9]|1[0-2])$`
-    - `net_usd_microcents` (`pay-per-crawl.getPPUPublisherBalance.response.200.result.statements.net_usd_microcents`; integer, required) — Publisher's share for the month, after the Cloudflare take rate that applied to the usage. A deal with no rate gives the publisher the full gross; zone usage keeps the 30% cut.
+    - `net_usd_microcents` (`pay-per-crawl.getPPUPublisherBalance.response.200.result.statements.net_usd_microcents`; integer, required) — Publisher's share for the month, after the Cloudflare take rate that applied to the usage. A deal with no rate gives the publisher the full gross.
       - format: `int64` · minimum: `0`
     - `payout_id` (`pay-per-crawl.getPPUPublisherBalance.response.200.result.statements.payout_id`; string, required, nullable) — Identifier of the active payout containing this statement, or null when it has not entered a payout.
       - pattern: `^[0-9a-f]{32}$`

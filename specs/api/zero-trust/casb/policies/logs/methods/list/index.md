@@ -98,7 +98,7 @@ OK: Policy logs retrieved successfully
         "name": "Auto-remediate publicly shared files",
         "url": ""
       },
-      "timestamp": "2026-04-07T13:00:00Z",
+      "timestamp": "2026-04-07 13:00:00",
       "trigger": {
         "date_detected": "2026-04-07T13:00:00Z",
         "fields_of_interest": {
@@ -174,7 +174,7 @@ OK: Policy logs retrieved successfully
     - `url` (`ListPolicyLogEntries.response.200.result.policy.url`; string, required) — URL to the policy configuration in the dashboard. Currently always an empty string; populated in a future revision once the upstream view exposes the policy configuration ID.
       - example: `""`
   - `timestamp` (`ListPolicyLogEntries.response.200.result.timestamp`; string, required) — When the policy invocation was recorded by ClickHouse, in ClickHouse DateTime format (UTC).
-    - example: `"2026-04-07T13:00:00Z"`
+    - example: `"2026-04-07 13:00:00"`
   - `trigger` (`ListPolicyLogEntries.response.200.result.trigger`; object, required) — The finding instance that caused the policy to fire.
     - `date_detected` (`ListPolicyLogEntries.response.200.result.trigger.date_detected`; string, required) — When the finding was first detected, in ISO 8601 / RFC3339 format.
       - example: `"2026-04-07T13:00:00Z"`

@@ -25,6 +25,17 @@ Accepted token permissions (at least one required): `Load Balancing: Monitors an
 - `api_key`, apiKey, in header, header `X-Auth-Key`
 - `api_token`, http bearer, header `Authorization`
 
+## Query parameters
+
+- `page` (`load-balancer-pools-patch-pools.query.page`; integer, optional) — Page of pools to update, starting at 1. Defaults to 1. Ignored when a nonzero offset is provided.
+  - minimum: `1`
+- `per_page` (`load-balancer-pools-patch-pools.query.per_page`; integer, optional) — Maximum number of pools to update. Must be 1 or a multiple of 5, up to 1000. Defaults to 25 when neither per_page nor limit is provided. Takes precedence over limit.
+  - maximum: `1000` · minimum: `1`
+- `limit` (`load-balancer-pools-patch-pools.query.limit`; integer, optional) — Alias for per_page. Must be 1 or a multiple of 5, up to 1000. Defaults to 25 when neither per_page nor limit is provided. Ignored when per_page is provided.
+  - maximum: `1000` · minimum: `1`
+- `offset` (`load-balancer-pools-patch-pools.query.offset`; integer, optional) — Number of pools to skip before applying changes. Must be zero or a multiple of the effective page size (per_page or limit). Defaults to zero. A nonzero value takes precedence over page.
+  - minimum: `0`
+
 ## Request body
 
 _Required._

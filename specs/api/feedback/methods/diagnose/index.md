@@ -63,7 +63,7 @@ The project feedback prompt.
   "success": true,
   "result": {
     "instructions": "string",
-    "prompt_version": "2026-11-24T00:00:00Z",
+    "prompt_version": "2026-11-24",
     "schema_version": 1,
     "submit": {
       "method": "POST",
@@ -91,7 +91,7 @@ The project feedback prompt.
 - `result` (`feedback-diagnosis.response.200.result`; object, optional)
   - `instructions` (`feedback-diagnosis.response.200.result.instructions`; string, required) — The prompt for the agent, in Markdown.
   - `prompt_version` (`feedback-diagnosis.response.200.result.prompt_version`; string, required) — Version of the prompt in `instructions`.
-    - example: `"2026-11-24T00:00:00Z"`
+    - example: `"2026-11-24"`
   - `schema_version` (`feedback-diagnosis.response.200.result.schema_version`; integer, required) — Version of this response format.
     - one of `1`
   - `submit` (`feedback-diagnosis.response.200.result.submit`; object, required) — How to send the finished report.

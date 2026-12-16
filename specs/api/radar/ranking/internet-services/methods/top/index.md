@@ -33,7 +33,7 @@ Accepted token permissions (at least one required): `User Details Write`, `User 
   - example: `5`
 - `name` (`radar-get-ranking-top-internet-services.query.name`; array of string, optional) — Array of names used to label the series in the response.
 - `date` (`radar-get-ranking-top-internet-services.query.date`; array of string, optional) — Filters results by the specified array of dates.
-  - example: `"2022-09-19T00:00:00Z"`
+  - example: `"2022-09-19"`
 - `format` (`radar-get-ranking-top-internet-services.query.format`; string, optional) — Format in which results will be returned.
   - one of `"JSON"`, `"CSV"` · example: `"json"`
 

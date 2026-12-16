@@ -36,9 +36,9 @@ Requires one of the following:
 ## Query parameters
 
 - `start_date` (`get-org-analytics.query.start_date`; string, optional) — start date in YYYY-MM-DD format
-  - example: `"2022-09-01T00:00:00Z"`
+  - example: `"2022-09-01"`
 - `end_date` (`get-org-analytics.query.end_date`; string, optional) — end date in YYYY-MM-DD format
-  - example: `"2022-09-22T00:00:00Z"`
+  - example: `"2022-09-22"`
 
 ## Code samples
 

@@ -51,6 +51,10 @@ Any of the following, each adding:
       - pattern: `^arn:aws:iam::\d{12}:role\/[\w+=,.@/-]{1,512}$` · example: `"arn:aws:iam::111122223333:role/ai-gateway-bedrock"`
     - `sts_region` (`aig-config-create-providers.1.aws_role.sts_region`; string, required) — AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region.
       - pattern: `^[a-z]{2}(?:-[a-z]+)+-\d{1,2}$` · example: `"us-east-1"`
+    - `identity_tracking` (`aig-config-create-providers.1.aws_role.identity_tracking`; boolean, optional) — Whether AI Gateway tells AWS who made each request. When on, AI Gateway assumes the role a second time with the request's identity as source identity and session tags, so CloudTrail and cost reports show each user. This needs the trust policy to let the role assume itself. When off, every request uses the session named in `role_session_name`. Defaults to on.
+      - example: `true`
+    - `source_identity` (`aig-config-create-providers.1.aws_role.source_identity`; string, optional) — The source identity and session name that AI Gateway sends AWS when the Cloudflare Access principal is a user: the user's ID (`uuid`) or email address (`email`). When the principal is a service token, AI Gateway sends its common name (the Client ID) instead. A value longer than 64 characters is cut to 64. A user value with characters that AWS does not accept is replaced by the user's ID. Defaults to `uuid`.
+      - one of `"uuid"`, `"email"` · example: `"uuid"`
   - `provider_slug` (`aig-config-create-providers.1.provider_slug`; string, required)
     - one of `"aws-bedrock"`
 - `Stored key` (`aig-config-create-providers.2`)
@@ -64,7 +68,9 @@ Any of the following, each adding:
 {
   "alias": "string",
   "aws_role": {
+    "identity_tracking": true,
     "role_arn": "arn:aws:iam::111122223333:role/ai-gateway-bedrock",
+    "source_identity": "uuid",
     "sts_region": "us-east-1"
   },
   "default_config": true,
@@ -181,11 +187,13 @@ Returns the created Object
   "result": {
     "alias": "string",
     "aws_role": {
+      "identity_tracking": true,
       "oidc_audience": "string",
       "oidc_issuer": "string",
       "oidc_subject": "string",
       "role_arn": "arn:aws:iam::111122223333:role/ai-gateway-bedrock",
       "role_session_name": "string",
+      "source_identity": "uuid",
       "sts_region": "us-east-1"
     },
     "default_config": true,
@@ -216,12 +224,16 @@ Returns the created Object
   - `secret_id` (`aig-config-create-providers.response.200.result.secret_id`; string, required)
   - `secret_preview` (`aig-config-create-providers.response.200.result.secret_preview`; string, required)
   - `aws_role` (`aig-config-create-providers.response.200.result.aws_role`; object, optional) — The IAM role AI Gateway assumes for aws-bedrock requests, for a config that holds a role instead of a key.
+    - `identity_tracking` (`aig-config-create-providers.response.200.result.aws_role.identity_tracking`; boolean, required) — Whether AI Gateway tells AWS who made each request. When on, AI Gateway assumes the role a second time with the request's identity as source identity and session tags, so CloudTrail and cost reports show each user. This needs the trust policy to let the role assume itself. When off, every request uses the session named in `role_session_name`. Defaults to on.
+      - example: `true`
     - `oidc_audience` (`aig-config-create-providers.response.200.result.aws_role.oidc_audience`; string, required) — Audience of the IAM OpenID Connect provider. The trust policy requires it as `aud`.
     - `oidc_issuer` (`aig-config-create-providers.response.200.result.aws_role.oidc_issuer`; string, required) — Issuer URL of the IAM OpenID Connect provider to create in your AWS account. The role trusts this provider.
     - `oidc_subject` (`aig-config-create-providers.response.200.result.aws_role.oidc_subject`; string, required) — AI Gateway's identity at the issuer. The trust policy requires it as `sub`.
     - `role_arn` (`aig-config-create-providers.response.200.result.aws_role.role_arn`; string, required) — ARN of the IAM role in your AWS account that AI Gateway assumes for requests. The role's trust policy must allow AI Gateway as the returned OIDC fields describe.
       - pattern: `^arn:aws:iam::\d{12}:role\/[\w+=,.@/-]{1,512}$` · example: `"arn:aws:iam::111122223333:role/ai-gateway-bedrock"`
     - `role_session_name` (`aig-config-create-providers.response.200.result.aws_role.role_session_name`; string, required) — Session name that AI Gateway uses for this account. The trust policy requires it as `sts:RoleSessionName`, so that only requests for this account can assume the role.
+    - `source_identity` (`aig-config-create-providers.response.200.result.aws_role.source_identity`; string, required) — The source identity and session name that AI Gateway sends AWS when the Cloudflare Access principal is a user: the user's ID (`uuid`) or email address (`email`). When the principal is a service token, AI Gateway sends its common name (the Client ID) instead. A value longer than 64 characters is cut to 64. A user value with characters that AWS does not accept is replaced by the user's ID. Defaults to `uuid`.
+      - one of `"uuid"`, `"email"` · example: `"uuid"`
     - `sts_region` (`aig-config-create-providers.response.200.result.aws_role.sts_region`; string, required) — AWS region whose STS endpoint AI Gateway calls to assume the role. STS must be active for this region in your account. It does not set the Bedrock region.
       - pattern: `^[a-z]{2}(?:-[a-z]+)+-\d{1,2}$` · example: `"us-east-1"`
   - `last_used_at` (`aig-config-create-providers.response.200.result.last_used_at`; string, optional, nullable) — UTC date (YYYY-MM-DD) the gateway last selected this key to authenticate a request to the provider, whether or not the request succeeded. Updated at most once a day. Null if the gateway has not used the key since this field was introduced.

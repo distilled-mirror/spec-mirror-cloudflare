@@ -1214,6 +1214,10 @@ Cloudforce One API
 
 7 endpoints
 
+##### [Multipart](https://docs.cf-api-docs.workers.dev/api/cloudforce-one/requests/assets/multipart/)
+
+4 endpoints
+
 #### [Priority](https://docs.cf-api-docs.workers.dev/api/cloudforce-one/requests/priority/)
 
 6 endpoints
@@ -2894,16 +2898,6 @@ Pay Per Use API
 
 1 endpoint
 
-### [Zones](https://docs.cf-api-docs.workers.dev/api/pay-per-use/zones/)
-
-#### [Configuration](https://docs.cf-api-docs.workers.dev/api/pay-per-use/zones/configuration/)
-
-2 endpoints
-
-#### [Eligibility](https://docs.cf-api-docs.workers.dev/api/pay-per-use/zones/eligibility/)
-
-2 endpoints
-
 ### [Deals](https://docs.cf-api-docs.workers.dev/api/pay-per-use/deals/)
 
 4 endpoints
@@ -2912,27 +2906,11 @@ Pay Per Use API
 
 1 endpoint
 
-### [Enabled Domains](https://docs.cf-api-docs.workers.dev/api/pay-per-use/enabled-domains/)
-
-1 endpoint
-
 ### [Enabled Publishers](https://docs.cf-api-docs.workers.dev/api/pay-per-use/enabled-publishers/)
 
 1 endpoint
 
-### [Proposals](https://docs.cf-api-docs.workers.dev/api/pay-per-use/proposals/)
-
-2 endpoints
-
-### [Pricing](https://docs.cf-api-docs.workers.dev/api/pay-per-use/pricing/)
-
-3 endpoints
-
 ### [Usage Reports](https://docs.cf-api-docs.workers.dev/api/pay-per-use/usage-reports/)
-
-1 endpoint
-
-### [Usage Stats](https://docs.cf-api-docs.workers.dev/api/pay-per-use/usage-stats/)
 
 1 endpoint
 

@@ -156,7 +156,7 @@ A ruleset response, or a successful dry-run validation response.
   "result": {
     "description": "A description for my ruleset.",
     "id": "string",
-    "last_updated": "2000-01-01T00:00:00Z",
+    "last_updated": "2000-01-01T00:00:00.000000Z",
     "name": "string",
     "version": "string",
     "kind": "root",
@@ -185,7 +185,7 @@ A ruleset response, or a successful dry-run validation response.
         },
         "expression": "string",
         "id": "string",
-        "last_updated": "2000-01-01T00:00:00Z",
+        "last_updated": "2000-01-01T00:00:00.000000Z",
         "logging": {
           "enabled": true
         },
@@ -233,7 +233,7 @@ A ruleset response, or a successful dry-run validation response.
       - `id` (`deleteAccountRulesetRule.response.200.result.1.id`; string, required) — The unique ID of the ruleset.
         - pattern: `^[0-9a-f]{32}$` · example: `"2f2feab2026849078ba485f918791bdc"`
       - `last_updated` (`deleteAccountRulesetRule.response.200.result.1.last_updated`; string, required) — The timestamp of when the ruleset was last modified.
-        - format: `date-time` · example: `"2000-01-01T00:00:00Z"`
+        - format: `date-time` · example: `"2000-01-01T00:00:00.000000Z"`
       - `name` (`deleteAccountRulesetRule.response.200.result.1.name`; string, required)
       - `version` (`deleteAccountRulesetRule.response.200.result.1.version`; string, required) — The version of the ruleset.
         - pattern: `^[0-9]+$` · example: `"1"`

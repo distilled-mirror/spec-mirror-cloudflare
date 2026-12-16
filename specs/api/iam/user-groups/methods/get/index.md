@@ -155,9 +155,9 @@ User Group Details response
   "messages": [],
   "success": true,
   "result": {
-    "created_on": "2024-03-01T12:21:02Z",
+    "created_on": "2024-03-01T12:21:02.0000Z",
     "id": "023e105f4ecef8ad9ca31a8372d0c353",
-    "modified_on": "2024-03-01T12:21:02Z",
+    "modified_on": "2024-03-01T12:21:02.0000Z",
     "name": "My New User Group",
     "policies": [
       {
@@ -222,11 +222,11 @@ User Group Details response
   - one of `true` · example: `true`
 - `result` (`account-user-group-details.response.200.result`; object, optional) — A group of policies resources.
   - `created_on` (`account-user-group-details.response.200.result.created_on`; string, required) — Timestamp for the creation of the user group
-    - format: `date-time` · example: `"2024-03-01T12:21:02Z"`
+    - format: `date-time` · example: `"2024-03-01T12:21:02.0000Z"`
   - `id` (`account-user-group-details.response.200.result.id`; string, required) — Identifier of the user group.
     - maxLength: `32` · minLength: `32` · example: `"023e105f4ecef8ad9ca31a8372d0c353"`
   - `modified_on` (`account-user-group-details.response.200.result.modified_on`; string, required) — Last time the user group was modified.
-    - format: `date-time` · example: `"2024-03-01T12:21:02Z"`
+    - format: `date-time` · example: `"2024-03-01T12:21:02.0000Z"`
   - `name` (`account-user-group-details.response.200.result.name`; string, required) — Name of the user group.
     - example: `"My New User Group"`
   - `policies` (`account-user-group-details.response.200.result.policies`; array of object, optional) — Policies attached to the User group

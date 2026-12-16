@@ -40,9 +40,9 @@ Requires one of the following:
 _Required._
 
 - `event_end_time` (`waiting-room-patch-event.event_end_time`; string, required) — An ISO 8601 timestamp that marks the end of the event.
-  - example: `"2021-09-28T17:00:00Z"`
+  - example: `"2021-09-28T17:00:00.000Z"`
 - `event_start_time` (`waiting-room-patch-event.event_start_time`; string, required) — An ISO 8601 timestamp that marks the start of the event. At this time, queued users will be processed with the event's configuration. The start time must be at least one minute before `event_end_time`.
-  - example: `"2021-09-28T15:30:00Z"`
+  - example: `"2021-09-28T15:30:00.000Z"`
 - `name` (`waiting-room-patch-event.name`; string, required) — A unique name to identify the event. Only alphanumeric characters, hyphens and underscores are allowed.
   - example: `"production_webinar_event"`
 - `custom_page_html` (`waiting-room-patch-event.custom_page_html`; string, optional, nullable) — If set, the event will override the waiting room's `custom_page_html` property while it is active. If null, the event will inherit it.
@@ -53,7 +53,7 @@ _Required._
 - `new_users_per_minute` (`waiting-room-patch-event.new_users_per_minute`; integer, optional, nullable) — If set, the event will override the waiting room's `new_users_per_minute` property while it is active. If null, the event will inherit it. This can only be set if the event's `total_active_users` property is also set.
   - maximum: `2147483647` · minimum: `200`
 - `prequeue_start_time` (`waiting-room-patch-event.prequeue_start_time`; string, optional, nullable) — An ISO 8601 timestamp that marks when to begin queueing all users before the event starts. The prequeue must start at least five minutes before `event_start_time`.
-  - example: `"2021-09-28T15:00:00Z"`
+  - example: `"2021-09-28T15:00:00.000Z"`
 - `queueing_method` (`waiting-room-patch-event.queueing_method`; string, optional, nullable) — If set, the event will override the waiting room's `queueing_method` property while it is active. If null, the event will inherit it.
   - example: `"random"`
 - `session_duration` (`waiting-room-patch-event.session_duration`; integer, optional, nullable) — If set, the event will override the waiting room's `session_duration` property while it is active. If null, the event will inherit it.
@@ -76,11 +76,11 @@ _Required._
   "custom_page_html": "{{#waitTimeKnown}} {{waitTime}} mins {{/waitTimeKnown}} {{^waitTimeKnown}} Event is prequeueing / Queue all enabled {{/waitTimeKnown}}",
   "description": "Production event - DO NOT MODIFY",
   "disable_session_renewal": true,
-  "event_end_time": "2021-09-28T17:00:00Z",
-  "event_start_time": "2021-09-28T15:30:00Z",
+  "event_end_time": "2021-09-28T17:00:00.000Z",
+  "event_start_time": "2021-09-28T15:30:00.000Z",
   "name": "production_webinar_event",
   "new_users_per_minute": 200,
-  "prequeue_start_time": "2021-09-28T15:00:00Z",
+  "prequeue_start_time": "2021-09-28T15:00:00.000Z",
   "queueing_method": "random",
   "session_duration": 1,
   "shuffle_at_event_start": false,
@@ -109,7 +109,7 @@ cf waiting-rooms events edit <event-id> \
 curl -X PATCH https://api.cloudflare.com/client/v4/zones/$ZONE_ID/waiting_rooms/$WAITING_ROOM_ID/events/$EVENT_ID \
     -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
     -H 'Content-Type: application/json' \
-    -d '{"event_end_time":"2021-09-28T17:00:00Z","event_start_time":"2021-09-28T15:30:00Z","name":"production_webinar_event"}'
+    -d '{"event_end_time":"2021-09-28T17:00:00.000Z","event_start_time":"2021-09-28T15:30:00.000Z","name":"production_webinar_event"}'
 ```
 
 ### TypeScript
@@ -208,13 +208,13 @@ Patch event response
     "custom_page_html": "{{#waitTimeKnown}} {{waitTime}} mins {{/waitTimeKnown}} {{^waitTimeKnown}} Event is prequeueing / Queue all enabled {{/waitTimeKnown}}",
     "description": "Production event - DO NOT MODIFY",
     "disable_session_renewal": true,
-    "event_end_time": "2021-09-28T17:00:00Z",
-    "event_start_time": "2021-09-28T15:30:00Z",
+    "event_end_time": "2021-09-28T17:00:00.000Z",
+    "event_start_time": "2021-09-28T15:30:00.000Z",
     "id": "25756b2dfe6e378a06b033b670413757",
     "modified_on": "2014-01-01T05:20:00.12345Z",
     "name": "production_webinar_event",
     "new_users_per_minute": 200,
-    "prequeue_start_time": "2021-09-28T15:00:00Z",
+    "prequeue_start_time": "2021-09-28T15:00:00.000Z",
     "queueing_method": "random",
     "session_duration": 1,
     "shuffle_at_event_start": false,
@@ -252,9 +252,9 @@ Patch event response
     - default: `""` · example: `"Production event - DO NOT MODIFY"`
   - `disable_session_renewal` (`waiting-room-patch-event.response.200.result.disable_session_renewal`; boolean, optional, nullable) — If set, the event will override the waiting room's `disable_session_renewal` property while it is active. If null, the event will inherit it.
   - `event_end_time` (`waiting-room-patch-event.response.200.result.event_end_time`; string, optional) — An ISO 8601 timestamp that marks the end of the event.
-    - example: `"2021-09-28T17:00:00Z"`
+    - example: `"2021-09-28T17:00:00.000Z"`
   - `event_start_time` (`waiting-room-patch-event.response.200.result.event_start_time`; string, optional) — An ISO 8601 timestamp that marks the start of the event. At this time, queued users will be processed with the event's configuration. The start time must be at least one minute before `event_end_time`.
-    - example: `"2021-09-28T15:30:00Z"`
+    - example: `"2021-09-28T15:30:00.000Z"`
   - `id` (`waiting-room-patch-event.response.200.result.id`; string, optional)
     - example: `"25756b2dfe6e378a06b033b670413757"`
   - `modified_on` (`waiting-room-patch-event.response.200.result.modified_on`; string, optional)
@@ -264,7 +264,7 @@ Patch event response
   - `new_users_per_minute` (`waiting-room-patch-event.response.200.result.new_users_per_minute`; integer, optional, nullable) — If set, the event will override the waiting room's `new_users_per_minute` property while it is active. If null, the event will inherit it. This can only be set if the event's `total_active_users` property is also set.
     - maximum: `2147483647` · minimum: `200`
   - `prequeue_start_time` (`waiting-room-patch-event.response.200.result.prequeue_start_time`; string, optional, nullable) — An ISO 8601 timestamp that marks when to begin queueing all users before the event starts. The prequeue must start at least five minutes before `event_start_time`.
-    - example: `"2021-09-28T15:00:00Z"`
+    - example: `"2021-09-28T15:00:00.000Z"`
   - `queueing_method` (`waiting-room-patch-event.response.200.result.queueing_method`; string, optional, nullable) — If set, the event will override the waiting room's `queueing_method` property while it is active. If null, the event will inherit it.
     - example: `"random"`
   - `session_duration` (`waiting-room-patch-event.response.200.result.session_duration`; integer, optional, nullable) — If set, the event will override the waiting room's `session_duration` property while it is active. If null, the event will inherit it.

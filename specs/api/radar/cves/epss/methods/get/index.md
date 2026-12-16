@@ -71,19 +71,19 @@ Successful response.
     "events": [
       {
         "changed": 0.5,
-        "date": "2025-03-17T00:00:00Z",
+        "date": "2025-03-17",
         "model": "v2025.03.14",
         "type": "MODEL"
       }
     ],
     "scores": [
       {
-        "date": "2024-04-13T00:00:00Z",
+        "date": "2024-04-13",
         "percentile": 0.99953,
         "score": 0.94358
       }
     ],
-    "until": "2026-11-26T00:00:00Z"
+    "until": "2026-11-26"
   },
   "success": true
 }
@@ -94,7 +94,7 @@ Successful response.
     - example: `"CVE-2024-3400"`
   - `events` (`radar-get-cve-epss.response.200.result.events`; array of object, required) — Days in the range when FIRST changed all scores at once, oldest first.
     - `date` (`radar-get-cve-epss.response.200.result.events.date`; string, required) — The day, `YYYY-MM-DD`.
-      - example: `"2025-03-17T00:00:00Z"`
+      - example: `"2025-03-17"`
     - `type` (`radar-get-cve-epss.response.200.result.events.type`; string, required) — `MODEL`: FIRST released a new model. `SHIFT`: at least a quarter of all scores changed that day.
       - one of `"MODEL"`, `"SHIFT"`
     - `changed` (`radar-get-cve-epss.response.200.result.events.changed`; number, optional) — The share of scored CVEs whose score changed from the day before, 0 to 1; `SHIFT` only.
@@ -103,13 +103,13 @@ Successful response.
       - example: `"v2025.03.14"`
   - `scores` (`radar-get-cve-epss.response.200.result.scores`; array of object, required) — Points where the score or percentile changed, oldest first. Each holds from its `date` until the next point, or `until` for the last, so draw them as steps. The first is the one in effect at `dateStart`, dated `dateStart`. Empty for CVEs FIRST never scored.
     - `date` (`radar-get-cve-epss.response.200.result.scores.date`; string, required) — The day the score and percentile took effect, `YYYY-MM-DD`.
-      - example: `"2024-04-13T00:00:00Z"`
+      - example: `"2024-04-13"`
     - `percentile` (`radar-get-cve-epss.response.200.result.scores.percentile`; number, required, nullable) — Share of scored CVEs with the same score or lower, 0 to 1, within 0.01 until the next point. `null` before FIRST published percentiles, or with a `null` score.
       - maximum: `1` · minimum: `0` · example: `0.99953`
     - `score` (`radar-get-cve-epss.response.200.result.scores.score`; number, required, nullable) — Probability of exploitation in the next 30 days, 0 to 1. `null` from a day FIRST stopped scoring the CVE.
       - maximum: `1` · minimum: `0` · example: `0.94358`
   - `until` (`radar-get-cve-epss.response.200.result.until`; string, required, nullable) — The last day the history covers, `YYYY-MM-DD`: FIRST's latest file applied in the range. `null` before the history starts.
-    - example: `"2026-11-26T00:00:00Z"`
+    - example: `"2026-11-26"`
 - `success` (`radar-get-cve-epss.response.200.success`; boolean, required)
   - example: `true`
 

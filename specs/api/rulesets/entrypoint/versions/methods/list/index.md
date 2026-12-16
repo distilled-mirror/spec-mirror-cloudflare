@@ -140,7 +140,7 @@ A rulesets response.
     {
       "description": "A description for my ruleset.",
       "id": "string",
-      "last_updated": "2000-01-01T00:00:00Z",
+      "last_updated": "2000-01-01T00:00:00.000000Z",
       "name": "string",
       "version": "string",
       "kind": "root",
@@ -177,7 +177,7 @@ A rulesets response.
   - `id` (`listAccountEntrypointRulesetVersions.response.200.result.id`; string, required) — The unique ID of the ruleset.
     - pattern: `^[0-9a-f]{32}$` · example: `"2f2feab2026849078ba485f918791bdc"`
   - `last_updated` (`listAccountEntrypointRulesetVersions.response.200.result.last_updated`; string, required) — The timestamp of when the ruleset was last modified.
-    - format: `date-time` · example: `"2000-01-01T00:00:00Z"`
+    - format: `date-time` · example: `"2000-01-01T00:00:00.000000Z"`
   - `name` (`listAccountEntrypointRulesetVersions.response.200.result.name`; string, required)
   - `version` (`listAccountEntrypointRulesetVersions.response.200.result.version`; string, required) — The version of the ruleset.
     - pattern: `^[0-9]+$` · example: `"1"`

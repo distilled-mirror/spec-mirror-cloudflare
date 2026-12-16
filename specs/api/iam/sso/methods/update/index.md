@@ -156,11 +156,11 @@ Update SSO connector state response
   "messages": [],
   "success": true,
   "result": {
-    "created_on": "2025-01-01T12:21:02Z",
+    "created_on": "2025-01-01T12:21:02.0000Z",
     "email_domain": "example.com",
     "enabled": false,
     "id": "023e105f4ecef8ad9ca31a8372d0c353",
-    "updated_on": "2025-01-01T12:21:02Z",
+    "updated_on": "2025-01-01T12:21:02.0000Z",
     "use_fedramp_language": false,
     "verification": {
       "code": "cloudflare_dashboard_sso=023e105f4ecef8ad9ca31a8372d0c353",
@@ -190,7 +190,7 @@ Update SSO connector state response
   - one of `true` · example: `true`
 - `result` (`update-sso-connector-state.response.200.result`; object, optional)
   - `created_on` (`update-sso-connector-state.response.200.result.created_on`; string, optional) — Timestamp for the creation of the SSO connector
-    - format: `date-time` · example: `"2025-01-01T12:21:02Z"`
+    - format: `date-time` · example: `"2025-01-01T12:21:02.0000Z"`
   - `email_domain` (`update-sso-connector-state.response.200.result.email_domain`; string, optional)
     - example: `"example.com"`
   - `enabled` (`update-sso-connector-state.response.200.result.enabled`; boolean, optional)
@@ -198,7 +198,7 @@ Update SSO connector state response
   - `id` (`update-sso-connector-state.response.200.result.id`; string, optional) — SSO Connector identifier tag.
     - maxLength: `32` · minLength: `32` · example: `"023e105f4ecef8ad9ca31a8372d0c353"`
   - `updated_on` (`update-sso-connector-state.response.200.result.updated_on`; string, optional) — Timestamp for the last update of the SSO connector
-    - format: `date-time` · example: `"2025-01-01T12:21:02Z"`
+    - format: `date-time` · example: `"2025-01-01T12:21:02.0000Z"`
   - `use_fedramp_language` (`update-sso-connector-state.response.200.result.use_fedramp_language`; boolean, optional) — Controls the display of FedRAMP language to the user during SSO login
     - default: `false` · example: `false`
   - `verification` (`update-sso-connector-state.response.200.result.verification`; object, optional)

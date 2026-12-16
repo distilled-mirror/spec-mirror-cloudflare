@@ -27,6 +27,10 @@ Accepted token permissions (at least one required): `Load Balancing: Monitors an
 
 ## Query parameters
 
+- `page` (`load-balancer-healthcheck-events-list-healthcheck-events.query.page`; integer, optional) — Page number of health events, starting at 1.
+  - minimum: `1` · default: `1`
+- `per_page` (`load-balancer-healthcheck-events-list-healthcheck-events.query.per_page`; integer, optional) — Number of health events per page.
+  - maximum: `100` · minimum: `1` · default: `50`
 - `until` (`load-balancer-healthcheck-events-list-healthcheck-events.query.until`; string, optional) — End date and time of requesting data period in the ISO8601 format.
   - format: `date-time` · example: `"2016-11-11T13:00:00Z"`
 - `pool_name` (`load-balancer-healthcheck-events-list-healthcheck-events.query.pool_name`; string, optional) — The name for the pool to filter.

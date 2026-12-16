@@ -38,9 +38,9 @@ Requires one of the following:
 - `end` (`email_security_get_phishguard_reports.query.end`; string, optional) — End of the time range (RFC3339). Takes precedence over to_date.
   - format: `date-time` · example: `"2020-09-01T00:00:00Z"`
 - `from_date` (`email_security_get_phishguard_reports.query.from_date`; string, optional, deprecated) — Deprecated, use `start` instead. Start date in YYYY-MM-DD format.
-  - format: `date` · example: `"2020-08-01T00:00:00Z"`
+  - format: `date` · example: `"2020-08-01"`
 - `to_date` (`email_security_get_phishguard_reports.query.to_date`; string, optional, deprecated) — Deprecated, use `end` instead. End date in YYYY-MM-DD format.
-  - format: `date` · example: `"2020-09-01T00:00:00Z"`
+  - format: `date` · example: `"2020-09-01"`
 - `page` (`email_security_get_phishguard_reports.query.page`; integer, optional) — Current page within paginated list of results.
   - minimum: `1` · default: `1` · example: `1`
 - `per_page` (`email_security_get_phishguard_reports.query.per_page`; integer, optional) — The number of results per page. Maximum value is 1000.

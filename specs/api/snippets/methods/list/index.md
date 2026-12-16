@@ -149,8 +149,8 @@ A snippets response.
   "success": true,
   "result": [
     {
-      "created_on": "2000-01-01T00:00:00Z",
-      "modified_on": "2000-01-01T00:00:00Z",
+      "created_on": "2000-01-01T00:00:00.000000Z",
+      "modified_on": "2000-01-01T00:00:00.000000Z",
       "snippet_name": "my_snippet"
     }
   ],
@@ -175,11 +175,11 @@ A snippets response.
   - one of `true`
 - `result` (`listZoneSnippets.response.200.result`; array of object, required) — Contain snippets.
   - `created_on` (`listZoneSnippets.response.200.result.created_on`; string, required) — Indicates when the snippet was created.
-    - format: `date-time` · example: `"2000-01-01T00:00:00Z"`
+    - format: `date-time` · example: `"2000-01-01T00:00:00.000000Z"`
   - `snippet_name` (`listZoneSnippets.response.200.result.snippet_name`; string, required) — Identify the snippet.
     - pattern: `^[A-Za-z0-9_]+$` · example: `"my_snippet"`
   - `modified_on` (`listZoneSnippets.response.200.result.modified_on`; string, optional) — Indicates when the snippet was last modified.
-    - format: `date-time` · example: `"2000-01-01T00:00:00Z"`
+    - format: `date-time` · example: `"2000-01-01T00:00:00.000000Z"`
 - `result_info` (`listZoneSnippets.response.200.result_info`; object, optional) — Additional information to navigate the results.
   - `count` (`listZoneSnippets.response.200.result_info.count`; integer, required) — Specify the number of results in the current page.
     - minimum: `0` · example: `25`

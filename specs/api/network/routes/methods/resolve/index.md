@@ -136,7 +136,7 @@ Get tunnel route by IP response
   "result": {
     "comment": "Example comment for this route.",
     "created_at": "2021-01-25T18:22:34.317854Z",
-    "deleted_at": "2009-11-10T23:00:00Z",
+    "deleted_at": "2009-11-10T23:00:00.000000Z",
     "id": "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415",
     "network": "172.16.0.0/16",
     "tun_type": "cfd_tunnel",
@@ -167,7 +167,7 @@ Get tunnel route by IP response
   - `created_at` (`tunnel-route-get-tunnel-route-by-ip.response.200.result.created_at`; string, optional) — Timestamp of when the resource was created.
     - format: `date-time` · example: `"2021-01-25T18:22:34.317854Z"`
   - `deleted_at` (`tunnel-route-get-tunnel-route-by-ip.response.200.result.deleted_at`; string, optional) — Timestamp of when the resource was deleted. If `null`, the resource has not been deleted.
-    - format: `date-time` · example: `"2009-11-10T23:00:00Z"`
+    - format: `date-time` · example: `"2009-11-10T23:00:00.000000Z"`
   - `id` (`tunnel-route-get-tunnel-route-by-ip.response.200.result.id`; string, optional) — UUID of the route.
     - maxLength: `36` · example: `"f70ff985-a4ef-4643-bbbc-4a0ed4fc8415"`
   - `network` (`tunnel-route-get-tunnel-route-by-ip.response.200.result.network`; string, optional) — The private IPv4 or IPv6 range connected by the route, in CIDR notation.

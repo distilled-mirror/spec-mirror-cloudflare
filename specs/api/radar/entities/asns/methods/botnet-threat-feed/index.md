@@ -138,8 +138,8 @@ Successful response.
       }
     ],
     "meta": {
-      "compareDate": "2026-01-28T00:00:00Z",
-      "date": "2026-02-04T00:00:00Z",
+      "compareDate": "2026-01-28",
+      "date": "2026-02-04",
       "total": 50
     }
   },
@@ -161,11 +161,11 @@ Successful response.
       - example: `-2`
   - `meta` (`radar-get-as-botnet-threat-feed.response.200.result.meta`; object, required)
     - `date` (`radar-get-as-botnet-threat-feed.response.200.result.meta.date`; string, required)
-      - example: `"2026-02-04T00:00:00Z"`
+      - example: `"2026-02-04"`
     - `total` (`radar-get-as-botnet-threat-feed.response.200.result.meta.total`; integer, required)
       - example: `50`
     - `compareDate` (`radar-get-as-botnet-threat-feed.response.200.result.meta.compareDate`; string, optional)
-      - example: `"2026-01-28T00:00:00Z"`
+      - example: `"2026-01-28"`
 - `success` (`radar-get-as-botnet-threat-feed.response.200.success`; boolean, required)
   - example: `true`
 

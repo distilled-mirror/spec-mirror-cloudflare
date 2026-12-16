@@ -101,7 +101,7 @@ List Preview Deployments success.
         "cross_version_cache": true,
         "enabled": true
       },
-      "compatibility_date": "2021-01-01T00:00:00Z",
+      "compatibility_date": "2021-01-01",
       "compatibility_flags": [
         "nodejs_compat"
       ],
@@ -644,7 +644,7 @@ List Preview Deployments success.
     - `cross_version_cache` (`workers.previews.deployments.list.response.200.result.cache_options.cross_version_cache`; boolean, optional) — Whether cached responses are shared across Worker version uploads. This is independent of `enabled`. It can stay true while caching is off, so the preference survives turning caching off and back on.
       - default: `false` · example: `true`
   - `compatibility_date` (`workers.previews.deployments.list.response.200.result.compatibility_date`; string, optional) — Date indicating targeted support in the Workers runtime. Backwards incompatible fixes to the runtime following this date will not affect this Worker.
-    - example: `"2021-01-01T00:00:00Z"`
+    - example: `"2021-01-01"`
   - `compatibility_flags` (`workers.previews.deployments.list.response.200.result.compatibility_flags`; array of string, optional) — Flags that enable or disable certain features in the Workers runtime. Used to enable upcoming features or opt in or out of specific changes not included in a `compatibility_date`.
     - default: `[]` · example: `["nodejs_compat"]`
   - `containers` (`workers.previews.deployments.list.response.200.result.containers`; array of object, optional) — List of containers attached to a Worker. Containers can only be attached to Durable Object classes of this Worker script.

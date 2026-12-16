@@ -141,7 +141,7 @@ Worker Details Response (Workers for Platforms).
         "cross_version_cache": true,
         "enabled": true
       },
-      "compatibility_date": "2021-01-01T00:00:00Z",
+      "compatibility_date": "2021-01-01",
       "compatibility_flags": [
         "nodejs_compat"
       ],
@@ -272,7 +272,7 @@ Worker Details Response (Workers for Platforms).
       - `cross_version_cache` (`namespace-worker-script-worker-details.response.200.result.script.cache_options.cross_version_cache`; boolean, optional) — Whether cached responses are shared across Worker version uploads. This is independent of `enabled`. It can stay true while caching is off, so the preference survives turning caching off and back on.
         - default: `false` · example: `true`
     - `compatibility_date` (`namespace-worker-script-worker-details.response.200.result.script.compatibility_date`; string, optional) — Date indicating targeted support in the Workers runtime. Backwards incompatible fixes to the runtime following this date will not affect this Worker.
-      - example: `"2021-01-01T00:00:00Z"`
+      - example: `"2021-01-01"`
     - `compatibility_flags` (`namespace-worker-script-worker-details.response.200.result.script.compatibility_flags`; array of string, optional) — Flags that enable or disable certain features in the Workers runtime. Used to enable upcoming features or opt in or out of specific changes not included in a `compatibility_date`.
       - default: `[]` · example: `["nodejs_compat"]`
     - `created_on` (`namespace-worker-script-worker-details.response.200.result.script.created_on`; string, optional) — When the script was created.

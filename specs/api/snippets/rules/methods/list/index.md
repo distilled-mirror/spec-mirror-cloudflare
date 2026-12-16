@@ -163,7 +163,7 @@ A snippet rules response.
       "enabled": true,
       "expression": "ip.src eq 1.1.1.1",
       "id": "3a03d665bac047339bb530ecb439a90d",
-      "last_updated": "2000-01-01T00:00:00Z",
+      "last_updated": "2000-01-01T00:00:00.000000Z",
       "snippet_name": "my_snippet"
     }
   ]
@@ -185,7 +185,7 @@ A snippet rules response.
   - `id` (`listZoneSnippetRules.response.200.result.id`; string, required) — Specify the unique ID of the rule.
     - pattern: `^[0-9a-f]{32}$` · example: `"3a03d665bac047339bb530ecb439a90d"`
   - `last_updated` (`listZoneSnippetRules.response.200.result.last_updated`; string, required) — Specify the timestamp of when the rule was last modified.
-    - format: `date-time` · example: `"2000-01-01T00:00:00Z"`
+    - format: `date-time` · example: `"2000-01-01T00:00:00.000000Z"`
   - `snippet_name` (`listZoneSnippetRules.response.200.result.snippet_name`; string, required) — Identify the snippet.
     - pattern: `^[A-Za-z0-9_]+$` · example: `"my_snippet"`
   - `description` (`listZoneSnippetRules.response.200.result.description`; string, optional) — Provide an informative description of the rule.

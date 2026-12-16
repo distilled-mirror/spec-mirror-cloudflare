@@ -100,8 +100,8 @@ List D1 databases by usage response
     "count": 1,
     "order_by": "rows_read",
     "query_window": {
-      "from": "2026-10-01T00:00:00Z",
-      "to": "2026-10-02T00:00:00Z"
+      "from": "2026-10-01T00:00:00.000Z",
+      "to": "2026-10-02T00:00:00.000Z"
     }
   }
 }
@@ -137,9 +137,9 @@ List D1 databases by usage response
     - one of `"rows_read"`, `"rows_written"`, `"queries"`
   - `query_window` (`d1-list-insights-databases.response.200.result_info.query_window`; object, optional) — The resolved window, in UTC. `from` is inclusive, `to` is exclusive.
     - `from` (`d1-list-insights-databases.response.200.result_info.query_window.from`; string, optional)
-      - format: `date-time` · example: `"2026-10-01T00:00:00Z"`
+      - format: `date-time` · example: `"2026-10-01T00:00:00.000Z"`
     - `to` (`d1-list-insights-databases.response.200.result_info.query_window.to`; string, optional)
-      - format: `date-time` · example: `"2026-10-02T00:00:00Z"`
+      - format: `date-time` · example: `"2026-10-02T00:00:00.000Z"`
 
 ### 4XX
 

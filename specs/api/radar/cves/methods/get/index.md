@@ -218,7 +218,7 @@ Successful response.
               "strategy": "string"
             }
           ],
-          "modified": "2025-04-03T00:00:00Z",
+          "modified": "2025-04-03",
           "name": "Deserialization of Untrusted Data",
           "observedExamples": [
             {
@@ -259,7 +259,7 @@ Successful response.
               "view": "string"
             }
           ],
-          "submitted": "2006-07-19T00:00:00Z",
+          "submitted": "2006-07-19",
           "taxonomyMappings": [
             {
               "fit": "string",
@@ -371,7 +371,7 @@ Successful response.
         - `effectivenessNotes` (`radar-get-cve.response.200.result.cve.weaknesses.mitigations.effectivenessNotes`; string, optional) — More about how effective it is.
         - `strategy` (`radar-get-cve.response.200.result.cve.weaknesses.mitigations.strategy`; string, optional) — The strategy, e.g. `Input Validation`.
       - `modified` (`radar-get-cve.response.200.result.cve.weaknesses.modified`; string, optional) — When MITRE last changed it, `YYYY-MM-DD`.
-        - example: `"2025-04-03T00:00:00Z"`
+        - example: `"2025-04-03"`
       - `name` (`radar-get-cve.response.200.result.cve.weaknesses.name`; string, optional) — MITRE's name; left out for IDs its catalog doesn't list.
         - example: `"Deserialization of Untrusted Data"`
       - `observedExamples` (`radar-get-cve.response.200.result.cve.weaknesses.observedExamples`; array of object, optional) — Real vulnerabilities that show it.
@@ -403,7 +403,7 @@ Successful response.
         - `nature` (`radar-get-cve.response.200.result.cve.weaknesses.relatedWeaknesses.nature`; string, required) — e.g. `ChildOf`, `CanPrecede`.
         - `view` (`radar-get-cve.response.200.result.cve.weaknesses.relatedWeaknesses.view`; string, optional) — The view the relationship is in, e.g. `1000`.
       - `submitted` (`radar-get-cve.response.200.result.cve.weaknesses.submitted`; string, optional) — When MITRE added it, `YYYY-MM-DD`.
-        - example: `"2006-07-19T00:00:00Z"`
+        - example: `"2006-07-19"`
       - `taxonomyMappings` (`radar-get-cve.response.200.result.cve.weaknesses.taxonomyMappings`; array of object, optional) — Entries in other taxonomies it maps to.
         - `taxonomy` (`radar-get-cve.response.200.result.cve.weaknesses.taxonomyMappings.taxonomy`; string, required) — The taxonomy.
           - example: `"OWASP Top Ten 2004"`

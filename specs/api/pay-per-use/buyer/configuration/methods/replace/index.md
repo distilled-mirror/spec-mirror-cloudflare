@@ -15,7 +15,7 @@ Path: API Reference › Pay Per Use › Buyer › Configuration
 
 URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/pay-per-use/buyer/configuration`
 
-Creates or updates the pay-per-use operator configuration for an account. The request replaces the whole configuration and only name is required: enabled is false and default_price_usd_microcents is unset when they are omitted or null, for an existing operator too. Re-enabling a disabled operator billed through Stripe requires completed Stripe onboarding, while an operator billed manually does not; an already-enabled operator is not affected by later Stripe status changes. A Cloudflare-verified operator's name cannot be changed, but its default price can.
+Creates or updates the pay-per-use buyer display name for an account while Cloudflare has not verified it. Only Cloudflare enables or verifies a buyer, and those read-only states are preserved on an existing buyer.
 
 Accepted token permissions (at least one required): `Account Settings Write`.
 
@@ -37,16 +37,11 @@ _Required._
 Pay-per-use operator configuration
 
 - `name` (`pay-per-crawl.putPPUBuyerConfiguration.name`; string, required)
-- `default_price_usd_microcents` (`pay-per-crawl.putPPUBuyerConfiguration.default_price_usd_microcents`; integer, optional, nullable) — Default price of one use in microcents. 1 USD = 100,000,000 microcents. Must be a multiple of 100 ($0.000001) between $0.001 and $9,999.999. Optional: when omitted or null the operator has no default price, and one it had is cleared.
-  - maximum: `999999900000` · minimum: `100000`
-- `enabled` (`pay-per-crawl.putPPUBuyerConfiguration.enabled`; boolean, optional, nullable) — Optional: when omitted or null the operator is disabled.
 
 ## Example request
 
 ```json
 {
-  "default_price_usd_microcents": 100000,
-  "enabled": true,
   "name": "string"
 }
 ```
@@ -143,7 +138,6 @@ OK
   ],
   "result": {
     "cf_verified": true,
-    "default_price_usd_microcents": 100000,
     "enabled": true,
     "name": "string"
   },
@@ -196,11 +190,9 @@ OK
     - `parameter` (`pay-per-crawl.putPPUBuyerConfiguration.response.200.messages.source.parameter`; string, optional) — Parameter is a string indicating which URI query parameter caused the error.
     - `parameter_value_index` (`pay-per-crawl.putPPUBuyerConfiguration.response.200.messages.source.parameter_value_index`; integer, optional) — ParameterPosition indicates position of parameter value which caused the error, for cases when there are multiple values for the same parameter.
     - `pointer` (`pay-per-crawl.putPPUBuyerConfiguration.response.200.messages.source.pointer`; array of string, optional) — Pointer is a JSON Pointer [RFC6901] to the associated entity in the request document e.g. "/data" for a primary data object, or "/data/attributes/title" for a specific attribute.
-- `result` (`pay-per-crawl.putPPUBuyerConfiguration.response.200.result`; object, optional) — The operator configuration as write responses return it. Requests cannot set cf_verified.
+- `result` (`pay-per-crawl.putPPUBuyerConfiguration.response.200.result`; object, optional) — The operator configuration as write responses return it. Only Cloudflare sets enabled and cf_verified.
   - `cf_verified` (`pay-per-crawl.putPPUBuyerConfiguration.response.200.result.cf_verified`; boolean, required) — Whether Cloudflare has verified the operator. Set by Cloudflare only.
-  - `default_price_usd_microcents` (`pay-per-crawl.putPPUBuyerConfiguration.response.200.result.default_price_usd_microcents`; integer, required, nullable) — Default price of one use in microcents. 1 USD = 100,000,000 microcents. Null until the buyer sets one.
-    - maximum: `999999900000` · minimum: `100000`
-  - `enabled` (`pay-per-crawl.putPPUBuyerConfiguration.response.200.result.enabled`; boolean, required)
+  - `enabled` (`pay-per-crawl.putPPUBuyerConfiguration.response.200.result.enabled`; boolean, required) — Whether Cloudflare has enabled the operator. Set by Cloudflare only.
   - `name` (`pay-per-crawl.putPPUBuyerConfiguration.response.200.result.name`; string, required)
 - `result_info` (`pay-per-crawl.putPPUBuyerConfiguration.response.200.result_info`; object, optional)
   - `count` (`pay-per-crawl.putPPUBuyerConfiguration.response.200.result_info.count`; integer, optional)

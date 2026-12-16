@@ -478,7 +478,7 @@ Get project response.
           "BROWSER": {}
         },
         "build_image_major_version": 3,
-        "compatibility_date": "2025-01-01T00:00:00Z",
+        "compatibility_date": "2025-01-01",
         "compatibility_flags": [
           "url_standard"
         ],
@@ -565,7 +565,7 @@ Get project response.
           "BROWSER": {}
         },
         "build_image_major_version": 3,
-        "compatibility_date": "2025-01-01T00:00:00Z",
+        "compatibility_date": "2025-01-01",
         "compatibility_flags": [
           "url_standard"
         ],
@@ -907,7 +907,7 @@ Get project response.
       - `build_image_major_version` (`pages-project-get-project.response.200.result.deployment_configs.preview.build_image_major_version`; integer, required) — The major version of the build image to use for Pages Functions. Version 1 is retired and its projects are moved to version 3. Once a project's builds have been moved, this is the version the builds run on and `build_image_auto_upgrade` is set on the project.
         - example: `3`
       - `compatibility_date` (`pages-project-get-project.response.200.result.deployment_configs.preview.compatibility_date`; string, required) — Compatibility date used for Pages Functions.
-        - example: `"2025-01-01T00:00:00Z"`
+        - example: `"2025-01-01"`
       - `compatibility_flags` (`pages-project-get-project.response.200.result.deployment_configs.preview.compatibility_flags`; array of string, required) — Compatibility flags used for Pages Functions.
         - example: `["url_standard"]`
       - `env_vars` (`pages-project-get-project.response.200.result.deployment_configs.preview.env_vars`; map of one of, required, nullable) — Environment variables used for builds and Pages Functions.
@@ -955,7 +955,7 @@ Get project response.
       - `build_image_major_version` (`pages-project-get-project.response.200.result.deployment_configs.production.build_image_major_version`; integer, required) — The major version of the build image to use for Pages Functions. Version 1 is retired and its projects are moved to version 3. Once a project's builds have been moved, this is the version the builds run on and `build_image_auto_upgrade` is set on the project.
         - example: `3`
       - `compatibility_date` (`pages-project-get-project.response.200.result.deployment_configs.production.compatibility_date`; string, required) — Compatibility date used for Pages Functions.
-        - example: `"2025-01-01T00:00:00Z"`
+        - example: `"2025-01-01"`
       - `compatibility_flags` (`pages-project-get-project.response.200.result.deployment_configs.production.compatibility_flags`; array of string, required) — Compatibility flags used for Pages Functions.
         - example: `["url_standard"]`
       - `env_vars` (`pages-project-get-project.response.200.result.deployment_configs.production.env_vars`; map of one of, required, nullable) — Environment variables used for builds and Pages Functions.

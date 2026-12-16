@@ -174,7 +174,7 @@ Returns the owning account's complete tag projection.
       "categoryUuid": "12345678-1234-1234-1234-1234567890ab",
       "confidence": 8,
       "createdAt": "string",
-      "dateOfDiscovery": "2024-01-15T00:00:00Z",
+      "dateOfDiscovery": "2024-01-15",
       "description": "string",
       "externalReferenceLinks": [
         "string"
@@ -284,7 +284,7 @@ Returns the owning account's complete tag projection.
     - maximum: `10` · minimum: `1` · example: `8`
   - `createdAt` (`get_TagList.response.200.tags.createdAt`; string, optional)
   - `dateOfDiscovery` (`get_TagList.response.200.tags.dateOfDiscovery`; string, optional)
-    - example: `"2024-01-15T00:00:00Z"`
+    - example: `"2024-01-15"`
   - `description` (`get_TagList.response.200.tags.description`; string, optional)
   - `externalReferenceLinks` (`get_TagList.response.200.tags.externalReferenceLinks`; array of string, optional)
   - `externalReferences` (`get_TagList.response.200.tags.externalReferences`; array of object, optional) — Structured external references ({ url, description }). Public: returned to all accounts.

@@ -174,8 +174,8 @@ Return a snippet response.
   ],
   "success": true,
   "result": {
-    "created_on": "2000-01-01T00:00:00Z",
-    "modified_on": "2000-01-01T00:00:00Z",
+    "created_on": "2000-01-01T00:00:00.000000Z",
+    "modified_on": "2000-01-01T00:00:00.000000Z",
     "snippet_name": "my_snippet"
   }
 }
@@ -192,11 +192,11 @@ Return a snippet response.
   - one of `true`
 - `result` (`getZoneSnippet.response.200.result`; object, required) — Define a snippet.
   - `created_on` (`getZoneSnippet.response.200.result.created_on`; string, required) — Indicates when the snippet was created.
-    - format: `date-time` · example: `"2000-01-01T00:00:00Z"`
+    - format: `date-time` · example: `"2000-01-01T00:00:00.000000Z"`
   - `snippet_name` (`getZoneSnippet.response.200.result.snippet_name`; string, required) — Identify the snippet.
     - pattern: `^[A-Za-z0-9_]+$` · example: `"my_snippet"`
   - `modified_on` (`getZoneSnippet.response.200.result.modified_on`; string, optional) — Indicates when the snippet was last modified.
-    - format: `date-time` · example: `"2000-01-01T00:00:00Z"`
+    - format: `date-time` · example: `"2000-01-01T00:00:00.000000Z"`
 
 ### 4XX
 

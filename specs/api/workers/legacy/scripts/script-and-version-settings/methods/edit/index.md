@@ -406,7 +406,7 @@ _Required._
     - `cross_version_cache` (`worker-script-patch-settings.settings.cache_options.cross_version_cache`; boolean, optional) — Whether cached responses are shared across Worker version uploads. This is independent of `enabled`. It can stay true while caching is off, so the preference survives turning caching off and back on.
       - default: `false` · example: `true`
   - `compatibility_date` (`worker-script-patch-settings.settings.compatibility_date`; string, optional) — Date indicating targeted support in the Workers runtime. Backwards incompatible fixes to the runtime following this date will not affect this Worker.
-    - default: `""` · example: `"2021-01-01T00:00:00Z"`
+    - default: `""` · example: `"2021-01-01"`
   - `compatibility_flags` (`worker-script-patch-settings.settings.compatibility_flags`; array of string, optional) — Flags that enable or disable certain features in the Workers runtime. Used to enable upcoming features or opt in or out of specific changes not included in a `compatibility_date`.
     - default: `[]` · example: `["nodejs_compat"]`
   - `exports` (`worker-script-patch-settings.settings.exports`; map of one of, optional) — Declarative exports for the Worker. Worker entrypoint entries (`type: worker`) carry cache configuration for that entrypoint.
@@ -1211,7 +1211,7 @@ Patch settings.
     - `cross_version_cache` (`worker-script-patch-settings.response.200.result.cache_options.cross_version_cache`; boolean, optional) — Whether cached responses are shared across Worker version uploads. This is independent of `enabled`. It can stay true while caching is off, so the preference survives turning caching off and back on.
       - default: `false` · example: `true`
   - `compatibility_date` (`worker-script-patch-settings.response.200.result.compatibility_date`; string, optional) — Date indicating targeted support in the Workers runtime. Backwards incompatible fixes to the runtime following this date will not affect this Worker.
-    - default: `""` · example: `"2021-01-01T00:00:00Z"`
+    - default: `""` · example: `"2021-01-01"`
   - `compatibility_flags` (`worker-script-patch-settings.response.200.result.compatibility_flags`; array of string, optional) — Flags that enable or disable certain features in the Workers runtime. Used to enable upcoming features or opt in or out of specific changes not included in a `compatibility_date`.
     - default: `[]` · example: `["nodejs_compat"]`
   - `exports_reconciliation` (`worker-script-patch-settings.response.200.result.exports_reconciliation`; object, optional) — Summary of the declarative exports reconciliation that ran on this upload. Populated only when the uploaded metadata included an `exports` block. Durable Object entries drive reconciliation; `type: worker` entries do not contribute to this summary.

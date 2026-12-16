@@ -60,7 +60,7 @@ Current settings
   "messages": [],
   "result": {
     "enabled": true,
-    "updated_at": "2026-01-01T00:00:00Z"
+    "updated_at": "2026-01-01T00:00:00.000Z"
   },
   "success": true
 }
@@ -74,7 +74,7 @@ Current settings
   - `enabled` (`network-quality-get-settings.response.200.result.enabled`; boolean, required)
     - example: `true`
   - `updated_at` (`network-quality-get-settings.response.200.result.updated_at`; string, optional)
-    - format: `date-time` · example: `"2026-01-01T00:00:00Z"`
+    - format: `date-time` · example: `"2026-01-01T00:00:00.000Z"`
 - `success` (`network-quality-get-settings.response.200.success`; boolean, required)
   - one of `true`
 

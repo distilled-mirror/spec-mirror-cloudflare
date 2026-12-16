@@ -179,7 +179,7 @@ Update a Cloudflare Tunnel response
     "conns_active_at": "2009-11-10T23:00:00Z",
     "conns_inactive_at": "2009-11-10T23:00:00Z",
     "created_at": "2021-01-25T18:22:34.317854Z",
-    "deleted_at": "2009-11-10T23:00:00Z",
+    "deleted_at": "2009-11-10T23:00:00.000000Z",
     "id": "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415",
     "metadata": {},
     "name": "blog",
@@ -232,7 +232,7 @@ Update a Cloudflare Tunnel response
   - `created_at` (`cloudflare-tunnel-update-a-cloudflare-tunnel.response.200.result.created_at`; string, optional) — Timestamp of when the resource was created.
     - format: `date-time` · example: `"2021-01-25T18:22:34.317854Z"`
   - `deleted_at` (`cloudflare-tunnel-update-a-cloudflare-tunnel.response.200.result.deleted_at`; string, optional) — Timestamp of when the resource was deleted. If `null`, the resource has not been deleted.
-    - format: `date-time` · example: `"2009-11-10T23:00:00Z"`
+    - format: `date-time` · example: `"2009-11-10T23:00:00.000000Z"`
   - `id` (`cloudflare-tunnel-update-a-cloudflare-tunnel.response.200.result.id`; string, optional) — UUID of the tunnel.
     - format: `uuid` · maxLength: `36` · example: `"f70ff985-a4ef-4643-bbbc-4a0ed4fc8415"`
   - `metadata` (`cloudflare-tunnel-update-a-cloudflare-tunnel.response.200.result.metadata`; object, optional) — Metadata associated with the tunnel.

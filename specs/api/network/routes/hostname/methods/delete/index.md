@@ -144,7 +144,7 @@ Delete hostname route response
   "result": {
     "comment": "example comment",
     "created_at": "2021-01-25T18:22:34.317854Z",
-    "deleted_at": "2009-11-10T23:00:00Z",
+    "deleted_at": "2009-11-10T23:00:00.000000Z",
     "hostname": "office-1.local",
     "id": "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415",
     "tun_type": "cfd_tunnel",
@@ -173,7 +173,7 @@ Delete hostname route response
   - `created_at` (`zero-trust-networks-route-hostname-delete.response.200.result.created_at`; string, optional) — Timestamp of when the resource was created.
     - format: `date-time` · example: `"2021-01-25T18:22:34.317854Z"`
   - `deleted_at` (`zero-trust-networks-route-hostname-delete.response.200.result.deleted_at`; string, optional) — Timestamp of when the resource was deleted. If `null`, the resource has not been deleted.
-    - format: `date-time` · example: `"2009-11-10T23:00:00Z"`
+    - format: `date-time` · example: `"2009-11-10T23:00:00.000000Z"`
   - `hostname` (`zero-trust-networks-route-hostname-delete.response.200.result.hostname`; string, optional) — The hostname of the route.
     - example: `"office-1.local"`
   - `id` (`zero-trust-networks-route-hostname-delete.response.200.result.id`; string, optional) — The hostname route ID.

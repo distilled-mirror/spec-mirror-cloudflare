@@ -39,7 +39,7 @@ _Required._
 - `query` (`agent-memory-recall.query`; string, required) — Natural-language query to match against stored memories.
   - minLength: `1` · example: `"What are my UI preferences?"`
 - `referenceDate` (`agent-memory-recall.referenceDate`; string, optional) — Temporal anchor for relative date references in the query.
-  - example: `"2025-09-21T00:00:00Z"`
+  - example: `"2025-09-21"`
 - `responseLength` (`agent-memory-recall.responseLength`; string, optional) — Verbosity of the synthesized answer. Defaults to 'medium'.
   - one of `"short"`, `"medium"`, `"long"` · example: `"short"`
 - `thinkingLevel` (`agent-memory-recall.thinkingLevel`; string, optional) — Recall intensity / search depth. Defaults to 'low'.
@@ -50,7 +50,7 @@ _Required._
 ```json
 {
   "query": "What are my UI preferences?",
-  "referenceDate": "2025-09-21T00:00:00Z",
+  "referenceDate": "2025-09-21",
   "responseLength": "short",
   "thinkingLevel": "medium"
 }

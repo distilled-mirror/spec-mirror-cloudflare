@@ -137,7 +137,7 @@ Returns merged graph neighborhood from R2 Data Catalog
         "attacker": "APT28",
         "category": "intrusion",
         "datasetId": "a1b2c3d4-0001-4000-8000-000000000001",
-        "date": "2026-06-01T00:00:00Z",
+        "date": "2026-06-01",
         "event": "Attacker registered domain evil.example.com",
         "id": "event:550e8400-e29b-41d4-a716-446655440000",
         "role": "focal",

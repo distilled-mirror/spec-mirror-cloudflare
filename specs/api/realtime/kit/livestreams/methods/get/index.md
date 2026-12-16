@@ -160,8 +160,8 @@ OK
         "ingest_seconds": 600,
         "invoked_time": "2023-07-15T07:08:26.634Z",
         "livestream_id": "b60ef3da-fbbb-441b-9168-8235b0035248",
-        "started_time": "2023-07-15T07:08:39Z",
-        "stopped_time": "2023-07-15T07:18:39Z",
+        "started_time": "2023-07-15T07:08:39.000Z",
+        "stopped_time": "2023-07-15T07:18:39.000Z",
         "updated_at": "2023-07-15T07:18:40.742Z",
         "viewer_seconds": 1200
       }
