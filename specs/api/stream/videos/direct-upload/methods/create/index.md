@@ -47,8 +47,8 @@ _Required._
   - maxLength: `64` · example: `"creator-id_abcde12345"`
 - `encodingMode` (`stream-videos-upload-videos-via-direct-upload-ur-ls.encodingMode`; string, optional) — Specifies whether to generate a preview rendition before the standard encoding ladder. `default` generates only the standard encoding ladder. `previewFirst` generates a preview rendition first.
   - one of `"default"`, `"previewFirst"` · default: `"default"`
-- `expiry` (`stream-videos-upload-videos-via-direct-upload-ur-ls.expiry`; string, optional) — The date and time after upload when videos will not be accepted.
-  - format: `date-time` · default: `"Now + 30 minutes"` · example: `"2021-01-02T02:20:00Z"`
+- `expiry` (`stream-videos-upload-videos-via-direct-upload-ur-ls.expiry`; string, optional) — The date and time after upload when videos will not be accepted. Defaults to 30 minutes from creation.
+  - format: `date-time` · example: `"2021-01-02T02:20:00Z"`
 - `meta` (`stream-videos-upload-videos-via-direct-upload-ur-ls.meta`; object, optional) — A user modifiable key-value store used to reference other systems of record for managing videos.
   - example: `{"name":"video12345.mp4"}`
 - `requireSignedURLs` (`stream-videos-upload-videos-via-direct-upload-ur-ls.requireSignedURLs`; boolean, optional) — Indicates whether the video can be a accessed using the UID. When set to `true`, a signed token must be generated with a signing key to view the video.

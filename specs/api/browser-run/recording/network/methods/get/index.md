@@ -11,13 +11,11 @@ version: "2027-04-01.air"
 
 Path: API Reference › Browser Run › Recording › Network
 
-`GET /accounts/{account_id}/browser-rendering/recording/{session_id}/network`
+`GET /accounts/{account_id}/browser-run/recording/{session_id}/network`
 
-URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/browser-rendering/recording/{session_id}/network`
+URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/browser-run/recording/{session_id}/network`
 
 Returns network recording events for the requested target ID. Use ?format=har for a HAR JSON document.
-
-Accepted token permissions (at least one required): `AI Search Index Engine`, `Auto Rag Write Run Engine`, `Browser Run Write`, `Browser Run Read`.
 
 ## Authentication
 
@@ -39,17 +37,10 @@ Accepted token permissions (at least one required): `AI Search Index Engine`, `A
 
 ## Code samples
 
-### cf CLI
-
-```cf
-cf browser-run recording network get <session-id> \
-    --target <target>
-```
-
 ### curl
 
 ```bash
-curl https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/browser-rendering/recording/$SESSION_ID/network \
+curl https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/browser-run/recording/$SESSION_ID/network \
     -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
     --url-query "target=$TARGET"
 ```

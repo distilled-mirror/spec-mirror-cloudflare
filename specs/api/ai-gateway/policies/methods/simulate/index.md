@@ -91,6 +91,14 @@ Requires one of the following:
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf ai-gateway policies simulate <gateway-id> \
+    --model <model> \
+    --provider <provider>
+```
+
 ### curl
 
 ```bash

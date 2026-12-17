@@ -85,10 +85,7 @@ Any of the following, each adding:
 ### cf CLI
 
 ```cf
-cf ai-gateway gateways providers create <gateway-id> \
-    --alias <alias> \
-    --default-config \
-    --provider-slug <provider-slug>
+cf ai-gateway gateways providers create <gateway-id>
 ```
 
 ### curl

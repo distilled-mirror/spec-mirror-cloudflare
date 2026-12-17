@@ -1,0 +1,425 @@
+---
+title: "Get screenshot."
+version: "2027-04-01.air"
+---
+
+> Documentation Index
+> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Use this file to discover all available pages before exploring further.
+
+# Get screenshot.
+
+> **Deprecated.**
+
+Path: API Reference › Browser Run › Quick Action
+
+`POST /accounts/{account_id}/browser-rendering/screenshot`
+
+URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/browser-rendering/screenshot`
+
+Takes a screenshot of a webpage from provided URL or HTML. Control page loading with `gotoOptions` and `waitFor*` options. Customize screenshots with `viewport`, `fullPage`, `clip` and others.
+
+Accepted token permissions (at least one required): `AI Search Index Engine`, `Auto Rag Write Run Engine`, `Browser Run Write`.
+
+## Authentication
+
+- `api_email`, apiKey, in header, header `X-Auth-Email`
+- `api_key`, apiKey, in header, header `X-Auth-Key`
+- `api_token`, http bearer, header `Authorization`
+
+## Path parameters
+
+- `account_id` (`brapi-post_Screenshot-browser-rendering-deprecated.path.account_id`; string, required) — Account ID.
+
+## Query parameters
+
+- `cacheTTL` (`brapi-post_Screenshot-browser-rendering-deprecated.query.cacheTTL`; number, optional) — Cache TTL default is 5s. Set to 0 to disable.
+  - maximum: `86400` · minimum: `0` · default: `5`
+- `browser` (`brapi-post_Screenshot-browser-rendering-deprecated.query.browser`; string, optional) — Rendering backend. Set to `kitesurf` to use Kitesurf (beta).
+  - one of `"kitesurf"`
+
+## Request body
+
+_Required._
+
+- `actionTimeout` (`brapi-post_Screenshot-browser-rendering-deprecated.actionTimeout`; number, optional) — The maximum duration allowed for the browser action to complete after the page has loaded (such as taking screenshots, extracting content, or generating PDFs). If this time limit is exceeded, the action stops and returns a timeout error.
+  - maximum: `120000`
+- `addScriptTag` (`brapi-post_Screenshot-browser-rendering-deprecated.addScriptTag`; array of object, optional) — Adds a script element into the page with the desired URL or content.
+  - `content` (`brapi-post_Screenshot-browser-rendering-deprecated.addScriptTag.content`; string, optional)
+  - `id` (`brapi-post_Screenshot-browser-rendering-deprecated.addScriptTag.id`; string, optional)
+  - `type` (`brapi-post_Screenshot-browser-rendering-deprecated.addScriptTag.type`; string, optional)
+  - `url` (`brapi-post_Screenshot-browser-rendering-deprecated.addScriptTag.url`; string, optional)
+    - format: `uri`
+- `addStyleTag` (`brapi-post_Screenshot-browser-rendering-deprecated.addStyleTag`; array of object, optional) — Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content.
+  - `content` (`brapi-post_Screenshot-browser-rendering-deprecated.addStyleTag.content`; string, optional)
+  - `url` (`brapi-post_Screenshot-browser-rendering-deprecated.addStyleTag.url`; string, optional)
+    - format: `uri`
+- `allowRequestPattern` (`brapi-post_Screenshot-browser-rendering-deprecated.allowRequestPattern`; array of string, optional) — Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first.
+- `allowResourceTypes` (`brapi-post_Screenshot-browser-rendering-deprecated.allowResourceTypes`; array\<any of\>, optional) — Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first.
+  - any of the following:
+    - `string`: one of `"document"`
+    - `string`: one of `"stylesheet"`
+    - `string`: one of `"image"`
+    - `string`: one of `"media"`
+    - `string`: one of `"font"`
+    - `string`: one of `"script"`
+    - `string`: one of `"texttrack"`
+    - `string`: one of `"xhr"`
+    - `string`: one of `"fetch"`
+    - `string`: one of `"prefetch"`
+    - `string`: one of `"eventsource"`
+    - `string`: one of `"websocket"`
+    - `string`: one of `"manifest"`
+    - `string`: one of `"signedexchange"`
+    - `string`: one of `"ping"`
+    - `string`: one of `"cspviolationreport"`
+    - `string`: one of `"preflight"`
+    - `string`: one of `"other"`
+- `authenticate` (`brapi-post_Screenshot-browser-rendering-deprecated.authenticate`; object, optional) — Provide credentials for HTTP authentication.
+  - `password` (`brapi-post_Screenshot-browser-rendering-deprecated.authenticate.password`; string, required)
+    - minLength: `1`
+  - `username` (`brapi-post_Screenshot-browser-rendering-deprecated.authenticate.username`; string, required)
+    - minLength: `1`
+- `bestAttempt` (`brapi-post_Screenshot-browser-rendering-deprecated.bestAttempt`; boolean, optional) — Attempt to proceed when 'awaited' events fail or timeout.
+- `cookies` (`brapi-post_Screenshot-browser-rendering-deprecated.cookies`; array of object, optional) — Check [options](https://pptr.dev/api/puppeteer.page.setcookie).
+  - `name` (`brapi-post_Screenshot-browser-rendering-deprecated.cookies.name`; string, required) — Cookie name.
+  - `value` (`brapi-post_Screenshot-browser-rendering-deprecated.cookies.value`; string, required)
+  - `domain` (`brapi-post_Screenshot-browser-rendering-deprecated.cookies.domain`; string, optional)
+  - `expires` (`brapi-post_Screenshot-browser-rendering-deprecated.cookies.expires`; number, optional)
+  - `httpOnly` (`brapi-post_Screenshot-browser-rendering-deprecated.cookies.httpOnly`; boolean, optional)
+  - `partitionKey` (`brapi-post_Screenshot-browser-rendering-deprecated.cookies.partitionKey`; string, optional)
+  - `path` (`brapi-post_Screenshot-browser-rendering-deprecated.cookies.path`; string, optional)
+  - `priority` (`brapi-post_Screenshot-browser-rendering-deprecated.cookies.priority`; any of, optional)
+    - any of the following:
+      - `string`: one of `"Low"`
+      - `string`: one of `"Medium"`
+      - `string`: one of `"High"`
+  - `sameParty` (`brapi-post_Screenshot-browser-rendering-deprecated.cookies.sameParty`; boolean, optional)
+  - `sameSite` (`brapi-post_Screenshot-browser-rendering-deprecated.cookies.sameSite`; any of, optional)
+    - any of the following:
+      - `string`: one of `"Strict"`
+      - `string`: one of `"Lax"`
+      - `string`: one of `"None"`
+  - `secure` (`brapi-post_Screenshot-browser-rendering-deprecated.cookies.secure`; boolean, optional)
+  - `sourcePort` (`brapi-post_Screenshot-browser-rendering-deprecated.cookies.sourcePort`; number, optional)
+  - `sourceScheme` (`brapi-post_Screenshot-browser-rendering-deprecated.cookies.sourceScheme`; any of, optional)
+    - any of the following:
+      - `string`: one of `"Unset"`
+      - `string`: one of `"NonSecure"`
+      - `string`: one of `"Secure"`
+  - `url` (`brapi-post_Screenshot-browser-rendering-deprecated.cookies.url`; string, optional)
+- `emulateMediaType` (`brapi-post_Screenshot-browser-rendering-deprecated.emulateMediaType`; string, optional)
+- `gotoOptions` (`brapi-post_Screenshot-browser-rendering-deprecated.gotoOptions`; object, optional) — Check [options](https://pptr.dev/api/puppeteer.gotooptions).
+  - default: `{}`
+  - `referer` (`brapi-post_Screenshot-browser-rendering-deprecated.gotoOptions.referer`; string, optional)
+  - `referrerPolicy` (`brapi-post_Screenshot-browser-rendering-deprecated.gotoOptions.referrerPolicy`; string, optional)
+  - `timeout` (`brapi-post_Screenshot-browser-rendering-deprecated.gotoOptions.timeout`; number, optional)
+    - maximum: `60000` · default: `30000`
+  - `waitUntil` (`brapi-post_Screenshot-browser-rendering-deprecated.gotoOptions.waitUntil`; any of, optional)
+    - default: `"domcontentloaded"`
+    - any of the following:
+      - `string`: one of `"load"`
+      - `string`: one of `"domcontentloaded"`
+      - `string`: one of `"networkidle0"`
+      - `string`: one of `"networkidle2"`
+      - `array<any of>`
+        - any of the following:
+          - `string`: one of `"load"`
+          - `string`: one of `"domcontentloaded"`
+          - `string`: one of `"networkidle0"`
+          - `string`: one of `"networkidle2"`
+- `html` (`brapi-post_Screenshot-browser-rendering-deprecated.html`; string, optional) — Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB.
+  - minLength: `1` · example: `"<h1>Hello World!</h1>"`
+- `rejectRequestPattern` (`brapi-post_Screenshot-browser-rendering-deprecated.rejectRequestPattern`; array of string, optional) — Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'.
+- `rejectResourceTypes` (`brapi-post_Screenshot-browser-rendering-deprecated.rejectResourceTypes`; array\<any of\>, optional) — Block undesired requests that match the provided resource types, eg. 'image' or 'script'.
+  - any of the following:
+    - `string`: one of `"document"`
+    - `string`: one of `"stylesheet"`
+    - `string`: one of `"image"`
+    - `string`: one of `"media"`
+    - `string`: one of `"font"`
+    - `string`: one of `"script"`
+    - `string`: one of `"texttrack"`
+    - `string`: one of `"xhr"`
+    - `string`: one of `"fetch"`
+    - `string`: one of `"prefetch"`
+    - `string`: one of `"eventsource"`
+    - `string`: one of `"websocket"`
+    - `string`: one of `"manifest"`
+    - `string`: one of `"signedexchange"`
+    - `string`: one of `"ping"`
+    - `string`: one of `"cspviolationreport"`
+    - `string`: one of `"preflight"`
+    - `string`: one of `"other"`
+- `screenshotOptions` (`brapi-post_Screenshot-browser-rendering-deprecated.screenshotOptions`; object, optional) — Check [options](https://pptr.dev/api/puppeteer.screenshotoptions).
+  - default: `{}`
+  - `captureBeyondViewport` (`brapi-post_Screenshot-browser-rendering-deprecated.screenshotOptions.captureBeyondViewport`; boolean, optional)
+  - `clip` (`brapi-post_Screenshot-browser-rendering-deprecated.screenshotOptions.clip`; object, optional)
+    - `height` (`brapi-post_Screenshot-browser-rendering-deprecated.screenshotOptions.clip.height`; number, required)
+    - `width` (`brapi-post_Screenshot-browser-rendering-deprecated.screenshotOptions.clip.width`; number, required)
+    - `x` (`brapi-post_Screenshot-browser-rendering-deprecated.screenshotOptions.clip.x`; number, required)
+    - `y` (`brapi-post_Screenshot-browser-rendering-deprecated.screenshotOptions.clip.y`; number, required)
+    - `scale` (`brapi-post_Screenshot-browser-rendering-deprecated.screenshotOptions.clip.scale`; number, optional)
+  - `encoding` (`brapi-post_Screenshot-browser-rendering-deprecated.screenshotOptions.encoding`; any of, optional)
+    - default: `"binary"`
+    - any of the following:
+      - `string`: one of `"binary"`
+      - `string`: one of `"base64"`
+  - `fromSurface` (`brapi-post_Screenshot-browser-rendering-deprecated.screenshotOptions.fromSurface`; boolean, optional)
+  - `fullPage` (`brapi-post_Screenshot-browser-rendering-deprecated.screenshotOptions.fullPage`; boolean, optional)
+  - `omitBackground` (`brapi-post_Screenshot-browser-rendering-deprecated.screenshotOptions.omitBackground`; boolean, optional)
+  - `optimizeForSpeed` (`brapi-post_Screenshot-browser-rendering-deprecated.screenshotOptions.optimizeForSpeed`; boolean, optional)
+  - `quality` (`brapi-post_Screenshot-browser-rendering-deprecated.screenshotOptions.quality`; number, optional)
+  - `type` (`brapi-post_Screenshot-browser-rendering-deprecated.screenshotOptions.type`; any of, optional)
+    - default: `"png"`
+    - any of the following:
+      - `string`: one of `"png"`
+      - `string`: one of `"jpeg"`
+      - `string`: one of `"webp"`
+- `scrollPage` (`brapi-post_Screenshot-browser-rendering-deprecated.scrollPage`; boolean, optional)
+- `selector` (`brapi-post_Screenshot-browser-rendering-deprecated.selector`; string, optional)
+- `setExtraHTTPHeaders` (`brapi-post_Screenshot-browser-rendering-deprecated.setExtraHTTPHeaders`; map of string, optional)
+- `setJavaScriptEnabled` (`brapi-post_Screenshot-browser-rendering-deprecated.setJavaScriptEnabled`; boolean, optional)
+- `url` (`brapi-post_Screenshot-browser-rendering-deprecated.url`; string, optional) — URL to navigate to, eg. `https://example.com`.
+  - format: `uri` · example: `"https://example.com/"`
+- `userAgent` (`brapi-post_Screenshot-browser-rendering-deprecated.userAgent`; string, optional)
+  - default: `"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"`
+- `viewport` (`brapi-post_Screenshot-browser-rendering-deprecated.viewport`; object, optional) — Check [options](https://pptr.dev/api/puppeteer.page.setviewport).
+  - default: `{"height":1080,"width":1920}`
+  - `height` (`brapi-post_Screenshot-browser-rendering-deprecated.viewport.height`; number, required)
+  - `width` (`brapi-post_Screenshot-browser-rendering-deprecated.viewport.width`; number, required)
+  - `deviceScaleFactor` (`brapi-post_Screenshot-browser-rendering-deprecated.viewport.deviceScaleFactor`; number, optional)
+  - `hasTouch` (`brapi-post_Screenshot-browser-rendering-deprecated.viewport.hasTouch`; boolean, optional)
+  - `isLandscape` (`brapi-post_Screenshot-browser-rendering-deprecated.viewport.isLandscape`; boolean, optional)
+  - `isMobile` (`brapi-post_Screenshot-browser-rendering-deprecated.viewport.isMobile`; boolean, optional)
+- `waitForSelector` (`brapi-post_Screenshot-browser-rendering-deprecated.waitForSelector`; object, optional) — Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector).
+  - `selector` (`brapi-post_Screenshot-browser-rendering-deprecated.waitForSelector.selector`; string, required)
+  - `hidden` (`brapi-post_Screenshot-browser-rendering-deprecated.waitForSelector.hidden`; boolean, optional)
+    - one of `true`
+  - `timeout` (`brapi-post_Screenshot-browser-rendering-deprecated.waitForSelector.timeout`; number, optional)
+    - maximum: `120000`
+  - `visible` (`brapi-post_Screenshot-browser-rendering-deprecated.waitForSelector.visible`; boolean, optional)
+    - one of `true`
+- `waitForTimeout` (`brapi-post_Screenshot-browser-rendering-deprecated.waitForTimeout`; number, optional) — Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset.
+  - maximum: `120000`
+
+And one of the following:
+
+- `object`
+  - `url` (`brapi-post_Screenshot-browser-rendering-deprecated.1.url`; string, required)
+  - `html` (`brapi-post_Screenshot-browser-rendering-deprecated.1.html`; string, optional)
+- `object`
+  - `html` (`brapi-post_Screenshot-browser-rendering-deprecated.2.html`; string, required)
+  - `url` (`brapi-post_Screenshot-browser-rendering-deprecated.2.url`; string, optional)
+
+## Example requests
+
+### example1
+
+```json
+{
+  "url": "https://www.example.com/"
+}
+```
+
+## Code samples
+
+### cf CLI
+
+```cf
+cf browser-run quick-action screenshot
+```
+
+### curl
+
+```bash
+curl -X POST https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/browser-rendering/screenshot \
+    -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+    -H 'Content-Type: application/json' \
+    -d '{"url":"https://www.example.com/"}'
+```
+
+## Responses
+
+### 200
+
+Returns the screenshot.
+
+#### Body (application/json)
+
+- `success` (`brapi-post_Screenshot-browser-rendering-deprecated.response.200.success`; boolean, required) — Response status.
+- `errors` (`brapi-post_Screenshot-browser-rendering-deprecated.response.200.errors`; array of object, optional)
+  - `code` (`brapi-post_Screenshot-browser-rendering-deprecated.response.200.errors.code`; number, required) — Error code.
+  - `message` (`brapi-post_Screenshot-browser-rendering-deprecated.response.200.errors.message`; string, required) — Error message.
+
+##### Example
+
+```json
+{
+  "errors": [
+    {
+      "code": 0,
+      "message": "string"
+    }
+  ],
+  "success": true
+}
+```
+
+#### Body (text/plain)
+
+Type: `string`
+
+##### Example
+
+```text
+string
+```
+
+#### Body (image/jpeg)
+
+Type: `string`
+
+##### Example
+
+```text
+string
+```
+
+#### Body (image/png)
+
+Type: `string`
+
+##### Example
+
+```text
+string
+```
+
+#### Body (image/webp)
+
+Type: `string`
+
+##### Example
+
+```text
+string
+```
+
+### 400
+
+The request contains errors or didn't properly encode content.
+
+#### Example
+
+```json
+{
+  "errors": [
+    {
+      "code": 0,
+      "message": "string"
+    }
+  ],
+  "success": true
+}
+```
+
+- `success` (`brapi-post_Screenshot-browser-rendering-deprecated.response.400.success`; boolean, required) — Response status.
+- `errors` (`brapi-post_Screenshot-browser-rendering-deprecated.response.400.errors`; array of object, optional)
+  - `code` (`brapi-post_Screenshot-browser-rendering-deprecated.response.400.errors.code`; number, required) — Error code.
+  - `message` (`brapi-post_Screenshot-browser-rendering-deprecated.response.400.errors.message`; string, required) — Error message.
+
+### 413
+
+The request body exceeds the 32 MiB limit.
+
+#### Example
+
+```json
+{
+  "errors": [
+    {
+      "code": 2000,
+      "message": "Request body of 41943040 bytes exceeds the 33554432-byte limit"
+    }
+  ],
+  "success": false
+}
+```
+
+- `success` (`brapi-post_Screenshot-browser-rendering-deprecated.response.413.success`; boolean, required) — Response status.
+- `errors` (`brapi-post_Screenshot-browser-rendering-deprecated.response.413.errors`; array of object, optional)
+  - `code` (`brapi-post_Screenshot-browser-rendering-deprecated.response.413.errors.code`; number, required) — Error code.
+  - `message` (`brapi-post_Screenshot-browser-rendering-deprecated.response.413.errors.message`; string, required) — Error message.
+
+### 422
+
+Request failed due to site-related issues such as timeouts, SSL errors, or inaccessible content.
+
+#### Example
+
+```json
+{
+  "errors": [
+    {
+      "code": 0,
+      "message": "string"
+    }
+  ],
+  "success": true
+}
+```
+
+- `success` (`brapi-post_Screenshot-browser-rendering-deprecated.response.422.success`; boolean, required) — Response status.
+- `errors` (`brapi-post_Screenshot-browser-rendering-deprecated.response.422.errors`; array of object, optional)
+  - `code` (`brapi-post_Screenshot-browser-rendering-deprecated.response.422.errors.code`; number, required) — Error code.
+  - `message` (`brapi-post_Screenshot-browser-rendering-deprecated.response.422.errors.message`; string, required) — Error message.
+
+### 429
+
+Request failed due to rate limiting. The Retry-After header indicates when the client should retry the request.
+
+#### Example
+
+```json
+{
+  "errors": [
+    {
+      "code": 2001,
+      "message": "Rate limit exceeded"
+    }
+  ],
+  "success": false
+}
+```
+
+- `success` (`brapi-post_Screenshot-browser-rendering-deprecated.response.429.success`; boolean, required) — Response status.
+- `errors` (`brapi-post_Screenshot-browser-rendering-deprecated.response.429.errors`; array of object, optional)
+  - `code` (`brapi-post_Screenshot-browser-rendering-deprecated.response.429.errors.code`; number, required) — Error code.
+  - `message` (`brapi-post_Screenshot-browser-rendering-deprecated.response.429.errors.message`; string, required) — Error message.
+
+### 500
+
+Internal server error.
+
+#### Example
+
+```json
+{
+  "errors": [
+    {
+      "code": 0,
+      "message": "string"
+    }
+  ],
+  "success": true
+}
+```
+
+- `success` (`brapi-post_Screenshot-browser-rendering-deprecated.response.500.success`; boolean, required) — Response status.
+- `errors` (`brapi-post_Screenshot-browser-rendering-deprecated.response.500.errors`; array of object, optional)
+  - `code` (`brapi-post_Screenshot-browser-rendering-deprecated.response.500.errors.code`; number, required) — Error code.
+  - `message` (`brapi-post_Screenshot-browser-rendering-deprecated.response.500.errors.message`; string, required) — Error message.
+
+
+Source: https://docs.cf-api-docs.workers.dev/api/browser-run/quick-action/methods/screenshot-browser-rendering-deprecated/index.md

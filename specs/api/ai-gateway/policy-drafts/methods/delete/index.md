@@ -37,6 +37,13 @@ Requires one of the following:
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf ai-gateway policy-drafts delete <id> \
+    --gateway-id <gateway-id>
+```
+
 ### curl
 
 ```bash

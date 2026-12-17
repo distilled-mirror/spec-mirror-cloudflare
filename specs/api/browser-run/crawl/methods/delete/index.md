@@ -11,13 +11,11 @@ version: "2027-04-01.air"
 
 Path: API Reference › Browser Run › Crawl
 
-`DELETE /accounts/{account_id}/browser-rendering/crawl/{job_id}`
+`DELETE /accounts/{account_id}/browser-run/crawl/{job_id}`
 
-URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/browser-rendering/crawl/{job_id}`
+URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/browser-run/crawl/{job_id}`
 
 Cancels an ongoing crawl job by setting its status to cancelled and stopping all queued URLs.
-
-Accepted token permissions (at least one required): `AI Search Index Engine`, `Auto Rag Write Run Engine`, `Browser Run Write`.
 
 ## Authentication
 
@@ -32,16 +30,10 @@ Accepted token permissions (at least one required): `AI Search Index Engine`, `A
 
 ## Code samples
 
-### cf CLI
-
-```cf
-cf browser-run crawl delete <job-id>
-```
-
 ### curl
 
 ```bash
-curl -X DELETE https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/browser-rendering/crawl/$JOB_ID \
+curl -X DELETE https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/browser-run/crawl/$JOB_ID \
     -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
 ```
 

@@ -11,13 +11,11 @@ version: "2027-04-01.air"
 
 Path: API Reference › Browser Run › Devtools › Session
 
-`GET /accounts/{account_id}/browser-rendering/devtools/session`
+`GET /accounts/{account_id}/browser-run/devtools/session`
 
-URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/browser-rendering/devtools/session`
+URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/browser-run/devtools/session`
 
 List active browser sessions.
-
-Accepted token permissions (at least one required): `AI Search Index Engine`, `Auto Rag Write Run Engine`, `Browser Run Write`, `Browser Run Read`.
 
 ## Authentication
 
@@ -38,16 +36,10 @@ Accepted token permissions (at least one required): `AI Search Index Engine`, `A
 
 ## Code samples
 
-### cf CLI
-
-```cf
-cf browser-run devtools session list
-```
-
 ### curl
 
 ```bash
-curl https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/browser-rendering/devtools/session \
+curl https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/browser-run/devtools/session \
     -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
 ```
 

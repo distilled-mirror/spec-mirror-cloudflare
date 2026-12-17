@@ -11,13 +11,11 @@ version: "2027-04-01.air"
 
 Path: API Reference › Browser Run › Quick Action
 
-`POST /accounts/{account_id}/browser-rendering/accessibilityTree`
+`POST /accounts/{account_id}/browser-run/accessibilityTree`
 
-URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/browser-rendering/accessibilityTree`
+URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/browser-run/accessibilityTree`
 
 Returns the page's accessibility tree. Use `interestingOnly` to only return semantically meaningful nodes; use `root` to scope the tree to a CSS-selector-anchored subtree. Control page loading with `gotoOptions` and `waitFor*` options.
-
-Accepted token permissions (at least one required): `AI Search Index Engine`, `Auto Rag Write Run Engine`, `Browser Run Write`.
 
 ## Authentication
 
@@ -197,16 +195,10 @@ And one of the following:
 
 ## Code samples
 
-### cf CLI
-
-```cf
-cf browser-run quick-action accessibility-tree
-```
-
 ### curl
 
 ```bash
-curl -X POST https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/browser-rendering/accessibilityTree \
+curl -X POST https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/browser-run/accessibilityTree \
     -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
     -H 'Content-Type: application/json' \
     -d '{"url":"https://www.example.com/"}'

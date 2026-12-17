@@ -14,6 +14,7 @@ Path: API Reference › Stream › Videos › Captions › Language
 ## Operations
 
 - [Return WebVTT captions for a provided language](https://docs.cf-api-docs.workers.dev/api/stream/videos/captions/language/vtt/methods/get/) — `GET /accounts/{account_id}/stream/{identifier}/captions/{language}/vtt`
+- [Return WebVTT captions for a provided language](https://docs.cf-api-docs.workers.dev/api/stream/videos/captions/language/vtt/methods/get-media-alias/) — `GET /accounts/{account_id}/media/{identifier}/captions/{language}/vtt`
 
 
 Source: https://docs.cf-api-docs.workers.dev/api/stream/videos/captions/language/vtt/index.md

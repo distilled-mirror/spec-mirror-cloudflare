@@ -11,9 +11,9 @@ version: "2027-04-01.air"
 
 Path: API Reference › Browser Run › Devtools › Browser › Live View
 
-`POST /accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/live_view`
+`POST /accounts/{account_id}/browser-run/devtools/browser/{session_id}/live_view`
 
-URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/live_view`
+URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/browser-run/devtools/browser/{session_id}/live_view`
 
 Generates time-limited URLs to view a remote browser session. Set `guardrails: { mode: 'readonly' }` to create a view-only link.
 
@@ -56,16 +56,10 @@ Generates time-limited URLs to view a remote browser session. Set `guardrails: {
 
 ## Code samples
 
-### cf CLI
-
-```cf
-cf browser-run devtools browser live-view create <session-id>
-```
-
 ### curl
 
 ```bash
-curl -X POST https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/browser-rendering/devtools/browser/$SESSION_ID/live_view \
+curl -X POST https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/browser-run/devtools/browser/$SESSION_ID/live_view \
     -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
     -H 'Content-Type: application/json' \
     -d '{}'

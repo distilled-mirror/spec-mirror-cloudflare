@@ -16,6 +16,7 @@ Browser Run API
 ## Sections
 
 - [Devtools](https://docs.cf-api-docs.workers.dev/api/browser-run/devtools/)
+- [Batch](https://docs.cf-api-docs.workers.dev/api/browser-run/batch/)
 - [Crawl](https://docs.cf-api-docs.workers.dev/api/browser-run/crawl/)
 - [Quick Action](https://docs.cf-api-docs.workers.dev/api/browser-run/quick-action/)
 - [Script](https://docs.cf-api-docs.workers.dev/api/browser-run/script/)

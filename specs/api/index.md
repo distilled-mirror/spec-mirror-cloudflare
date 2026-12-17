@@ -502,6 +502,10 @@ API Security API
 
 5 endpoints
 
+### [Session Identifier](https://docs.cf-api-docs.workers.dev/api/api-security/session-identifier/)
+
+3 endpoints
+
 ### [Session Identifiers](https://docs.cf-api-docs.workers.dev/api/api-security/session-identifiers/)
 
 2 endpoints
@@ -828,47 +832,55 @@ Browser Run API
 
 #### [Browser](https://docs.cf-api-docs.workers.dev/api/browser-run/devtools/browser/)
 
-4 endpoints
+8 endpoints
 
 ##### [Targets](https://docs.cf-api-docs.workers.dev/api/browser-run/devtools/browser/targets/)
 
-5 endpoints
+10 endpoints
 
 ##### [Live View](https://docs.cf-api-docs.workers.dev/api/browser-run/devtools/browser/live-view/)
 
-1 endpoint
+2 endpoints
 
 #### [Session](https://docs.cf-api-docs.workers.dev/api/browser-run/devtools/session/)
 
-2 endpoints
+4 endpoints
 
 #### [JSON](https://docs.cf-api-docs.workers.dev/api/browser-run/devtools/json/)
 
-1 endpoint
+2 endpoints
 
-### [Crawl](https://docs.cf-api-docs.workers.dev/api/browser-run/crawl/)
+### [Batch](https://docs.cf-api-docs.workers.dev/api/browser-run/batch/)
 
-3 endpoints
+6 endpoints
 
-#### [Records](https://docs.cf-api-docs.workers.dev/api/browser-run/crawl/records/)
-
-1 endpoint
-
-### [Quick Action](https://docs.cf-api-docs.workers.dev/api/browser-run/quick-action/)
-
-9 endpoints
-
-### [Script](https://docs.cf-api-docs.workers.dev/api/browser-run/script/)
+#### [Records](https://docs.cf-api-docs.workers.dev/api/browser-run/batch/records/)
 
 2 endpoints
 
+### [Crawl](https://docs.cf-api-docs.workers.dev/api/browser-run/crawl/)
+
+6 endpoints
+
+#### [Records](https://docs.cf-api-docs.workers.dev/api/browser-run/crawl/records/)
+
+2 endpoints
+
+### [Quick Action](https://docs.cf-api-docs.workers.dev/api/browser-run/quick-action/)
+
+18 endpoints
+
+### [Script](https://docs.cf-api-docs.workers.dev/api/browser-run/script/)
+
+4 endpoints
+
 ### [Recording](https://docs.cf-api-docs.workers.dev/api/browser-run/recording/)
 
-1 endpoint
+2 endpoints
 
 #### [Network](https://docs.cf-api-docs.workers.dev/api/browser-run/recording/network/)
 
-1 endpoint
+2 endpoints
 
 ## [Builds](https://docs.cf-api-docs.workers.dev/api/builds/)
 
@@ -3698,11 +3710,11 @@ Realtime API
 
 #### [Apps](https://docs.cf-api-docs.workers.dev/api/realtime/sfu/apps/)
 
-5 endpoints
+6 endpoints
 
 ##### [Legacy](https://docs.cf-api-docs.workers.dev/api/realtime/sfu/apps/legacy/)
 
-5 endpoints
+6 endpoints
 
 ### [TURN](https://docs.cf-api-docs.workers.dev/api/realtime/turn/)
 
@@ -4126,19 +4138,19 @@ SSL API
 
 Stream API
 
-1 endpoint
+2 endpoints
 
 ### [Videos](https://docs.cf-api-docs.workers.dev/api/stream/videos/)
 
-8 endpoints
+15 endpoints
 
 #### [Audio Tracks](https://docs.cf-api-docs.workers.dev/api/stream/videos/audio-tracks/)
 
-4 endpoints
+8 endpoints
 
 #### [Downloads](https://docs.cf-api-docs.workers.dev/api/stream/videos/downloads/)
 
-2 endpoints
+4 endpoints
 
 #### [Downloads Default](https://docs.cf-api-docs.workers.dev/api/stream/videos/downloads-default/)
 
@@ -4146,43 +4158,43 @@ Stream API
 
 #### [Captions](https://docs.cf-api-docs.workers.dev/api/stream/videos/captions/)
 
-1 endpoint
+2 endpoints
 
 ##### [Language](https://docs.cf-api-docs.workers.dev/api/stream/videos/captions/language/)
 
-4 endpoints
+8 endpoints
 
 ###### [Vtt](https://docs.cf-api-docs.workers.dev/api/stream/videos/captions/language/vtt/)
 
-1 endpoint
+2 endpoints
 
 #### [Token](https://docs.cf-api-docs.workers.dev/api/stream/videos/token/)
 
-1 endpoint
+2 endpoints
 
 #### [Direct Upload](https://docs.cf-api-docs.workers.dev/api/stream/videos/direct-upload/)
 
-1 endpoint
+2 endpoints
 
 ### [Live Inputs](https://docs.cf-api-docs.workers.dev/api/stream/live-inputs/)
 
-8 endpoints
+16 endpoints
 
 #### [Outputs](https://docs.cf-api-docs.workers.dev/api/stream/live-inputs/outputs/)
 
-4 endpoints
+8 endpoints
 
 ### [Keys](https://docs.cf-api-docs.workers.dev/api/stream/keys/)
 
-3 endpoints
+6 endpoints
 
 ### [Watermarks](https://docs.cf-api-docs.workers.dev/api/stream/watermarks/)
 
-4 endpoints
+8 endpoints
 
 ### [Webhooks](https://docs.cf-api-docs.workers.dev/api/stream/webhooks/)
 
-3 endpoints
+6 endpoints
 
 ### [Usage](https://docs.cf-api-docs.workers.dev/api/stream/usage/)
 

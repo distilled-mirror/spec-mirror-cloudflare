@@ -11,13 +11,11 @@ version: "2027-04-01.air"
 
 Path: API Reference › Browser Run › Devtools › Browser
 
-`GET /accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/protocol`
+`GET /accounts/{account_id}/browser-run/devtools/browser/{session_id}/json/protocol`
 
-URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/protocol`
+URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/browser-run/devtools/browser/{session_id}/json/protocol`
 
 Returns the complete Chrome DevTools Protocol schema including all domains, commands, events, and types. This schema describes the entire CDP API surface.
-
-Accepted token permissions (at least one required): `AI Search Index Engine`, `Auto Rag Write Run Engine`, `Browser Run Write`.
 
 ## Authentication
 
@@ -33,16 +31,10 @@ Accepted token permissions (at least one required): `AI Search Index Engine`, `A
 
 ## Code samples
 
-### cf CLI
-
-```cf
-cf browser-run devtools browser protocol <session-id>
-```
-
 ### curl
 
 ```bash
-curl https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/browser-rendering/devtools/browser/$SESSION_ID/json/protocol \
+curl https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/browser-run/devtools/browser/$SESSION_ID/json/protocol \
     -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
 ```
 

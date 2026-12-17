@@ -15,7 +15,7 @@ Path: API Reference › Alerting › Destinations › Webhooks
 
 URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/alerting/v3/destinations/webhooks/{webhook_id}`
 
-Update a webhook destination. Only `name` can be updated. `url` and `secret` are immutable; to change them, delete the webhook and create a new one.
+Update a webhook destination. Only `name` and `headers` can be updated. `url` and `secret` are immutable; to change them, delete the webhook and create a new one.
 
 Accepted token permissions (at least one required): `Observability Write`, `Notifications Write`, `Account Settings Write`.
 
@@ -39,11 +39,19 @@ _Required._
 
 - `name` (`notification-webhooks-update-a-webhook.name`; string, required) — The name of the webhook destination. This will be included in the request body when you receive a webhook notification.
   - example: `"Slack Webhook"`
+- `headers` (`notification-webhooks-update-a-webhook.headers`; array of object, optional) — Custom HTTP headers for a `generic` webhook. Omit to keep the current headers. A list replaces them. An empty list removes them all. A secret header sent without `value` keeps its stored value.
 
 ## Example request
 
 ```json
 {
+  "headers": [
+    {
+      "name": "X-MCP-Subscription-Id",
+      "secret": false,
+      "value": "0b9c2a4e-5d1f-4c3b-9f2e-1a7d6e8c4b10"
+    }
+  ],
   "name": "Slack Webhook"
 }
 ```

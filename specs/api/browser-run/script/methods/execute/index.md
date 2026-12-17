@@ -11,13 +11,11 @@ version: "2027-04-01.air"
 
 Path: API Reference › Browser Run › Script
 
-`POST /accounts/{account_id}/browser-rendering/script/{session_id}`
+`POST /accounts/{account_id}/browser-run/script/{session_id}`
 
-URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/browser-rendering/script/{session_id}`
+URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/browser-run/script/{session_id}`
 
 Runs the provided code in an existing browser session. The session stays open; close it with `DELETE /devtools/browser/:sessionId` or `browser.close()`, otherwise it ends at the idle timeout.
-
-Accepted token permissions (at least one required): `AI Search Index Engine`, `Auto Rag Write Run Engine`, `Browser Run Write`.
 
 ## Authentication
 
@@ -73,17 +71,10 @@ _Required._
 
 ## Code samples
 
-### cf CLI
-
-```cf
-cf browser-run script execute <session-id> \
-    --code <code>
-```
-
 ### curl
 
 ```bash
-curl -X POST https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/browser-rendering/script/$SESSION_ID \
+curl -X POST https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/browser-run/script/$SESSION_ID \
     -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
     -H 'Content-Type: application/json' \
     -d '{"code":"async ({ send }) => (await send(\"Runtime.evaluate\", { expression: \"document.title\", returnByValue: true })).result.value"}'

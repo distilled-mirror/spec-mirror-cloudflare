@@ -148,6 +148,13 @@ Get a webhook response
   "success": true,
   "result": {
     "created_at": "2020-10-26T18:25:04.532316Z",
+    "headers": [
+      {
+        "name": "X-MCP-Subscription-Id",
+        "secret": false,
+        "value": "0b9c2a4e-5d1f-4c3b-9f2e-1a7d6e8c4b10"
+      }
+    ],
     "id": "b115d5ec15c641ee8b7692c449b5227b",
     "last_failure": "2020-10-26T18:25:04.532316Z",
     "last_success": "2020-10-26T18:25:04.532316Z",
@@ -173,6 +180,13 @@ Get a webhook response
 - `result` (`notification-webhooks-get-a-webhook.response.200.result`; object, optional)
   - `created_at` (`notification-webhooks-get-a-webhook.response.200.result.created_at`; string, optional) — Timestamp of when the webhook destination was created.
     - format: `date-time` · example: `"2020-10-26T18:25:04.532316Z"`
+  - `headers` (`notification-webhooks-get-a-webhook.response.200.result.headers`; array of object, optional) — Custom HTTP headers configured on a `generic` webhook. Secret headers omit `value`.
+    - `name` (`notification-webhooks-get-a-webhook.response.200.result.headers.name`; string, required) — HTTP header name. Must be a valid RFC 9110 token of at most 128 bytes. Names are compared case-insensitively and must be unique within the list. These names are rejected: `Host`, `Content-Length`, `Content-Type`, `Content-Encoding`, `Transfer-Encoding`, `Connection`, `Keep-Alive`, `Upgrade`, `TE`, `Trailer`, `Expect`, `Proxy-Authorization`, `cf-webhook-auth` and `User-Agent`. Names starting with `webhook-`, `cf-` (except `CF-Access-Client-Id` and `CF-Access-Client-Secret`) or `proxy-` are rejected. `Authorization` and `CF-Access-Client-Secret` are accepted only when `secret` is true.
+      - maxLength: `128` · minLength: `1` · pattern: ``^[!#$%&'*+.^_`|~0-9A-Za-z-]+$`` · example: `"X-MCP-Subscription-Id"`
+    - `secret` (`notification-webhooks-get-a-webhook.response.200.result.headers.secret`; boolean, required) — Whether the header value is secret. Secret values are stored encrypted and are never returned in any API response body.
+      - default: `false` · example: `false`
+    - `value` (`notification-webhooks-get-a-webhook.response.200.result.headers.value`; string, optional) — Header value. Omitted for secret headers.
+      - example: `"0b9c2a4e-5d1f-4c3b-9f2e-1a7d6e8c4b10"`
   - `id` (`notification-webhooks-get-a-webhook.response.200.result.id`; string, optional) — The unique identifier of a webhook
     - maxLength: `32` · example: `"b115d5ec15c641ee8b7692c449b5227b"`
   - `last_failure` (`notification-webhooks-get-a-webhook.response.200.result.last_failure`; string, optional) — Timestamp of the last time an attempt to dispatch a notification to this webhook failed.

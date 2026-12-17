@@ -46,6 +46,13 @@ _Required._
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf wallets activation create \
+    --accepted-terms-of-service
+```
+
 ### curl
 
 ```bash

@@ -36,7 +36,7 @@ Requires one of the following:
 ### cf CLI
 
 ```cf
-cf zero-trust access infrastructure ssh-ca list
+cf zero-trust access infrastructure ssh-ca get
 ```
 
 ### curl

@@ -11,13 +11,11 @@ version: "2027-04-01.air"
 
 Path: API Reference › Browser Run › Crawl
 
-`POST /accounts/{account_id}/browser-rendering/crawl`
+`POST /accounts/{account_id}/browser-run/crawl`
 
-URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/browser-rendering/crawl`
+URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/browser-run/crawl`
 
 Starts a crawl job for the provided URL and its children. Check available options like `gotoOptions` and `waitFor*` to control page load behaviour.
-
-Accepted token permissions (at least one required): `AI Search Index Engine`, `Auto Rag Write Run Engine`, `Browser Run Write`.
 
 ## Authentication
 
@@ -303,16 +301,10 @@ Any of the following, each adding:
 
 ## Code samples
 
-### cf CLI
-
-```cf
-cf browser-run crawl create
-```
-
 ### curl
 
 ```bash
-curl -X POST https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/browser-rendering/crawl \
+curl -X POST https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/browser-run/crawl \
     -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
     -H 'Content-Type: application/json' \
     -d '{"url":"https://www.example.com/"}'

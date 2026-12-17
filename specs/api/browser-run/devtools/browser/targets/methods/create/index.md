@@ -11,9 +11,9 @@ version: "2027-04-01.air"
 
 Path: API Reference › Browser Run › Devtools › Browser › Targets
 
-`PUT /accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/new`
+`PUT /accounts/{account_id}/browser-run/devtools/browser/{session_id}/json/new`
 
-URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/new`
+URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/browser-run/devtools/browser/{session_id}/json/new`
 
 Opens a new tab in the browser. Optionally specify a URL to navigate to.
 
@@ -38,16 +38,10 @@ Opens a new tab in the browser. Optionally specify a URL to navigate to.
 
 ## Code samples
 
-### cf CLI
-
-```cf
-cf browser-run devtools browser targets create <session-id>
-```
-
 ### curl
 
 ```bash
-curl -X PUT https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/browser-rendering/devtools/browser/$SESSION_ID/json/new \
+curl -X PUT https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/browser-run/devtools/browser/$SESSION_ID/json/new \
     -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
 ```
 

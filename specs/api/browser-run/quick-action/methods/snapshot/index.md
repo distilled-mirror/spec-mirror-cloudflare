@@ -11,13 +11,11 @@ version: "2027-04-01.air"
 
 Path: API Reference › Browser Run › Quick Action
 
-`POST /accounts/{account_id}/browser-rendering/snapshot`
+`POST /accounts/{account_id}/browser-run/snapshot`
 
-URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/browser-rendering/snapshot`
+URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/browser-run/snapshot`
 
 Capture at least two formats from one prepared page: HTML, screenshot, Markdown, accessibility tree, PDF, links, scrape, or JSON. Defaults to HTML and screenshot. Format-specific options use the same fields as standalone actions. Scrape requires elements. JSON snapshots share one actionTimeout budget across navigation, captures, retries, and AI (default 60 seconds, maximum 120 seconds). Other snapshots retain existing timeout behavior. Formats use a fixed capture order, not array order; a live page may change between captures. Any format failure fails the request.
-
-Accepted token permissions (at least one required): `AI Search Index Engine`, `Auto Rag Write Run Engine`, `Browser Run Write`.
 
 ## Authentication
 
@@ -276,16 +274,10 @@ And one of the following:
 
 ## Code samples
 
-### cf CLI
-
-```cf
-cf browser-run quick-action snapshot
-```
-
 ### curl
 
 ```bash
-curl -X POST https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/browser-rendering/snapshot \
+curl -X POST https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/browser-run/snapshot \
     -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
     -H 'Content-Type: application/json' \
     -d '{"formats":["content","screenshot"],"url":"https://www.example.com/"}'

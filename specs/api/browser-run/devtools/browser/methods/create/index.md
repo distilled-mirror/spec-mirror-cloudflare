@@ -11,13 +11,11 @@ version: "2027-04-01.air"
 
 Path: API Reference › Browser Run › Devtools › Browser
 
-`POST /accounts/{account_id}/browser-rendering/devtools/browser`
+`POST /accounts/{account_id}/browser-run/devtools/browser`
 
-URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/browser-rendering/devtools/browser`
+URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/browser-run/devtools/browser`
 
 Acquires a browser and returns its session ID and websocket URL. Optionally accepts a JSON body with session guardrails to restrict outbound HTTP/S traffic.
-
-Accepted token permissions (at least one required): `AI Search Index Engine`, `Auto Rag Write Run Engine`, `Browser Run Write`.
 
 ## Authentication
 
@@ -73,16 +71,10 @@ Accepted token permissions (at least one required): `AI Search Index Engine`, `A
 
 ## Code samples
 
-### cf CLI
-
-```cf
-cf browser-run devtools browser create
-```
-
 ### curl
 
 ```bash
-curl -X POST https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/browser-rendering/devtools/browser \
+curl -X POST https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/browser-run/devtools/browser \
     -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
     -H 'Content-Type: application/json' \
     -d '{}'

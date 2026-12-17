@@ -15,6 +15,7 @@ Stream API
 
 ## Operations
 
+- [Storage use](https://docs.cf-api-docs.workers.dev/api/stream/methods/storage-usage-media-alias/) — `GET /accounts/{account_id}/media/storage-usage`
 - [Storage use](https://docs.cf-api-docs.workers.dev/api/stream/methods/storage-usage/) — `GET /accounts/{account_id}/stream/storage-usage`
 
 ## Sections

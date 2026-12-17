@@ -11,13 +11,11 @@ version: "2027-04-01.air"
 
 Path: API Reference › Browser Run › Quick Action
 
-`POST /accounts/{account_id}/browser-rendering/json`
+`POST /accounts/{account_id}/browser-run/json`
 
-URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/browser-rendering/json`
+URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/browser-run/json`
 
 Gets json from a webpage from a provided URL or HTML. Pass `prompt` or `schema` in the body. Control page loading with `gotoOptions` and `waitFor*` options.
-
-Accepted token permissions (at least one required): `AI Search Index Engine`, `Auto Rag Write Run Engine`, `Browser Run Write`.
 
 ## Authentication
 
@@ -202,16 +200,10 @@ And one of the following:
 
 ## Code samples
 
-### cf CLI
-
-```cf
-cf browser-run quick-action json
-```
-
 ### curl
 
 ```bash
-curl -X POST https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/browser-rendering/json \
+curl -X POST https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/browser-run/json \
     -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
     -H 'Content-Type: application/json' \
     -d '{"url":"https://www.example.com/"}'

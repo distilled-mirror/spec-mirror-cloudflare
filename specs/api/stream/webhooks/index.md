@@ -15,6 +15,9 @@ Path: API Reference › Stream
 
 - [View webhook](https://docs.cf-api-docs.workers.dev/api/stream/webhooks/methods/get/) — `GET /accounts/{account_id}/stream/webhook`
 - [Delete webhooks](https://docs.cf-api-docs.workers.dev/api/stream/webhooks/methods/delete/) — `DELETE /accounts/{account_id}/stream/webhook`
+- [View webhook](https://docs.cf-api-docs.workers.dev/api/stream/webhooks/methods/get-media-alias/) — `GET /accounts/{account_id}/media/webhook`
+- [Create VOD webhooks](https://docs.cf-api-docs.workers.dev/api/stream/webhooks/methods/replace-media-alias/) — `PUT /accounts/{account_id}/media/webhook`
+- [Delete webhooks](https://docs.cf-api-docs.workers.dev/api/stream/webhooks/methods/delete-media-alias/) — `DELETE /accounts/{account_id}/media/webhook`
 - [Create VOD webhooks](https://docs.cf-api-docs.workers.dev/api/stream/webhooks/methods/replace/) — `PUT /accounts/{account_id}/stream/webhook`
 
 

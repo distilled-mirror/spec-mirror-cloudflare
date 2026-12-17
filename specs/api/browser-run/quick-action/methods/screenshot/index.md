@@ -11,13 +11,11 @@ version: "2027-04-01.air"
 
 Path: API Reference › Browser Run › Quick Action
 
-`POST /accounts/{account_id}/browser-rendering/screenshot`
+`POST /accounts/{account_id}/browser-run/screenshot`
 
-URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/browser-rendering/screenshot`
+URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/browser-run/screenshot`
 
 Takes a screenshot of a webpage from provided URL or HTML. Control page loading with `gotoOptions` and `waitFor*` options. Customize screenshots with `viewport`, `fullPage`, `clip` and others.
-
-Accepted token permissions (at least one required): `AI Search Index Engine`, `Auto Rag Write Run Engine`, `Browser Run Write`.
 
 ## Authentication
 
@@ -222,16 +220,10 @@ And one of the following:
 
 ## Code samples
 
-### cf CLI
-
-```cf
-cf browser-run quick-action screenshot
-```
-
 ### curl
 
 ```bash
-curl -X POST https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/browser-rendering/screenshot \
+curl -X POST https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/browser-run/screenshot \
     -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
     -H 'Content-Type: application/json' \
     -d '{"url":"https://www.example.com/"}'

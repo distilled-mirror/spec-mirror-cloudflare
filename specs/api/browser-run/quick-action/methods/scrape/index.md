@@ -11,13 +11,11 @@ version: "2027-04-01.air"
 
 Path: API Reference › Browser Run › Quick Action
 
-`POST /accounts/{account_id}/browser-rendering/scrape`
+`POST /accounts/{account_id}/browser-run/scrape`
 
-URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/browser-rendering/scrape`
+URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/browser-run/scrape`
 
 Get meta attributes like height, width, text and others of selected elements.
-
-Accepted token permissions (at least one required): `AI Search Index Engine`, `Auto Rag Write Run Engine`, `Browser Run Write`.
 
 ## Authentication
 
@@ -202,17 +200,10 @@ And one of the following:
 
 ## Code samples
 
-### cf CLI
-
-```cf
-cf browser-run quick-action scrape \
-    --elements <elements>
-```
-
 ### curl
 
 ```bash
-curl -X POST https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/browser-rendering/scrape \
+curl -X POST https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/browser-run/scrape \
     -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
     -H 'Content-Type: application/json' \
     -d '{"elements":[{"selector":"h1"}],"url":"https://www.example.com/"}'

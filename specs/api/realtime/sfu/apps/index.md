@@ -18,6 +18,7 @@ Path: API Reference › Realtime › SFU
 - [Create an SFU app](https://docs.cf-api-docs.workers.dev/api/realtime/sfu/apps/methods/create/) — `POST /accounts/{account_id}/realtime/sfu_apps`
 - [Update SFU app details](https://docs.cf-api-docs.workers.dev/api/realtime/sfu/apps/methods/update/) — `PUT /accounts/{account_id}/realtime/sfu_apps/{app_id}`
 - [Delete an SFU app](https://docs.cf-api-docs.workers.dev/api/realtime/sfu/apps/methods/delete/) — `DELETE /accounts/{account_id}/realtime/sfu_apps/{app_id}`
+- [Rotate an SFU app secret](https://docs.cf-api-docs.workers.dev/api/realtime/sfu/apps/methods/rotate-secret/) — `POST /accounts/{account_id}/realtime/sfu_apps/{app_id}/secrets/rotate`
 
 ## Sections
 

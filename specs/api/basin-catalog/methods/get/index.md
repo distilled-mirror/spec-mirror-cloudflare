@@ -171,8 +171,8 @@ Basin Catalog details.
     - format: `uri` · example: `"https://catalog.cloudflarestorage.com/account123/my-data-bucket"`
   - `credential_status` (`basin-get-catalog-details.response.200.result.credential_status`; string, optional, nullable) — Shows the credential configuration status.
     - one of `"present"`, `"absent"` · example: `"present"`
-  - `jurisdiction` (`basin-get-catalog-details.response.200.result.jurisdiction`; string, optional) — Specifies the data-locality jurisdiction of the catalog. The first enable sets it, and it cannot change. Currently always `default`.
-    - example: `"default"`
+  - `jurisdiction` (`basin-get-catalog-details.response.200.result.jurisdiction`; string, optional) — Specifies the data-locality jurisdiction of the catalog. The first enable sets it, and it cannot change. Must match the jurisdiction of the R2 bucket.
+    - one of `"default"`, `"fedramp"` · example: `"default"`
   - `maintenance_config` (`basin-get-catalog-details.response.200.result.maintenance_config`; object, optional, nullable) — Configures maintenance for the catalog.
     - `compaction` (`basin-get-catalog-details.response.200.result.maintenance_config.compaction`; object, optional) — Configures compaction for catalog maintenance.
       - `state` (`basin-get-catalog-details.response.200.result.maintenance_config.compaction.state`; string, required) — Specifies the state of maintenance operations.

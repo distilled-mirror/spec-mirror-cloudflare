@@ -11,13 +11,11 @@ version: "2027-04-01.air"
 
 Path: API Reference › Browser Run › Crawl › Records
 
-`GET /accounts/{account_id}/browser-rendering/crawl/{job_id}/records/{record_id}/{format}`
+`GET /accounts/{account_id}/browser-run/crawl/{job_id}/records/{record_id}/{format}`
 
-URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/browser-rendering/crawl/{job_id}/records/{record_id}/{format}`
+URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/browser-run/crawl/{job_id}/records/{record_id}/{format}`
 
 Streams the raw stored output for a single format of a crawl record.
-
-Accepted token permissions (at least one required): `AI Search Index Engine`, `Auto Rag Write Run Engine`, `Browser Run Write`, `Browser Run Read`.
 
 ## Authentication
 
@@ -40,7 +38,7 @@ Accepted token permissions (at least one required): `AI Search Index Engine`, `A
 ### curl
 
 ```bash
-curl https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/browser-rendering/crawl/$JOB_ID/records/$RECORD_ID/$FORMAT \
+curl https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/browser-run/crawl/$JOB_ID/records/$RECORD_ID/$FORMAT \
     -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
 ```
 

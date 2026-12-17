@@ -42,6 +42,13 @@ Requires one of the following:
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf ai-gateway policy-drafts list \
+    --gateway-id <gateway-id>
+```
+
 ### curl
 
 ```bash

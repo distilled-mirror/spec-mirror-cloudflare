@@ -13,10 +13,14 @@ Path: API Reference › Browser Run › Devtools
 
 ## Operations
 
-- [Get a browser session ID.](https://docs.cf-api-docs.workers.dev/api/browser-run/devtools/browser/methods/create/) — `POST /accounts/{account_id}/browser-rendering/devtools/browser`
-- [Close browser session.](https://docs.cf-api-docs.workers.dev/api/browser-run/devtools/browser/methods/delete/) — `DELETE /accounts/{account_id}/browser-rendering/devtools/browser/{session_id}`
-- [Get Chrome DevTools Protocol schema.](https://docs.cf-api-docs.workers.dev/api/browser-run/devtools/browser/methods/protocol/) — `GET /accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/protocol`
-- [Get browser version metadata.](https://docs.cf-api-docs.workers.dev/api/browser-run/devtools/browser/methods/version/) — `GET /accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/version`
+- [Get a browser session ID.](https://docs.cf-api-docs.workers.dev/api/browser-run/devtools/browser/methods/create/) — `POST /accounts/{account_id}/browser-run/devtools/browser`
+- [Close browser session.](https://docs.cf-api-docs.workers.dev/api/browser-run/devtools/browser/methods/delete/) — `DELETE /accounts/{account_id}/browser-run/devtools/browser/{session_id}`
+- [Get a browser session ID.](https://docs.cf-api-docs.workers.dev/api/browser-run/devtools/browser/methods/create-browser-rendering-deprecated/) — `POST /accounts/{account_id}/browser-rendering/devtools/browser` (deprecated)
+- [Close browser session.](https://docs.cf-api-docs.workers.dev/api/browser-run/devtools/browser/methods/delete-browser-rendering-deprecated/) — `DELETE /accounts/{account_id}/browser-rendering/devtools/browser/{session_id}` (deprecated)
+- [Get Chrome DevTools Protocol schema.](https://docs.cf-api-docs.workers.dev/api/browser-run/devtools/browser/methods/protocol-browser-rendering-deprecated/) — `GET /accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/protocol` (deprecated)
+- [Get browser version metadata.](https://docs.cf-api-docs.workers.dev/api/browser-run/devtools/browser/methods/version-browser-rendering-deprecated/) — `GET /accounts/{account_id}/browser-rendering/devtools/browser/{session_id}/json/version` (deprecated)
+- [Get Chrome DevTools Protocol schema.](https://docs.cf-api-docs.workers.dev/api/browser-run/devtools/browser/methods/protocol/) — `GET /accounts/{account_id}/browser-run/devtools/browser/{session_id}/json/protocol`
+- [Get browser version metadata.](https://docs.cf-api-docs.workers.dev/api/browser-run/devtools/browser/methods/version/) — `GET /accounts/{account_id}/browser-run/devtools/browser/{session_id}/json/version`
 
 ## Sections
 

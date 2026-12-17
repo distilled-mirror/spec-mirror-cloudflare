@@ -13,7 +13,8 @@ Path: API Reference › Browser Run
 
 ## Operations
 
-- [Get recording data.](https://docs.cf-api-docs.workers.dev/api/browser-run/recording/methods/get/) — `GET /accounts/{account_id}/browser-rendering/recording/{session_id}`
+- [Get recording data.](https://docs.cf-api-docs.workers.dev/api/browser-run/recording/methods/get/) — `GET /accounts/{account_id}/browser-run/recording/{session_id}`
+- [Get recording data.](https://docs.cf-api-docs.workers.dev/api/browser-run/recording/methods/get-browser-rendering-deprecated/) — `GET /accounts/{account_id}/browser-rendering/recording/{session_id}` (deprecated)
 
 ## Sections
 

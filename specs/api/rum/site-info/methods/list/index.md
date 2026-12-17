@@ -32,10 +32,10 @@ Accepted token permissions (at least one required): `Account Settings Read`.
 
 ## Query parameters
 
-- `per_page` (`web-analytics-list-sites.query.per_page`; number, optional) — Number of items to return per page of results.
-  - example: `10`
-- `page` (`web-analytics-list-sites.query.page`; number, optional) — Current page within the paginated list of results.
-  - example: `1`
+- `per_page` (`web-analytics-list-sites.query.per_page`; number, optional) — Number of items to return per page of results. Missing, invalid, or zero values fall back to the default of 10.
+  - default: `10` · example: `10`
+- `page` (`web-analytics-list-sites.query.page`; number, optional) — Current page within the paginated list of results. Missing, invalid, or zero values fall back to the default of 1.
+  - default: `1` · example: `1`
 - `order_by` (`web-analytics-list-sites.query.order_by`; string, optional) — The property used to sort the list of results.
   - one of `"host"`, `"created"` · example: `"host"`
 

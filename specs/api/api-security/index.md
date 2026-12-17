@@ -16,6 +16,7 @@ API Security API
 ## Sections
 
 - [Schema Validation](https://docs.cf-api-docs.workers.dev/api/api-security/schema-validation/)
+- [Session Identifier](https://docs.cf-api-docs.workers.dev/api/api-security/session-identifier/)
 - [Session Identifiers](https://docs.cf-api-docs.workers.dev/api/api-security/session-identifiers/)
 - [Expression Template](https://docs.cf-api-docs.workers.dev/api/api-security/expression-template/)
 - [Vulnerability Scanner](https://docs.cf-api-docs.workers.dev/api/api-security/vulnerability-scanner/)

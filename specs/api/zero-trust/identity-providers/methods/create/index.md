@@ -183,9 +183,11 @@ Any of the following, each adding:
     - `certs_url` (`access_oidc.config.certs_url`; string, optional) — The jwks_uri endpoint of your IdP to allow the IdP keys to sign the tokens
       - example: `"https://www.googleapis.com/oauth2/v3/certs"`
     - `pkce_enabled` (`access_oidc.config.pkce_enabled`; boolean, optional) — Enable Proof Key for Code Exchange (PKCE)
+    - `public_client` (`access_oidc.config.public_client`; boolean, optional) — Use PKCE without client authentication. Set pkce_enabled to true and omit client_secret.
+      - default: `false`
     - `scopes` (`access_oidc.config.scopes`; array of string, optional) — OAuth scopes. If omitted or empty, defaults to openid, email, and profile. If the list includes openid, it is stored exactly as sent, so email and profile may be removed. If the list does not include openid, openid, email, and profile are added. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set.
       - example: `["openid","email","profile"]`
-    - `token_url` (`access_oidc.config.token_url`; string, optional) — The token_endpoint URL of your IdP. Updates that change its origin (scheme, host, or port) require client_secret in the request. Path-only changes do not require client_secret.
+    - `token_url` (`access_oidc.config.token_url`; string, optional) — The token_endpoint URL of your IdP. For confidential clients, updates that change its origin (scheme, host, or port) require client_secret in the request. Path-only changes do not require client_secret.
       - example: `"https://accounts.google.com/o/oauth2/token"`
   - `type` (`access_oidc.type`; string, required) — The type of identity provider. To determine the value for a specific provider, refer to our [developer documentation](https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/).
     - one of `"onetimepin"`, `"azureAD"`, `"saml"`, `"centrify"`, `"facebook"`, `"github"`, `"google-apps"`, `"google"`, `"linkedin"`, `"oidc"`, `"duo"`, `"okta"`, `"onelogin"`, `"pingone"`, `"yandex"`, `"cloudflare"`, `"passkeys"` · example: `"onetimepin"`
@@ -682,9 +684,11 @@ Add an Access identity provider response
         - `certs_url` (`access_oidc.config.certs_url`; string, optional) — The jwks_uri endpoint of your IdP to allow the IdP keys to sign the tokens
           - example: `"https://www.googleapis.com/oauth2/v3/certs"`
         - `pkce_enabled` (`access_oidc.config.pkce_enabled`; boolean, optional) — Enable Proof Key for Code Exchange (PKCE)
+        - `public_client` (`access_oidc.config.public_client`; boolean, optional) — Use PKCE without client authentication. Set pkce_enabled to true and omit client_secret.
+          - default: `false`
         - `scopes` (`access_oidc.config.scopes`; array of string, optional) — OAuth scopes. If omitted or empty, defaults to openid, email, and profile. If the list includes openid, it is stored exactly as sent, so email and profile may be removed. If the list does not include openid, openid, email, and profile are added. Removing email requires the identity provider to still return an email claim in the id_token, or email_claim_name to be set.
           - example: `["openid","email","profile"]`
-        - `token_url` (`access_oidc.config.token_url`; string, optional) — The token_endpoint URL of your IdP. Updates that change its origin (scheme, host, or port) require client_secret in the request. Path-only changes do not require client_secret.
+        - `token_url` (`access_oidc.config.token_url`; string, optional) — The token_endpoint URL of your IdP. For confidential clients, updates that change its origin (scheme, host, or port) require client_secret in the request. Path-only changes do not require client_secret.
           - example: `"https://accounts.google.com/o/oauth2/token"`
       - `type` (`access_oidc.type`; string, required) — The type of identity provider. To determine the value for a specific provider, refer to our [developer documentation](https://developers.cloudflare.com/cloudflare-one/identity/idp-integration/).
         - one of `"onetimepin"`, `"azureAD"`, `"saml"`, `"centrify"`, `"facebook"`, `"github"`, `"google-apps"`, `"google"`, `"linkedin"`, `"oidc"`, `"duo"`, `"okta"`, `"onelogin"`, `"pingone"`, `"yandex"`, `"cloudflare"`, `"passkeys"` · example: `"onetimepin"`

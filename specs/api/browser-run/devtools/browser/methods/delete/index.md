@@ -11,13 +11,11 @@ version: "2027-04-01.air"
 
 Path: API Reference › Browser Run › Devtools › Browser
 
-`DELETE /accounts/{account_id}/browser-rendering/devtools/browser/{session_id}`
+`DELETE /accounts/{account_id}/browser-run/devtools/browser/{session_id}`
 
-URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/browser-rendering/devtools/browser/{session_id}`
+URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/browser-run/devtools/browser/{session_id}`
 
 Closes an existing browser session.
-
-Accepted token permissions (at least one required): `AI Search Index Engine`, `Auto Rag Write Run Engine`, `Browser Run Write`.
 
 ## Authentication
 
@@ -33,16 +31,10 @@ Accepted token permissions (at least one required): `AI Search Index Engine`, `A
 
 ## Code samples
 
-### cf CLI
-
-```cf
-cf browser-run devtools browser delete <session-id>
-```
-
 ### curl
 
 ```bash
-curl -X DELETE https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/browser-rendering/devtools/browser/$SESSION_ID \
+curl -X DELETE https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/browser-run/devtools/browser/$SESSION_ID \
     -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
 ```
 

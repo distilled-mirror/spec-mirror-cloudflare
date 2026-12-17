@@ -164,6 +164,7 @@ List objects
       },
       "auth_type": "unauthenticated",
       "authentication_status": "not_required",
+      "automatic_xaa_enabled": true,
       "created_at": "2019-08-24T14:15:22Z",
       "created_by": "string",
       "description": "This is one remote MCP server",
@@ -207,7 +208,10 @@ List objects
           "enabled": true,
           "name": "string"
         }
-      ]
+      ],
+      "xaa_last_checked_at": "2019-08-24T14:15:22Z",
+      "xaa_mode": "automatic",
+      "xaa_support": "unknown"
     }
   ],
   "success": true
@@ -225,7 +229,7 @@ List objects
     - maxLength: `350` · example: `"My MCP Server"`
   - `prompts` (`mcp-portals-api-list-servers.response.200.result.prompts`; array of object, required)
   - `tools` (`mcp-portals-api-list-servers.response.200.result.tools`; array of object, required)
-  - `auth_config_summary` (`mcp-portals-api-list-servers.response.200.result.auth_config_summary`; object, optional) — Safe subset of auth_credentials surfaced to the dashboard. Includes auth_mode (dcr|manual), has_client_secret, client_secret_version, and the OAuth endpoints + client_id for manual servers. Never includes the secret value.
+  - `auth_config_summary` (`mcp-portals-api-list-servers.response.200.result.auth_config_summary`; object, optional) — OAuth configuration summary. Server details include the saved public client ID for DCR and CIMD registrations. Manual OAuth configurations can also include endpoint URLs and secret status.
     - `auth_mode` (`mcp-portals-api-list-servers.response.200.result.auth_config_summary.auth_mode`; string, optional)
       - one of `"dcr"`, `"manual"`
     - `client_secret_version` (`mcp-portals-api-list-servers.response.200.result.auth_config_summary.client_secret_version`; number, optional)
@@ -243,6 +247,7 @@ List objects
       - `token_endpoint_auth_method` (`mcp-portals-api-list-servers.response.200.result.auth_config_summary.registration_info.token_endpoint_auth_method`; string, optional)
   - `authentication_status` (`mcp-portals-api-list-servers.response.200.result.authentication_status`; string, optional) — Whether administrative authentication is required before capabilities can be synced. Manual OAuth is user-managed and has no administrative authentication flow.
     - one of `"not_required"`, `"required"`, `"connected"`, `"stale"`, `"manual"`
+  - `automatic_xaa_enabled` (`mcp-portals-api-list-servers.response.200.result.automatic_xaa_enabled`; boolean, optional) — Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to automatic.
   - `created_at` (`mcp-portals-api-list-servers.response.200.result.created_at`; string, optional)
     - format: `date-time`
   - `created_by` (`mcp-portals-api-list-servers.response.200.result.created_by`; string, optional)
@@ -281,6 +286,12 @@ List objects
       - maxLength: `40` · pattern: `^[a-zA-Z0-9]+([_-][a-zA-Z0-9]+)*$` · example: `"my-custom-alias"`
     - `description` (`mcp-portals-api-list-servers.response.200.result.updated_tools.description`; string, optional) — Custom description exposed for the capability.
     - `enabled` (`mcp-portals-api-list-servers.response.200.result.updated_tools.enabled`; boolean, optional) — Whether the capability is available through the MCP server.
+  - `xaa_last_checked_at` (`mcp-portals-api-list-servers.response.200.result.xaa_last_checked_at`; string, optional, nullable) — Time of the last successful XAA discovery for this registration.
+    - format: `date-time`
+  - `xaa_mode` (`mcp-portals-api-list-servers.response.200.result.xaa_mode`; string, optional) — Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for automatic or on update to preserve the setting.
+    - one of `"automatic"`, `"allow_unadvertised"`, `"off"`
+  - `xaa_support` (`mcp-portals-api-list-servers.response.200.result.xaa_support`; string, optional) — Whether the authorization server advertises Cross App Access (XAA) support.
+    - one of `"unknown"`, `"advertised"`, `"not_advertised"`
 - `success` (`mcp-portals-api-list-servers.response.200.success`; boolean, required)
 
 ### 400

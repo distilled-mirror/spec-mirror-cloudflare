@@ -199,6 +199,7 @@ Returns a single object if found
         },
         "auth_type": "unauthenticated",
         "authentication_status": "not_required",
+        "automatic_xaa_enabled": true,
         "created_at": "2019-08-24T14:15:22Z",
         "created_by": "string",
         "default_disabled": true,
@@ -253,7 +254,10 @@ Returns a single object if found
             "server_description": "server-level description",
             "server_enabled": true
           }
-        ]
+        ],
+        "xaa_last_checked_at": "2019-08-24T14:15:22Z",
+        "xaa_mode": "automatic",
+        "xaa_support": "unknown"
       }
     ]
   },
@@ -281,7 +285,7 @@ Returns a single object if found
     - `server_id` (`mcp-portals-api-fetch-gateways.response.200.result.servers.server_id`; string, required) — Unique identifier for the MCP server.
       - maxLength: `32` · minLength: `1` · pattern: `^[a-z0-9_]+(?:-[a-z0-9_]+)*$` · example: `"my-mcp-server"`
     - `tools` (`mcp-portals-api-fetch-gateways.response.200.result.servers.tools`; array of object, required)
-    - `auth_config_summary` (`mcp-portals-api-fetch-gateways.response.200.result.servers.auth_config_summary`; object, optional) — Safe subset of auth_credentials surfaced to the dashboard. Includes auth_mode (dcr|manual), has_client_secret, client_secret_version, and the OAuth endpoints + client_id for manual servers. Never includes the secret value.
+    - `auth_config_summary` (`mcp-portals-api-fetch-gateways.response.200.result.servers.auth_config_summary`; object, optional) — OAuth configuration summary. Server details include the saved public client ID for DCR and CIMD registrations. Manual OAuth configurations can also include endpoint URLs and secret status.
       - `auth_mode` (`mcp-portals-api-fetch-gateways.response.200.result.servers.auth_config_summary.auth_mode`; string, optional)
         - one of `"dcr"`, `"manual"`
       - `client_secret_version` (`mcp-portals-api-fetch-gateways.response.200.result.servers.auth_config_summary.client_secret_version`; number, optional)
@@ -299,6 +303,7 @@ Returns a single object if found
         - `token_endpoint_auth_method` (`mcp-portals-api-fetch-gateways.response.200.result.servers.auth_config_summary.registration_info.token_endpoint_auth_method`; string, optional)
     - `authentication_status` (`mcp-portals-api-fetch-gateways.response.200.result.servers.authentication_status`; string, optional) — Whether administrative authentication is required before capabilities can be synced. Manual OAuth is user-managed and has no administrative authentication flow.
       - one of `"not_required"`, `"required"`, `"connected"`, `"stale"`, `"manual"`
+    - `automatic_xaa_enabled` (`mcp-portals-api-fetch-gateways.response.200.result.servers.automatic_xaa_enabled`; boolean, optional) — Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to automatic.
     - `created_at` (`mcp-portals-api-fetch-gateways.response.200.result.servers.created_at`; string, optional)
       - format: `date-time`
     - `created_by` (`mcp-portals-api-fetch-gateways.response.200.result.servers.created_by`; string, optional)
@@ -353,6 +358,12 @@ Returns a single object if found
       - `server_description` (`mcp-portals-api-fetch-gateways.response.200.result.servers.updated_tools.server_description`; string, optional)
         - example: `"server-level description"`
       - `server_enabled` (`mcp-portals-api-fetch-gateways.response.200.result.servers.updated_tools.server_enabled`; boolean, optional) — Availability set on the MCP server. Absent when the server does not set it.
+    - `xaa_last_checked_at` (`mcp-portals-api-fetch-gateways.response.200.result.servers.xaa_last_checked_at`; string, optional, nullable) — Time of the last successful XAA discovery for this registration.
+      - format: `date-time`
+    - `xaa_mode` (`mcp-portals-api-fetch-gateways.response.200.result.servers.xaa_mode`; string, optional) — Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for automatic or on update to preserve the setting.
+      - one of `"automatic"`, `"allow_unadvertised"`, `"off"`
+    - `xaa_support` (`mcp-portals-api-fetch-gateways.response.200.result.servers.xaa_support`; string, optional) — Whether the authorization server advertises Cross App Access (XAA) support.
+      - one of `"unknown"`, `"advertised"`, `"not_advertised"`
   - `allow_code_mode` (`mcp-portals-api-fetch-gateways.response.200.result.allow_code_mode`; boolean, optional, deprecated) — Deprecated: use `code_mode` for new integrations. `true` maps to any non-off Code Mode policy; `false` maps to `code_mode: off`. If both fields are sent, they must be consistent or the request returns a 400.
     - example: `true`
   - `code_mode` (`mcp-portals-api-fetch-gateways.response.200.result.code_mode`; string, optional) — Code Mode policy for this portal. `off`: Code Mode is unavailable; query parameters are ignored. `opt_in`: Code Mode is off by default; clients turn it on with `?codemode=search_and_execute`. `default_on`: Code Mode is on by default; clients can opt out with `?codemode=off`. `enforced`: Code Mode is always on; query parameters are ignored. Defaults to `opt_in` when omitted on create. If both `code_mode` and `allow_code_mode` are sent, they must be consistent or the request returns a 400.

@@ -33,6 +33,12 @@ Requires one of the following:
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf zero-trust access infrastructure ssh-ca delete
+```
+
 ### curl
 
 ```bash

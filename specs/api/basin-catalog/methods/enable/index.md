@@ -40,6 +40,8 @@ Requires one of the following:
 - `credential` (`basin-enable-catalog.credential`; object, optional) — Contains request to store catalog credentials.
   - `token` (`basin-enable-catalog.credential.token`; string, required) — Provides the Cloudflare API token for accessing R2.
     - example: `"your-cloudflare-api-token-here"`
+- `jurisdiction` (`basin-enable-catalog.jurisdiction`; string, optional) — Specifies the data-locality jurisdiction of the catalog. The first enable sets it, and it cannot change. Must match the jurisdiction of the R2 bucket.
+  - one of `"default"`, `"fedramp"` · example: `"default"`
 
 ## Example request
 
@@ -235,7 +237,7 @@ Authentication failed.
 
 ### 403
 
-Forbidden.
+Forbidden, for example because the account is not enabled for the requested jurisdiction.
 
 #### Example
 
@@ -291,7 +293,7 @@ R2 bucket not found.
 
 ### 409
 
-Catalog already enabled.
+Conflict, for example because a catalog for this bucket already exists in a different jurisdiction.
 
 #### Example
 

@@ -39,12 +39,20 @@ _Required._
   - example: `"Slack Webhook"`
 - `url` (`notification-webhooks-create-a-webhook.url`; string, required) — The POST endpoint to call when dispatching a notification.
   - example: `"https://hooks.slack.com/services/Ds3fdBFbV/456464Gdd"`
+- `headers` (`notification-webhooks-create-a-webhook.headers`; array of object, optional) — Custom HTTP headers sent on every delivery attempt, retries included. Only supported for `generic` webhooks. At most 10 headers with at most 8 KiB of names and values combined. When custom headers are set, redirects are not followed and a 3xx response is a failed delivery.
 - `secret` (`notification-webhooks-create-a-webhook.secret`; string, optional) — Optional secret that will be passed in the `cf-webhook-auth` header when dispatching generic webhook notifications or formatted for supported destinations. Secrets are not returned in any API response body.
 
 ## Example request
 
 ```json
 {
+  "headers": [
+    {
+      "name": "X-MCP-Subscription-Id",
+      "secret": false,
+      "value": "0b9c2a4e-5d1f-4c3b-9f2e-1a7d6e8c4b10"
+    }
+  ],
   "name": "Slack Webhook",
   "secret": "string",
   "url": "https://hooks.slack.com/services/Ds3fdBFbV/456464Gdd"

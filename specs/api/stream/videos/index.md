@@ -18,6 +18,13 @@ Path: API Reference › Stream
 - [Initiate video uploads using TUS](https://docs.cf-api-docs.workers.dev/api/stream/videos/methods/create/) — `POST /accounts/{account_id}/stream`
 - [Edit video details](https://docs.cf-api-docs.workers.dev/api/stream/videos/methods/edit/) — `POST /accounts/{account_id}/stream/{identifier}`
 - [Delete video](https://docs.cf-api-docs.workers.dev/api/stream/videos/methods/delete/) — `DELETE /accounts/{account_id}/stream/{identifier}`
+- [List videos](https://docs.cf-api-docs.workers.dev/api/stream/videos/methods/list-media-alias/) — `GET /accounts/{account_id}/media`
+- [Initiate video uploads using TUS](https://docs.cf-api-docs.workers.dev/api/stream/videos/methods/create-media-alias/) — `POST /accounts/{account_id}/media`
+- [Clip videos given a start and end time](https://docs.cf-api-docs.workers.dev/api/stream/videos/methods/clip-media-alias/) — `POST /accounts/{account_id}/media/clip`
+- [Upload videos from a URL](https://docs.cf-api-docs.workers.dev/api/stream/videos/methods/copy-media-alias/) — `POST /accounts/{account_id}/media/copy`
+- [Retrieve video details](https://docs.cf-api-docs.workers.dev/api/stream/videos/methods/get-media-alias/) — `GET /accounts/{account_id}/media/{identifier}`
+- [Edit video details](https://docs.cf-api-docs.workers.dev/api/stream/videos/methods/edit-media-alias/) — `POST /accounts/{account_id}/media/{identifier}`
+- [Delete video](https://docs.cf-api-docs.workers.dev/api/stream/videos/methods/delete-media-alias/) — `DELETE /accounts/{account_id}/media/{identifier}`
 - [Clip videos given a start and end time](https://docs.cf-api-docs.workers.dev/api/stream/videos/methods/clip/) — `POST /accounts/{account_id}/stream/clip`
 - [Upload videos from a URL](https://docs.cf-api-docs.workers.dev/api/stream/videos/methods/copy/) — `POST /accounts/{account_id}/stream/copy`
 - [Deprecated: Retrieve legacy embed code HTML](https://docs.cf-api-docs.workers.dev/api/stream/videos/methods/embed/) — `GET /accounts/{account_id}/stream/{identifier}/embed` (deprecated)

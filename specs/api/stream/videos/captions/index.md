@@ -14,6 +14,7 @@ Path: API Reference › Stream › Videos
 ## Operations
 
 - [List captions or subtitles](https://docs.cf-api-docs.workers.dev/api/stream/videos/captions/methods/list/) — `GET /accounts/{account_id}/stream/{identifier}/captions`
+- [List captions or subtitles](https://docs.cf-api-docs.workers.dev/api/stream/videos/captions/methods/list-media-alias/) — `GET /accounts/{account_id}/media/{identifier}/captions`
 
 ## Sections
 

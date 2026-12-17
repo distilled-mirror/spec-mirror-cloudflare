@@ -91,6 +91,16 @@ Requires one of the following:
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf ai-gateway policy-drafts create <gateway-id> \
+    --action-type <action-type> \
+    --actor <actor> \
+    --condition <condition> \
+    --name <name>
+```
+
 ### curl
 
 ```bash

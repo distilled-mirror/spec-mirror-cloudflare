@@ -1,0 +1,385 @@
+---
+title: "Get PDF."
+version: "2027-04-01.air"
+---
+
+> Documentation Index
+> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Use this file to discover all available pages before exploring further.
+
+# Get PDF.
+
+> **Deprecated.**
+
+Path: API Reference › Browser Run › Quick Action
+
+`POST /accounts/{account_id}/browser-rendering/pdf`
+
+URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/browser-rendering/pdf`
+
+Fetches rendered PDF from provided URL or HTML. Check available options like `gotoOptions` and `waitFor*` to control page load behaviour.
+
+Accepted token permissions (at least one required): `AI Search Index Engine`, `Auto Rag Write Run Engine`, `Browser Run Write`.
+
+## Authentication
+
+- `api_email`, apiKey, in header, header `X-Auth-Email`
+- `api_key`, apiKey, in header, header `X-Auth-Key`
+- `api_token`, http bearer, header `Authorization`
+
+## Path parameters
+
+- `account_id` (`brapi-post_Pdf-browser-rendering-deprecated.path.account_id`; string, required) — Account ID.
+
+## Query parameters
+
+- `cacheTTL` (`brapi-post_Pdf-browser-rendering-deprecated.query.cacheTTL`; number, optional) — Cache TTL default is 5s. Set to 0 to disable.
+  - maximum: `86400` · minimum: `0` · default: `5`
+- `browser` (`brapi-post_Pdf-browser-rendering-deprecated.query.browser`; string, optional) — Rendering backend. Set to `kitesurf` to use Kitesurf (beta).
+  - one of `"kitesurf"`
+
+## Request body
+
+_Required._
+
+- `actionTimeout` (`brapi-post_Pdf-browser-rendering-deprecated.actionTimeout`; number, optional) — The maximum duration allowed for the browser action to complete after the page has loaded (such as taking screenshots, extracting content, or generating PDFs). If this time limit is exceeded, the action stops and returns a timeout error.
+  - maximum: `120000`
+- `addScriptTag` (`brapi-post_Pdf-browser-rendering-deprecated.addScriptTag`; array of object, optional) — Adds a script element into the page with the desired URL or content.
+  - `content` (`brapi-post_Pdf-browser-rendering-deprecated.addScriptTag.content`; string, optional)
+  - `id` (`brapi-post_Pdf-browser-rendering-deprecated.addScriptTag.id`; string, optional)
+  - `type` (`brapi-post_Pdf-browser-rendering-deprecated.addScriptTag.type`; string, optional)
+  - `url` (`brapi-post_Pdf-browser-rendering-deprecated.addScriptTag.url`; string, optional)
+    - format: `uri`
+- `addStyleTag` (`brapi-post_Pdf-browser-rendering-deprecated.addStyleTag`; array of object, optional) — Adds a `<link rel="stylesheet">` tag into the page with the desired URL or a `<style type="text/css">` tag with the content.
+  - `content` (`brapi-post_Pdf-browser-rendering-deprecated.addStyleTag.content`; string, optional)
+  - `url` (`brapi-post_Pdf-browser-rendering-deprecated.addStyleTag.url`; string, optional)
+    - format: `uri`
+- `allowRequestPattern` (`brapi-post_Pdf-browser-rendering-deprecated.allowRequestPattern`; array of string, optional) — Only allow requests that match the provided regex patterns, eg. '/^.*\.(css)'. Reject rules are applied first.
+- `allowResourceTypes` (`brapi-post_Pdf-browser-rendering-deprecated.allowResourceTypes`; array\<any of\>, optional) — Only allow requests that match the provided resource types, eg. 'image' or 'script'. Reject rules are applied first.
+  - any of the following:
+    - `string`: one of `"document"`
+    - `string`: one of `"stylesheet"`
+    - `string`: one of `"image"`
+    - `string`: one of `"media"`
+    - `string`: one of `"font"`
+    - `string`: one of `"script"`
+    - `string`: one of `"texttrack"`
+    - `string`: one of `"xhr"`
+    - `string`: one of `"fetch"`
+    - `string`: one of `"prefetch"`
+    - `string`: one of `"eventsource"`
+    - `string`: one of `"websocket"`
+    - `string`: one of `"manifest"`
+    - `string`: one of `"signedexchange"`
+    - `string`: one of `"ping"`
+    - `string`: one of `"cspviolationreport"`
+    - `string`: one of `"preflight"`
+    - `string`: one of `"other"`
+- `authenticate` (`brapi-post_Pdf-browser-rendering-deprecated.authenticate`; object, optional) — Provide credentials for HTTP authentication.
+  - `password` (`brapi-post_Pdf-browser-rendering-deprecated.authenticate.password`; string, required)
+    - minLength: `1`
+  - `username` (`brapi-post_Pdf-browser-rendering-deprecated.authenticate.username`; string, required)
+    - minLength: `1`
+- `bestAttempt` (`brapi-post_Pdf-browser-rendering-deprecated.bestAttempt`; boolean, optional) — Attempt to proceed when 'awaited' events fail or timeout.
+- `cookies` (`brapi-post_Pdf-browser-rendering-deprecated.cookies`; array of object, optional) — Check [options](https://pptr.dev/api/puppeteer.page.setcookie).
+  - `name` (`brapi-post_Pdf-browser-rendering-deprecated.cookies.name`; string, required) — Cookie name.
+  - `value` (`brapi-post_Pdf-browser-rendering-deprecated.cookies.value`; string, required)
+  - `domain` (`brapi-post_Pdf-browser-rendering-deprecated.cookies.domain`; string, optional)
+  - `expires` (`brapi-post_Pdf-browser-rendering-deprecated.cookies.expires`; number, optional)
+  - `httpOnly` (`brapi-post_Pdf-browser-rendering-deprecated.cookies.httpOnly`; boolean, optional)
+  - `partitionKey` (`brapi-post_Pdf-browser-rendering-deprecated.cookies.partitionKey`; string, optional)
+  - `path` (`brapi-post_Pdf-browser-rendering-deprecated.cookies.path`; string, optional)
+  - `priority` (`brapi-post_Pdf-browser-rendering-deprecated.cookies.priority`; any of, optional)
+    - any of the following:
+      - `string`: one of `"Low"`
+      - `string`: one of `"Medium"`
+      - `string`: one of `"High"`
+  - `sameParty` (`brapi-post_Pdf-browser-rendering-deprecated.cookies.sameParty`; boolean, optional)
+  - `sameSite` (`brapi-post_Pdf-browser-rendering-deprecated.cookies.sameSite`; any of, optional)
+    - any of the following:
+      - `string`: one of `"Strict"`
+      - `string`: one of `"Lax"`
+      - `string`: one of `"None"`
+  - `secure` (`brapi-post_Pdf-browser-rendering-deprecated.cookies.secure`; boolean, optional)
+  - `sourcePort` (`brapi-post_Pdf-browser-rendering-deprecated.cookies.sourcePort`; number, optional)
+  - `sourceScheme` (`brapi-post_Pdf-browser-rendering-deprecated.cookies.sourceScheme`; any of, optional)
+    - any of the following:
+      - `string`: one of `"Unset"`
+      - `string`: one of `"NonSecure"`
+      - `string`: one of `"Secure"`
+  - `url` (`brapi-post_Pdf-browser-rendering-deprecated.cookies.url`; string, optional)
+- `emulateMediaType` (`brapi-post_Pdf-browser-rendering-deprecated.emulateMediaType`; string, optional)
+- `gotoOptions` (`brapi-post_Pdf-browser-rendering-deprecated.gotoOptions`; object, optional) — Check [options](https://pptr.dev/api/puppeteer.gotooptions).
+  - default: `{}`
+  - `referer` (`brapi-post_Pdf-browser-rendering-deprecated.gotoOptions.referer`; string, optional)
+  - `referrerPolicy` (`brapi-post_Pdf-browser-rendering-deprecated.gotoOptions.referrerPolicy`; string, optional)
+  - `timeout` (`brapi-post_Pdf-browser-rendering-deprecated.gotoOptions.timeout`; number, optional)
+    - maximum: `60000` · default: `30000`
+  - `waitUntil` (`brapi-post_Pdf-browser-rendering-deprecated.gotoOptions.waitUntil`; any of, optional)
+    - default: `"domcontentloaded"`
+    - any of the following:
+      - `string`: one of `"load"`
+      - `string`: one of `"domcontentloaded"`
+      - `string`: one of `"networkidle0"`
+      - `string`: one of `"networkidle2"`
+      - `array<any of>`
+        - any of the following:
+          - `string`: one of `"load"`
+          - `string`: one of `"domcontentloaded"`
+          - `string`: one of `"networkidle0"`
+          - `string`: one of `"networkidle2"`
+- `html` (`brapi-post_Pdf-browser-rendering-deprecated.html`; string, optional) — Set the content of the page, eg: `<h1>Hello World!!</h1>`. Either `html` or `url` must be set. The whole request body must not exceed 32 MiB.
+  - minLength: `1` · example: `"<h1>Hello World!</h1>"`
+- `pdfOptions` (`brapi-post_Pdf-browser-rendering-deprecated.pdfOptions`; object, optional) — Check [options](https://pptr.dev/api/puppeteer.pdfoptions).
+  - default: `{}`
+  - `displayHeaderFooter` (`brapi-post_Pdf-browser-rendering-deprecated.pdfOptions.displayHeaderFooter`; boolean, optional) — Whether to show the header and footer.
+    - default: `false`
+  - `footerTemplate` (`brapi-post_Pdf-browser-rendering-deprecated.pdfOptions.footerTemplate`; string, optional) — HTML template for the print footer.
+  - `format` (`brapi-post_Pdf-browser-rendering-deprecated.pdfOptions.format`; string, optional) — Paper format. Takes priority over width and height if set.
+    - one of `"letter"`, `"legal"`, `"tabloid"`, `"ledger"`, `"a0"`, `"a1"`, `"a2"`, `"a3"`, `"a4"`, `"a5"`, `"a6"` · default: `"letter"`
+  - `headerTemplate` (`brapi-post_Pdf-browser-rendering-deprecated.pdfOptions.headerTemplate`; string, optional) — HTML template for the print header.
+  - `height` (`brapi-post_Pdf-browser-rendering-deprecated.pdfOptions.height`; any of, optional) — Sets the height of paper. Can be a number or string with unit.
+    - any of the following: `string`, `number`
+  - `landscape` (`brapi-post_Pdf-browser-rendering-deprecated.pdfOptions.landscape`; boolean, optional) — Whether to print in landscape orientation.
+    - default: `false`
+  - `margin` (`brapi-post_Pdf-browser-rendering-deprecated.pdfOptions.margin`; object, optional) — Set the PDF margins. Useful when setting header and footer.
+    - `bottom` (`brapi-post_Pdf-browser-rendering-deprecated.pdfOptions.margin.bottom`; any of, optional)
+      - any of the following: `string`, `number`
+    - `left` (`brapi-post_Pdf-browser-rendering-deprecated.pdfOptions.margin.left`; any of, optional)
+      - any of the following: `string`, `number`
+    - `right` (`brapi-post_Pdf-browser-rendering-deprecated.pdfOptions.margin.right`; any of, optional)
+      - any of the following: `string`, `number`
+    - `top` (`brapi-post_Pdf-browser-rendering-deprecated.pdfOptions.margin.top`; any of, optional)
+      - any of the following: `string`, `number`
+  - `omitBackground` (`brapi-post_Pdf-browser-rendering-deprecated.pdfOptions.omitBackground`; boolean, optional) — Hides default white background and allows generating pdfs with transparency.
+    - default: `false`
+  - `outline` (`brapi-post_Pdf-browser-rendering-deprecated.pdfOptions.outline`; boolean, optional) — Generate document outline.
+    - default: `false`
+  - `pageRanges` (`brapi-post_Pdf-browser-rendering-deprecated.pdfOptions.pageRanges`; string, optional) — Paper ranges to print, e.g. '1-5, 8, 11-13'.
+  - `preferCSSPageSize` (`brapi-post_Pdf-browser-rendering-deprecated.pdfOptions.preferCSSPageSize`; boolean, optional) — Give CSS @page size priority over other size declarations.
+    - default: `false`
+  - `printBackground` (`brapi-post_Pdf-browser-rendering-deprecated.pdfOptions.printBackground`; boolean, optional) — Set to true to print background graphics.
+    - default: `false`
+  - `scale` (`brapi-post_Pdf-browser-rendering-deprecated.pdfOptions.scale`; number, optional) — Scales the rendering of the web page. Amount must be between 0.1 and 2.
+    - maximum: `2` · minimum: `0.1` · default: `1`
+  - `tagged` (`brapi-post_Pdf-browser-rendering-deprecated.pdfOptions.tagged`; boolean, optional) — Generate tagged (accessible) PDF.
+    - default: `true`
+  - `timeout` (`brapi-post_Pdf-browser-rendering-deprecated.pdfOptions.timeout`; number, optional) — Timeout in milliseconds.
+    - default: `30000`
+  - `width` (`brapi-post_Pdf-browser-rendering-deprecated.pdfOptions.width`; any of, optional) — Sets the width of paper. Can be a number or string with unit.
+    - any of the following: `string`, `number`
+- `rejectRequestPattern` (`brapi-post_Pdf-browser-rendering-deprecated.rejectRequestPattern`; array of string, optional) — Block undesired requests that match the provided regex patterns, eg. '/^.*\.(css)'.
+- `rejectResourceTypes` (`brapi-post_Pdf-browser-rendering-deprecated.rejectResourceTypes`; array\<any of\>, optional) — Block undesired requests that match the provided resource types, eg. 'image' or 'script'.
+  - any of the following:
+    - `string`: one of `"document"`
+    - `string`: one of `"stylesheet"`
+    - `string`: one of `"image"`
+    - `string`: one of `"media"`
+    - `string`: one of `"font"`
+    - `string`: one of `"script"`
+    - `string`: one of `"texttrack"`
+    - `string`: one of `"xhr"`
+    - `string`: one of `"fetch"`
+    - `string`: one of `"prefetch"`
+    - `string`: one of `"eventsource"`
+    - `string`: one of `"websocket"`
+    - `string`: one of `"manifest"`
+    - `string`: one of `"signedexchange"`
+    - `string`: one of `"ping"`
+    - `string`: one of `"cspviolationreport"`
+    - `string`: one of `"preflight"`
+    - `string`: one of `"other"`
+- `setExtraHTTPHeaders` (`brapi-post_Pdf-browser-rendering-deprecated.setExtraHTTPHeaders`; map of string, optional)
+- `setJavaScriptEnabled` (`brapi-post_Pdf-browser-rendering-deprecated.setJavaScriptEnabled`; boolean, optional)
+- `url` (`brapi-post_Pdf-browser-rendering-deprecated.url`; string, optional) — URL to navigate to, eg. `https://example.com`.
+  - format: `uri` · example: `"https://example.com/"`
+- `userAgent` (`brapi-post_Pdf-browser-rendering-deprecated.userAgent`; string, optional)
+  - default: `"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36"`
+- `viewport` (`brapi-post_Pdf-browser-rendering-deprecated.viewport`; object, optional) — Check [options](https://pptr.dev/api/puppeteer.page.setviewport).
+  - default: `{"height":1080,"width":1920}`
+  - `height` (`brapi-post_Pdf-browser-rendering-deprecated.viewport.height`; number, required)
+  - `width` (`brapi-post_Pdf-browser-rendering-deprecated.viewport.width`; number, required)
+  - `deviceScaleFactor` (`brapi-post_Pdf-browser-rendering-deprecated.viewport.deviceScaleFactor`; number, optional)
+  - `hasTouch` (`brapi-post_Pdf-browser-rendering-deprecated.viewport.hasTouch`; boolean, optional)
+  - `isLandscape` (`brapi-post_Pdf-browser-rendering-deprecated.viewport.isLandscape`; boolean, optional)
+  - `isMobile` (`brapi-post_Pdf-browser-rendering-deprecated.viewport.isMobile`; boolean, optional)
+- `waitForSelector` (`brapi-post_Pdf-browser-rendering-deprecated.waitForSelector`; object, optional) — Wait for the selector to appear in page. Check [options](https://pptr.dev/api/puppeteer.page.waitforselector).
+  - `selector` (`brapi-post_Pdf-browser-rendering-deprecated.waitForSelector.selector`; string, required)
+  - `hidden` (`brapi-post_Pdf-browser-rendering-deprecated.waitForSelector.hidden`; boolean, optional)
+    - one of `true`
+  - `timeout` (`brapi-post_Pdf-browser-rendering-deprecated.waitForSelector.timeout`; number, optional)
+    - maximum: `120000`
+  - `visible` (`brapi-post_Pdf-browser-rendering-deprecated.waitForSelector.visible`; boolean, optional)
+    - one of `true`
+- `waitForTimeout` (`brapi-post_Pdf-browser-rendering-deprecated.waitForTimeout`; number, optional) — Waits for a specified timeout before continuing. Must be less than `actionTimeout`, which is 60000 ms when unset.
+  - maximum: `120000`
+
+And one of the following:
+
+- `object`
+  - `url` (`brapi-post_Pdf-browser-rendering-deprecated.1.url`; string, required)
+  - `html` (`brapi-post_Pdf-browser-rendering-deprecated.1.html`; string, optional)
+- `object`
+  - `html` (`brapi-post_Pdf-browser-rendering-deprecated.2.html`; string, required)
+  - `url` (`brapi-post_Pdf-browser-rendering-deprecated.2.url`; string, optional)
+
+## Example requests
+
+### example1
+
+```json
+{
+  "url": "https://www.example.com/"
+}
+```
+
+## Code samples
+
+### cf CLI
+
+```cf
+cf browser-run quick-action pdf
+```
+
+### curl
+
+```bash
+curl -X POST https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/browser-rendering/pdf \
+    -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+    -H 'Content-Type: application/json' \
+    -d '{"url":"https://www.example.com/"}'
+```
+
+## Responses
+
+### 200
+
+Returns the PDF.
+
+#### Example
+
+```text
+string
+```
+
+#### Body (application/pdf)
+
+Type: `string`
+
+### 400
+
+The request contains errors or didn't properly encode content.
+
+#### Example
+
+```json
+{
+  "errors": [
+    {
+      "code": 0,
+      "message": "string"
+    }
+  ],
+  "success": true
+}
+```
+
+- `success` (`brapi-post_Pdf-browser-rendering-deprecated.response.400.success`; boolean, required) — Response status.
+- `errors` (`brapi-post_Pdf-browser-rendering-deprecated.response.400.errors`; array of object, optional)
+  - `code` (`brapi-post_Pdf-browser-rendering-deprecated.response.400.errors.code`; number, required) — Error code.
+  - `message` (`brapi-post_Pdf-browser-rendering-deprecated.response.400.errors.message`; string, required) — Error message.
+
+### 413
+
+The request body exceeds the 32 MiB limit.
+
+#### Example
+
+```json
+{
+  "errors": [
+    {
+      "code": 2000,
+      "message": "Request body of 41943040 bytes exceeds the 33554432-byte limit"
+    }
+  ],
+  "success": false
+}
+```
+
+- `success` (`brapi-post_Pdf-browser-rendering-deprecated.response.413.success`; boolean, required) — Response status.
+- `errors` (`brapi-post_Pdf-browser-rendering-deprecated.response.413.errors`; array of object, optional)
+  - `code` (`brapi-post_Pdf-browser-rendering-deprecated.response.413.errors.code`; number, required) — Error code.
+  - `message` (`brapi-post_Pdf-browser-rendering-deprecated.response.413.errors.message`; string, required) — Error message.
+
+### 422
+
+Request failed due to site-related issues such as timeouts, SSL errors, or inaccessible content.
+
+#### Example
+
+```json
+{
+  "errors": [
+    {
+      "code": 0,
+      "message": "string"
+    }
+  ],
+  "success": true
+}
+```
+
+- `success` (`brapi-post_Pdf-browser-rendering-deprecated.response.422.success`; boolean, required) — Response status.
+- `errors` (`brapi-post_Pdf-browser-rendering-deprecated.response.422.errors`; array of object, optional)
+  - `code` (`brapi-post_Pdf-browser-rendering-deprecated.response.422.errors.code`; number, required) — Error code.
+  - `message` (`brapi-post_Pdf-browser-rendering-deprecated.response.422.errors.message`; string, required) — Error message.
+
+### 429
+
+Request failed due to rate limiting. The Retry-After header indicates when the client should retry the request.
+
+#### Example
+
+```json
+{
+  "errors": [
+    {
+      "code": 2001,
+      "message": "Rate limit exceeded"
+    }
+  ],
+  "success": false
+}
+```
+
+- `success` (`brapi-post_Pdf-browser-rendering-deprecated.response.429.success`; boolean, required) — Response status.
+- `errors` (`brapi-post_Pdf-browser-rendering-deprecated.response.429.errors`; array of object, optional)
+  - `code` (`brapi-post_Pdf-browser-rendering-deprecated.response.429.errors.code`; number, required) — Error code.
+  - `message` (`brapi-post_Pdf-browser-rendering-deprecated.response.429.errors.message`; string, required) — Error message.
+
+### 500
+
+Internal server error.
+
+#### Example
+
+```json
+{
+  "errors": [
+    {
+      "code": 0,
+      "message": "string"
+    }
+  ],
+  "success": true
+}
+```
+
+- `success` (`brapi-post_Pdf-browser-rendering-deprecated.response.500.success`; boolean, required) — Response status.
+- `errors` (`brapi-post_Pdf-browser-rendering-deprecated.response.500.errors`; array of object, optional)
+  - `code` (`brapi-post_Pdf-browser-rendering-deprecated.response.500.errors.code`; number, required) — Error code.
+  - `message` (`brapi-post_Pdf-browser-rendering-deprecated.response.500.errors.message`; string, required) — Error message.
+
+
+Source: https://docs.cf-api-docs.workers.dev/api/browser-run/quick-action/methods/pdf-browser-rendering-deprecated/index.md
