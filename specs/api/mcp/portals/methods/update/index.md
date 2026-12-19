@@ -368,7 +368,7 @@ Returns the updated Object
         - `token_endpoint_auth_method` (`mcp-portals-api-update-portals.response.200.result.servers.auth_config_summary.registration_info.token_endpoint_auth_method`; string, optional)
     - `authentication_status` (`mcp-portals-api-update-portals.response.200.result.servers.authentication_status`; string, optional) — Whether administrative authentication is required before capabilities can be synced. Manual OAuth is user-managed and has no administrative authentication flow.
       - one of `"not_required"`, `"required"`, `"connected"`, `"stale"`, `"manual"`
-    - `automatic_xaa_enabled` (`mcp-portals-api-update-portals.response.200.result.servers.automatic_xaa_enabled`; boolean, optional) — Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to automatic.
+    - `automatic_xaa_enabled` (`mcp-portals-api-update-portals.response.200.result.servers.automatic_xaa_enabled`; boolean, optional) — Compatibility field for xaa_mode. Both automatic and allow_unadvertised read as true. Writing this field alone selects automatic for true or off for false. Omit it on unrelated updates to preserve the current mode. New servers default to off.
     - `created_at` (`mcp-portals-api-update-portals.response.200.result.servers.created_at`; string, optional)
       - format: `date-time`
     - `created_by` (`mcp-portals-api-update-portals.response.200.result.servers.created_by`; string, optional)
@@ -425,7 +425,7 @@ Returns the updated Object
       - `server_enabled` (`mcp-portals-api-update-portals.response.200.result.servers.updated_tools.server_enabled`; boolean, optional) — Availability set on the MCP server. Absent when the server does not set it.
     - `xaa_last_checked_at` (`mcp-portals-api-update-portals.response.200.result.servers.xaa_last_checked_at`; string, optional, nullable) — Time of the last successful XAA discovery for this registration.
       - format: `date-time`
-    - `xaa_mode` (`mcp-portals-api-update-portals.response.200.result.servers.xaa_mode`; string, optional) — Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for automatic or on update to preserve the setting.
+    - `xaa_mode` (`mcp-portals-api-update-portals.response.200.result.servers.xaa_mode`; string, optional) — Per-server XAA preference for on-behalf connections. The automatic mode requires advertised support. The allow_unadvertised mode also permits attempts after successful discovery without the profile. Off skips attempts. Unknown discovery never enables a new attempt. Omit on create for off or on update to preserve the setting.
       - one of `"automatic"`, `"allow_unadvertised"`, `"off"`
     - `xaa_support` (`mcp-portals-api-update-portals.response.200.result.servers.xaa_support`; string, optional) — Whether the authorization server advertises Cross App Access (XAA) support.
       - one of `"unknown"`, `"advertised"`, `"not_advertised"`

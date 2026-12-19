@@ -158,10 +158,8 @@ DMARC report configuration updated successfully
         "tag": "f174e90a-fafe-4643-bbbc-4a0ed4fc8415"
       }
     ],
-    "created": "2024-01-15T10:30:00.12345Z",
     "created_at": "2024-01-15T10:30:00.12345Z",
     "enabled": true,
-    "modified": "2024-01-15T11:45:00.12345Z",
     "modified_at": "2024-01-15T11:45:00.12345Z",
     "records": {
       "bimi_records": [
@@ -258,7 +256,6 @@ DMARC report configuration updated successfully
     "rua_prefix": "9233c80fc89f43e3a7b749605f651868",
     "skip_wizard": false,
     "status": "missing-dmarc-report",
-    "tag": "023e105f4ecef8ad9ca31a8372d0c353",
     "zone_id": "023e105f4ecef8ad9ca31a8372d0c353"
   }
 }
@@ -302,14 +299,10 @@ DMARC report configuration updated successfully
       - example: `"sendgrid-net"`
     - `tag` (`configure_dmarc_reports.response.200.result.approved_sources.tag`; string, optional) — Source UUID
       - example: `"f174e90a-fafe-4643-bbbc-4a0ed4fc8415"`
-  - `created` (`configure_dmarc_reports.response.200.result.created`; string, optional, deprecated) — Deprecated, use created_at
-    - format: `date-time` · example: `"2024-01-15T10:30:00.12345Z"`
   - `created_at` (`configure_dmarc_reports.response.200.result.created_at`; string, optional) — Creation timestamp
     - format: `date-time` · example: `"2024-01-15T10:30:00.12345Z"`
   - `enabled` (`configure_dmarc_reports.response.200.result.enabled`; boolean, optional) — Whether DMARC reports are enabled
     - example: `true`
-  - `modified` (`configure_dmarc_reports.response.200.result.modified`; string, optional, deprecated) — Deprecated, use modified_at
-    - format: `date-time` · example: `"2024-01-15T11:45:00.12345Z"`
   - `modified_at` (`configure_dmarc_reports.response.200.result.modified_at`; string, optional) — Last modification timestamp
     - format: `date-time` · example: `"2024-01-15T11:45:00.12345Z"`
   - `records` (`configure_dmarc_reports.response.200.result.records`; object, optional) — Live DNS records for the zone, grouped by type
@@ -415,8 +408,6 @@ DMARC report configuration updated successfully
     - example: `false`
   - `status` (`configure_dmarc_reports.response.200.result.status`; string, optional) — DMARC configuration status. The API omits this field when DMARC is correctly configured. If the zone lacks a DMARC TXT record of its own, the API resolves _dmarc.{zone} recursively and evaluates whatever that lookup returns. A CNAME at _dmarc.{zone} that points to a valid DMARC record is therefore healthy; the cname-on-dmarc-record value means the CNAME resolves to no DMARC record at all.
     - one of `"missing-dmarc-report"`, `"multiple-dmarc-reports"`, `"missing-dmarc-rua"`, `"cname-on-dmarc-record"`, `"unauthorized-reporting-domain"`
-  - `tag` (`configure_dmarc_reports.response.200.result.tag`; string, optional, deprecated) — Use `zone_id` instead
-    - example: `"023e105f4ecef8ad9ca31a8372d0c353"`
   - `zone_id` (`configure_dmarc_reports.response.200.result.zone_id`; string, optional) — Zone identifier
     - example: `"023e105f4ecef8ad9ca31a8372d0c353"`
 

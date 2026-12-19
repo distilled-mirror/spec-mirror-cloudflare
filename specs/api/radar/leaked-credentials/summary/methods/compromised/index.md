@@ -19,13 +19,14 @@ URL: `https://api.cloudflare.com/client/v4/radar/leaked_credential_checks/summar
 
 Retrieves the distribution of HTTP authentication requests by compromised credential status.
 
-Accepted token permissions (at least one required): `User Details Write`, `User Details Read`.
+Accepted token permissions (at least one required): `Radar Read`.
 
 ## Authentication
 
-- `api_email`, apiKey, in header, header `X-Auth-Email`
-- `api_key`, apiKey, in header, header `X-Auth-Key`
+Requires one of the following:
+
 - `api_token`, http bearer, header `Authorization`
+- `api_email`, apiKey, in header, header `X-Auth-Email` **and** `api_key`, apiKey, in header, header `X-Auth-Key`
 
 ## Query parameters
 
@@ -39,7 +40,7 @@ Accepted token permissions (at least one required): `User Details Write`, `User 
 - `botClass` (`radar-get-leaked-credential-checks-summary-by-compromised.query.botClass`; array of string, optional) — Filters results by bot class. Refer to [Bot classes](https://developers.cloudflare.com/radar/concepts/bot-classes/).
   - example: `"LIKELY_AUTOMATED"`
 - `format` (`radar-get-leaked-credential-checks-summary-by-compromised.query.format`; string, optional) — Format in which results will be returned.
-  - one of `"JSON"`, `"CSV"` · example: `"json"`
+  - one of `"JSON"`, `"CSV"` · example: `"JSON"`
 
 ## Code samples
 

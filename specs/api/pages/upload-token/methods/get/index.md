@@ -15,7 +15,9 @@ Path: API Reference › Pages › Upload Token
 
 URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/pages/projects/{project_name}/upload-token`
 
-Get a short-lived JWT for Pages Direct Upload asset operations.
+Get a short-lived JWT for Pages Direct Upload asset operations. Use it to authenticate
+`POST /pages/assets/check-missing`, `POST /pages/assets/upload`, and `POST /pages/assets/upsert-hashes`.
+Use the same asset IDs in these requests and in the deployment `manifest`.
 
 Accepted token permissions (at least one required): `Pages Write`.
 

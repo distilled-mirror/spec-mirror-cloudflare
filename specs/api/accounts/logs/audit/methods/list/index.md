@@ -48,7 +48,7 @@ Requires one of the following:
 - `actor_token_id` (`audit-logs-v2-get-account-audit-logs.query.actor_token_id`; array of string, optional) — Filters by the API token ID when the actor context is an api_token or oauth.
 - `actor_token_name` (`audit-logs-v2-get-account-audit-logs.query.actor_token_name`; array of string, optional) — Filters by the API token name when the actor context is an api_token or oauth.
 - `actor_type` (`audit-logs-v2-get-account-audit-logs.query.actor_type`; array of string, optional) — Filters by the actor type.
-- `audit_log_id` (`audit-logs-v2-get-account-audit-logs.query.audit_log_id`; array of string, optional) — Finds a specific log by its ID.
+- `audit_log_id` (`audit-logs-v2-get-account-audit-logs.query.audit_log_id`; array of string, optional, deprecated) — Finds a specific log by its ID.
 - `id` (`audit-logs-v2-get-account-audit-logs.query.id`; array of string, optional) — Finds a specific log by its ID.
 - `raw_cf_ray_id` (`audit-logs-v2-get-account-audit-logs.query.raw_cf_ray_id`; array of string, optional) — Filters by the response CF Ray ID.
 - `raw_method` (`audit-logs-v2-get-account-audit-logs.query.raw_method`; array of string, optional) — The HTTP method for the API call.
@@ -72,7 +72,7 @@ Requires one of the following:
 - `actor_token_id.not` (`audit-logs-v2-get-account-audit-logs.query.actor_token_id.not`; array of string, optional) — Filters out audit logs by the API token ID when the actor context is an api_token or oauth.
 - `actor_token_name.not` (`audit-logs-v2-get-account-audit-logs.query.actor_token_name.not`; array of string, optional) — Filters out audit logs by the API token name when the actor context is an api_token or oauth.
 - `actor_type.not` (`audit-logs-v2-get-account-audit-logs.query.actor_type.not`; array of string, optional) — Filters out audit logs by the actor type.
-- `audit_log_id.not` (`audit-logs-v2-get-account-audit-logs.query.audit_log_id.not`; array of string, optional) — Filters out audit logs by their IDs.
+- `audit_log_id.not` (`audit-logs-v2-get-account-audit-logs.query.audit_log_id.not`; array of string, optional, deprecated) — Filters out audit logs by their IDs.
 - `id.not` (`audit-logs-v2-get-account-audit-logs.query.id.not`; array of string, optional) — Filters out audit logs by their IDs.
 - `raw_cf_ray_id.not` (`audit-logs-v2-get-account-audit-logs.query.raw_cf_ray_id.not`; array of string, optional) — Filters out audit logs by the response CF Ray ID.
 - `raw_method.not` (`audit-logs-v2-get-account-audit-logs.query.raw_method.not`; array of string, optional) — Filters out audit logs by the HTTP method for the API call.

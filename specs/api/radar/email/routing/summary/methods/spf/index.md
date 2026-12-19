@@ -1,5 +1,5 @@
 ---
-title: "Get email SPF validation summary"
+title: "Get email routing SPF validation summary"
 version: "2027-04-01.air"
 ---
 
@@ -7,7 +7,7 @@ version: "2027-04-01.air"
 > Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-# Get email SPF validation summary
+# Get email routing SPF validation summary
 
 > **Deprecated.**
 
@@ -19,13 +19,14 @@ URL: `https://api.cloudflare.com/client/v4/radar/email/routing/summary/spf`
 
 Retrieves the distribution of emails by SPF (Sender Policy Framework) validation.
 
-Accepted token permissions (at least one required): `User Details Write`, `User Details Read`.
+Accepted token permissions (at least one required): `Radar Read`.
 
 ## Authentication
 
-- `api_email`, apiKey, in header, header `X-Auth-Email`
-- `api_key`, apiKey, in header, header `X-Auth-Key`
+Requires one of the following:
+
 - `api_token`, http bearer, header `Authorization`
+- `api_email`, apiKey, in header, header `X-Auth-Email` **and** `api_key`, apiKey, in header, header `X-Auth-Key`
 
 ## Query parameters
 
@@ -47,7 +48,7 @@ Accepted token permissions (at least one required): `User Details Write`, `User 
 - `encrypted` (`radar-get-email-routing-summary-by-spf.query.encrypted`; array of string, optional) — Filters results by encryption status (encrypted vs. not-encrypted).
   - example: `"ENCRYPTED"`
 - `format` (`radar-get-email-routing-summary-by-spf.query.format`; string, optional) — Format in which results will be returned.
-  - one of `"JSON"`, `"CSV"` · example: `"json"`
+  - one of `"JSON"`, `"CSV"` · example: `"JSON"`
 
 ## Code samples
 

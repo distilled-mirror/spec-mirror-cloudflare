@@ -17,13 +17,14 @@ URL: `https://api.cloudflare.com/client/v4/radar/http/top/ases/browser_family/{b
 
 Retrieves the top autonomous systems, by HTTP requests, of the requested browser family.
 
-Accepted token permissions (at least one required): `User Details Write`, `User Details Read`.
+Accepted token permissions (at least one required): `Radar Read`.
 
 ## Authentication
 
-- `api_email`, apiKey, in header, header `X-Auth-Email`
-- `api_key`, apiKey, in header, header `X-Auth-Key`
+Requires one of the following:
+
 - `api_token`, http bearer, header `Authorization`
+- `api_email`, apiKey, in header, header `X-Auth-Email` **and** `api_key`, apiKey, in header, header `X-Auth-Key`
 
 ## Path parameters
 
@@ -66,7 +67,7 @@ Accepted token permissions (at least one required): `User Details Write`, `User 
 - `tlsVersion` (`radar-get-http-top-ases-by-browser-family.query.tlsVersion`; array of string, optional) — Filters results by TLS version.
   - example: `"TLSv1_2"`
 - `format` (`radar-get-http-top-ases-by-browser-family.query.format`; string, optional) — Format in which results will be returned.
-  - one of `"JSON"`, `"CSV"` · example: `"json"`
+  - one of `"JSON"`, `"CSV"` · example: `"JSON"`
 
 ## Code samples
 

@@ -44,7 +44,7 @@ Every option has:
 
 - `resource_id` (`<option>.resource_id`; string, required) — Identifies the unique resource.
   - example: `"023e105f4ecef8ad9ca31a8372d0c353"`
-- `tags` (`<option>.tags`; map of string, optional) — Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+- `tags` (`<option>.tags`; map of string, optional) — Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags.
   - example: `{"environment":"production","team":"engineering"}`
 
 One of the following, each adding:
@@ -393,7 +393,7 @@ Set tags response.
       - example: `"023e105f4ecef8ad9ca31a8372d0c353"`
     - `name` (`<option>.name`; string, required) — Human-readable name of the resource.
       - example: `"my-worker-script"`
-    - `tags` (`<option>.tags`; map of string, required) — Contains key-value pairs of tags. Keys may contain at most 256 characters. Values may contain at most 1024 characters and may be empty for key-only tags.
+    - `tags` (`<option>.tags`; map of string, required) — Contains key-value pairs of tags. Keys normally use Unicode letters, digits, underscores, periods or hyphens and may contain at most 256 characters. Public Worker writes may preserve exact committed legacy pairs or remove them, but new or changed pairs require nonempty keys following the normal rules, so empty and cf: keys cannot be added or changed. For worker and namespace_worker, admin writes and prepare accept legacy keys; these keys (including cf: prefixes and empty keys) may contain UTF-8 up to 1024 bytes, excluding exclamation mark, comma, ampersand, equals and NUL. These Workers also exclude the exact keys cf:service and cf:environment from the configured tag count, including empty values because EWC loses the trailing equals during projection; other keys count normally. The cf: prefix conveys no authority. Values may contain at most 1024 characters and may be empty for key-only tags.
       - example: `{"environment":"production","team":"engineering"}`
     - `tags_updated_at` (`<option>.tags_updated_at`; string, optional) — Monotonic version of the resource's tags: the timestamp assigned when the tags were last written. Returned by read endpoints, by 2PC prepare (the version that will be assigned on commit, unless a concurrent write lands first, in which case a newer version is assigned), and by 2PC commit (the authoritative committed version). Omitted for untagged resources and delete commits: a deleted resource has no current version, and deletions are ordered by event order rather than by version.
       - format: `date-time` · example: `"2024-01-15T10:30:00Z"`

@@ -38,6 +38,10 @@ Requires one of the following:
   - format: `uuid` · example: `"f70ff985-a4ef-4643-bbbc-4a0ed4fc8415"`
 - `hostname` (`zero-trust-networks-route-hostname-list.query.hostname`; string, optional) — If set, only list hostname routes that contain a substring of the given value, the filter is case-insensitive.
   - example: `"office-1.local"`
+- `match_type` (`zero-trust-networks-route-hostname-list.query.match_type`; string, optional) — If set, only list hostname routes with the given match type. If omitted, return both exact and suffix routes.
+  - one of `"suffix"`, `"exact"` · example: `"suffix"`
+- `hostname_suffix` (`zero-trust-networks-route-hostname-list.query.hostname_suffix`; string, optional) — If set, only list routes whose hostname is the given name or a subdomain of it, on DNS label boundaries. For example, `example.com` matches `example.com` and `ssh.example.com`, but not `notexample.com`. The filter is normalized to a canonical hostname and applies to both exact and suffix routes.
+  - example: `"example.com"`
 - `tunnel_id` (`zero-trust-networks-route-hostname-list.query.tunnel_id`; string, optional) — If set, only list hostname routes that point to a specific tunnel.
   - format: `uuid` · maxLength: `36` · example: `"f70ff985-a4ef-4643-bbbc-4a0ed4fc8415"`
 - `comment` (`zero-trust-networks-route-hostname-list.query.comment`; string, optional) — If set, only list hostname routes with the given comment.
@@ -165,6 +169,7 @@ List hostname routes response
       "deleted_at": "2009-11-10T23:00:00.000000Z",
       "hostname": "office-1.local",
       "id": "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415",
+      "match_type": "suffix",
       "tun_type": "cfd_tunnel",
       "tunnel_id": "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415",
       "tunnel_name": "api-tunnel"
@@ -199,15 +204,17 @@ List hostname routes response
     - format: `date-time` · example: `"2021-01-25T18:22:34.317854Z"`
   - `deleted_at` (`zero-trust-networks-route-hostname-list.response.200.result.deleted_at`; string, optional) — Timestamp of when the resource was deleted. If `null`, the resource has not been deleted.
     - format: `date-time` · example: `"2009-11-10T23:00:00.000000Z"`
-  - `hostname` (`zero-trust-networks-route-hostname-list.response.200.result.hostname`; string, optional) — The hostname of the route.
+  - `hostname` (`zero-trust-networks-route-hostname-list.response.200.result.hostname`; string, optional) — The hostname of the route. Exact routes require a canonical lowercase ASCII/Punycode hostname, without a trailing dot or wildcards. Suffix routes normalize the hostname when it is written.
     - example: `"office-1.local"`
   - `id` (`zero-trust-networks-route-hostname-list.response.200.result.id`; string, optional) — The hostname route ID.
     - format: `uuid` · example: `"f70ff985-a4ef-4643-bbbc-4a0ed4fc8415"`
+  - `match_type` (`zero-trust-networks-route-hostname-list.response.200.result.match_type`; string, optional) — Whether the route matches only its hostname (`exact`) or also all of its subdomains (`suffix`). Routes created before match types were introduced use `suffix`.
+    - one of `"suffix"`, `"exact"` · example: `"suffix"`
   - `tun_type` (`zero-trust-networks-route-hostname-list.response.200.result.tun_type`; string, optional) — The type of tunnel.
     - one of `"cfd_tunnel"`, `"warp_connector"` · example: `"cfd_tunnel"`
   - `tunnel_id` (`zero-trust-networks-route-hostname-list.response.200.result.tunnel_id`; string, optional) — UUID of the tunnel.
     - format: `uuid` · maxLength: `36` · example: `"f70ff985-a4ef-4643-bbbc-4a0ed4fc8415"`
-  - `tunnel_name` (`zero-trust-networks-route-hostname-list.response.200.result.tunnel_name`; string, optional) — A user-friendly name for a tunnel.
+  - `tunnel_name` (`zero-trust-networks-route-hostname-list.response.200.result.tunnel_name`; string, optional) — The name of the tunnel the route points to. Returned only by the list and resolve operations.
     - example: `"api-tunnel"`
 - `success` (`zero-trust-networks-route-hostname-list.response.200.success`; boolean, required) — Whether the API call was successful
   - one of `true` · example: `true`

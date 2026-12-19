@@ -162,6 +162,7 @@ Bot Management config response
       "muse": "block",
       "openai_agent": "block"
     },
+    "ai_bots_migration_opt_out": false,
     "ai_bots_protection": "block",
     "ai_search": "block",
     "ai_training": "disallow",
@@ -218,7 +219,9 @@ Bot Management config response
         - one of `"disabled"`, `"block"`, `"only_on_ad_pages"` · example: `"block"`
       - `openai_agent` (`<option>.ai_agents.openai_agent`; string, optional) — Action to apply to one supported personal AI agent.
         - one of `"disabled"`, `"block"`, `"only_on_ad_pages"` · example: `"block"`
-    - `ai_bots_protection` (`<option>.ai_bots_protection`; string, optional) — Enable rule to block AI Scrapers and Crawlers.
+    - `ai_bots_migration_opt_out` (`<option>.ai_bots_migration_opt_out`; boolean, optional, deprecated) — Deprecated temporary migration flag tracking zones opted out of AI bots managed-rule updates.
+      - default: `false` · example: `false`
+    - `ai_bots_protection` (`<option>.ai_bots_protection`; string, optional, deprecated) — Deprecated. Use ai_training, ai_search, and ai_user instead.
       - one of `"block"`, `"disabled"`, `"only_on_ad_pages"` · example: `"block"`
     - `ai_search` (`<option>.ai_search`; string, optional) — Configure robots.txt policy for AI search bots.
       - one of `"disabled"`, `"block"`, `"only_on_ad_pages"` · example: `"block"`
@@ -228,7 +231,7 @@ Bot Management config response
       - one of `"disabled"`, `"block"`, `"only_on_ad_pages"` · example: `"only_on_ad_pages"`
     - `bot_preference_sync_enabled` (`<option>.bot_preference_sync_enabled`; boolean, optional) — Enable Bot Preference Sync for this zone. When enabled, Cloudflare can serve robots.txt content derived from the zone's AI Search, AI User, and AI Training preferences.
       - default: `false` · example: `true`
-    - `cf_robots_variant` (`<option>.cf_robots_variant`; string, optional) — Specifies the Robots Access Control License variant to use.
+    - `cf_robots_variant` (`<option>.cf_robots_variant`; string, optional, deprecated) — Deprecated Robots Access Control License variant used for managed robots.txt content.
       - one of `"off"`, `"policy_only"` · example: `"policy_only"`
     - `content_bots_protection` (`<option>.content_bots_protection`; string, optional) — Enable rule to block content bots. When enabled, blocks automated traffic with low bot scores, excluding safe verified bot categories. Exceptions should be managed via skip rules.
       - one of `"block"`, `"disabled"` · example: `"disabled"`
@@ -236,7 +239,7 @@ Bot Management config response
       - one of `"enabled"`, `"disabled"` · example: `"enabled"`
     - `enable_js` (`<option>.enable_js`; boolean, optional) — Use lightweight, invisible JavaScript detections to improve Bot Management. [Learn more about JavaScript Detections](https://developers.cloudflare.com/bots/reference/javascript-detections/).
       - example: `true`
-    - `is_robots_txt_managed` (`<option>.is_robots_txt_managed`; boolean, optional) — Enable cloudflare managed robots.txt. If an existing robots.txt is detected, then managed robots.txt will be prepended to the existing robots.txt.
+    - `is_robots_txt_managed` (`<option>.is_robots_txt_managed`; boolean, optional, deprecated) — Deprecated. Use bot_preference_sync_enabled instead.
       - default: `false` · example: `false`
     - `jsd_api_results_enabled` (`<option>.jsd_api_results_enabled`; boolean, optional) — Whether to use JavaScript Detection results submitted through the API for this zone.
       - example: `true`

@@ -242,7 +242,7 @@ Mitigation appeals received, including idempotent replays of unresolved appeals.
     - example: `"2009-11-10T23:00:00Z"`
   - `entity_id` (`RequestReview.response.200.result.entity_id`; string, required)
   - `entity_type` (`RequestReview.response.200.result.entity_type`; string, required) — The type of entity targeted by a mitigation.
-    - one of `"url_pattern"`, `"account"`, `"zone"`, `"domain"`, `"workers_script"`, `"custom_expression"`
+    - one of `"url_pattern"`, `"account"`, `"zone"`, `"domain"`, `"workers_script"`, `"custom_expression"`, `"r2_bucket"`, `"r2_object"`
   - `id` (`RequestReview.response.200.result.id`; string, required) — ID of remediation.
   - `status` (`RequestReview.response.200.result.status`; string, required) — The status of a mitigation
     - one of `"pending"`, `"active"`, `"in_review"`, `"cancelled"`, `"removed"`
@@ -306,7 +306,7 @@ Some mitigation appeals were accepted while others were invalid or cannot be app
     - example: `"2009-11-10T23:00:00Z"`
   - `entity_id` (`RequestReview.response.207.result.entity_id`; string, required)
   - `entity_type` (`RequestReview.response.207.result.entity_type`; string, required) — The type of entity targeted by a mitigation.
-    - one of `"url_pattern"`, `"account"`, `"zone"`, `"domain"`, `"workers_script"`, `"custom_expression"`
+    - one of `"url_pattern"`, `"account"`, `"zone"`, `"domain"`, `"workers_script"`, `"custom_expression"`, `"r2_bucket"`, `"r2_object"`
   - `id` (`RequestReview.response.207.result.id`; string, required) — ID of remediation.
   - `status` (`RequestReview.response.207.result.status`; string, required) — The status of a mitigation
     - one of `"pending"`, `"active"`, `"in_review"`, `"cancelled"`, `"removed"`

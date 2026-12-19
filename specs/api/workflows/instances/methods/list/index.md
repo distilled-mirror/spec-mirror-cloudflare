@@ -33,7 +33,7 @@ Accepted token permissions (at least one required): `Workers Metadata Read-Only`
 
 ## Query parameters
 
-- `page` (`wor-list-workflow-instances.query.page`; number, optional) — Deprecated: use `cursor` for pagination instead.
+- `page` (`wor-list-workflow-instances.query.page`; number, optional, deprecated) — Deprecated: use `cursor` for pagination instead.
   - minimum: `1`
 - `per_page` (`wor-list-workflow-instances.query.per_page`; number, optional)
   - maximum: `100` · minimum: `1` · default: `50`

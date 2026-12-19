@@ -57,8 +57,8 @@ _Required._
   - example: `"Update homepage"`
 - `functions-filepath-routing-config.json` (`pages-deployment-create-deployment.functions-filepath-routing-config.json`; string, optional) — Functions routing configuration file.
   - format: `binary`
-- `manifest` (`pages-deployment-create-deployment.manifest`; string, optional) — JSON-encoded object mapping deployment file paths to their uploaded content hashes. Each hash must be the 32-character lowercase hexadecimal key the file was uploaded with. Required for Direct Upload deployments. Maximum 20,000 entries.
-  - example: `"{\"/index.html\": \"a948904f2f0f479b8f936b8a0c5d9882\", \"/style.css\": \"b026324c6904b2a9cb4b88d6d61c81d1\"}"`
+- `manifest` (`pages-deployment-create-deployment.manifest`; string, optional) — JSON-encoded object mapping paths relative to the deployment root, each starting with `/`, to the corresponding asset upload `key`. Each asset ID is the first 32 lowercase hex characters of `BLAKE3(base64(file bytes) + extension)`, where `extension` is the file extension without the leading dot (or the empty string if none). For example, the asset ID for `hello.txt` containing `Hello, World!` with no trailing newline is `7d210d8a1c7bde2e87e5d0e0a8d701ba`. Required for Direct Upload deployments. Maximum 20,000 entries.
+  - example: `"{\"/hello.txt\": \"7d210d8a1c7bde2e87e5d0e0a8d701ba\"}"`
 - `pages_build_output_dir` (`pages-deployment-create-deployment.pages_build_output_dir`; string, optional) — The build output directory path.
   - example: `"dist"`
 - `wrangler_config_hash` (`pages-deployment-create-deployment.wrangler_config_hash`; string, optional) — Hash of the Wrangler configuration file used for this deployment.
@@ -77,7 +77,7 @@ _Required._
   "commit_hash": "a1b2c3d4e5f6",
   "commit_message": "Update homepage",
   "functions-filepath-routing-config.json": "<functions-filepath-routing-config.json>",
-  "manifest": "{\"/index.html\": \"a948904f2f0f479b8f936b8a0c5d9882\", \"/style.css\": \"b026324c6904b2a9cb4b88d6d61c81d1\"}",
+  "manifest": "{\"/hello.txt\": \"7d210d8a1c7bde2e87e5d0e0a8d701ba\"}",
   "pages_build_output_dir": "dist",
   "wrangler_config_hash": "string"
 }
@@ -393,7 +393,7 @@ Create deployment response.
 
 ### 4XX
 
-Create deployment response failure.
+Create deployment response failure. An invalid Direct Upload manifest returns HTTP 400.
 
 #### Example
 

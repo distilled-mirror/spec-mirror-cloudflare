@@ -17,13 +17,14 @@ URL: `https://api.cloudflare.com/client/v4/radar/origins/timeseries`
 
 Retrieves the time series of origin metrics for the specified origin.
 
-Accepted token permissions (at least one required): `User Details Write`, `User Details Read`.
+Accepted token permissions (at least one required): `Radar Read`.
 
 ## Authentication
 
-- `api_email`, apiKey, in header, header `X-Auth-Email`
-- `api_key`, apiKey, in header, header `X-Auth-Key`
+Requires one of the following:
+
 - `api_token`, http bearer, header `Authorization`
+- `api_email`, apiKey, in header, header `X-Auth-Email` **and** `api_key`, apiKey, in header, header `X-Auth-Key`
 
 ## Query parameters
 
@@ -43,7 +44,7 @@ Accepted token permissions (at least one required): `User Details Write`, `User 
 - `region` (`radar-get-origins-timeseries.query.region`; array of string, optional) — Filters results by origin region. Requires `origin` to be set and is validated against it.
   - example: `["us-east-1"]`
 - `format` (`radar-get-origins-timeseries.query.format`; string, optional) — Format in which results will be returned.
-  - one of `"JSON"`, `"CSV"` · example: `"json"`
+  - one of `"JSON"`, `"CSV"` · example: `"JSON"`
 
 ## Code samples
 

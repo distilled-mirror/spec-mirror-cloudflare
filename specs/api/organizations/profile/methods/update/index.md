@@ -28,7 +28,7 @@ bytes. Only available to members of the organization.
 
 ## Path parameters
 
-- `organization_id` (`Organizations_modifyProfile.path.organization_id`; string, required)
+- `organization_id` (`Organizations_modifyProfile.path.organization_id`; string, required) — The ID of the organization whose business profile to update.
   - pattern: `^[a-f0-9]{32}$` · example: `"a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8"`
 
 ## Request body
@@ -174,15 +174,15 @@ The request failed due to a client error.
 }
 ```
 
-- `errors` (`Organizations_modifyProfile.response.4XX.errors`; array of object, required)
+- `errors` (`Organizations_modifyProfile.response.4XX.errors`; array of object, required) — Errors returned by the API call.
   - `code` (`Organizations_modifyProfile.response.4XX.errors.code`; integer, required)
   - `message` (`Organizations_modifyProfile.response.4XX.errors.message`; string, required)
-- `messages` (`Organizations_modifyProfile.response.4XX.messages`; array of object, required)
+- `messages` (`Organizations_modifyProfile.response.4XX.messages`; array of object, required) — Informational messages returned by the API call.
   - `code` (`Organizations_modifyProfile.response.4XX.messages.code`; integer, required)
   - `message` (`Organizations_modifyProfile.response.4XX.messages.message`; string, required)
-- `success` (`Organizations_modifyProfile.response.4XX.success`; boolean, required)
+- `success` (`Organizations_modifyProfile.response.4XX.success`; boolean, required) — Whether the API call was successful.
   - one of `false`
-- `result` (`Organizations_modifyProfile.response.4XX.result`; object, optional, nullable)
+- `result` (`Organizations_modifyProfile.response.4XX.result`; object, optional, nullable) — Response payload, null when the request fails.
 
 ### 5XX
 
@@ -209,15 +209,15 @@ The request failed due to a server error.
 }
 ```
 
-- `errors` (`Organizations_modifyProfile.response.5XX.errors`; array of object, required)
+- `errors` (`Organizations_modifyProfile.response.5XX.errors`; array of object, required) — Errors returned by the API call.
   - `code` (`Organizations_modifyProfile.response.5XX.errors.code`; integer, required)
   - `message` (`Organizations_modifyProfile.response.5XX.errors.message`; string, required)
-- `messages` (`Organizations_modifyProfile.response.5XX.messages`; array of object, required)
+- `messages` (`Organizations_modifyProfile.response.5XX.messages`; array of object, required) — Informational messages returned by the API call.
   - `code` (`Organizations_modifyProfile.response.5XX.messages.code`; integer, required)
   - `message` (`Organizations_modifyProfile.response.5XX.messages.message`; string, required)
-- `success` (`Organizations_modifyProfile.response.5XX.success`; boolean, required)
+- `success` (`Organizations_modifyProfile.response.5XX.success`; boolean, required) — Whether the API call was successful.
   - one of `false`
-- `result` (`Organizations_modifyProfile.response.5XX.result`; object, optional, nullable)
+- `result` (`Organizations_modifyProfile.response.5XX.result`; object, optional, nullable) — Response payload, null when the request fails.
 
 
 Source: https://docs.cf-api-docs.workers.dev/api/organizations/profile/methods/update/index.md

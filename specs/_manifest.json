@@ -1,6 +1,6 @@
 {
   "source": "https://developers.cloudflare.com/api/llms.txt",
-  "count": 5220,
+  "count": 5314,
   "pages": [
     {
       "page": "https://developers.cloudflare.com/api/abuse-reports/appeals",
@@ -839,6 +839,46 @@
       "markdown": "https://developers.cloudflare.com/api/ai-gateway/billing/topup/methods/status/index.md"
     },
     {
+      "page": "https://developers.cloudflare.com/api/ai-gateway/catalog",
+      "markdown": "https://developers.cloudflare.com/api/ai-gateway/catalog/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/ai-gateway/catalog/models",
+      "markdown": "https://developers.cloudflare.com/api/ai-gateway/catalog/models/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/ai-gateway/catalog/models/methods/get",
+      "markdown": "https://developers.cloudflare.com/api/ai-gateway/catalog/models/methods/get/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/ai-gateway/catalog/models/methods/list",
+      "markdown": "https://developers.cloudflare.com/api/ai-gateway/catalog/models/methods/list/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/ai-gateway/catalog/models/schemas",
+      "markdown": "https://developers.cloudflare.com/api/ai-gateway/catalog/models/schemas/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/ai-gateway/catalog/models/schemas/methods/get",
+      "markdown": "https://developers.cloudflare.com/api/ai-gateway/catalog/models/schemas/methods/get/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/ai-gateway/catalog/models/workers-ai",
+      "markdown": "https://developers.cloudflare.com/api/ai-gateway/catalog/models/workers-ai/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/ai-gateway/catalog/models/workers-ai/methods/get",
+      "markdown": "https://developers.cloudflare.com/api/ai-gateway/catalog/models/workers-ai/methods/get/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/ai-gateway/catalog/models/workers-ai/schemas",
+      "markdown": "https://developers.cloudflare.com/api/ai-gateway/catalog/models/workers-ai/schemas/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/ai-gateway/catalog/models/workers-ai/schemas/methods/get",
+      "markdown": "https://developers.cloudflare.com/api/ai-gateway/catalog/models/workers-ai/schemas/methods/get/index.md"
+    },
+    {
       "page": "https://developers.cloudflare.com/api/ai-gateway/custom-domains",
       "markdown": "https://developers.cloudflare.com/api/ai-gateway/custom-domains/index.md"
     },
@@ -1133,6 +1173,42 @@
     {
       "page": "https://developers.cloudflare.com/api/ai-gateway/model-aliases/methods/update",
       "markdown": "https://developers.cloudflare.com/api/ai-gateway/model-aliases/methods/update/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/ai-gateway/models",
+      "markdown": "https://developers.cloudflare.com/api/ai-gateway/models/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/ai-gateway/models/methods/get",
+      "markdown": "https://developers.cloudflare.com/api/ai-gateway/models/methods/get/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/ai-gateway/models/methods/list",
+      "markdown": "https://developers.cloudflare.com/api/ai-gateway/models/methods/list/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/ai-gateway/models/schemas",
+      "markdown": "https://developers.cloudflare.com/api/ai-gateway/models/schemas/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/ai-gateway/models/schemas/methods/get",
+      "markdown": "https://developers.cloudflare.com/api/ai-gateway/models/schemas/methods/get/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/ai-gateway/models/workers-ai",
+      "markdown": "https://developers.cloudflare.com/api/ai-gateway/models/workers-ai/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/ai-gateway/models/workers-ai/methods/get",
+      "markdown": "https://developers.cloudflare.com/api/ai-gateway/models/workers-ai/methods/get/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/ai-gateway/models/workers-ai/schemas",
+      "markdown": "https://developers.cloudflare.com/api/ai-gateway/models/workers-ai/schemas/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/ai-gateway/models/workers-ai/schemas/methods/get",
+      "markdown": "https://developers.cloudflare.com/api/ai-gateway/models/workers-ai/schemas/methods/get/index.md"
     },
     {
       "page": "https://developers.cloudflare.com/api/ai-gateway/policies",
@@ -3203,6 +3279,30 @@
       "markdown": "https://developers.cloudflare.com/api/browser/watermarks/index.md"
     },
     {
+      "page": "https://developers.cloudflare.com/api/browser/watermarks/legacy",
+      "markdown": "https://developers.cloudflare.com/api/browser/watermarks/legacy/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/browser/watermarks/legacy/methods/create",
+      "markdown": "https://developers.cloudflare.com/api/browser/watermarks/legacy/methods/create/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/browser/watermarks/legacy/methods/delete",
+      "markdown": "https://developers.cloudflare.com/api/browser/watermarks/legacy/methods/delete/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/browser/watermarks/legacy/methods/get",
+      "markdown": "https://developers.cloudflare.com/api/browser/watermarks/legacy/methods/get/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/browser/watermarks/legacy/methods/list",
+      "markdown": "https://developers.cloudflare.com/api/browser/watermarks/legacy/methods/list/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/browser/watermarks/legacy/methods/replace",
+      "markdown": "https://developers.cloudflare.com/api/browser/watermarks/legacy/methods/replace/index.md"
+    },
+    {
       "page": "https://developers.cloudflare.com/api/browser/watermarks/methods/create",
       "markdown": "https://developers.cloudflare.com/api/browser/watermarks/methods/create/index.md"
     },
@@ -3453,6 +3553,14 @@
     {
       "page": "https://developers.cloudflare.com/api/cache/methods/invalidate",
       "markdown": "https://developers.cloudflare.com/api/cache/methods/invalidate/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/cache/methods/purge-delete",
+      "markdown": "https://developers.cloudflare.com/api/cache/methods/purge-delete/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/cache/methods/purge-environment-delete",
+      "markdown": "https://developers.cloudflare.com/api/cache/methods/purge-environment-delete/index.md"
     },
     {
       "page": "https://developers.cloudflare.com/api/cache/methods/purge-environment",
@@ -9867,6 +9975,10 @@
       "markdown": "https://developers.cloudflare.com/api/network/routes/hostname/methods/list/index.md"
     },
     {
+      "page": "https://developers.cloudflare.com/api/network/routes/hostname/methods/resolve",
+      "markdown": "https://developers.cloudflare.com/api/network/routes/hostname/methods/resolve/index.md"
+    },
+    {
       "page": "https://developers.cloudflare.com/api/network/routes",
       "markdown": "https://developers.cloudflare.com/api/network/routes/index.md"
     },
@@ -9955,6 +10067,14 @@
       "markdown": "https://developers.cloudflare.com/api/observability/agents/index.md"
     },
     {
+      "page": "https://developers.cloudflare.com/api/observability/agents/sessions",
+      "markdown": "https://developers.cloudflare.com/api/observability/agents/sessions/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/observability/agents/sessions/methods/list",
+      "markdown": "https://developers.cloudflare.com/api/observability/agents/sessions/methods/list/index.md"
+    },
+    {
       "page": "https://developers.cloudflare.com/api/observability/agents/traces",
       "markdown": "https://developers.cloudflare.com/api/observability/agents/traces/index.md"
     },
@@ -9969,6 +10089,46 @@
     {
       "page": "https://developers.cloudflare.com/api/observability/agents/traces/methods/list",
       "markdown": "https://developers.cloudflare.com/api/observability/agents/traces/methods/list/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/observability/config/datasets",
+      "markdown": "https://developers.cloudflare.com/api/observability/config/datasets/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/observability/config/datasets/methods/delete",
+      "markdown": "https://developers.cloudflare.com/api/observability/config/datasets/methods/delete/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/observability/config/datasets/methods/get",
+      "markdown": "https://developers.cloudflare.com/api/observability/config/datasets/methods/get/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/observability/config/datasets/methods/update",
+      "markdown": "https://developers.cloudflare.com/api/observability/config/datasets/methods/update/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/observability/config/effective",
+      "markdown": "https://developers.cloudflare.com/api/observability/config/effective/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/observability/config/effective/methods/get",
+      "markdown": "https://developers.cloudflare.com/api/observability/config/effective/methods/get/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/observability/config",
+      "markdown": "https://developers.cloudflare.com/api/observability/config/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/observability/config/methods/get",
+      "markdown": "https://developers.cloudflare.com/api/observability/config/methods/get/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/observability/datasets",
+      "markdown": "https://developers.cloudflare.com/api/observability/datasets/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/observability/datasets/methods/list",
+      "markdown": "https://developers.cloudflare.com/api/observability/datasets/methods/list/index.md"
     },
     {
       "page": "https://developers.cloudflare.com/api/observability/destinations",
@@ -10207,6 +10367,86 @@
       "markdown": "https://developers.cloudflare.com/api/ohttp-gateway/index.md"
     },
     {
+      "page": "https://developers.cloudflare.com/api/organization-policies/default-deny/accounts",
+      "markdown": "https://developers.cloudflare.com/api/organization-policies/default-deny/accounts/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/organization-policies/default-deny/accounts/methods/list",
+      "markdown": "https://developers.cloudflare.com/api/organization-policies/default-deny/accounts/methods/list/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/organization-policies/default-deny/exclusions",
+      "markdown": "https://developers.cloudflare.com/api/organization-policies/default-deny/exclusions/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/organization-policies/default-deny/exclusions/methods/create",
+      "markdown": "https://developers.cloudflare.com/api/organization-policies/default-deny/exclusions/methods/create/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/organization-policies/default-deny/exclusions/methods/delete",
+      "markdown": "https://developers.cloudflare.com/api/organization-policies/default-deny/exclusions/methods/delete/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/organization-policies/default-deny/exclusions/methods/list",
+      "markdown": "https://developers.cloudflare.com/api/organization-policies/default-deny/exclusions/methods/list/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/organization-policies/default-deny",
+      "markdown": "https://developers.cloudflare.com/api/organization-policies/default-deny/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/organization-policies/default-deny/methods/get",
+      "markdown": "https://developers.cloudflare.com/api/organization-policies/default-deny/methods/get/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/organization-policies/default-deny/methods/replace",
+      "markdown": "https://developers.cloudflare.com/api/organization-policies/default-deny/methods/replace/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/organization-policies/enforce-twofactor/accounts",
+      "markdown": "https://developers.cloudflare.com/api/organization-policies/enforce-twofactor/accounts/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/organization-policies/enforce-twofactor/accounts/methods/list",
+      "markdown": "https://developers.cloudflare.com/api/organization-policies/enforce-twofactor/accounts/methods/list/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/organization-policies/enforce-twofactor/exclusions",
+      "markdown": "https://developers.cloudflare.com/api/organization-policies/enforce-twofactor/exclusions/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/organization-policies/enforce-twofactor/exclusions/methods/create",
+      "markdown": "https://developers.cloudflare.com/api/organization-policies/enforce-twofactor/exclusions/methods/create/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/organization-policies/enforce-twofactor/exclusions/methods/delete",
+      "markdown": "https://developers.cloudflare.com/api/organization-policies/enforce-twofactor/exclusions/methods/delete/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/organization-policies/enforce-twofactor/exclusions/methods/list",
+      "markdown": "https://developers.cloudflare.com/api/organization-policies/enforce-twofactor/exclusions/methods/list/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/organization-policies/enforce-twofactor",
+      "markdown": "https://developers.cloudflare.com/api/organization-policies/enforce-twofactor/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/organization-policies/enforce-twofactor/methods/get",
+      "markdown": "https://developers.cloudflare.com/api/organization-policies/enforce-twofactor/methods/get/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/organization-policies/enforce-twofactor/methods/replace",
+      "markdown": "https://developers.cloudflare.com/api/organization-policies/enforce-twofactor/methods/replace/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/organization-policies",
+      "markdown": "https://developers.cloudflare.com/api/organization-policies/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/organization-policies/methods/list",
+      "markdown": "https://developers.cloudflare.com/api/organization-policies/methods/list/index.md"
+    },
+    {
       "page": "https://developers.cloudflare.com/api/organizations/accounts",
       "markdown": "https://developers.cloudflare.com/api/organizations/accounts/index.md"
     },
@@ -10277,6 +10517,10 @@
     {
       "page": "https://developers.cloudflare.com/api/organizations/members/methods/list",
       "markdown": "https://developers.cloudflare.com/api/organizations/members/methods/list/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/organizations/members/methods/replace",
+      "markdown": "https://developers.cloudflare.com/api/organizations/members/methods/replace/index.md"
     },
     {
       "page": "https://developers.cloudflare.com/api/organizations/methods/create",
@@ -13615,6 +13859,26 @@
       "markdown": "https://developers.cloudflare.com/api/registrar-sandbox/index.md"
     },
     {
+      "page": "https://developers.cloudflare.com/api/registrar-sandbox/registrations/contacts",
+      "markdown": "https://developers.cloudflare.com/api/registrar-sandbox/registrations/contacts/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/registrar-sandbox/registrations/contacts/methods/cancel-update",
+      "markdown": "https://developers.cloudflare.com/api/registrar-sandbox/registrations/contacts/methods/cancel-update/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/registrar-sandbox/registrations/contacts/methods/get-update-status",
+      "markdown": "https://developers.cloudflare.com/api/registrar-sandbox/registrations/contacts/methods/get-update-status/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/registrar-sandbox/registrations/contacts/methods/get",
+      "markdown": "https://developers.cloudflare.com/api/registrar-sandbox/registrations/contacts/methods/get/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/registrar-sandbox/registrations/contacts/methods/update",
+      "markdown": "https://developers.cloudflare.com/api/registrar-sandbox/registrations/contacts/methods/update/index.md"
+    },
+    {
       "page": "https://developers.cloudflare.com/api/registrar-sandbox/registrations",
       "markdown": "https://developers.cloudflare.com/api/registrar-sandbox/registrations/index.md"
     },
@@ -13665,6 +13929,26 @@
     {
       "page": "https://developers.cloudflare.com/api/registrar",
       "markdown": "https://developers.cloudflare.com/api/registrar/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/registrar/registrations/contacts",
+      "markdown": "https://developers.cloudflare.com/api/registrar/registrations/contacts/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/registrar/registrations/contacts/methods/cancel-update",
+      "markdown": "https://developers.cloudflare.com/api/registrar/registrations/contacts/methods/cancel-update/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/registrar/registrations/contacts/methods/get-update-status",
+      "markdown": "https://developers.cloudflare.com/api/registrar/registrations/contacts/methods/get-update-status/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/registrar/registrations/contacts/methods/get",
+      "markdown": "https://developers.cloudflare.com/api/registrar/registrations/contacts/methods/get/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/registrar/registrations/contacts/methods/update",
+      "markdown": "https://developers.cloudflare.com/api/registrar/registrations/contacts/methods/update/index.md"
     },
     {
       "page": "https://developers.cloudflare.com/api/registrar/registrations",
@@ -15441,6 +15725,14 @@
     {
       "page": "https://developers.cloudflare.com/api/tagging/resources/methods/list",
       "markdown": "https://developers.cloudflare.com/api/tagging/resources/methods/list/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/tagging/suggestions",
+      "markdown": "https://developers.cloudflare.com/api/tagging/suggestions/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/tagging/suggestions/methods/list",
+      "markdown": "https://developers.cloudflare.com/api/tagging/suggestions/methods/list/index.md"
     },
     {
       "page": "https://developers.cloudflare.com/api/tagging/summary",
@@ -17703,6 +17995,14 @@
       "markdown": "https://developers.cloudflare.com/api/zero-trust/access/logs/access-requests/methods/list/index.md"
     },
     {
+      "page": "https://developers.cloudflare.com/api/zero-trust/access/logs/idp-diagnostics",
+      "markdown": "https://developers.cloudflare.com/api/zero-trust/access/logs/idp-diagnostics/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/zero-trust/access/logs/idp-diagnostics/methods/list",
+      "markdown": "https://developers.cloudflare.com/api/zero-trust/access/logs/idp-diagnostics/methods/list/index.md"
+    },
+    {
       "page": "https://developers.cloudflare.com/api/zero-trust/access/logs",
       "markdown": "https://developers.cloudflare.com/api/zero-trust/access/logs/index.md"
     },
@@ -17801,6 +18101,14 @@
     {
       "page": "https://developers.cloudflare.com/api/zero-trust/access/policies/methods/update",
       "markdown": "https://developers.cloudflare.com/api/zero-trust/access/policies/methods/update/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/zero-trust/access/policies/usage",
+      "markdown": "https://developers.cloudflare.com/api/zero-trust/access/policies/usage/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/zero-trust/access/policies/usage/methods/get",
+      "markdown": "https://developers.cloudflare.com/api/zero-trust/access/policies/usage/methods/get/index.md"
     },
     {
       "page": "https://developers.cloudflare.com/api/zero-trust/access/rule-groups",
@@ -18087,6 +18395,18 @@
       "markdown": "https://developers.cloudflare.com/api/zero-trust/apps/review/status/methods/update/index.md"
     },
     {
+      "page": "https://developers.cloudflare.com/api/zero-trust/casb/actions",
+      "markdown": "https://developers.cloudflare.com/api/zero-trust/casb/actions/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/zero-trust/casb/actions/jobs",
+      "markdown": "https://developers.cloudflare.com/api/zero-trust/casb/actions/jobs/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/zero-trust/casb/actions/jobs/methods/create",
+      "markdown": "https://developers.cloudflare.com/api/zero-trust/casb/actions/jobs/methods/create/index.md"
+    },
+    {
       "page": "https://developers.cloudflare.com/api/zero-trust/casb/applications/auth-methods",
       "markdown": "https://developers.cloudflare.com/api/zero-trust/casb/applications/auth-methods/index.md"
     },
@@ -18113,6 +18433,14 @@
     {
       "page": "https://developers.cloudflare.com/api/zero-trust/casb/applications/setup-flows/methods/list",
       "markdown": "https://developers.cloudflare.com/api/zero-trust/casb/applications/setup-flows/methods/list/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/zero-trust/casb/asset-schemas/action-types",
+      "markdown": "https://developers.cloudflare.com/api/zero-trust/casb/asset-schemas/action-types/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/zero-trust/casb/asset-schemas/action-types/methods/list",
+      "markdown": "https://developers.cloudflare.com/api/zero-trust/casb/asset-schemas/action-types/methods/list/index.md"
     },
     {
       "page": "https://developers.cloudflare.com/api/zero-trust/casb/asset-schemas",
@@ -18277,6 +18605,38 @@
     {
       "page": "https://developers.cloudflare.com/api/zero-trust/casb/integrations/methods/update",
       "markdown": "https://developers.cloudflare.com/api/zero-trust/casb/integrations/methods/update/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/zero-trust/casb/integrations/oauth-apps/global-grants",
+      "markdown": "https://developers.cloudflare.com/api/zero-trust/casb/integrations/oauth-apps/global-grants/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/zero-trust/casb/integrations/oauth-apps/global-grants/methods/list",
+      "markdown": "https://developers.cloudflare.com/api/zero-trust/casb/integrations/oauth-apps/global-grants/methods/list/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/zero-trust/casb/integrations/oauth-apps",
+      "markdown": "https://developers.cloudflare.com/api/zero-trust/casb/integrations/oauth-apps/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/zero-trust/casb/integrations/oauth-apps/methods/get",
+      "markdown": "https://developers.cloudflare.com/api/zero-trust/casb/integrations/oauth-apps/methods/get/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/zero-trust/casb/integrations/oauth-apps/users",
+      "markdown": "https://developers.cloudflare.com/api/zero-trust/casb/integrations/oauth-apps/users/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/zero-trust/casb/integrations/oauth-apps/users/methods/list",
+      "markdown": "https://developers.cloudflare.com/api/zero-trust/casb/integrations/oauth-apps/users/methods/list/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/zero-trust/casb/oauth-apps",
+      "markdown": "https://developers.cloudflare.com/api/zero-trust/casb/oauth-apps/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/zero-trust/casb/oauth-apps/methods/list",
+      "markdown": "https://developers.cloudflare.com/api/zero-trust/casb/oauth-apps/methods/list/index.md"
     },
     {
       "page": "https://developers.cloudflare.com/api/zero-trust/casb/policies",
@@ -18847,6 +19207,14 @@
       "markdown": "https://developers.cloudflare.com/api/zero-trust/devices/override-codes/methods/list/index.md"
     },
     {
+      "page": "https://developers.cloudflare.com/api/zero-trust/devices/posture/checks",
+      "markdown": "https://developers.cloudflare.com/api/zero-trust/devices/posture/checks/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/zero-trust/devices/posture/checks/methods/list",
+      "markdown": "https://developers.cloudflare.com/api/zero-trust/devices/posture/checks/methods/list/index.md"
+    },
+    {
       "page": "https://developers.cloudflare.com/api/zero-trust/devices/posture",
       "markdown": "https://developers.cloudflare.com/api/zero-trust/devices/posture/index.md"
     },
@@ -18873,6 +19241,14 @@
     {
       "page": "https://developers.cloudflare.com/api/zero-trust/devices/posture/integrations/methods/update",
       "markdown": "https://developers.cloudflare.com/api/zero-trust/devices/posture/integrations/methods/update/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/zero-trust/devices/posture/logs",
+      "markdown": "https://developers.cloudflare.com/api/zero-trust/devices/posture/logs/index.md"
+    },
+    {
+      "page": "https://developers.cloudflare.com/api/zero-trust/devices/posture/logs/methods/list",
+      "markdown": "https://developers.cloudflare.com/api/zero-trust/devices/posture/logs/methods/list/index.md"
     },
     {
       "page": "https://developers.cloudflare.com/api/zero-trust/devices/posture/rules",

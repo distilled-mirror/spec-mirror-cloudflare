@@ -169,6 +169,65 @@ _Required._
           - maxLength: `32` · example: `"0f2ac74b498b48028cb68387c421e279"`
         - `script_name` (`workers_binding_kind_durable_object_namespace.script_name`; string, optional) — The script where the Durable Object is defined, if it is external to this Worker.
           - example: `"my-other-worker"`
+      - `workers_binding_kind_federated_credential` (`federated_credential`)
+        - one of the following:
+          - `workers_binding_kind_federated_credential_aws`
+            - `name` (`workers_binding_kind_federated_credential_aws.name`; string, required) — A JavaScript variable name for the binding.
+              - example: `"myBinding"`
+            - `provider` (`workers_binding_kind_federated_credential_aws.provider`; string, required) — The provider the binding exchanges credentials with.
+              - one of `"aws"`
+            - `region` (`workers_binding_kind_federated_credential_aws.region`; string, required) — The AWS region of the STS endpoint that the binding exchanges tokens with.
+              - example: `"eu-west-1"`
+            - `role_arn` (`workers_binding_kind_federated_credential_aws.role_arn`; string, required) — The IAM role to assume, in the `aws` partition.
+              - example: `"arn:aws:iam::123456789012:role/orders-worker"`
+            - `type` (`workers_binding_kind_federated_credential_aws.type`; string, required) — The kind of resource that the binding provides.
+              - one of `"federated_credential"`
+            - `audience` (`workers_binding_kind_federated_credential_aws.audience`; string, optional) — The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect.
+              - maxLength: `2048` · minLength: `1` · example: `"sts.amazonaws.com"`
+          - `workers_binding_kind_federated_credential_gcp`
+          - `workers_binding_kind_federated_credential_anthropic`
+            - `federation_rule_id` (`workers_binding_kind_federated_credential_anthropic.federation_rule_id`; string, required) — The federation rule to exchange tokens under, starting with `fdrl_`.
+              - maxLength: `128` · example: `"fdrl_01AbCdEfGh"`
+            - `name` (`workers_binding_kind_federated_credential_anthropic.name`; string, required) — A JavaScript variable name for the binding.
+              - example: `"myBinding"`
+            - `organization_id` (`workers_binding_kind_federated_credential_anthropic.organization_id`; string, required) — The Anthropic organization's UUID, in lowercase.
+              - example: `"6b1f7c2e-8d3a-4f5b-9c0d-1e2f3a4b5c6d"`
+            - `provider` (`workers_binding_kind_federated_credential_anthropic.provider`; string, required) — The provider the binding exchanges credentials with.
+              - one of `"anthropic"`
+            - `type` (`workers_binding_kind_federated_credential_anthropic.type`; string, required) — The kind of resource that the binding provides.
+              - one of `"federated_credential"`
+            - `audience` (`workers_binding_kind_federated_credential_anthropic.audience`; string, optional) — The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect.
+              - maxLength: `2048` · minLength: `1` · example: `"https://api.anthropic.com"`
+            - `service_account_id` (`workers_binding_kind_federated_credential_anthropic.service_account_id`; string, optional) — The service account the rule targets, starting with `svac_`.
+              - maxLength: `128` · example: `"svac_01AbCdEfGh"`
+            - `workspace_id` (`workers_binding_kind_federated_credential_anthropic.workspace_id`; string, optional) — The workspace to get credentials for, starting with `wrkspc_`. Required when the rule covers several workspaces.
+              - maxLength: `128` · example: `"wrkspc_01AbCdEfGh"`
+          - `workers_binding_kind_federated_credential_openai`
+            - `identity_provider_id` (`workers_binding_kind_federated_credential_openai.identity_provider_id`; string, required) — The OpenAI workload identity provider that trusts the Worker's issuer.
+              - maxLength: `128` · minLength: `1` · example: `"idp_abc123"`
+            - `name` (`workers_binding_kind_federated_credential_openai.name`; string, required) — A JavaScript variable name for the binding.
+              - example: `"myBinding"`
+            - `provider` (`workers_binding_kind_federated_credential_openai.provider`; string, required) — The provider the binding exchanges credentials with.
+              - one of `"openai"`
+            - `service_account_id` (`workers_binding_kind_federated_credential_openai.service_account_id`; string, required) — The OpenAI service account to get credentials for.
+              - maxLength: `128` · minLength: `1` · example: `"svcacct_abc123"`
+            - `type` (`workers_binding_kind_federated_credential_openai.type`; string, required) — The kind of resource that the binding provides.
+              - one of `"federated_credential"`
+            - `audience` (`workers_binding_kind_federated_credential_openai.audience`; string, optional) — The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect.
+              - maxLength: `2048` · minLength: `1` · example: `"https://api.openai.com/v1"`
+          - `workers_binding_kind_federated_credential_azure`
+            - `client_id` (`workers_binding_kind_federated_credential_azure.client_id`; string, required) — The application (client) ID of the app registration, a GUID.
+              - example: `"11111111-1111-1111-1111-111111111111"`
+            - `name` (`workers_binding_kind_federated_credential_azure.name`; string, required) — A JavaScript variable name for the binding.
+              - example: `"myBinding"`
+            - `provider` (`workers_binding_kind_federated_credential_azure.provider`; string, required) — The provider the binding exchanges credentials with.
+              - one of `"azure"`
+            - `tenant_id` (`workers_binding_kind_federated_credential_azure.tenant_id`; string, required) — The directory (tenant) ID of the Microsoft Entra tenant, a GUID.
+              - example: `"00000000-0000-0000-0000-000000000000"`
+            - `type` (`workers_binding_kind_federated_credential_azure.type`; string, required) — The kind of resource that the binding provides.
+              - one of `"federated_credential"`
+            - `audience` (`workers_binding_kind_federated_credential_azure.audience`; string, optional) — The `aud` claim of the token exchanged at the provider: 1 to 2048 printable ASCII characters, with no whitespace. Without it, the provider's usual audience is used, and reads always return the audience in effect.
+              - maxLength: `2048` · minLength: `1` · example: `"api://AzureADTokenExchange"`
       - `workers_binding_kind_flagship` (`flagship`)
         - `app_id` (`workers_binding_kind_flagship.app_id`; string, required) — ID of the Flagship app to bind to for feature flag evaluation.
           - maxLength: `128` · example: `"app-12345678-1234-1234-1234-123456789012"`
@@ -236,6 +295,17 @@ _Required._
           - example: `"myBinding"`
         - `type` (`workers_binding_kind_mtls_certificate.type`; string, required) — The kind of resource that the binding provides.
           - one of `"mtls_certificate"`
+      - `workers_binding_kind_oidc_token` (`oidc_token`)
+        - `audience` (`workers_binding_kind_oidc_token.audience`; string, required) — The `aud` claim of every token the binding issues: 1 to 2048 printable ASCII characters, with no whitespace.
+          - maxLength: `2048` · minLength: `1` · example: `"https://api.example.com"`
+        - `name` (`workers_binding_kind_oidc_token.name`; string, required) — A JavaScript variable name for the binding.
+          - example: `"myBinding"`
+        - `type` (`workers_binding_kind_oidc_token.type`; string, required) — The kind of resource that the binding provides.
+          - one of `"oidc_token"`
+        - `alg` (`workers_binding_kind_oidc_token.alg`; string, optional) — The JWS algorithm that signs the tokens. Without it, tokens are signed with `ES256`. Use `RS256` for verifiers, such as Microsoft Entra ID, that accept only RS256.
+          - one of `"ES256"`, `"RS256"`
+        - `typ` (`workers_binding_kind_oidc_token.typ`; string, optional) — The JWS `typ` header of the tokens. Without it, tokens carry `JWT`. With `oauth-wag+jwt`, each token is a Workload Authorization Grant for an OAuth authorization server, and `audience` must be that server's issuer identifier: an `https` URL with no query, fragment or userinfo.
+          - one of `"JWT"`, `"oauth-wag+jwt"`
       - `workers_binding_kind_pipelines` (`pipelines`)
         - `name` (`workers_binding_kind_pipelines.name`; string, required) — A JavaScript variable name for the binding.
           - example: `"myBinding"`

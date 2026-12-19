@@ -47,7 +47,7 @@ curl https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/cloudforce-one/ev
 
 ### 200
 
-Returns the owning account's complete tag projection.
+Returns the owning account's complete tag projection, or the public projection of a shared-catalog actor.
 
 #### Example
 

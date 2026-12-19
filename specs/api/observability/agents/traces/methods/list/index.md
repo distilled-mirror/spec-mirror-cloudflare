@@ -11,9 +11,9 @@ version: "2027-04-01.air"
 
 Path: API Reference › Observability › Agents › Traces
 
-`GET /accounts/{account_id}/workers/observability/agents/traces`
+`GET /accounts/{account_id}/observability/agents/traces`
 
-URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/workers/observability/agents/traces`
+URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/observability/agents/traces`
 
 Lists Traces with Agent activity in the window, newest activity first, including work without a Conversation ID. The window defaults to the last 24 hours. Each summary covers the Trace's Agent spans (invoke_agent, chat, execute_tool): the Agents and Conversation IDs seen, duration, token usage, models, providers, and LLM call, tool call and error counts.
 
@@ -49,16 +49,10 @@ Requires one of the following:
 
 ## Code samples
 
-### cf CLI
-
-```cf
-cf o11y agents traces list
-```
-
 ### curl
 
 ```bash
-curl https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/workers/observability/agents/traces \
+curl https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/observability/agents/traces \
     -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
 ```
 

@@ -270,6 +270,7 @@ Integration resumed successfully.
       },
       "link": "https://example.cloudflare.com/authorize"
     },
+    "can_remediate": true,
     "config": {},
     "created": "2025-01-01T00:00:00Z",
     "credentials_expiry": "2026-01-01T00:00:00Z",
@@ -337,6 +338,7 @@ Integration resumed successfully.
   - `authorization_link` (`resume_integration_v2.response.200.result.authorization_link`; object, required, nullable) — Authorization link for the integration.
     - `components` (`resume_integration_v2.response.200.result.authorization_link.components`; object, required, nullable)
     - `link` (`resume_integration_v2.response.200.result.authorization_link.link`; string, required, nullable)
+  - `can_remediate` (`resume_integration_v2.response.200.result.can_remediate`; boolean, required) — Whether the integration has auto remediation enabled, so a user can remediate findings.
   - `config` (`resume_integration_v2.response.200.result.config`; object, required) — Vendor-specific integration configuration.
     - `gitlab` (`resume_integration_v2.response.200.result.config.gitlab`; object, optional) — GitLab-specific configuration. Present only for GitLab integrations.
       - `groups` (`resume_integration_v2.response.200.result.config.gitlab.groups`; array of object, required) — Selected top-level GitLab groups.

@@ -330,6 +330,40 @@ AI Gateway API
 
 7 endpoints
 
+### [Models](https://docs.cf-api-docs.workers.dev/api/ai-gateway/models/)
+
+2 endpoints
+
+#### [Schemas](https://docs.cf-api-docs.workers.dev/api/ai-gateway/models/schemas/)
+
+1 endpoint
+
+#### [Workers AI](https://docs.cf-api-docs.workers.dev/api/ai-gateway/models/workers-ai/)
+
+1 endpoint
+
+##### [Schemas](https://docs.cf-api-docs.workers.dev/api/ai-gateway/models/workers-ai/schemas/)
+
+1 endpoint
+
+### [Catalog](https://docs.cf-api-docs.workers.dev/api/ai-gateway/catalog/)
+
+#### [Models](https://docs.cf-api-docs.workers.dev/api/ai-gateway/catalog/models/)
+
+2 endpoints
+
+##### [Schemas](https://docs.cf-api-docs.workers.dev/api/ai-gateway/catalog/models/schemas/)
+
+1 endpoint
+
+##### [Workers AI](https://docs.cf-api-docs.workers.dev/api/ai-gateway/catalog/models/workers-ai/)
+
+1 endpoint
+
+###### [Schemas](https://docs.cf-api-docs.workers.dev/api/ai-gateway/catalog/models/workers-ai/schemas/)
+
+1 endpoint
+
 ## [AI Search](https://docs.cf-api-docs.workers.dev/api/ai-search/)
 
 AI Search API
@@ -806,6 +840,10 @@ Browser API
 
 5 endpoints
 
+#### [Legacy](https://docs.cf-api-docs.workers.dev/api/browser/watermarks/legacy/)
+
+5 endpoints
+
 ## [Browser Extension](https://docs.cf-api-docs.workers.dev/api/browser-extension/)
 
 Browser Extension API
@@ -942,7 +980,7 @@ Builds API
 
 Cache API
 
-4 endpoints
+6 endpoints
 
 ### [Origin Cloud Regions](https://docs.cf-api-docs.workers.dev/api/cache/origin-cloud-regions/)
 
@@ -2626,7 +2664,7 @@ Network API
 
 #### [Hostname](https://docs.cf-api-docs.workers.dev/api/network/routes/hostname/)
 
-5 endpoints
+6 endpoints
 
 ### [Virtual Networks](https://docs.cf-api-docs.workers.dev/api/network/virtual-networks/)
 
@@ -2692,6 +2730,10 @@ Observability API
 
 3 endpoints
 
+#### [Sessions](https://docs.cf-api-docs.workers.dev/api/observability/agents/sessions/)
+
+1 endpoint
+
 ### [Destinations](https://docs.cf-api-docs.workers.dev/api/observability/destinations/)
 
 5 endpoints
@@ -2712,6 +2754,18 @@ Observability API
 
 2 endpoints
 
+### [Config](https://docs.cf-api-docs.workers.dev/api/observability/config/)
+
+1 endpoint
+
+#### [Datasets](https://docs.cf-api-docs.workers.dev/api/observability/config/datasets/)
+
+3 endpoints
+
+#### [Effective](https://docs.cf-api-docs.workers.dev/api/observability/config/effective/)
+
+1 endpoint
+
 ### [Tracing](https://docs.cf-api-docs.workers.dev/api/observability/tracing/)
 
 #### [Rules](https://docs.cf-api-docs.workers.dev/api/observability/tracing/rules/)
@@ -2723,6 +2777,10 @@ Observability API
 3 endpoints
 
 ### [Usage Limit](https://docs.cf-api-docs.workers.dev/api/observability/usage-limit/)
+
+1 endpoint
+
+### [Datasets](https://docs.cf-api-docs.workers.dev/api/observability/datasets/)
 
 1 endpoint
 
@@ -2741,6 +2799,36 @@ OHTTP Gateway API
 ### [Enablement](https://docs.cf-api-docs.workers.dev/api/ohttp-gateway/enablement/)
 
 3 endpoints
+
+## [Organization Policies](https://docs.cf-api-docs.workers.dev/api/organization-policies/)
+
+Organization Policies API
+
+1 endpoint
+
+### [Default Deny](https://docs.cf-api-docs.workers.dev/api/organization-policies/default-deny/)
+
+2 endpoints
+
+#### [Exclusions](https://docs.cf-api-docs.workers.dev/api/organization-policies/default-deny/exclusions/)
+
+3 endpoints
+
+#### [Accounts](https://docs.cf-api-docs.workers.dev/api/organization-policies/default-deny/accounts/)
+
+1 endpoint
+
+### [Enforce Twofactor](https://docs.cf-api-docs.workers.dev/api/organization-policies/enforce-twofactor/)
+
+2 endpoints
+
+#### [Exclusions](https://docs.cf-api-docs.workers.dev/api/organization-policies/enforce-twofactor/exclusions/)
+
+3 endpoints
+
+#### [Accounts](https://docs.cf-api-docs.workers.dev/api/organization-policies/enforce-twofactor/accounts/)
+
+1 endpoint
 
 ## [Organizations](https://docs.cf-api-docs.workers.dev/api/organizations/)
 
@@ -2762,7 +2850,7 @@ Organizations API
 
 ### [Members](https://docs.cf-api-docs.workers.dev/api/organizations/members/)
 
-5 endpoints
+6 endpoints
 
 ### [Profile](https://docs.cf-api-docs.workers.dev/api/organizations/profile/)
 
@@ -3734,6 +3822,10 @@ Registrar API
 
 11 endpoints
 
+#### [Contacts](https://docs.cf-api-docs.workers.dev/api/registrar/registrations/contacts/)
+
+4 endpoints
+
 ### [Extensions](https://docs.cf-api-docs.workers.dev/api/registrar/extensions/)
 
 2 endpoints
@@ -3745,6 +3837,10 @@ Registrar Sandbox API
 ### [Registrations](https://docs.cf-api-docs.workers.dev/api/registrar-sandbox/registrations/)
 
 8 endpoints
+
+#### [Contacts](https://docs.cf-api-docs.workers.dev/api/registrar-sandbox/registrations/contacts/)
+
+4 endpoints
 
 ### [Extensions](https://docs.cf-api-docs.workers.dev/api/registrar-sandbox/extensions/)
 
@@ -4207,6 +4303,10 @@ Tags API
 ### [Account Resources](https://docs.cf-api-docs.workers.dev/api/tagging/account-resources/)
 
 3 endpoints
+
+### [Suggestions](https://docs.cf-api-docs.workers.dev/api/tagging/suggestions/)
+
+1 endpoint
 
 ### [Summary](https://docs.cf-api-docs.workers.dev/api/tagging/summary/)
 
@@ -4784,6 +4884,10 @@ Zero Trust API
 
 1 endpoint
 
+##### [Idp Diagnostics](https://docs.cf-api-docs.workers.dev/api/zero-trust/access/logs/idp-diagnostics/)
+
+1 endpoint
+
 ##### [JIT Requests](https://docs.cf-api-docs.workers.dev/api/zero-trust/access/logs/jit-requests/)
 
 2 endpoints
@@ -4827,6 +4931,10 @@ Zero Trust API
 #### [Policies](https://docs.cf-api-docs.workers.dev/api/zero-trust/access/policies/)
 
 5 endpoints
+
+##### [Usage](https://docs.cf-api-docs.workers.dev/api/zero-trust/access/policies/usage/)
+
+1 endpoint
 
 #### [SAML Encryption Certificates](https://docs.cf-api-docs.workers.dev/api/zero-trust/access/saml-encryption-certificates/)
 
@@ -4902,6 +5010,20 @@ Zero Trust API
 
 ### [CASB](https://docs.cf-api-docs.workers.dev/api/zero-trust/casb/)
 
+#### [Actions](https://docs.cf-api-docs.workers.dev/api/zero-trust/casb/actions/)
+
+##### [Jobs](https://docs.cf-api-docs.workers.dev/api/zero-trust/casb/actions/jobs/)
+
+1 endpoint
+
+#### [Asset Schemas](https://docs.cf-api-docs.workers.dev/api/zero-trust/casb/asset-schemas/)
+
+2 endpoints
+
+##### [Action Types](https://docs.cf-api-docs.workers.dev/api/zero-trust/casb/asset-schemas/action-types/)
+
+1 endpoint
+
 #### [Applications](https://docs.cf-api-docs.workers.dev/api/zero-trust/casb/applications/)
 
 2 endpoints
@@ -4913,10 +5035,6 @@ Zero Trust API
 ##### [Auth Methods](https://docs.cf-api-docs.workers.dev/api/zero-trust/casb/applications/auth-methods/)
 
 1 endpoint
-
-#### [Asset Schemas](https://docs.cf-api-docs.workers.dev/api/zero-trust/casb/asset-schemas/)
-
-2 endpoints
 
 #### [Content](https://docs.cf-api-docs.workers.dev/api/zero-trust/casb/content/)
 
@@ -4951,6 +5069,22 @@ Zero Trust API
 #### [Integrations](https://docs.cf-api-docs.workers.dev/api/zero-trust/casb/integrations/)
 
 7 endpoints
+
+##### [Oauth Apps](https://docs.cf-api-docs.workers.dev/api/zero-trust/casb/integrations/oauth-apps/)
+
+1 endpoint
+
+###### [Global Grants](https://docs.cf-api-docs.workers.dev/api/zero-trust/casb/integrations/oauth-apps/global-grants/)
+
+1 endpoint
+
+###### [Users](https://docs.cf-api-docs.workers.dev/api/zero-trust/casb/integrations/oauth-apps/users/)
+
+1 endpoint
+
+#### [Oauth Apps](https://docs.cf-api-docs.workers.dev/api/zero-trust/casb/oauth-apps/)
+
+1 endpoint
 
 #### [Policies](https://docs.cf-api-docs.workers.dev/api/zero-trust/casb/policies/)
 
@@ -5001,6 +5135,14 @@ Zero Trust API
 ##### [Rules](https://docs.cf-api-docs.workers.dev/api/zero-trust/devices/posture/rules/)
 
 5 endpoints
+
+##### [Checks](https://docs.cf-api-docs.workers.dev/api/zero-trust/devices/posture/checks/)
+
+1 endpoint
+
+##### [Logs](https://docs.cf-api-docs.workers.dev/api/zero-trust/devices/posture/logs/)
+
+1 endpoint
 
 #### [Profiles](https://docs.cf-api-docs.workers.dev/api/zero-trust/devices/profiles/)
 

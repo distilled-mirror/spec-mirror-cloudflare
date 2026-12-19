@@ -17,13 +17,14 @@ URL: `https://api.cloudflare.com/client/v4/radar/quality/speed/summary`
 
 Retrieves a summary of bandwidth, latency, jitter, and packet loss, from the previous 90 days of Cloudflare Speed Test data.
 
-Accepted token permissions (at least one required): `User Details Write`, `User Details Read`.
+Accepted token permissions (at least one required): `Radar Read`.
 
 ## Authentication
 
-- `api_email`, apiKey, in header, header `X-Auth-Email`
-- `api_key`, apiKey, in header, header `X-Auth-Key`
+Requires one of the following:
+
 - `api_token`, http bearer, header `Authorization`
+- `api_email`, apiKey, in header, header `X-Auth-Email` **and** `api_key`, apiKey, in header, header `X-Auth-Key`
 
 ## Query parameters
 
@@ -37,7 +38,7 @@ Accepted token permissions (at least one required): `User Details Write`, `User 
 - `continent` (`radar-get-quality-speed-summary.query.continent`; array of string, optional) — Filters results by continent. Specify a comma-separated list of alpha-2 codes. Prefix with `-` to exclude continents from results. For example, `-EU,NA` excludes results from EU, but includes results from NA.
   - example: `"EU,NA"`
 - `format` (`radar-get-quality-speed-summary.query.format`; string, optional) — Format in which results will be returned.
-  - one of `"JSON"`, `"CSV"` · example: `"json"`
+  - one of `"JSON"`, `"CSV"` · example: `"JSON"`
 
 ## Code samples
 

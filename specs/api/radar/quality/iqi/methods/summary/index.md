@@ -17,18 +17,19 @@ URL: `https://api.cloudflare.com/client/v4/radar/quality/iqi/summary`
 
 Retrieves a summary (percentiles) of bandwidth, latency, or DNS response time from the Radar Internet Quality Index (IQI).
 
-Accepted token permissions (at least one required): `User Details Write`, `User Details Read`.
+Accepted token permissions (at least one required): `Radar Read`.
 
 ## Authentication
 
-- `api_email`, apiKey, in header, header `X-Auth-Email`
-- `api_key`, apiKey, in header, header `X-Auth-Key`
+Requires one of the following:
+
 - `api_token`, http bearer, header `Authorization`
+- `api_email`, apiKey, in header, header `X-Auth-Email` **and** `api_key`, apiKey, in header, header `X-Auth-Key`
 
 ## Query parameters
 
 - `metric` (`radar-get-quality-index-summary.query.metric`; string, required) — Defines which metric to return (bandwidth, latency, or DNS response time).
-  - one of `"BANDWIDTH"`, `"DNS"`, `"LATENCY"` · example: `"latency"`
+  - one of `"BANDWIDTH"`, `"DNS"`, `"LATENCY"` · example: `"LATENCY"`
 - `name` (`radar-get-quality-index-summary.query.name`; array of string, optional) — Array of names used to label the series in the response.
 - `dateRange` (`radar-get-quality-index-summary.query.dateRange`; array of string, optional) — Filters results by relative date range ending at the current time, with each value producing a separate series. Use `<n>d` for days (up to `364d`) or `<n>w` for weeks (up to `52w`). Append `control` to request the equivalent previous period for comparison: the comparison window is shifted back by the current window's length rounded up to a whole number of weeks, so it keeps the same weekday alignment and does not overlap the current window (e.g. `7dcontrol` covers days -14 to -7, `10dcontrol` covers days -24 to -14). For example, pass `7d` and `7dcontrol` to compare this week with the previous week. All series must resolve to the same duration as the main series; relative ranges (including `control`) satisfy this automatically. Use this parameter or set specific start and end dates (`dateStart` and `dateEnd` parameters).
   - example: `"7d"`
@@ -43,7 +44,7 @@ Accepted token permissions (at least one required): `User Details Write`, `User 
 - `continent` (`radar-get-quality-index-summary.query.continent`; array of string, optional) — Filters results by continent. Specify a comma-separated list of alpha-2 codes. Prefix with `-` to exclude continents from results. For example, `-EU,NA` excludes results from EU, but includes results from NA.
   - example: `"EU,NA"`
 - `format` (`radar-get-quality-index-summary.query.format`; string, optional) — Format in which results will be returned.
-  - one of `"JSON"`, `"CSV"` · example: `"json"`
+  - one of `"JSON"`, `"CSV"` · example: `"JSON"`
 
 ## Code samples
 

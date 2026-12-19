@@ -116,18 +116,13 @@ Disable Content Scanning response.
 }
 ```
 
-- `errors` (`waf-content-scanning-disable.response.200.errors`; array of object, required)
+- `errors` (`waf-content-scanning-disable.response.200.errors`; array of object, required) — Errors returned by the API call. Empty on success.
   - example: `[]`
-  - `code` (`waf-content-scanning-disable.response.200.errors.code`; integer, required)
-    - minimum: `1000`
-  - `message` (`waf-content-scanning-disable.response.200.errors.message`; string, required)
-- `messages` (`waf-content-scanning-disable.response.200.messages`; array of object, required)
+- `messages` (`waf-content-scanning-disable.response.200.messages`; array of object, required) — Informational messages returned by the API call.
   - example: `[]`
-  - `code` (`waf-content-scanning-disable.response.200.messages.code`; integer, required)
-    - minimum: `1000`
-  - `message` (`waf-content-scanning-disable.response.200.messages.message`; string, required)
-- `result` (`waf-content-scanning-disable.response.200.result`; any of, required)
-  - any of the following: `object`, `array<object>`, `string`
+- `result` (`waf-content-scanning-disable.response.200.result`; any of, required) — Always `null`; enabling or disabling Content Scanning returns no result.
+  - any of the following:
+    - `object`: one of `null`
 - `success` (`waf-content-scanning-disable.response.200.success`; boolean, required) — Whether the API call was successful.
   - one of `true` · example: `true`
 

@@ -172,6 +172,7 @@ The request has succeeded.
       "message": "string"
     }
   ],
+  "success": true,
   "result": [
     {
       "create_time": "2019-08-24T14:15:22Z",
@@ -214,16 +215,17 @@ The request has succeeded.
   "result_info": {
     "next_page_token": "string",
     "total_size": 0
-  },
-  "success": true
+  }
 }
 ```
 
-- `errors` (`Organization_listOrganizations.response.200.errors`; array of object, required)
-- `messages` (`Organization_listOrganizations.response.200.messages`; array of object, required)
+- `errors` (`Organization_listOrganizations.response.200.errors`; array of object, required) — Errors returned by the API call. Always empty on success.
+- `messages` (`Organization_listOrganizations.response.200.messages`; array of object, required) — Informational messages returned by the API call.
   - `code` (`Organization_listOrganizations.response.200.messages.code`; integer, required)
   - `message` (`Organization_listOrganizations.response.200.messages.message`; string, required)
-- `result` (`Organization_listOrganizations.response.200.result`; array of object, required)
+- `success` (`Organization_listOrganizations.response.200.success`; boolean, required) — Whether the API call was successful.
+  - one of `true`
+- `result` (`Organization_listOrganizations.response.200.result`; array of object, required) — Organizations matching the query.
   - `create_time` (`Organization_listOrganizations.response.200.result.create_time`; string, required)
     - format: `date-time`
   - `id` (`Organization_listOrganizations.response.200.result.id`; string, required)
@@ -254,11 +256,9 @@ The request has succeeded.
     - `business_name` (`Organization_listOrganizations.response.200.result.profile.business_name`; string, required)
     - `business_phone` (`Organization_listOrganizations.response.200.result.profile.business_phone`; string, required)
     - `external_metadata` (`Organization_listOrganizations.response.200.result.profile.external_metadata`; string, required)
-- `result_info` (`Organization_listOrganizations.response.200.result_info`; object, required)
+- `result_info` (`Organization_listOrganizations.response.200.result_info`; object, required) — Pagination metadata for the returned list.
   - `next_page_token` (`Organization_listOrganizations.response.200.result_info.next_page_token`; string, optional) — Use this opaque token in the next request to retrieve the next page. Parameters used to filter the retrieved list must remain in subsequent requests with a page token.
   - `total_size` (`Organization_listOrganizations.response.200.result_info.total_size`; integer, optional) — Counts the total amount of items in a list with the applied filters. The API omits next_page_token to indicate no more items in a particular list.
-- `success` (`Organization_listOrganizations.response.200.success`; boolean, required)
-  - one of `true`
 
 ### 4XX
 
@@ -285,15 +285,15 @@ The request failed due to a client error.
 }
 ```
 
-- `errors` (`Organization_listOrganizations.response.4XX.errors`; array of object, required)
+- `errors` (`Organization_listOrganizations.response.4XX.errors`; array of object, required) — Errors returned by the API call.
   - `code` (`Organization_listOrganizations.response.4XX.errors.code`; integer, required)
   - `message` (`Organization_listOrganizations.response.4XX.errors.message`; string, required)
-- `messages` (`Organization_listOrganizations.response.4XX.messages`; array of object, required)
+- `messages` (`Organization_listOrganizations.response.4XX.messages`; array of object, required) — Informational messages returned by the API call.
   - `code` (`Organization_listOrganizations.response.4XX.messages.code`; integer, required)
   - `message` (`Organization_listOrganizations.response.4XX.messages.message`; string, required)
-- `success` (`Organization_listOrganizations.response.4XX.success`; boolean, required)
+- `success` (`Organization_listOrganizations.response.4XX.success`; boolean, required) — Whether the API call was successful.
   - one of `false`
-- `result` (`Organization_listOrganizations.response.4XX.result`; object, optional, nullable)
+- `result` (`Organization_listOrganizations.response.4XX.result`; object, optional, nullable) — Response payload, null when the request fails.
 
 ### 5XX
 
@@ -320,15 +320,15 @@ The request failed due to a server error.
 }
 ```
 
-- `errors` (`Organization_listOrganizations.response.5XX.errors`; array of object, required)
+- `errors` (`Organization_listOrganizations.response.5XX.errors`; array of object, required) — Errors returned by the API call.
   - `code` (`Organization_listOrganizations.response.5XX.errors.code`; integer, required)
   - `message` (`Organization_listOrganizations.response.5XX.errors.message`; string, required)
-- `messages` (`Organization_listOrganizations.response.5XX.messages`; array of object, required)
+- `messages` (`Organization_listOrganizations.response.5XX.messages`; array of object, required) — Informational messages returned by the API call.
   - `code` (`Organization_listOrganizations.response.5XX.messages.code`; integer, required)
   - `message` (`Organization_listOrganizations.response.5XX.messages.message`; string, required)
-- `success` (`Organization_listOrganizations.response.5XX.success`; boolean, required)
+- `success` (`Organization_listOrganizations.response.5XX.success`; boolean, required) — Whether the API call was successful.
   - one of `false`
-- `result` (`Organization_listOrganizations.response.5XX.result`; object, optional, nullable)
+- `result` (`Organization_listOrganizations.response.5XX.result`; object, optional, nullable) — Response payload, null when the request fails.
 
 
 Source: https://docs.cf-api-docs.workers.dev/api/organizations/methods/list/index.md

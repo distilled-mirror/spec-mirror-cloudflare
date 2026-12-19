@@ -21,5 +21,9 @@ Path: API Reference › Zero Trust › CASB
 - [Pause integration](https://docs.cf-api-docs.workers.dev/api/zero-trust/casb/integrations/methods/pause/) — `POST /accounts/{account_id}/one/integrations/{id}/pause`
 - [Resume integration](https://docs.cf-api-docs.workers.dev/api/zero-trust/casb/integrations/methods/resume/) — `POST /accounts/{account_id}/one/integrations/{id}/resume`
 
+## Sections
+
+- [Oauth Apps](https://docs.cf-api-docs.workers.dev/api/zero-trust/casb/integrations/oauth-apps/)
+
 
 Source: https://docs.cf-api-docs.workers.dev/api/zero-trust/casb/integrations/index.md

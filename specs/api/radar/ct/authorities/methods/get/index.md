@@ -17,23 +17,24 @@ URL: `https://api.cloudflare.com/client/v4/radar/ct/authorities/{ca_slug}`
 
 Retrieves the requested CA information.
 
-Accepted token permissions (at least one required): `User Details Write`, `User Details Read`.
+Accepted token permissions (at least one required): `Radar Read`.
 
 ## Authentication
 
-- `api_email`, apiKey, in header, header `X-Auth-Email`
-- `api_key`, apiKey, in header, header `X-Auth-Key`
+Requires one of the following:
+
 - `api_token`, http bearer, header `Authorization`
+- `api_email`, apiKey, in header, header `X-Auth-Email` **and** `api_key`, apiKey, in header, header `X-Auth-Key`
 
 ## Path parameters
 
 - `ca_slug` (`radar-get-certificate-authority-details.path.ca_slug`; string, required) — Certificate authority SHA256 fingerprint.
-  - pattern: `^[A-F0-9]{64}$` · example: `"24EDD4E503A8D3FDB5FFB4AF66C887359901CBE687A5A0760D10A08EED99A7C3"`
+  - pattern: `^[A-Fa-f0-9]{64}$` · example: `"24EDD4E503A8D3FDB5FFB4AF66C887359901CBE687A5A0760D10A08EED99A7C3"`
 
 ## Query parameters
 
 - `format` (`radar-get-certificate-authority-details.query.format`; string, optional) — Format in which results will be returned.
-  - one of `"JSON"`, `"CSV"` · example: `"json"`
+  - one of `"JSON"`, `"CSV"` · example: `"JSON"`
 
 ## Code samples
 

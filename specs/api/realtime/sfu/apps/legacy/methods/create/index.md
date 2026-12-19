@@ -17,7 +17,7 @@ Path: API Reference › Realtime › SFU › Apps › Legacy
 
 URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/calls/apps`
 
-Deprecated. Use `POST /accounts/{account_id}/realtime/sfu_apps` instead.
+Creates a Realtime SFU app. Deprecated. Use `POST /accounts/{account_id}/realtime/sfu_apps` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.
 
 Accepted token permissions (at least one required): `Realtime Admin`, `Realtime`, `Calls Write`.
 

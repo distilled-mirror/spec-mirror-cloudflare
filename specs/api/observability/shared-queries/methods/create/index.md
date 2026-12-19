@@ -38,7 +38,7 @@ _Required._
 
 Create a sharable link to a query result.
 
-- `queryId` (`shared.query.post.queryId`; string, required) — Identifier for the query. When parameters are omitted, this ID is used to load a previously saved query's parameters. When providing parameters inline, pass any identifier (e.g. an ad-hoc ID).
+- `queryId` (`shared.query.post.queryId`; string, required) — Identifier for the query. Always required, including for ad-hoc queries that provide parameters inline. When parameters are omitted, this ID is used to load a previously saved query's parameters. When providing parameters inline, pass any identifier (e.g. an ad-hoc ID); it is not used to look up a saved query.
 - `timeframe` (`shared.query.post.timeframe`; object, required) — Timeframe for the query using Unix timestamps in milliseconds. 'from' must be earlier than 'to'. Narrower timeframes produce faster responses and more specific results.
   - `from` (`shared.query.post.timeframe.from`; integer, required) — Start timestamp for the query timeframe. Unix timestamp in milliseconds
     - maximum: `253402300799999` · minimum: `0`
@@ -111,7 +111,7 @@ Create a sharable link to a query result.
   - `groupBys` (`shared.query.post.parameters.groupBys`; array of object, optional) — Fields to group calculation results by. Only applicable when the query view is 'calculations'. Produces per-group aggregate values.
     - `type` (`shared.query.post.parameters.groupBys.type`; string, required) — Data type of the group-by field.
       - one of `"string"`, `"number"`, `"boolean"`
-    - `value` (`shared.query.post.parameters.groupBys.value`; string, required) — Field name to group results by (e.g. $metadata.service, $metadata.statusCode).
+    - `value` (`shared.query.post.parameters.groupBys.value`; string, required) — Field name to group results by (e.g. $metadata.service, $metadata.statusCode). Group-bys name the field with `value`, not `key` as filters, calculations and havings do.
   - `havings` (`shared.query.post.parameters.havings`; array of object, optional) — Post-aggregation filters applied to calculation results. Use to filter groups after aggregation (e.g. only groups where count > 100).
     - `key` (`shared.query.post.parameters.havings.key`; string, required) — Calculation alias or operator to filter on after aggregation.
     - `operation` (`shared.query.post.parameters.havings.operation`; string, required) — Numeric comparison operator: eq, neq, gt, gte, lt, lte.

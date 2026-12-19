@@ -130,7 +130,7 @@ Returns a list of event queries.
 ```
 
 - `account_id` (`get_EventQueryList.response.200.account_id`; integer, required) — Account ID
-- `alert_enabled` (`get_EventQueryList.response.200.alert_enabled`; boolean, required) — Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy.
+- `alert_enabled` (`get_EventQueryList.response.200.alert_enabled`; boolean, required) — Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. Turning it on, or changing query_json while it is on, returns 400 with a `saved_view_alert_*` reason when the view cannot alert: the plan does not include alerts, a filter is unsupported or invalid, or there are too many filter conditions. Turning it on also fails when the account is at its limit of saved views with alerts on. Only the first problem found is reported.
 - `alert_rollup_enabled` (`get_EventQueryList.response.200.alert_rollup_enabled`; boolean, required, deprecated) — Deprecated: saved-query alerting and rules were removed. Always false.
 - `created_at` (`get_EventQueryList.response.200.created_at`; string, required) — Creation timestamp
 - `id` (`get_EventQueryList.response.200.id`; integer, required) — Unique identifier for the saved query

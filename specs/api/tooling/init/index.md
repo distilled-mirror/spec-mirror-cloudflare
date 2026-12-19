@@ -17,10 +17,11 @@ Create a new Cloudflare project or set up an existing one
 
 ## Arguments
 
-- `<directory>` (string, optional) — Directory to initialize; created when missing (prompts when omitted; use . for the current directory)
+- `<directory>` (string, optional) — Directory to initialize; created when missing. Use . for the current directory. If omitted, defaults to the Worker name with --from-worker; otherwise prompts.
 
 ## Options
 
+- `--from-worker` (string, optional) — Download an existing Worker by name without deploying
 - `--install` (boolean, optional) — Install dependencies after creating a new project (use --no-install to skip)
   - default: `true`
 - `--package-manager` (string, optional) — Package manager for a new project (prompts when interactive)

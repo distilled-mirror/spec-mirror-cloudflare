@@ -55,6 +55,9 @@ Accepted token permissions (at least one required): `Zero Trust Read`, `Zero Tru
 - `ipv6_start` (`infra-targets-list.query.ipv6_start`; string, optional) — Defines an IPv6 filter range's starting value (inclusive). Requires `ipv6_end` to be specified as well.
 - `ipv6_end` (`infra-targets-list.query.ipv6_end`; string, optional) — Defines an IPv6 filter range's ending value (inclusive). Requires `ipv6_start` to be specified as well.
 - `tag` (`infra-targets-list.query.tag`; array of string, optional) — Filter by tag key:value pairs. Multiple `tag` params are AND'd. Format: `tag=key:value` (e.g., `tag=environment:production`). Key and value must both be non-empty; `tag=:value` and `tag=key:` return 400.
+- `target_type` (`infra-targets-list.query.target_type`; string, optional) — Filters by target type: `ip`, `hostname`, or `all` (the default).
+  - one of `"ip"`, `"hostname"`, `"all"`
+- `hostname_suffix` (`infra-targets-list.query.hostname_suffix`; string, optional) — Filters for targets whose hostname is this name or one of its subdomains, on label boundaries (`acme.com` matches `acme.com` and `ssh.acme.com`, not `notacme.com`). Matches the hostnames of hostname targets and the hostname labels of IP targets; combine it with `target_type=hostname` to list only hostname targets.
 - `page` (`infra-targets-list.query.page`; integer, optional) — Current page in the response
   - format: `int32` · minimum: `1` · default: `1`
 - `per_page` (`infra-targets-list.query.per_page`; integer, optional) — Max amount of entries returned per page
@@ -212,7 +215,8 @@ Successfully retrieved all targets in the account.
       "tags": {
         "property1": "string",
         "property2": "string"
-      }
+      },
+      "target_type": "ip"
     }
   ]
 }
@@ -250,11 +254,15 @@ Successfully retrieved all targets in the account.
 - `result` (`infra-targets-list.response.200.result`; array of object, optional)
   - `created_at` (`infra-targets-list.response.200.result.created_at`; string, required) — Date and time at which the target was created
     - format: `date-time` · example: `"2019-08-24T14:15:22Z"`
-  - `hostname` (`infra-targets-list.response.200.result.hostname`; string, required) — A non-unique field that refers to a target
+  - `hostname` (`infra-targets-list.response.200.result.hostname`; string, required) — For an IP target, a non-unique label for the target. For a hostname target, the canonical fully qualified domain name that identifies the target.
     - example: `"infra-access-target"`
   - `id` (`infra-targets-list.response.200.result.id`; string, required) — Target identifier
     - format: `uuid` · maxLength: `36` · example: `"0191dce4-9ab4-7fce-b660-8e5dec5172da"`
-  - `ip` (`infra-targets-list.response.200.result.ip`; object, required) — The IPv4/IPv6 address that identifies where to reach a target
+  - `modified_at` (`infra-targets-list.response.200.result.modified_at`; string, required) — Date and time at which the target was modified
+    - format: `date-time` · example: `"2019-08-24T14:15:22Z"`
+  - `target_type` (`infra-targets-list.response.200.result.target_type`; string, required) — The type of target: `ip` or `hostname`. Only IP targets have `ip`.
+    - one of `"ip"`, `"hostname"` · example: `"ip"`
+  - `ip` (`infra-targets-list.response.200.result.ip`; object, optional) — The IPv4/IPv6 address that identifies where to reach a target
     - `ipv4` (`infra-targets-list.response.200.result.ip.ipv4`; object, optional) — The target's IPv4 address
       - `ip_addr` (`infra-targets-list.response.200.result.ip.ipv4.ip_addr`; string, optional) — IP address of the target
         - example: `"187.26.29.249"`
@@ -265,8 +273,6 @@ Successfully retrieved all targets in the account.
         - example: `"64c0:64e8:f0b4:8dbf:7104:72b0:ec8f:f5e0"`
       - `virtual_network_id` (`infra-targets-list.response.200.result.ip.ipv6.virtual_network_id`; string, optional) — (optional) Private virtual network identifier for the target. If omitted, the default virtual network ID will be used.
         - format: `uuid` · example: `"c77b744e-acc8-428f-9257-6878c046ed55"`
-  - `modified_at` (`infra-targets-list.response.200.result.modified_at`; string, required) — Date and time at which the target was modified
-    - format: `date-time` · example: `"2019-08-24T14:15:22Z"`
   - `tags` (`infra-targets-list.response.200.result.tags`; map of string, optional, nullable) — Tags assigned to the target. Empty when no tags are assigned.
 
 ### 4XX

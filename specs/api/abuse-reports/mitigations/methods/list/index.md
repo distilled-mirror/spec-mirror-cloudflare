@@ -44,7 +44,7 @@ Accepted token permissions (at least one required): `Trust and Safety Write`, `T
 - `status` (`ListMitigations.query.status`; string, optional) — Filter by the status of the mitigation.
   - one of `"pending"`, `"active"`, `"in_review"`, `"cancelled"`, `"removed"`
 - `entity_type` (`ListMitigations.query.entity_type`; string, optional) — Filter by the type of entity the mitigation impacts.
-  - one of `"url_pattern"`, `"account"`, `"zone"`, `"domain"`, `"workers_script"`, `"custom_expression"`
+  - one of `"url_pattern"`, `"account"`, `"zone"`, `"domain"`, `"workers_script"`, `"custom_expression"`, `"r2_bucket"`, `"r2_object"`
 
 ## Code samples
 
@@ -184,7 +184,7 @@ List abuse report mitigations successful
       - example: `"2009-11-10T23:00:00Z"`
     - `entity_id` (`ListMitigations.response.200.result.mitigations.entity_id`; string, required)
     - `entity_type` (`ListMitigations.response.200.result.mitigations.entity_type`; string, required) — The type of entity targeted by a mitigation.
-      - one of `"url_pattern"`, `"account"`, `"zone"`, `"domain"`, `"workers_script"`, `"custom_expression"`
+      - one of `"url_pattern"`, `"account"`, `"zone"`, `"domain"`, `"workers_script"`, `"custom_expression"`, `"r2_bucket"`, `"r2_object"`
     - `id` (`ListMitigations.response.200.result.mitigations.id`; string, required) — ID of remediation.
     - `status` (`ListMitigations.response.200.result.mitigations.status`; string, required) — The status of a mitigation
       - one of `"pending"`, `"active"`, `"in_review"`, `"cancelled"`, `"removed"`

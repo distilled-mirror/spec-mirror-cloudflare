@@ -17,23 +17,24 @@ URL: `https://api.cloudflare.com/client/v4/radar/cves/{cve_id}`
 
 Retrieves a CVE from the CVE List and NVD, with its CVSS scores, CWE weaknesses and their CAPEC attack patterns, affected products, references, CISA's KEV entry and SSVC decision, and FIRST's EPSS score. A CVE that isn't published here yet is a 404, whose `errors[0].state` is the CVE Program's state for the ID when known: `RESERVED` until its CNA publishes it, `PUBLISHED` until it is ingested, or `REJECTED`.
 
-Accepted token permissions (at least one required): `User Details Write`, `User Details Read`.
+Accepted token permissions (at least one required): `Radar Read`.
 
 ## Authentication
 
-- `api_email`, apiKey, in header, header `X-Auth-Email`
-- `api_key`, apiKey, in header, header `X-Auth-Key`
+Requires one of the following:
+
 - `api_token`, http bearer, header `Authorization`
+- `api_email`, apiKey, in header, header `X-Auth-Email` **and** `api_key`, apiKey, in header, header `X-Auth-Key`
 
 ## Path parameters
 
 - `cve_id` (`radar-get-cve.path.cve_id`; string, required) — CVE ID, in any case.
-  - pattern: `^CVE-\d{4}-\d{4,}$/i` · example: `"CVE-2021-44228"`
+  - pattern: `^[Cc][Vv][Ee]-\d{4}-\d{4,}$` · example: `"CVE-2021-44228"`
 
 ## Query parameters
 
 - `format` (`radar-get-cve.query.format`; string, optional) — Format in which results will be returned.
-  - one of `"JSON"`, `"CSV"` · example: `"json"`
+  - one of `"JSON"`, `"CSV"` · example: `"JSON"`
 
 ## Code samples
 

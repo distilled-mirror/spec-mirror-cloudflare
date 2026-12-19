@@ -11,9 +11,9 @@ version: "2027-04-01.air"
 
 Path: API Reference › Observability › Agents › Traces
 
-`GET /accounts/{account_id}/workers/observability/agents/traces/{traceId}/events`
+`GET /accounts/{account_id}/observability/agents/traces/{traceId}/events`
 
-URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/workers/observability/agents/traces/{traceId}/events`
+URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/observability/agents/traces/{traceId}/events`
 
 Returns a page of a Trace's Agent spans (invoke_agent, chat, execute_tool) and their events, newest first. Trace and span IDs are the same as in the Worker's trace, and each span's parentSpanId links it into the Agent tree. Searches the full 7-day retention unless from or to narrow it. Continue with result_info.cursors.after; one page may not hold the whole tree.
 
@@ -47,16 +47,10 @@ Requires one of the following:
 
 ## Code samples
 
-### cf CLI
-
-```cf
-cf o11y agents traces events <traceId>
-```
-
 ### curl
 
 ```bash
-curl https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/workers/observability/agents/traces/$TRACEID/events \
+curl https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/observability/agents/traces/$TRACEID/events \
     -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
 ```
 

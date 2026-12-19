@@ -16,6 +16,7 @@ Tags API
 ## Sections
 
 - [Account Resources](https://docs.cf-api-docs.workers.dev/api/tagging/account-resources/)
+- [Suggestions](https://docs.cf-api-docs.workers.dev/api/tagging/suggestions/)
 - [Summary](https://docs.cf-api-docs.workers.dev/api/tagging/summary/)
 - [Keys](https://docs.cf-api-docs.workers.dev/api/tagging/keys/)
 - [Values](https://docs.cf-api-docs.workers.dev/api/tagging/values/)

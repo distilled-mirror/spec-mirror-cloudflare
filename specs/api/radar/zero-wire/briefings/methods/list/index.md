@@ -17,13 +17,14 @@ URL: `https://api.cloudflare.com/client/v4/radar/zero_wire/briefings`
 
 Retrieves Cloudforce One's published Zero Wire vulnerability briefings, latest update first: what each threat is, why it matters and what to do. `totalCount` is how many briefings match the query and filters.
 
-Accepted token permissions (at least one required): `User Details Write`, `User Details Read`.
+Accepted token permissions (at least one required): `Radar Read`.
 
 ## Authentication
 
-- `api_email`, apiKey, in header, header `X-Auth-Email`
-- `api_key`, apiKey, in header, header `X-Auth-Key`
+Requires one of the following:
+
 - `api_token`, http bearer, header `Authorization`
+- `api_email`, apiKey, in header, header `X-Auth-Email` **and** `api_key`, apiKey, in header, header `X-Auth-Key`
 
 ## Query parameters
 
@@ -32,7 +33,7 @@ Accepted token permissions (at least one required): `User Details Write`, `User 
 - `tag` (`radar-get-zero-wire-briefings.query.tag`; array of string, optional) — Filters briefings by topic tag, by name or slug (`Node.js` or `node-js`). Keeps briefings with any of them.
   - example: `"rce"`
 - `cve` (`radar-get-zero-wire-briefings.query.cve`; string, optional) — Filters briefings covering this CVE.
-  - pattern: `^CVE-\d{4}-\d{4,}$/i` · example: `"CVE-2026-1234"`
+  - pattern: `^[Cc][Vv][Ee]-\d{4}-\d{4,}$` · example: `"CVE-2026-1234"`
 - `mainAction` (`radar-get-zero-wire-briefings.query.mainAction`; array of string, optional) — Filters briefings by the reader's main action.
   - example: `"PATCH"`
 - `limit` (`radar-get-zero-wire-briefings.query.limit`; integer, optional) — Limits the number of briefings returned, up to 100.

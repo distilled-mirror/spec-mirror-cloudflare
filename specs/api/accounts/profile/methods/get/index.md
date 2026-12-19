@@ -93,29 +93,29 @@ The request has succeeded.
       "message": "string"
     }
   ],
+  "success": true,
   "result": {
     "business_address": "string",
     "business_email": "string",
     "business_name": "string",
     "business_phone": "string",
     "external_metadata": "string"
-  },
-  "success": true
+  }
 }
 ```
 
-- `errors` (`Accounts_getAccountProfile.response.200.errors`; array of object, required)
-- `messages` (`Accounts_getAccountProfile.response.200.messages`; array of object, required)
+- `errors` (`Accounts_getAccountProfile.response.200.errors`; array of object, required) — Errors returned by the API call. Always empty on success.
+- `messages` (`Accounts_getAccountProfile.response.200.messages`; array of object, required) — Informational messages returned by the API call.
   - `code` (`Accounts_getAccountProfile.response.200.messages.code`; integer, required)
   - `message` (`Accounts_getAccountProfile.response.200.messages.message`; string, required)
-- `result` (`Accounts_getAccountProfile.response.200.result`; object, required)
+- `success` (`Accounts_getAccountProfile.response.200.success`; boolean, required) — Whether the API call was successful.
+  - one of `true`
+- `result` (`Accounts_getAccountProfile.response.200.result`; object, required) — Business profile associated with the account.
   - `business_address` (`Accounts_getAccountProfile.response.200.result.business_address`; string, required)
   - `business_email` (`Accounts_getAccountProfile.response.200.result.business_email`; string, required)
   - `business_name` (`Accounts_getAccountProfile.response.200.result.business_name`; string, required)
   - `business_phone` (`Accounts_getAccountProfile.response.200.result.business_phone`; string, required)
   - `external_metadata` (`Accounts_getAccountProfile.response.200.result.external_metadata`; string, required)
-- `success` (`Accounts_getAccountProfile.response.200.success`; boolean, required)
-  - one of `true`
 
 ### 4XX
 
@@ -142,15 +142,15 @@ The request failed due to a client error.
 }
 ```
 
-- `errors` (`Accounts_getAccountProfile.response.4XX.errors`; array of object, required)
+- `errors` (`Accounts_getAccountProfile.response.4XX.errors`; array of object, required) — Errors returned by the API call.
   - `code` (`Accounts_getAccountProfile.response.4XX.errors.code`; integer, required)
   - `message` (`Accounts_getAccountProfile.response.4XX.errors.message`; string, required)
-- `messages` (`Accounts_getAccountProfile.response.4XX.messages`; array of object, required)
+- `messages` (`Accounts_getAccountProfile.response.4XX.messages`; array of object, required) — Informational messages returned by the API call.
   - `code` (`Accounts_getAccountProfile.response.4XX.messages.code`; integer, required)
   - `message` (`Accounts_getAccountProfile.response.4XX.messages.message`; string, required)
-- `success` (`Accounts_getAccountProfile.response.4XX.success`; boolean, required)
+- `success` (`Accounts_getAccountProfile.response.4XX.success`; boolean, required) — Whether the API call was successful.
   - one of `false`
-- `result` (`Accounts_getAccountProfile.response.4XX.result`; object, optional, nullable)
+- `result` (`Accounts_getAccountProfile.response.4XX.result`; object, optional, nullable) — Response payload, null when the request fails.
 
 ### 5XX
 
@@ -177,15 +177,15 @@ The request failed due to a server error.
 }
 ```
 
-- `errors` (`Accounts_getAccountProfile.response.5XX.errors`; array of object, required)
+- `errors` (`Accounts_getAccountProfile.response.5XX.errors`; array of object, required) — Errors returned by the API call.
   - `code` (`Accounts_getAccountProfile.response.5XX.errors.code`; integer, required)
   - `message` (`Accounts_getAccountProfile.response.5XX.errors.message`; string, required)
-- `messages` (`Accounts_getAccountProfile.response.5XX.messages`; array of object, required)
+- `messages` (`Accounts_getAccountProfile.response.5XX.messages`; array of object, required) — Informational messages returned by the API call.
   - `code` (`Accounts_getAccountProfile.response.5XX.messages.code`; integer, required)
   - `message` (`Accounts_getAccountProfile.response.5XX.messages.message`; string, required)
-- `success` (`Accounts_getAccountProfile.response.5XX.success`; boolean, required)
+- `success` (`Accounts_getAccountProfile.response.5XX.success`; boolean, required) — Whether the API call was successful.
   - one of `false`
-- `result` (`Accounts_getAccountProfile.response.5XX.result`; object, optional, nullable)
+- `result` (`Accounts_getAccountProfile.response.5XX.result`; object, optional, nullable) — Response payload, null when the request fails.
 
 
 Source: https://docs.cf-api-docs.workers.dev/api/accounts/profile/methods/get/index.md

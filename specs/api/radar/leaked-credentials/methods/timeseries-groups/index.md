@@ -17,13 +17,14 @@ URL: `https://api.cloudflare.com/client/v4/radar/leaked_credential_checks/timese
 
 Retrieves the distribution of HTTP authentication requests, grouped by the specified dimension over time.
 
-Accepted token permissions (at least one required): `User Details Write`, `User Details Read`.
+Accepted token permissions (at least one required): `Radar Read`.
 
 ## Authentication
 
-- `api_email`, apiKey, in header, header `X-Auth-Email`
-- `api_key`, apiKey, in header, header `X-Auth-Key`
+Requires one of the following:
+
 - `api_token`, http bearer, header `Authorization`
+- `api_email`, apiKey, in header, header `X-Auth-Email` **and** `api_key`, apiKey, in header, header `X-Auth-Key`
 
 ## Path parameters
 
@@ -58,7 +59,7 @@ Accepted token permissions (at least one required): `User Details Write`, `User 
 - `normalization` (`radar-get-leaked-credential-checks-timeseries-group.query.normalization`; string, optional) — Normalization method applied to the results. Refer to [Normalization methods](https://developers.cloudflare.com/radar/concepts/normalization/). `PERCENTAGE_CHANGE` requires exactly one comparison series (e.g. a `control` date range).
   - one of `"PERCENTAGE_CHANGE"`, `"MIN0_MAX"` · example: `"MIN0_MAX"`
 - `format` (`radar-get-leaked-credential-checks-timeseries-group.query.format`; string, optional) — Format in which results will be returned.
-  - one of `"JSON"`, `"CSV"` · example: `"json"`
+  - one of `"JSON"`, `"CSV"` · example: `"JSON"`
 
 ## Code samples
 

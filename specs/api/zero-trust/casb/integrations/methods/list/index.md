@@ -168,6 +168,7 @@ List of integrations.
         "display_name": "Google Domain-Wide Delegation Service Account",
         "id": "google_domain_wide_delegation_service_account"
       },
+      "can_remediate": true,
       "config": {},
       "created": "2025-01-15T10:00:00Z",
       "id": "019d2e6a-d995-7185-afbd-4feead9e42ec",
@@ -201,6 +202,7 @@ List of integrations.
   - `auth_method` (`list_integrations_v2.response.200.result.auth_method`; object, required, nullable) — The integration's authentication method.
     - `display_name` (`list_integrations_v2.response.200.result.auth_method.display_name`; string, required)
     - `id` (`list_integrations_v2.response.200.result.auth_method.id`; string, required)
+  - `can_remediate` (`list_integrations_v2.response.200.result.can_remediate`; boolean, required) — Whether the integration has auto remediation enabled, so a user can remediate findings.
   - `config` (`list_integrations_v2.response.200.result.config`; object, required) — Vendor-specific integration configuration.
     - `gitlab` (`list_integrations_v2.response.200.result.config.gitlab`; object, optional) — GitLab-specific configuration. Present only for GitLab integrations.
       - `groups` (`list_integrations_v2.response.200.result.config.gitlab.groups`; array of object, required) — Selected top-level GitLab groups.

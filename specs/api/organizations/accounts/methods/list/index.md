@@ -129,6 +129,7 @@ The request has succeeded.
       "message": "string"
     }
   ],
+  "success": true,
   "result": [
     {
       "created_on": "2019-08-24T14:15:22Z",
@@ -155,16 +156,17 @@ The request has succeeded.
   "result_info": {
     "next_page_token": "string",
     "total_size": 0
-  },
-  "success": true
+  }
 }
 ```
 
-- `errors` (`Organizations_getAccounts.response.200.errors`; array of object, required)
-- `messages` (`Organizations_getAccounts.response.200.messages`; array of object, required)
+- `errors` (`Organizations_getAccounts.response.200.errors`; array of object, required) — Errors returned by the API call. Always empty on success.
+- `messages` (`Organizations_getAccounts.response.200.messages`; array of object, required) — Informational messages returned by the API call.
   - `code` (`Organizations_getAccounts.response.200.messages.code`; integer, required)
   - `message` (`Organizations_getAccounts.response.200.messages.message`; string, required)
-- `result` (`Organizations_getAccounts.response.200.result`; array\<any of\>, required)
+- `success` (`Organizations_getAccounts.response.200.success`; boolean, required) — Whether the API call was successful.
+  - one of `true`
+- `result` (`Organizations_getAccounts.response.200.result`; array\<any of\>, required) — Accounts in the organization matching the query.
   - every option has:
     - `created_on` (`<option>.created_on`; string, required)
       - format: `date-time`
@@ -200,11 +202,9 @@ The request has succeeded.
         - `api_access_enabled` (`organizations_LegacyAccount.settings.api_access_enabled`; boolean, required)
         - `enforce_two_factor` (`organizations_LegacyAccount.settings.enforce_two_factor`; boolean, required)
         - `use_account_custom_ns_by_default` (`organizations_LegacyAccount.settings.use_account_custom_ns_by_default`; boolean, required)
-- `result_info` (`Organizations_getAccounts.response.200.result_info`; object, required)
+- `result_info` (`Organizations_getAccounts.response.200.result_info`; object, required) — Pagination metadata for the returned list.
   - `next_page_token` (`Organizations_getAccounts.response.200.result_info.next_page_token`; string, optional) — Use this opaque token in the next request to retrieve the next page. Parameters used to filter the retrieved list must remain in subsequent requests with a page token.
   - `total_size` (`Organizations_getAccounts.response.200.result_info.total_size`; integer, optional) — Counts the total amount of items in a list with the applied filters. The API omits next_page_token to indicate no more items in a particular list.
-- `success` (`Organizations_getAccounts.response.200.success`; boolean, required)
-  - one of `true`
 
 ### 4XX
 
@@ -231,15 +231,15 @@ The request failed due to a client error.
 }
 ```
 
-- `errors` (`Organizations_getAccounts.response.4XX.errors`; array of object, required)
+- `errors` (`Organizations_getAccounts.response.4XX.errors`; array of object, required) — Errors returned by the API call.
   - `code` (`Organizations_getAccounts.response.4XX.errors.code`; integer, required)
   - `message` (`Organizations_getAccounts.response.4XX.errors.message`; string, required)
-- `messages` (`Organizations_getAccounts.response.4XX.messages`; array of object, required)
+- `messages` (`Organizations_getAccounts.response.4XX.messages`; array of object, required) — Informational messages returned by the API call.
   - `code` (`Organizations_getAccounts.response.4XX.messages.code`; integer, required)
   - `message` (`Organizations_getAccounts.response.4XX.messages.message`; string, required)
-- `success` (`Organizations_getAccounts.response.4XX.success`; boolean, required)
+- `success` (`Organizations_getAccounts.response.4XX.success`; boolean, required) — Whether the API call was successful.
   - one of `false`
-- `result` (`Organizations_getAccounts.response.4XX.result`; object, optional, nullable)
+- `result` (`Organizations_getAccounts.response.4XX.result`; object, optional, nullable) — Response payload, null when the request fails.
 
 ### 5XX
 
@@ -266,15 +266,15 @@ The request failed due to a server error.
 }
 ```
 
-- `errors` (`Organizations_getAccounts.response.5XX.errors`; array of object, required)
+- `errors` (`Organizations_getAccounts.response.5XX.errors`; array of object, required) — Errors returned by the API call.
   - `code` (`Organizations_getAccounts.response.5XX.errors.code`; integer, required)
   - `message` (`Organizations_getAccounts.response.5XX.errors.message`; string, required)
-- `messages` (`Organizations_getAccounts.response.5XX.messages`; array of object, required)
+- `messages` (`Organizations_getAccounts.response.5XX.messages`; array of object, required) — Informational messages returned by the API call.
   - `code` (`Organizations_getAccounts.response.5XX.messages.code`; integer, required)
   - `message` (`Organizations_getAccounts.response.5XX.messages.message`; string, required)
-- `success` (`Organizations_getAccounts.response.5XX.success`; boolean, required)
+- `success` (`Organizations_getAccounts.response.5XX.success`; boolean, required) — Whether the API call was successful.
   - one of `false`
-- `result` (`Organizations_getAccounts.response.5XX.result`; object, optional, nullable)
+- `result` (`Organizations_getAccounts.response.5XX.result`; object, optional, nullable) — Response payload, null when the request fails.
 
 
 Source: https://docs.cf-api-docs.workers.dev/api/organizations/accounts/methods/list/index.md

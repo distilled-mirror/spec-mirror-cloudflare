@@ -142,6 +142,7 @@ The request has succeeded.
       "message": "string"
     }
   ],
+  "success": true,
   "result": {
     "create_time": "2019-08-24T14:15:22Z",
     "id": "a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8",
@@ -178,16 +179,17 @@ The request has succeeded.
       "business_phone": "string",
       "external_metadata": "string"
     }
-  },
-  "success": true
+  }
 }
 ```
 
-- `errors` (`Organizations_retrieve.response.200.errors`; array of object, required)
-- `messages` (`Organizations_retrieve.response.200.messages`; array of object, required)
+- `errors` (`Organizations_retrieve.response.200.errors`; array of object, required) — Errors returned by the API call. Always empty on success.
+- `messages` (`Organizations_retrieve.response.200.messages`; array of object, required) — Informational messages returned by the API call.
   - `code` (`Organizations_retrieve.response.200.messages.code`; integer, required)
   - `message` (`Organizations_retrieve.response.200.messages.message`; string, required)
-- `result` (`Organizations_retrieve.response.200.result`; object, required) — References an Organization in the Cloudflare data model.
+- `success` (`Organizations_retrieve.response.200.success`; boolean, required) — Whether the API call was successful.
+  - one of `true`
+- `result` (`Organizations_retrieve.response.200.result`; object, required) — The requested organization.
   - `create_time` (`Organizations_retrieve.response.200.result.create_time`; string, required)
     - format: `date-time`
   - `id` (`Organizations_retrieve.response.200.result.id`; string, required)
@@ -218,8 +220,6 @@ The request has succeeded.
     - `business_name` (`Organizations_retrieve.response.200.result.profile.business_name`; string, required)
     - `business_phone` (`Organizations_retrieve.response.200.result.profile.business_phone`; string, required)
     - `external_metadata` (`Organizations_retrieve.response.200.result.profile.external_metadata`; string, required)
-- `success` (`Organizations_retrieve.response.200.success`; boolean, required)
-  - one of `true`
 
 ### 4XX
 
@@ -246,15 +246,15 @@ The request failed due to a client error.
 }
 ```
 
-- `errors` (`Organizations_retrieve.response.4XX.errors`; array of object, required)
+- `errors` (`Organizations_retrieve.response.4XX.errors`; array of object, required) — Errors returned by the API call.
   - `code` (`Organizations_retrieve.response.4XX.errors.code`; integer, required)
   - `message` (`Organizations_retrieve.response.4XX.errors.message`; string, required)
-- `messages` (`Organizations_retrieve.response.4XX.messages`; array of object, required)
+- `messages` (`Organizations_retrieve.response.4XX.messages`; array of object, required) — Informational messages returned by the API call.
   - `code` (`Organizations_retrieve.response.4XX.messages.code`; integer, required)
   - `message` (`Organizations_retrieve.response.4XX.messages.message`; string, required)
-- `success` (`Organizations_retrieve.response.4XX.success`; boolean, required)
+- `success` (`Organizations_retrieve.response.4XX.success`; boolean, required) — Whether the API call was successful.
   - one of `false`
-- `result` (`Organizations_retrieve.response.4XX.result`; object, optional, nullable)
+- `result` (`Organizations_retrieve.response.4XX.result`; object, optional, nullable) — Response payload, null when the request fails.
 
 ### 5XX
 
@@ -281,15 +281,15 @@ The request failed due to a server error.
 }
 ```
 
-- `errors` (`Organizations_retrieve.response.5XX.errors`; array of object, required)
+- `errors` (`Organizations_retrieve.response.5XX.errors`; array of object, required) — Errors returned by the API call.
   - `code` (`Organizations_retrieve.response.5XX.errors.code`; integer, required)
   - `message` (`Organizations_retrieve.response.5XX.errors.message`; string, required)
-- `messages` (`Organizations_retrieve.response.5XX.messages`; array of object, required)
+- `messages` (`Organizations_retrieve.response.5XX.messages`; array of object, required) — Informational messages returned by the API call.
   - `code` (`Organizations_retrieve.response.5XX.messages.code`; integer, required)
   - `message` (`Organizations_retrieve.response.5XX.messages.message`; string, required)
-- `success` (`Organizations_retrieve.response.5XX.success`; boolean, required)
+- `success` (`Organizations_retrieve.response.5XX.success`; boolean, required) — Whether the API call was successful.
   - one of `false`
-- `result` (`Organizations_retrieve.response.5XX.result`; object, optional, nullable)
+- `result` (`Organizations_retrieve.response.5XX.result`; object, optional, nullable) — Response payload, null when the request fails.
 
 
 Source: https://docs.cf-api-docs.workers.dev/api/organizations/methods/get/index.md

@@ -13,9 +13,9 @@ Path: API Reference › Observability › Agents
 
 ## Operations
 
-- [List Agent Traces](https://docs.cf-api-docs.workers.dev/api/observability/agents/traces/methods/list/) — `GET /accounts/{account_id}/workers/observability/agents/traces`
-- [Get an Agent Trace](https://docs.cf-api-docs.workers.dev/api/observability/agents/traces/methods/get/) — `GET /accounts/{account_id}/workers/observability/agents/traces/{traceId}`
-- [List Agent Trace events](https://docs.cf-api-docs.workers.dev/api/observability/agents/traces/methods/events/) — `GET /accounts/{account_id}/workers/observability/agents/traces/{traceId}/events`
+- [List Agent Traces](https://docs.cf-api-docs.workers.dev/api/observability/agents/traces/methods/list/) — `GET /accounts/{account_id}/observability/agents/traces`
+- [Get an Agent Trace](https://docs.cf-api-docs.workers.dev/api/observability/agents/traces/methods/get/) — `GET /accounts/{account_id}/observability/agents/traces/{traceId}`
+- [List Agent Trace events](https://docs.cf-api-docs.workers.dev/api/observability/agents/traces/methods/events/) — `GET /accounts/{account_id}/observability/agents/traces/{traceId}/events`
 
 
 Source: https://docs.cf-api-docs.workers.dev/api/observability/agents/traces/index.md

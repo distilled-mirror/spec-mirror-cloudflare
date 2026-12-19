@@ -63,7 +63,7 @@ resubmit the batch to invite the remaining users. One rejection can report multi
 
 ## Path parameters
 
-- `organization_id` (`Members_batchCreate.path.organization_id`; string, required)
+- `organization_id` (`Members_batchCreate.path.organization_id`; string, required) — The ID of the organization to add members to.
   - pattern: `^[a-f0-9]{32}$` · example: `"a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8"`
 
 ## Request body
@@ -73,6 +73,15 @@ _Required._
 - `members` (`Members_batchCreate.members`; array of object, optional, nullable) — Omitted or null members are treated as an empty batch.
   - `user` (`Members_batchCreate.members.user`; object, required)
     - `email` (`Members_batchCreate.members.user.email`; string, required)
+  - `policies` (`Members_batchCreate.members.policies`; array of object, optional, nullable) — Custom policies can be supplied only for eligible users. Omitted or null policies use the default organization-scoped policy. Policies supplied for an already-active membership do not replace its existing policies. Use `PUT /organizations/{organization_id}/members/{member_id}` to update an existing member's policies.
+    - `roles` (`Members_batchCreate.members.policies.roles`; array of object, required)
+      - `id` (`Members_batchCreate.members.policies.roles.id`; string, required)
+    - `scopes` (`Members_batchCreate.members.policies.scopes`; array of object, required)
+      - `key` (`Members_batchCreate.members.policies.scopes.key`; string, required) — An Organization (`com.cloudflare.api.tenant.unit.<tag>`) or Account (`com.cloudflare.api.account.<tag>`) key.
+      - `subset_of` (`Members_batchCreate.members.policies.scopes.subset_of`; array of object, optional) — The route Organization for Account scopes. Optional in requests and always returned for Account scopes.
+        - `key` (`Members_batchCreate.members.policies.scopes.subset_of.key`; string, required) — An Organization (`com.cloudflare.api.tenant.unit.<tag>`) or Account (`com.cloudflare.api.account.<tag>`) key.
+        - `subset_of` (`Members_batchCreate.members.policies.scopes.subset_of.subset_of`; array of organizations\_MemberPolicyScope, optional) — The route Organization for Account scopes. Optional in requests and always returned for Account scopes.
+    - `id` (`Members_batchCreate.members.policies.id`; string, optional) — Omit to create a policy. An unchanged policy keeps its ID; a changed policy is replaced under a new ID.
 
 ## Example request
 
@@ -80,6 +89,24 @@ _Required._
 {
   "members": [
     {
+      "policies": [
+        {
+          "id": "string",
+          "roles": [
+            {
+              "id": "string"
+            }
+          ],
+          "scopes": [
+            {
+              "key": "string",
+              "subset_of": [
+                {}
+              ]
+            }
+          ]
+        }
+      ],
       "user": {
         "email": "string"
       }
@@ -123,6 +150,7 @@ The request has succeeded.
       "message": "string"
     }
   ],
+  "success": true,
   "result": [
     {
       "create_time": "2019-08-24T14:15:22Z",
@@ -158,16 +186,17 @@ The request has succeeded.
         "two_factor_authentication_enabled": true
       }
     }
-  ],
-  "success": true
+  ]
 }
 ```
 
-- `errors` (`Members_batchCreate.response.200.errors`; array of object, required)
-- `messages` (`Members_batchCreate.response.200.messages`; array of object, required)
+- `errors` (`Members_batchCreate.response.200.errors`; array of object, required) — Errors returned by the API call. Always empty on success.
+- `messages` (`Members_batchCreate.response.200.messages`; array of object, required) — Informational messages returned by the API call.
   - `code` (`Members_batchCreate.response.200.messages.code`; integer, required)
   - `message` (`Members_batchCreate.response.200.messages.message`; string, required)
-- `result` (`Members_batchCreate.response.200.result`; array of object, required)
+- `success` (`Members_batchCreate.response.200.success`; boolean, required) — Whether the API call was successful.
+  - one of `true`
+- `result` (`Members_batchCreate.response.200.result`; array of object, required) — The created organization memberships.
   - `create_time` (`Members_batchCreate.response.200.result.create_time`; string, required)
     - format: `date-time`
   - `id` (`Members_batchCreate.response.200.result.id`; string, required) — Organization Member ID
@@ -191,8 +220,6 @@ The request has succeeded.
         - `key` (`Members_batchCreate.response.200.result.policies.scopes.subset_of.key`; string, required) — An Organization (`com.cloudflare.api.tenant.unit.<tag>`) or Account (`com.cloudflare.api.account.<tag>`) key.
         - `subset_of` (`Members_batchCreate.response.200.result.policies.scopes.subset_of.subset_of`; array of organizations\_MemberPolicyScope, optional) — The route Organization for Account scopes. Optional in requests and always returned for Account scopes.
     - `id` (`Members_batchCreate.response.200.result.policies.id`; string, optional) — Omit to create a policy. An unchanged policy keeps its ID; a changed policy is replaced under a new ID.
-- `success` (`Members_batchCreate.response.200.success`; boolean, required)
-  - one of `true`
 
 ### 4XX
 
@@ -223,18 +250,18 @@ The request failed due to a client error.
 }
 ```
 
-- `errors` (`Members_batchCreate.response.4XX.errors`; array of object, required)
+- `errors` (`Members_batchCreate.response.4XX.errors`; array of object, required) — Errors returned by the API call.
   - `code` (`Members_batchCreate.response.4XX.errors.code`; integer, required)
   - `message` (`Members_batchCreate.response.4XX.errors.message`; string, required)
   - `reason` (`Members_batchCreate.response.4XX.errors.reason`; string, optional)
   - `source` (`Members_batchCreate.response.4XX.errors.source`; object, optional)
     - `pointer` (`Members_batchCreate.response.4XX.errors.source.pointer`; string, required)
-- `messages` (`Members_batchCreate.response.4XX.messages`; array of object, required)
+- `messages` (`Members_batchCreate.response.4XX.messages`; array of object, required) — Informational messages returned by the API call.
   - `code` (`Members_batchCreate.response.4XX.messages.code`; integer, required)
   - `message` (`Members_batchCreate.response.4XX.messages.message`; string, required)
-- `success` (`Members_batchCreate.response.4XX.success`; boolean, required)
+- `success` (`Members_batchCreate.response.4XX.success`; boolean, required) — Whether the API call was successful.
   - one of `false`
-- `result` (`Members_batchCreate.response.4XX.result`; object, optional, nullable)
+- `result` (`Members_batchCreate.response.4XX.result`; object, optional, nullable) — Response payload, null when the request fails.
 
 ### 5XX
 
@@ -261,15 +288,15 @@ The request failed due to a server error.
 }
 ```
 
-- `errors` (`Members_batchCreate.response.5XX.errors`; array of object, required)
+- `errors` (`Members_batchCreate.response.5XX.errors`; array of object, required) — Errors returned by the API call.
   - `code` (`Members_batchCreate.response.5XX.errors.code`; integer, required)
   - `message` (`Members_batchCreate.response.5XX.errors.message`; string, required)
-- `messages` (`Members_batchCreate.response.5XX.messages`; array of object, required)
+- `messages` (`Members_batchCreate.response.5XX.messages`; array of object, required) — Informational messages returned by the API call.
   - `code` (`Members_batchCreate.response.5XX.messages.code`; integer, required)
   - `message` (`Members_batchCreate.response.5XX.messages.message`; string, required)
-- `success` (`Members_batchCreate.response.5XX.success`; boolean, required)
+- `success` (`Members_batchCreate.response.5XX.success`; boolean, required) — Whether the API call was successful.
   - one of `false`
-- `result` (`Members_batchCreate.response.5XX.result`; object, optional, nullable)
+- `result` (`Members_batchCreate.response.5XX.result`; object, optional, nullable) — Response payload, null when the request fails.
 
 
 Source: https://docs.cf-api-docs.workers.dev/api/organizations/members/methods/bulk-create/index.md

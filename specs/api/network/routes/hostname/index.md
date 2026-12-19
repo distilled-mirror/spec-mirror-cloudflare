@@ -18,6 +18,7 @@ Path: API Reference › Network › Routes
 - [Create hostname route](https://docs.cf-api-docs.workers.dev/api/network/routes/hostname/methods/create/) — `POST /accounts/{account_id}/zerotrust/routes/hostname`
 - [Update hostname route](https://docs.cf-api-docs.workers.dev/api/network/routes/hostname/methods/edit/) — `PATCH /accounts/{account_id}/zerotrust/routes/hostname/{hostname_route_id}`
 - [Delete hostname route](https://docs.cf-api-docs.workers.dev/api/network/routes/hostname/methods/delete/) — `DELETE /accounts/{account_id}/zerotrust/routes/hostname/{hostname_route_id}`
+- [Resolve hostname routes](https://docs.cf-api-docs.workers.dev/api/network/routes/hostname/methods/resolve/) — `GET /accounts/{account_id}/zerotrust/routes/hostname/resolve/{hostname}`
 
 
 Source: https://docs.cf-api-docs.workers.dev/api/network/routes/hostname/index.md

@@ -40,6 +40,8 @@ Requires one of the following:
   - minLength: `1`
 - `tz` (`usage.get.query.tz`; string, optional) — IANA timezone used to align daily bins to local midnight (e.g. 'America/Chicago'). Defaults to UTC.
   - maxLength: `64` · minLength: `1` · example: `"America/Chicago"`
+- `includeZoneNames` (`usage.get.query.includeZoneNames`; string, optional) — Group Cloudflare Traces by zone and return available zone names.
+  - one of `"true"`, `"false"`
 
 ## Code samples
 
@@ -87,6 +89,7 @@ Successful request
         "count": 0,
         "dataset": "string",
         "eventSize": 0,
+        "resourceType": "zone",
         "service": "string"
       }
     ],
@@ -107,7 +110,9 @@ Successful request
     - `count` (`usage.get.response.200.result.breakdown.count`; number, required) — ABR-adjusted event count for this bucket.
     - `dataset` (`usage.get.response.200.result.breakdown.dataset`; string, required) — Dataset name (e.g. 'workers', 'queues').
     - `eventSize` (`usage.get.response.200.result.breakdown.eventSize`; number, required) — ABR-adjusted total event size in bytes for this bucket.
-    - `service` (`usage.get.response.200.result.breakdown.service`; string, required) — Worker or service name that produced the events.
+    - `service` (`usage.get.response.200.result.breakdown.service`; string, required) — Worker, service or zone name. Empty when the name is unavailable.
+    - `resourceType` (`usage.get.response.200.result.breakdown.resourceType`; string, optional)
+      - one of `"zone"`
   - `events` (`usage.get.response.200.result.events`; number, required) — Total ABR-adjusted event count for the period — sum of all breakdown bins.
 - `success` (`usage.get.response.200.success`; boolean, required)
   - one of `true`

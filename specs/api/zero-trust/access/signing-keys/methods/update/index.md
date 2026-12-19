@@ -15,7 +15,7 @@ Path: API Reference › Zero Trust › Access › Signing Keys
 
 URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/access/keys`
 
-Updates the Access key rotation settings for an account.
+Updates the Access key rotation settings for an account. Settings left out of the request keep their current value.
 
 Accepted token permissions (at least one required): `Access: Keys Write`, `Zero Trust Write`, `Access: Organizations, Identity Providers, and Groups Write`.
 
@@ -35,13 +35,16 @@ Requires one of the following:
 
 _Required._
 
-- `key_rotation_interval_days` (`access-key-configuration-update-the-access-key-configuration.key_rotation_interval_days`; number, required) — The number of days between key rotations.
+- `enable_post_quantum_keys` (`access-key-configuration-update-the-access-key-configuration.enable_post_quantum_keys`; boolean, optional) — Whether the account has post-quantum (ML-DSA-44) signing keys. Setting it to `true` provisions them, after which applications can set `assertion_alg`. The keys cannot be removed, so it cannot be set back to `false`. Post-quantum signing keys are currently in beta.
+  - default: `false` · example: `true`
+- `key_rotation_interval_days` (`access-key-configuration-update-the-access-key-configuration.key_rotation_interval_days`; number, optional) — The number of days between key rotations.
   - maximum: `365` · minimum: `21` · example: `30`
 
 ## Example request
 
 ```json
 {
+  "enable_post_quantum_keys": true,
   "key_rotation_interval_days": 30
 }
 ```
@@ -61,7 +64,7 @@ cf zero-trust access signing-keys update \
 curl -X PUT https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/access/keys \
     -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
     -H 'Content-Type: application/json' \
-    -d '{"key_rotation_interval_days":30}'
+    -d '{"enable_post_quantum_keys":true,"key_rotation_interval_days":30}'
 ```
 
 ### TypeScript
@@ -154,6 +157,7 @@ Update the Access key configuration response
   "success": true,
   "result": {
     "days_until_next_rotation": 1,
+    "enable_post_quantum_keys": true,
     "key_rotation_interval_days": 30,
     "last_key_rotation_at": "2014-01-01T05:20:00.12345Z"
   }
@@ -181,6 +185,8 @@ Update the Access key configuration response
 - `result` (`access-key-configuration-update-the-access-key-configuration.response.200.result`; object, optional)
   - `days_until_next_rotation` (`access-key-configuration-update-the-access-key-configuration.response.200.result.days_until_next_rotation`; number, optional) — The number of days until the next key rotation.
     - example: `1`
+  - `enable_post_quantum_keys` (`access-key-configuration-update-the-access-key-configuration.response.200.result.enable_post_quantum_keys`; boolean, optional) — Whether the account has post-quantum (ML-DSA-44) signing keys. Setting it to `true` provisions them, after which applications can set `assertion_alg`. The keys cannot be removed, so it cannot be set back to `false`. Post-quantum signing keys are currently in beta.
+    - default: `false` · example: `true`
   - `key_rotation_interval_days` (`access-key-configuration-update-the-access-key-configuration.response.200.result.key_rotation_interval_days`; number, optional) — The number of days between key rotations.
     - maximum: `365` · minimum: `21` · example: `30`
   - `last_key_rotation_at` (`access-key-configuration-update-the-access-key-configuration.response.200.result.last_key_rotation_at`; string, optional) — The timestamp of the previous key rotation.

@@ -30,16 +30,15 @@ GET /accounts/{account_id}/pages/projects/{project_name}/upload-token
 
 _Required._
 
-- `hashes` (`pages-assets-check-missing.hashes`; array of string, required) — List of file content hashes to check for existence in the asset store.
-  - example: `["a948904f2f0f479b8f936b8a0c5d9882","b026324c6904b2a9cb4b88d6d61c81d1"]`
+- `hashes` (`pages-assets-check-missing.hashes`; array of string, required) — List of asset IDs to check before uploading.
+  - example: `["7d210d8a1c7bde2e87e5d0e0a8d701ba"]`
 
 ## Example request
 
 ```json
 {
   "hashes": [
-    "a948904f2f0f479b8f936b8a0c5d9882",
-    "b026324c6904b2a9cb4b88d6d61c81d1"
+    "7d210d8a1c7bde2e87e5d0e0a8d701ba"
   ]
 }
 ```
@@ -52,7 +51,7 @@ _Required._
 curl -X POST https://api.cloudflare.com/client/v4/pages/assets/check-missing \
     -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
     -H 'Content-Type: application/json' \
-    -d '{"hashes":["a948904f2f0f479b8f936b8a0c5d9882","b026324c6904b2a9cb4b88d6d61c81d1"]}'
+    -d '{"hashes":["7d210d8a1c7bde2e87e5d0e0a8d701ba"]}'
 ```
 
 ### TypeScript
@@ -124,7 +123,7 @@ Check missing response.
   "errors": [],
   "messages": [],
   "result": [
-    "b026324c6904b2a9cb4b88d6d61c81d1"
+    "7d210d8a1c7bde2e87e5d0e0a8d701ba"
   ],
   "success": true
 }
@@ -148,8 +147,8 @@ Check missing response.
     - `pointer` (`pages-assets-check-missing.response.200.messages.source.pointer`; string, optional)
 - `success` (`pages-assets-check-missing.response.200.success`; boolean, required) — Whether the API call was successful.
   - one of `true` · example: `true`
-- `result` (`pages-assets-check-missing.response.200.result`; array of string, required) — List of file content hashes that are missing from the asset store and need to be uploaded.
-  - example: `["b026324c6904b2a9cb4b88d6d61c81d1"]`
+- `result` (`pages-assets-check-missing.response.200.result`; array of string, required) — List of asset IDs that need to be uploaded.
+  - example: `["7d210d8a1c7bde2e87e5d0e0a8d701ba"]`
 
 ### 4XX
 

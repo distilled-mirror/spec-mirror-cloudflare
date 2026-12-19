@@ -17,13 +17,14 @@ URL: `https://api.cloudflare.com/client/v4/radar/post_quantum/origin/summary/{di
 
 Returns a summary of origin post-quantum data grouped by the specified dimension.
 
-Accepted token permissions (at least one required): `User Details Write`, `User Details Read`.
+Accepted token permissions (at least one required): `Radar Read`.
 
 ## Authentication
 
-- `api_email`, apiKey, in header, header `X-Auth-Email`
-- `api_key`, apiKey, in header, header `X-Auth-Key`
+Requires one of the following:
+
 - `api_token`, http bearer, header `Authorization`
+- `api_email`, apiKey, in header, header `X-Auth-Email` **and** `api_key`, apiKey, in header, header `X-Auth-Key`
 
 ## Path parameters
 
@@ -40,7 +41,7 @@ Accepted token permissions (at least one required): `User Details Write`, `User 
 - `dateEnd` (`radar-get-origin-post-quantum-summary.query.dateEnd`; array of string, optional) — End of the date range (inclusive). Alternative to `dateRange`; provide together with `dateStart`. When requesting comparison series, every series must resolve to the same duration as the main series. Each `dateStart`/`dateEnd` is floored to the nearest 15 minutes before evaluation, so windows whose durations match only before alignment may be rejected.
   - example: `"2023-09-01T11:41:33.782Z"`
 - `format` (`radar-get-origin-post-quantum-summary.query.format`; string, optional) — Format in which results will be returned.
-  - one of `"JSON"`, `"CSV"` · example: `"json"`
+  - one of `"JSON"`, `"CSV"` · example: `"JSON"`
 
 ## Code samples
 

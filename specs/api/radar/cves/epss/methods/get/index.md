@@ -17,18 +17,19 @@ URL: `https://api.cloudflare.com/client/v4/radar/cves/{cve_id}/epss`
 
 Retrieves FIRST's EPSS score and percentile for a CVE over time, since FIRST's history starts (2021-04-14), updated daily. Rather than a point per day, `scores` has the points where the score or percentile changed: each holds until the next one. `events` marks days FIRST changed every score at once, with a new model or a broad shift.
 
-Accepted token permissions (at least one required): `User Details Write`, `User Details Read`.
+Accepted token permissions (at least one required): `Radar Read`.
 
 ## Authentication
 
-- `api_email`, apiKey, in header, header `X-Auth-Email`
-- `api_key`, apiKey, in header, header `X-Auth-Key`
+Requires one of the following:
+
 - `api_token`, http bearer, header `Authorization`
+- `api_email`, apiKey, in header, header `X-Auth-Email` **and** `api_key`, apiKey, in header, header `X-Auth-Key`
 
 ## Path parameters
 
 - `cve_id` (`radar-get-cve-epss.path.cve_id`; string, required) — CVE ID, in any case.
-  - pattern: `^CVE-\d{4}-\d{4,}$/i` · example: `"CVE-2021-44228"`
+  - pattern: `^[Cc][Vv][Ee]-\d{4}-\d{4,}$` · example: `"CVE-2021-44228"`
 
 ## Query parameters
 
@@ -39,7 +40,7 @@ Accepted token permissions (at least one required): `User Details Write`, `User 
 - `dateEnd` (`radar-get-cve-epss.query.dateEnd`; string, optional) — The last day of the history, inclusive, as `YYYY-MM-DD` in UTC. Defaults to the latest day.
   - format: `date` · example: `"2025-12-31"`
 - `format` (`radar-get-cve-epss.query.format`; string, optional) — Format in which results will be returned.
-  - one of `"JSON"`, `"CSV"` · example: `"json"`
+  - one of `"JSON"`, `"CSV"` · example: `"JSON"`
 
 ## Code samples
 

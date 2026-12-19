@@ -22,5 +22,9 @@ Path: API Reference › Registrar Sandbox
 - [Get Registration Status](https://docs.cf-api-docs.workers.dev/api/registrar-sandbox/registrations/methods/get-registration-status/) — `GET /accounts/{account_id}/registrar-sandbox/registrations/{domain_name}/registration-status`
 - [Get Update Status](https://docs.cf-api-docs.workers.dev/api/registrar-sandbox/registrations/methods/get-update-status/) — `GET /accounts/{account_id}/registrar-sandbox/registrations/{domain_name}/update-status`
 
+## Sections
+
+- [Contacts](https://docs.cf-api-docs.workers.dev/api/registrar-sandbox/registrations/contacts/)
+
 
 Source: https://docs.cf-api-docs.workers.dev/api/registrar-sandbox/registrations/index.md

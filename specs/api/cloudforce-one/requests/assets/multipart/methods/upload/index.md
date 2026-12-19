@@ -15,7 +15,7 @@ Path: API Reference › Cloudforce One › Requests › Assets › Multipart
 
 URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/cloudforce-one/v2/requests/{project_type}/{request_id}/assets/multipart/parts/{part_number}`
 
-Send the raw bytes of one part as the request body with a Content-Length. Every part is exactly part_size bytes except the last, which holds the remainder (part_size is at most 104857600 bytes). The body is streamed to storage. Keep the returned etag for complete.
+Send the raw bytes of one part as the request body with a Content-Length. Every part is exactly part_size bytes except the last, which holds the remainder (part_size is at most 41943040 bytes). The body is streamed to storage. Keep the returned etag for complete.
 
 Accepted token permissions (at least one required): `Cloudforce One Write`.
 

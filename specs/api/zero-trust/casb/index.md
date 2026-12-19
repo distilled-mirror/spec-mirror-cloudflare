@@ -13,14 +13,16 @@ Path: API Reference › Zero Trust
 
 ## Sections
 
-- [Applications](https://docs.cf-api-docs.workers.dev/api/zero-trust/casb/applications/)
+- [Actions](https://docs.cf-api-docs.workers.dev/api/zero-trust/casb/actions/)
 - [Asset Schemas](https://docs.cf-api-docs.workers.dev/api/zero-trust/casb/asset-schemas/)
+- [Applications](https://docs.cf-api-docs.workers.dev/api/zero-trust/casb/applications/)
 - [Content](https://docs.cf-api-docs.workers.dev/api/zero-trust/casb/content/)
 - [Findings](https://docs.cf-api-docs.workers.dev/api/zero-trust/casb/findings/)
 - [Remediations](https://docs.cf-api-docs.workers.dev/api/zero-trust/casb/remediations/)
 - [Exports](https://docs.cf-api-docs.workers.dev/api/zero-trust/casb/exports/)
 - [Finding Types](https://docs.cf-api-docs.workers.dev/api/zero-trust/casb/finding-types/)
 - [Integrations](https://docs.cf-api-docs.workers.dev/api/zero-trust/casb/integrations/)
+- [Oauth Apps](https://docs.cf-api-docs.workers.dev/api/zero-trust/casb/oauth-apps/)
 - [Policies](https://docs.cf-api-docs.workers.dev/api/zero-trust/casb/policies/)
 - [Webhooks](https://docs.cf-api-docs.workers.dev/api/zero-trust/casb/webhooks/)
 

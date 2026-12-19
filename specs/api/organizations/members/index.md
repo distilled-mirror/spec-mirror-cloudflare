@@ -17,6 +17,7 @@ Path: API Reference › Organizations
 - [Get organization member](https://docs.cf-api-docs.workers.dev/api/organizations/members/methods/get/) — `GET /organizations/{organization_id}/members/{member_id}`
 - [Create organization member](https://docs.cf-api-docs.workers.dev/api/organizations/members/methods/create/) — `POST /organizations/{organization_id}/members`
 - [Delete organization member](https://docs.cf-api-docs.workers.dev/api/organizations/members/methods/delete/) — `DELETE /organizations/{organization_id}/members/{member_id}`
+- [Replace organization member policies](https://docs.cf-api-docs.workers.dev/api/organizations/members/methods/replace/) — `PUT /organizations/{organization_id}/members/{member_id}`
 - [Batch create organization members](https://docs.cf-api-docs.workers.dev/api/organizations/members/methods/bulk-create/) — `POST /organizations/{organization_id}/members:batchCreate`
 
 

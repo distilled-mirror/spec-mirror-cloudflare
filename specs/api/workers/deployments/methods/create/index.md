@@ -277,7 +277,7 @@ Create Deployment response.
   - `annotations` (`worker-deployments-create-deployment.response.200.result.annotations`; object, optional) — Metadata attached to the deployment.
     - `workers/message` (`worker-deployments-create-deployment.response.200.result.annotations.workers/message`; string, optional) — Human-readable message about the deployment. Truncated to 1000 bytes if longer.
       - maxLength: `1000` · example: `"Deploy bug fix."`
-    - `workers/triggered_by` (`worker-deployments-create-deployment.response.200.result.annotations.workers/triggered_by`; string, optional) — Operation that triggered the creation of the deployment.
+    - `workers/triggered_by` (`worker-deployments-create-deployment.response.200.result.annotations.workers/triggered_by`; string, optional) — Operation that triggered the creation of the deployment. This is read-only and set by the server.
       - example: `"deployment"`
   - `author_email` (`worker-deployments-create-deployment.response.200.result.author_email`; string, optional)
     - format: `email`

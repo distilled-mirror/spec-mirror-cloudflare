@@ -17,13 +17,14 @@ URL: `https://api.cloudflare.com/client/v4/radar/bgp/rpki/aspa/snapshot`
 
 Retrieves current or historical ASPA (Autonomous System Provider Authorization) objects. ASPA objects define which ASNs are authorized upstream providers for a customer ASN.
 
-Accepted token permissions (at least one required): `User Details Write`, `User Details Read`.
+Accepted token permissions (at least one required): `Radar Read`.
 
 ## Authentication
 
-- `api_email`, apiKey, in header, header `X-Auth-Email`
-- `api_key`, apiKey, in header, header `X-Auth-Key`
+Requires one of the following:
+
 - `api_token`, http bearer, header `Authorization`
+- `api_email`, apiKey, in header, header `X-Auth-Email` **and** `api_key`, apiKey, in header, header `X-Auth-Key`
 
 ## Query parameters
 
@@ -35,7 +36,7 @@ Accepted token permissions (at least one required): `User Details Write`, `User 
   - format: `date-time` · example: `"2024-09-19T00:00:00Z"`
 - `includeAsnInfo` (`radar-get-bgp-rpki-aspa-snapshot.query.includeAsnInfo`; boolean, optional) — Include ASN metadata (name, country) in response.
 - `format` (`radar-get-bgp-rpki-aspa-snapshot.query.format`; string, optional) — Format in which results will be returned.
-  - one of `"JSON"`, `"CSV"` · example: `"json"`
+  - one of `"JSON"`, `"CSV"` · example: `"JSON"`
 
 ## Code samples
 

@@ -52,34 +52,34 @@ Requires one of the following:
   - `value` (`aig-config-list-gateway-logs.query.filters.value`; array\<any of\>, required) — Filter values.
     - any of the following: `string`, `number`, `boolean`
 - `meta_info` (`aig-config-list-gateway-logs.query.meta_info`; boolean, optional)
-- `direction` (`aig-config-list-gateway-logs.query.direction`; string, optional)
+- `direction` (`aig-config-list-gateway-logs.query.direction`; string, optional, deprecated)
   - one of `"asc"`, `"desc"`
-- `start_date` (`aig-config-list-gateway-logs.query.start_date`; string, optional)
+- `start_date` (`aig-config-list-gateway-logs.query.start_date`; string, optional, deprecated)
   - format: `date-time`
-- `end_date` (`aig-config-list-gateway-logs.query.end_date`; string, optional)
+- `end_date` (`aig-config-list-gateway-logs.query.end_date`; string, optional, deprecated)
   - format: `date-time`
-- `min_cost` (`aig-config-list-gateway-logs.query.min_cost`; number, optional)
-- `max_cost` (`aig-config-list-gateway-logs.query.max_cost`; number, optional)
-- `min_tokens_in` (`aig-config-list-gateway-logs.query.min_tokens_in`; number, optional)
-- `max_tokens_in` (`aig-config-list-gateway-logs.query.max_tokens_in`; number, optional)
-- `min_tokens_out` (`aig-config-list-gateway-logs.query.min_tokens_out`; number, optional)
-- `max_tokens_out` (`aig-config-list-gateway-logs.query.max_tokens_out`; number, optional)
-- `min_total_tokens` (`aig-config-list-gateway-logs.query.min_total_tokens`; number, optional)
-- `max_total_tokens` (`aig-config-list-gateway-logs.query.max_total_tokens`; number, optional)
-- `min_duration` (`aig-config-list-gateway-logs.query.min_duration`; number, optional)
-- `max_duration` (`aig-config-list-gateway-logs.query.max_duration`; number, optional)
-- `feedback` (`aig-config-list-gateway-logs.query.feedback`; any of, optional)
+- `min_cost` (`aig-config-list-gateway-logs.query.min_cost`; number, optional, deprecated)
+- `max_cost` (`aig-config-list-gateway-logs.query.max_cost`; number, optional, deprecated)
+- `min_tokens_in` (`aig-config-list-gateway-logs.query.min_tokens_in`; number, optional, deprecated)
+- `max_tokens_in` (`aig-config-list-gateway-logs.query.max_tokens_in`; number, optional, deprecated)
+- `min_tokens_out` (`aig-config-list-gateway-logs.query.min_tokens_out`; number, optional, deprecated)
+- `max_tokens_out` (`aig-config-list-gateway-logs.query.max_tokens_out`; number, optional, deprecated)
+- `min_total_tokens` (`aig-config-list-gateway-logs.query.min_total_tokens`; number, optional, deprecated)
+- `max_total_tokens` (`aig-config-list-gateway-logs.query.max_total_tokens`; number, optional, deprecated)
+- `min_duration` (`aig-config-list-gateway-logs.query.min_duration`; number, optional, deprecated)
+- `max_duration` (`aig-config-list-gateway-logs.query.max_duration`; number, optional, deprecated)
+- `feedback` (`aig-config-list-gateway-logs.query.feedback`; any of, optional, deprecated)
   - any of the following:
     - `number`: one of `-1`
     - `number`: one of `0`
     - `number`: one of `1`
-- `success` (`aig-config-list-gateway-logs.query.success`; boolean, optional)
-- `cached` (`aig-config-list-gateway-logs.query.cached`; boolean, optional)
-- `model` (`aig-config-list-gateway-logs.query.model`; string, optional) — Model filter.
-- `model_type` (`aig-config-list-gateway-logs.query.model_type`; string, optional)
-- `provider` (`aig-config-list-gateway-logs.query.provider`; string, optional)
-- `request_content_type` (`aig-config-list-gateway-logs.query.request_content_type`; string, optional)
-- `response_content_type` (`aig-config-list-gateway-logs.query.response_content_type`; string, optional)
+- `success` (`aig-config-list-gateway-logs.query.success`; boolean, optional, deprecated)
+- `cached` (`aig-config-list-gateway-logs.query.cached`; boolean, optional, deprecated)
+- `model` (`aig-config-list-gateway-logs.query.model`; string, optional, deprecated) — Model filter.
+- `model_type` (`aig-config-list-gateway-logs.query.model_type`; string, optional, deprecated)
+- `provider` (`aig-config-list-gateway-logs.query.provider`; string, optional, deprecated)
+- `request_content_type` (`aig-config-list-gateway-logs.query.request_content_type`; string, optional, deprecated)
+- `response_content_type` (`aig-config-list-gateway-logs.query.response_content_type`; string, optional, deprecated)
 
 ## Code samples
 

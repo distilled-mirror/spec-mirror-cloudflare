@@ -61,6 +61,7 @@ _Required._
                 - `boolean`
                 - `map<unknown>`
                 - `array<unknown>`
+        - `case_sensitive` (`flagship_BaseCondition.case_sensitive`; boolean, optional) — Whether this condition compares strings case-sensitively. Defaults to true; flag responses always include it. When false, `equals`, `not_equals`, `contains`, `starts_with`, `ends_with`, `in`, `not_in`, `has`, and `not_has` lowercase both sides before comparing, but only when both the context value and the compared condition value are strings; numbers and booleans still compare exactly. Lowercasing uses locale-independent `toLowerCase()`, not full Unicode case folding (for example, `ß` does not match `SS`). Cannot be false for the ordering operators.
       - `flagship_LogicalCondition`
         - `clauses` (`flagship_LogicalCondition.clauses`; array of flagship\_Condition1, required)
           - any of the following: `flagship_BaseCondition`, `flagship_LogicalCondition1`
@@ -101,6 +102,7 @@ _Required._
       "conditions": [
         {
           "attribute": "string",
+          "case_sensitive": true,
           "operator": "equals",
           "value": "string"
         }
@@ -327,6 +329,7 @@ Flag created.
         "conditions": [
           {
             "attribute": "string",
+            "case_sensitive": true,
             "operator": "equals",
             "value": "string"
           }
@@ -383,6 +386,7 @@ Flag created.
                   - `boolean`
                   - `map<unknown>`
                   - `array<unknown>`
+          - `case_sensitive` (`flagship_BaseCondition.case_sensitive`; boolean, optional) — Whether this condition compares strings case-sensitively. Defaults to true; flag responses always include it. When false, `equals`, `not_equals`, `contains`, `starts_with`, `ends_with`, `in`, `not_in`, `has`, and `not_has` lowercase both sides before comparing, but only when both the context value and the compared condition value are strings; numbers and booleans still compare exactly. Lowercasing uses locale-independent `toLowerCase()`, not full Unicode case folding (for example, `ß` does not match `SS`). Cannot be false for the ordering operators.
         - `flagship_LogicalCondition`
           - `clauses` (`flagship_LogicalCondition.clauses`; array of flagship\_Condition1, required)
             - any of the following: `flagship_BaseCondition`, `flagship_LogicalCondition1`

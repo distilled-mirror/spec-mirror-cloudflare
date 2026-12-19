@@ -14,6 +14,7 @@ Path: API Reference › Observability
 ## Sections
 
 - [Traces](https://docs.cf-api-docs.workers.dev/api/observability/agents/traces/)
+- [Sessions](https://docs.cf-api-docs.workers.dev/api/observability/agents/sessions/)
 
 
 Source: https://docs.cf-api-docs.workers.dev/api/observability/agents/index.md

@@ -17,13 +17,14 @@ URL: `https://api.cloudflare.com/client/v4/radar/ct/timeseries_groups/{dimension
 
 Retrieves the distribution of certificates grouped by the specified dimension over time.
 
-Accepted token permissions (at least one required): `User Details Write`, `User Details Read`.
+Accepted token permissions (at least one required): `Radar Read`.
 
 ## Authentication
 
-- `api_email`, apiKey, in header, header `X-Auth-Email`
-- `api_key`, apiKey, in header, header `X-Auth-Key`
+Requires one of the following:
+
 - `api_token`, http bearer, header `Authorization`
+- `api_email`, apiKey, in header, header `X-Auth-Email` **and** `api_key`, apiKey, in header, header `X-Auth-Key`
 
 ## Path parameters
 
@@ -62,7 +63,7 @@ Accepted token permissions (at least one required): `User Details Write`, `User 
   - one of `"RAW_VALUES"`, `"PERCENTAGE"` · default: `"RAW_VALUES"` · example: `"RAW_VALUES"`
 - `uniqueEntries` (`radar-get-ct-timeseries-group.query.uniqueEntries`; array of string, optional) — Specifies whether to filter out duplicate certificates and pre-certificates. Set to true for unique entries only.
 - `format` (`radar-get-ct-timeseries-group.query.format`; string, optional) — Format in which results will be returned.
-  - one of `"JSON"`, `"CSV"` · example: `"json"`
+  - one of `"JSON"`, `"CSV"` · example: `"JSON"`
 
 ## Code samples
 

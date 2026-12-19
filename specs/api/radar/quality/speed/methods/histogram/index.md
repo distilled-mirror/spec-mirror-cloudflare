@@ -17,13 +17,14 @@ URL: `https://api.cloudflare.com/client/v4/radar/quality/speed/histogram`
 
 Retrieves a histogram from the previous 90 days of Cloudflare Speed Test data, split into fixed bandwidth (Mbps), latency (ms), or jitter (ms) buckets.
 
-Accepted token permissions (at least one required): `User Details Write`, `User Details Read`.
+Accepted token permissions (at least one required): `Radar Read`.
 
 ## Authentication
 
-- `api_email`, apiKey, in header, header `X-Auth-Email`
-- `api_key`, apiKey, in header, header `X-Auth-Key`
+Requires one of the following:
+
 - `api_token`, http bearer, header `Authorization`
+- `api_email`, apiKey, in header, header `X-Auth-Email` **and** `api_key`, apiKey, in header, header `X-Auth-Key`
 
 ## Query parameters
 
@@ -40,7 +41,7 @@ Accepted token permissions (at least one required): `User Details Write`, `User 
 - `metricGroup` (`radar-get-quality-speed-histogram.query.metricGroup`; string, optional) — Metrics to be returned.
   - one of `"BANDWIDTH"`, `"LATENCY"`, `"JITTER"` · default: `"BANDWIDTH"` · example: `"BANDWIDTH"`
 - `format` (`radar-get-quality-speed-histogram.query.format`; string, optional) — Format in which results will be returned.
-  - one of `"JSON"`, `"CSV"` · example: `"json"`
+  - one of `"JSON"`, `"CSV"` · example: `"JSON"`
 
 ## Code samples
 

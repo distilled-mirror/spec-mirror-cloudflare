@@ -34,9 +34,9 @@ Accepted token permissions (at least one required): `Zero Trust Write`.
 
 _Required._
 
-- `hostname` (`infra-targets-put-batch.hostname`; string, required) — A non-unique field that refers to a target. Case insensitive, maximum length of 255 characters, supports the use of special characters dash and period, does not support spaces, and must start and end with an alphanumeric character.
+- `hostname` (`infra-targets-put-batch.hostname`; string, required) — For an IP target, a non-unique label for the target. Case insensitive, maximum length of 255 characters, supports the use of special characters dash and period, does not support spaces, and must start and end with an alphanumeric character. For a hostname target, the fully qualified domain name that identifies the target, unique in the account. It must be in canonical form: lowercase, without a trailing dot, with internationalized names in Punycode, and without wildcards. A name that is not canonical is rejected, and the error includes its canonical form.
   - example: `"infra-access-target"`
-- `ip` (`infra-targets-put-batch.ip`; object, required) — The IPv4/IPv6 address that identifies where to reach a target
+- `ip` (`infra-targets-put-batch.ip`; object, optional) — The IPv4/IPv6 address that identifies where to reach a target
   - `ipv4` (`infra-targets-put-batch.ip.ipv4`; object, optional) — The target's IPv4 address
     - `ip_addr` (`infra-targets-put-batch.ip.ipv4.ip_addr`; string, optional) — IP address of the target
       - example: `"187.26.29.249"`
@@ -48,6 +48,8 @@ _Required._
     - `virtual_network_id` (`infra-targets-put-batch.ip.ipv6.virtual_network_id`; string, optional) — (optional) Private virtual network identifier for the target. If omitted, the default virtual network ID will be used.
       - format: `uuid` · example: `"c77b744e-acc8-428f-9257-6878c046ed55"`
 - `tags` (`infra-targets-put-batch.tags`; map of string, optional, nullable) — Optional tags to associate with the target. Keys and values are user-defined strings.
+- `target_type` (`infra-targets-put-batch.target_type`; string, optional) — The type of target. `ip` (the default) targets a server by its IP addresses and requires `ip`. `hostname` targets a server by its fully qualified domain name, which a Cloudflare Tunnel hostname route makes reachable, and must not include `ip`. The type of an existing target cannot be changed.
+  - one of `"ip"`, `"hostname"` · example: `"ip"`
 
 ## Example request
 
@@ -68,7 +70,8 @@ _Required._
     "tags": {
       "property1": "string",
       "property2": "string"
-    }
+    },
+    "target_type": "ip"
   }
 ]
 ```
@@ -87,7 +90,7 @@ cf zero-trust access targets bulk-create
 curl -X PUT https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/infrastructure/targets/batch \
     -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
     -H 'Content-Type: application/json' \
-    -d '[{"hostname":"infra-access-target","ip":{}}]'
+    -d '[{"hostname":"infra-access-target"}]'
 ```
 
 ### TypeScript
@@ -202,7 +205,8 @@ Successfully created the targets.
       "tags": {
         "property1": "string",
         "property2": "string"
-      }
+      },
+      "target_type": "ip"
     }
   ]
 }
@@ -229,11 +233,15 @@ Successfully created the targets.
 - `result` (`infra-targets-put-batch.response.200.result`; array of object, optional)
   - `created_at` (`infra-targets-put-batch.response.200.result.created_at`; string, required) — Date and time at which the target was created
     - format: `date-time` · example: `"2019-08-24T14:15:22Z"`
-  - `hostname` (`infra-targets-put-batch.response.200.result.hostname`; string, required) — A non-unique field that refers to a target
+  - `hostname` (`infra-targets-put-batch.response.200.result.hostname`; string, required) — For an IP target, a non-unique label for the target. For a hostname target, the canonical fully qualified domain name that identifies the target.
     - example: `"infra-access-target"`
   - `id` (`infra-targets-put-batch.response.200.result.id`; string, required) — Target identifier
     - format: `uuid` · maxLength: `36` · example: `"0191dce4-9ab4-7fce-b660-8e5dec5172da"`
-  - `ip` (`infra-targets-put-batch.response.200.result.ip`; object, required) — The IPv4/IPv6 address that identifies where to reach a target
+  - `modified_at` (`infra-targets-put-batch.response.200.result.modified_at`; string, required) — Date and time at which the target was modified
+    - format: `date-time` · example: `"2019-08-24T14:15:22Z"`
+  - `target_type` (`infra-targets-put-batch.response.200.result.target_type`; string, required) — The type of target: `ip` or `hostname`. Only IP targets have `ip`.
+    - one of `"ip"`, `"hostname"` · example: `"ip"`
+  - `ip` (`infra-targets-put-batch.response.200.result.ip`; object, optional) — The IPv4/IPv6 address that identifies where to reach a target
     - `ipv4` (`infra-targets-put-batch.response.200.result.ip.ipv4`; object, optional) — The target's IPv4 address
       - `ip_addr` (`infra-targets-put-batch.response.200.result.ip.ipv4.ip_addr`; string, optional) — IP address of the target
         - example: `"187.26.29.249"`
@@ -244,8 +252,6 @@ Successfully created the targets.
         - example: `"64c0:64e8:f0b4:8dbf:7104:72b0:ec8f:f5e0"`
       - `virtual_network_id` (`infra-targets-put-batch.response.200.result.ip.ipv6.virtual_network_id`; string, optional) — (optional) Private virtual network identifier for the target. If omitted, the default virtual network ID will be used.
         - format: `uuid` · example: `"c77b744e-acc8-428f-9257-6878c046ed55"`
-  - `modified_at` (`infra-targets-put-batch.response.200.result.modified_at`; string, required) — Date and time at which the target was modified
-    - format: `date-time` · example: `"2019-08-24T14:15:22Z"`
   - `tags` (`infra-targets-put-batch.response.200.result.tags`; map of string, optional, nullable) — Tags assigned to the target. Empty when no tags are assigned.
 
 ### 4XX

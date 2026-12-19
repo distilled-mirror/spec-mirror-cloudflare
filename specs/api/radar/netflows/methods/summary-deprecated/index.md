@@ -19,13 +19,14 @@ URL: `https://api.cloudflare.com/client/v4/radar/netflows/summary`
 
 Retrieves the distribution of network traffic (NetFlows) by HTTP vs other protocols.
 
-Accepted token permissions (at least one required): `User Details Write`, `User Details Read`.
+Accepted token permissions (at least one required): `Radar Read`.
 
 ## Authentication
 
-- `api_email`, apiKey, in header, header `X-Auth-Email`
-- `api_key`, apiKey, in header, header `X-Auth-Key`
+Requires one of the following:
+
 - `api_token`, http bearer, header `Authorization`
+- `api_email`, apiKey, in header, header `X-Auth-Email` **and** `api_key`, apiKey, in header, header `X-Auth-Key`
 
 ## Query parameters
 
@@ -45,7 +46,7 @@ Accepted token permissions (at least one required): `User Details Write`, `User 
 - `geoId` (`radar-get-netflows-summary-deprecated.query.geoId`; array of string, optional) — Filters results by Geolocation. Specify a comma-separated list of GeoNames IDs. Prefix with `-` to exclude geoIds from results. For example, `-2267056,360689` excludes results from the 2267056 (Lisbon), but includes results from 5128638 (New York).
   - example: `"2267056,360689"`
 - `format` (`radar-get-netflows-summary-deprecated.query.format`; string, optional) — Format in which results will be returned.
-  - one of `"JSON"`, `"CSV"` · example: `"json"`
+  - one of `"JSON"`, `"CSV"` · example: `"JSON"`
 
 ## Code samples
 

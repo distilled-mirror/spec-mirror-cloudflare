@@ -17,23 +17,24 @@ URL: `https://api.cloudflare.com/client/v4/radar/cves/cwes/{cwe_id}`
 
 Retrieves everything MITRE's CWE catalog keeps about a weakness, category, grouping or view, synced weekly: what CVE details show, plus background details, technical nuance, notes, references and every observed example. Fields MITRE gives nothing for are left out.
 
-Accepted token permissions (at least one required): `User Details Write`, `User Details Read`.
+Accepted token permissions (at least one required): `Radar Read`.
 
 ## Authentication
 
-- `api_email`, apiKey, in header, header `X-Auth-Email`
-- `api_key`, apiKey, in header, header `X-Auth-Key`
+Requires one of the following:
+
 - `api_token`, http bearer, header `Authorization`
+- `api_email`, apiKey, in header, header `X-Auth-Email` **and** `api_key`, apiKey, in header, header `X-Auth-Key`
 
 ## Path parameters
 
 - `cwe_id` (`radar-get-cve-cwe.path.cwe_id`; string, required) — CWE ID, with or without its `CWE-` prefix.
-  - pattern: `^(CWE-)?\d+$/i` · example: `"CWE-502"`
+  - pattern: `^([Cc][Ww][Ee]-)?\d+$` · example: `"CWE-502"`
 
 ## Query parameters
 
 - `format` (`radar-get-cve-cwe.query.format`; string, optional) — Format in which results will be returned.
-  - one of `"JSON"`, `"CSV"` · example: `"json"`
+  - one of `"JSON"`, `"CSV"` · example: `"JSON"`
 
 ## Code samples
 

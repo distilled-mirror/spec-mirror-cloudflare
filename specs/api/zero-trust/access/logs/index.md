@@ -14,6 +14,7 @@ Path: API Reference › Zero Trust › Access
 ## Sections
 
 - [Access Requests](https://docs.cf-api-docs.workers.dev/api/zero-trust/access/logs/access-requests/)
+- [Idp Diagnostics](https://docs.cf-api-docs.workers.dev/api/zero-trust/access/logs/idp-diagnostics/)
 - [JIT Requests](https://docs.cf-api-docs.workers.dev/api/zero-trust/access/logs/jit-requests/)
 - [SCIM](https://docs.cf-api-docs.workers.dev/api/zero-trust/access/logs/scim/)
 

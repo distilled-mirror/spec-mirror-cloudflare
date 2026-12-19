@@ -17,13 +17,14 @@ URL: `https://api.cloudflare.com/client/v4/radar/entities/asns/botnet_threat_fee
 
 Retrieves a ranked list of Autonomous Systems based on their presence in the Cloudflare Botnet Threat Feed. Rankings can be sorted by offense count or number of bad IPs. Optionally compare to a previous date to see rank changes.
 
-Accepted token permissions (at least one required): `User Details Write`, `User Details Read`.
+Accepted token permissions (at least one required): `Radar Read`.
 
 ## Authentication
 
-- `api_email`, apiKey, in header, header `X-Auth-Email`
-- `api_key`, apiKey, in header, header `X-Auth-Key`
+Requires one of the following:
+
 - `api_token`, http bearer, header `Authorization`
+- `api_email`, apiKey, in header, header `X-Auth-Email` **and** `api_key`, apiKey, in header, header `X-Auth-Key`
 
 ## Query parameters
 
@@ -42,9 +43,9 @@ Accepted token permissions (at least one required): `User Details Write`, `User 
 - `asn` (`radar-get-as-botnet-threat-feed.query.asn`; array of string, optional) — Filters results by Autonomous System. Specify one or more Autonomous System Numbers (ASNs) as a comma-separated list. Prefix with `-` to exclude ASNs from results. For example, `-174, 3356` excludes results from AS174, but includes results from AS3356.
   - example: `"15169"`
 - `sortOrder` (`radar-get-as-botnet-threat-feed.query.sortOrder`; string, optional) — Sort order.
-  - one of `"ASC"`, `"DESC"` · example: `"desc"`
+  - one of `"ASC"`, `"DESC"` · example: `"DESC"`
 - `format` (`radar-get-as-botnet-threat-feed.query.format`; string, optional) — Format in which results will be returned.
-  - one of `"JSON"`, `"CSV"` · example: `"json"`
+  - one of `"JSON"`, `"CSV"` · example: `"JSON"`
 
 ## Code samples
 

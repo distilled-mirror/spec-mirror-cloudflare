@@ -11,13 +11,11 @@ version: "2027-04-01.air"
 
 Path: API Reference › Browser › Watermarks
 
-`GET /accounts/{account_id}/browser-isolation/watermarks`
+`GET /accounts/{account_id}/browser/watermarks`
 
-URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/browser-isolation/watermarks`
+URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/browser/watermarks`
 
 Returns a list of all watermarks for the specified account. Optionally include base64-encoded logos.
-
-Accepted token permissions (at least one required): `Zero Trust Read`, `Zero Trust Write`.
 
 ## Authentication
 
@@ -40,7 +38,7 @@ Requires one of the following:
 ### curl
 
 ```bash
-curl https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/browser-isolation/watermarks \
+curl https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/browser/watermarks \
     -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
 ```
 

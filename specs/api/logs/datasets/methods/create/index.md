@@ -44,7 +44,7 @@ _Required._
 - `fields` (`accounts-logs-explorer-datasets-create.fields`; array of object, optional) — Controls which fields the API ingests. Defaults to all available fields when absent.
   - `enabled` (`accounts-logs-explorer-datasets-create.fields.enabled`; boolean, required) — Whether the API includes this field in log ingest.
   - `name` (`accounts-logs-explorer-datasets-create.fields.name`; string, required) — Field name in lowercase.
-- `filter` (`accounts-logs-explorer-datasets-create.filter`; string, optional) — Optional Logpush filter predicate to restrict which events are ingested. Deprecated from 2027-01-01T00:00:00Z onwards: setting a non-empty filter on dataset creation is rejected with HTTP 400. See [Logpush filters](https://developers.cloudflare.com/logs/reference/filters/) for syntax and examples.
+- `filter` (`accounts-logs-explorer-datasets-create.filter`; string, optional) — Optional Logpush filter predicate to restrict which events are ingested. See [Logpush filters](https://developers.cloudflare.com/logs/reference/filters/) for syntax and examples.
 - `filter_attack_traffic` (`accounts-logs-explorer-datasets-create.filter_attack_traffic`; boolean, optional) — Whether to filter attack traffic from the Logpush job. Defaults to `true` for supported datasets when omitted. Supported datasets are `http_requests`, `firewall_events`, and `network_analytics_logs`.
 
 ## Example request

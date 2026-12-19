@@ -11,13 +11,11 @@ version: "2027-04-01.air"
 
 Path: API Reference › Browser › Watermarks
 
-`PUT /accounts/{account_id}/browser-isolation/watermarks/{watermarkId}`
+`PUT /accounts/{account_id}/browser/watermarks/{watermarkId}`
 
-URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/browser-isolation/watermarks/{watermarkId}`
+URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/browser/watermarks/{watermarkId}`
 
 Replaces a watermark with the provided state. All metadata fields are required. Logo field absent means keep the existing logo; logo field present but empty/null means remove the logo; logo field present with a file means replace the logo. The watermark must have at least a logo or text.
-
-Accepted token permissions (at least one required): `Zero Trust Write`.
 
 ## Authentication
 

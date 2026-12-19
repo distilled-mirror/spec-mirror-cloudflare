@@ -174,7 +174,8 @@ Successfully retrieved the target.
     "tags": {
       "property1": "string",
       "property2": "string"
-    }
+    },
+    "target_type": "ip"
   }
 }
 ```
@@ -200,11 +201,15 @@ Successfully retrieved the target.
 - `result` (`infra-targets-get.response.200.result`; object, optional)
   - `created_at` (`infra-targets-get.response.200.result.created_at`; string, required) — Date and time at which the target was created
     - format: `date-time` · example: `"2019-08-24T14:15:22Z"`
-  - `hostname` (`infra-targets-get.response.200.result.hostname`; string, required) — A non-unique field that refers to a target
+  - `hostname` (`infra-targets-get.response.200.result.hostname`; string, required) — For an IP target, a non-unique label for the target. For a hostname target, the canonical fully qualified domain name that identifies the target.
     - example: `"infra-access-target"`
   - `id` (`infra-targets-get.response.200.result.id`; string, required) — Target identifier
     - format: `uuid` · maxLength: `36` · example: `"0191dce4-9ab4-7fce-b660-8e5dec5172da"`
-  - `ip` (`infra-targets-get.response.200.result.ip`; object, required) — The IPv4/IPv6 address that identifies where to reach a target
+  - `modified_at` (`infra-targets-get.response.200.result.modified_at`; string, required) — Date and time at which the target was modified
+    - format: `date-time` · example: `"2019-08-24T14:15:22Z"`
+  - `target_type` (`infra-targets-get.response.200.result.target_type`; string, required) — The type of target: `ip` or `hostname`. Only IP targets have `ip`.
+    - one of `"ip"`, `"hostname"` · example: `"ip"`
+  - `ip` (`infra-targets-get.response.200.result.ip`; object, optional) — The IPv4/IPv6 address that identifies where to reach a target
     - `ipv4` (`infra-targets-get.response.200.result.ip.ipv4`; object, optional) — The target's IPv4 address
       - `ip_addr` (`infra-targets-get.response.200.result.ip.ipv4.ip_addr`; string, optional) — IP address of the target
         - example: `"187.26.29.249"`
@@ -215,8 +220,6 @@ Successfully retrieved the target.
         - example: `"64c0:64e8:f0b4:8dbf:7104:72b0:ec8f:f5e0"`
       - `virtual_network_id` (`infra-targets-get.response.200.result.ip.ipv6.virtual_network_id`; string, optional) — (optional) Private virtual network identifier for the target. If omitted, the default virtual network ID will be used.
         - format: `uuid` · example: `"c77b744e-acc8-428f-9257-6878c046ed55"`
-  - `modified_at` (`infra-targets-get.response.200.result.modified_at`; string, required) — Date and time at which the target was modified
-    - format: `date-time` · example: `"2019-08-24T14:15:22Z"`
   - `tags` (`infra-targets-get.response.200.result.tags`; map of string, optional, nullable) — Tags assigned to the target. Empty when no tags are assigned.
 
 ### 4XX

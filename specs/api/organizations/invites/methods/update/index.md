@@ -86,6 +86,7 @@ The request has succeeded.
       "message": "string"
     }
   ],
+  "success": true,
   "result": {
     "create_time": "2019-08-24T14:15:22Z",
     "id": "a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8",
@@ -101,16 +102,17 @@ The request has succeeded.
       "name": "string",
       "two_factor_authentication_enabled": true
     }
-  },
-  "success": true
+  }
 }
 ```
 
-- `errors` (`Organizations_handleOrganizationInvite.response.200.errors`; array of object, required)
-- `messages` (`Organizations_handleOrganizationInvite.response.200.messages`; array of object, required)
+- `errors` (`Organizations_handleOrganizationInvite.response.200.errors`; array of object, required) — Errors returned by the API call. Always empty on success.
+- `messages` (`Organizations_handleOrganizationInvite.response.200.messages`; array of object, required) — Informational messages returned by the API call.
   - `code` (`Organizations_handleOrganizationInvite.response.200.messages.code`; integer, required)
   - `message` (`Organizations_handleOrganizationInvite.response.200.messages.message`; string, required)
-- `result` (`Organizations_handleOrganizationInvite.response.200.result`; object, required) — Membership returned after handling an Organization invitation. Invite handling populates user ID and email; name, two-factor status, and timestamps contain placeholder values.
+- `success` (`Organizations_handleOrganizationInvite.response.200.success`; boolean, required) — Whether the API call was successful.
+  - one of `true`
+- `result` (`Organizations_handleOrganizationInvite.response.200.result`; object, required) — Membership resulting from handling the invitation.
   - `create_time` (`Organizations_handleOrganizationInvite.response.200.result.create_time`; string, required)
     - format: `date-time`
   - `id` (`Organizations_handleOrganizationInvite.response.200.result.id`; string, required) — Organization Member ID
@@ -125,8 +127,6 @@ The request has succeeded.
     - `id` (`Organizations_handleOrganizationInvite.response.200.result.user.id`; string, required)
     - `name` (`Organizations_handleOrganizationInvite.response.200.result.user.name`; string, required)
     - `two_factor_authentication_enabled` (`Organizations_handleOrganizationInvite.response.200.result.user.two_factor_authentication_enabled`; boolean, required)
-- `success` (`Organizations_handleOrganizationInvite.response.200.success`; boolean, required)
-  - one of `true`
 
 ### 4XX
 
@@ -153,15 +153,15 @@ The request failed due to a client error.
 }
 ```
 
-- `errors` (`Organizations_handleOrganizationInvite.response.4XX.errors`; array of object, required)
+- `errors` (`Organizations_handleOrganizationInvite.response.4XX.errors`; array of object, required) — Errors returned by the API call.
   - `code` (`Organizations_handleOrganizationInvite.response.4XX.errors.code`; integer, required)
   - `message` (`Organizations_handleOrganizationInvite.response.4XX.errors.message`; string, required)
-- `messages` (`Organizations_handleOrganizationInvite.response.4XX.messages`; array of object, required)
+- `messages` (`Organizations_handleOrganizationInvite.response.4XX.messages`; array of object, required) — Informational messages returned by the API call.
   - `code` (`Organizations_handleOrganizationInvite.response.4XX.messages.code`; integer, required)
   - `message` (`Organizations_handleOrganizationInvite.response.4XX.messages.message`; string, required)
-- `success` (`Organizations_handleOrganizationInvite.response.4XX.success`; boolean, required)
+- `success` (`Organizations_handleOrganizationInvite.response.4XX.success`; boolean, required) — Whether the API call was successful.
   - one of `false`
-- `result` (`Organizations_handleOrganizationInvite.response.4XX.result`; object, optional, nullable)
+- `result` (`Organizations_handleOrganizationInvite.response.4XX.result`; object, optional, nullable) — Response payload, null when the request fails.
 
 ### 5XX
 
@@ -188,15 +188,15 @@ The request failed due to a server error.
 }
 ```
 
-- `errors` (`Organizations_handleOrganizationInvite.response.5XX.errors`; array of object, required)
+- `errors` (`Organizations_handleOrganizationInvite.response.5XX.errors`; array of object, required) — Errors returned by the API call.
   - `code` (`Organizations_handleOrganizationInvite.response.5XX.errors.code`; integer, required)
   - `message` (`Organizations_handleOrganizationInvite.response.5XX.errors.message`; string, required)
-- `messages` (`Organizations_handleOrganizationInvite.response.5XX.messages`; array of object, required)
+- `messages` (`Organizations_handleOrganizationInvite.response.5XX.messages`; array of object, required) — Informational messages returned by the API call.
   - `code` (`Organizations_handleOrganizationInvite.response.5XX.messages.code`; integer, required)
   - `message` (`Organizations_handleOrganizationInvite.response.5XX.messages.message`; string, required)
-- `success` (`Organizations_handleOrganizationInvite.response.5XX.success`; boolean, required)
+- `success` (`Organizations_handleOrganizationInvite.response.5XX.success`; boolean, required) — Whether the API call was successful.
   - one of `false`
-- `result` (`Organizations_handleOrganizationInvite.response.5XX.result`; object, optional, nullable)
+- `result` (`Organizations_handleOrganizationInvite.response.5XX.result`; object, optional, nullable) — Response payload, null when the request fails.
 
 
 Source: https://docs.cf-api-docs.workers.dev/api/organizations/invites/methods/update/index.md

@@ -11,13 +11,11 @@ version: "2027-04-01.air"
 
 Path: API Reference › Browser › Watermarks
 
-`DELETE /accounts/{account_id}/browser-isolation/watermarks/{watermarkId}`
+`DELETE /accounts/{account_id}/browser/watermarks/{watermarkId}`
 
-URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/browser-isolation/watermarks/{watermarkId}`
+URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/browser/watermarks/{watermarkId}`
 
 Permanently delete a watermark. Fails with 409 if any Gateway isolate rule still references it.
-
-Accepted token permissions (at least one required): `Zero Trust Write`.
 
 ## Authentication
 
@@ -37,7 +35,7 @@ Requires one of the following:
 ### curl
 
 ```bash
-curl -X DELETE https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/browser-isolation/watermarks/$WATERMARKID \
+curl -X DELETE https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/browser/watermarks/$WATERMARKID \
     -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
 ```
 

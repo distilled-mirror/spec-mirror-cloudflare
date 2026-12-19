@@ -16,5 +16,9 @@ Path: API Reference › Zero Trust › CASB
 - [List asset schemas](https://docs.cf-api-docs.workers.dev/api/zero-trust/casb/asset-schemas/methods/list/) — `GET /accounts/{account_id}/data-security/posture/asset_schemas`
 - [Get asset schema by asset class](https://docs.cf-api-docs.workers.dev/api/zero-trust/casb/asset-schemas/methods/get/) — `GET /accounts/{account_id}/data-security/posture/asset_schemas/{asset_class}`
 
+## Sections
+
+- [Action Types](https://docs.cf-api-docs.workers.dev/api/zero-trust/casb/asset-schemas/action-types/)
+
 
 Source: https://docs.cf-api-docs.workers.dev/api/zero-trust/casb/asset-schemas/index.md

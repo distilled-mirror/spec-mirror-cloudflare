@@ -17,23 +17,24 @@ URL: `https://api.cloudflare.com/client/v4/radar/origins/{slug}`
 
 Retrieves the requested origin information with its regions.
 
-Accepted token permissions (at least one required): `User Details Write`, `User Details Read`.
+Accepted token permissions (at least one required): `Radar Read`.
 
 ## Authentication
 
-- `api_email`, apiKey, in header, header `X-Auth-Email`
-- `api_key`, apiKey, in header, header `X-Auth-Key`
+Requires one of the following:
+
 - `api_token`, http bearer, header `Authorization`
+- `api_email`, apiKey, in header, header `X-Auth-Email` **and** `api_key`, apiKey, in header, header `X-Auth-Key`
 
 ## Path parameters
 
 - `slug` (`radar-get-origin-details.path.slug`; string, required) — Origin slug.
-  - one of `"AMAZON"`, `"GOOGLE"`, `"MICROSOFT"`, `"ORACLE"` · example: `"amazon"`
+  - one of `"AMAZON"`, `"GOOGLE"`, `"MICROSOFT"`, `"ORACLE"` · example: `"AMAZON"`
 
 ## Query parameters
 
 - `format` (`radar-get-origin-details.query.format`; string, optional) — Format in which results will be returned.
-  - one of `"JSON"`, `"CSV"` · example: `"json"`
+  - one of `"JSON"`, `"CSV"` · example: `"JSON"`
 
 ## Code samples
 

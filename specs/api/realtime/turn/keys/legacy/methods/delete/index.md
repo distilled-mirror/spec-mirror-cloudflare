@@ -17,7 +17,7 @@ Path: API Reference › Realtime › TURN › Keys › Legacy
 
 URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/calls/turn_keys/{key_id}`
 
-Deprecated. Use `DELETE /accounts/{account_id}/realtime/turn_keys/{key_id}` instead.
+Deletes a Realtime TURN key. Deprecated. Use `DELETE /accounts/{account_id}/realtime/turn_keys/{key_id}` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.
 
 Accepted token permissions (at least one required): `Realtime Admin`, `Realtime`, `Calls Write`.
 

@@ -116,6 +116,7 @@ The request has succeeded.
       "message": "string"
     }
   ],
+  "success": true,
   "result": [
     {
       "cdate": "2019-08-24T14:15:22Z",
@@ -195,16 +196,17 @@ The request has succeeded.
         "show_tenants_ui": true
       }
     }
-  ],
-  "success": true
+  ]
 }
 ```
 
-- `errors` (`User_listUserTenants.response.200.errors`; array of object, required)
-- `messages` (`User_listUserTenants.response.200.messages`; array of object, required)
+- `errors` (`User_listUserTenants.response.200.errors`; array of object, required) — Errors returned by the API call. Always empty on success.
+- `messages` (`User_listUserTenants.response.200.messages`; array of object, required) — Informational messages returned by the API call.
   - `code` (`User_listUserTenants.response.200.messages.code`; integer, required)
   - `message` (`User_listUserTenants.response.200.messages.message`; string, required)
-- `result` (`User_listUserTenants.response.200.result`; array of object, required)
+- `success` (`User_listUserTenants.response.200.success`; boolean, required) — Whether the API call was successful.
+  - one of `true`
+- `result` (`User_listUserTenants.response.200.result`; array of object, required) — Tenants in which the authenticated user has direct membership.
   - `cdate` (`User_listUserTenants.response.200.result.cdate`; string, required)
     - format: `date-time`
   - `customer_id` (`User_listUserTenants.response.200.result.customer_id`; string, required, nullable)
@@ -277,8 +279,6 @@ The request has succeeded.
   - `ui_flags` (`User_listUserTenants.response.200.result.ui_flags`; object, required) — Which top-level dashboard experiences to render for this tenant; both may be true.
     - `show_orgs_ui` (`User_listUserTenants.response.200.result.ui_flags.show_orgs_ui`; boolean, required) — Render the Organizations experience for this tenant.
     - `show_tenants_ui` (`User_listUserTenants.response.200.result.ui_flags.show_tenants_ui`; boolean, required) — Render the legacy Tenants experience for this tenant.
-- `success` (`User_listUserTenants.response.200.success`; boolean, required)
-  - one of `true`
 
 ### 4XX
 
@@ -305,15 +305,15 @@ The request failed due to a client error.
 }
 ```
 
-- `errors` (`User_listUserTenants.response.4XX.errors`; array of object, required)
+- `errors` (`User_listUserTenants.response.4XX.errors`; array of object, required) — Errors returned by the API call.
   - `code` (`User_listUserTenants.response.4XX.errors.code`; integer, required)
   - `message` (`User_listUserTenants.response.4XX.errors.message`; string, required)
-- `messages` (`User_listUserTenants.response.4XX.messages`; array of object, required)
+- `messages` (`User_listUserTenants.response.4XX.messages`; array of object, required) — Informational messages returned by the API call.
   - `code` (`User_listUserTenants.response.4XX.messages.code`; integer, required)
   - `message` (`User_listUserTenants.response.4XX.messages.message`; string, required)
-- `success` (`User_listUserTenants.response.4XX.success`; boolean, required)
+- `success` (`User_listUserTenants.response.4XX.success`; boolean, required) — Whether the API call was successful.
   - one of `false`
-- `result` (`User_listUserTenants.response.4XX.result`; object, optional, nullable)
+- `result` (`User_listUserTenants.response.4XX.result`; object, optional, nullable) — Response payload, null when the request fails.
 
 ### 5XX
 
@@ -340,15 +340,15 @@ The request failed due to a server error.
 }
 ```
 
-- `errors` (`User_listUserTenants.response.5XX.errors`; array of object, required)
+- `errors` (`User_listUserTenants.response.5XX.errors`; array of object, required) — Errors returned by the API call.
   - `code` (`User_listUserTenants.response.5XX.errors.code`; integer, required)
   - `message` (`User_listUserTenants.response.5XX.errors.message`; string, required)
-- `messages` (`User_listUserTenants.response.5XX.messages`; array of object, required)
+- `messages` (`User_listUserTenants.response.5XX.messages`; array of object, required) — Informational messages returned by the API call.
   - `code` (`User_listUserTenants.response.5XX.messages.code`; integer, required)
   - `message` (`User_listUserTenants.response.5XX.messages.message`; string, required)
-- `success` (`User_listUserTenants.response.5XX.success`; boolean, required)
+- `success` (`User_listUserTenants.response.5XX.success`; boolean, required) — Whether the API call was successful.
   - one of `false`
-- `result` (`User_listUserTenants.response.5XX.result`; object, optional, nullable)
+- `result` (`User_listUserTenants.response.5XX.result`; object, optional, nullable) — Response payload, null when the request fails.
 
 
 Source: https://docs.cf-api-docs.workers.dev/api/user/tenants/methods/list/index.md

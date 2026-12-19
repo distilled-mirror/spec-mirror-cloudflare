@@ -27,11 +27,15 @@ Accepted token permissions (at least one required): `Cloudforce One Write`, `Clo
 
 - `account_id` (`post_EventQueryCreate.path.account_id`; string, required) — Account ID.
 
+## Query parameters
+
+- `dry_run` (`post_EventQueryCreate.query.dry_run`; boolean, optional) — Validate the request, including whether the saved view can have alerts, without saving anything. Returns the view as it would be saved (id 0 on create), or the same error the request would return. Does not check name uniqueness.
+
 ## Request body
 
 - `name` (`post_EventQueryCreate.name`; string, required) — Unique name for the saved query
 - `query_json` (`post_EventQueryCreate.query_json`; string, required) — JSON string containing the query parameters
-- `alert_enabled` (`post_EventQueryCreate.alert_enabled`; boolean, optional) — Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy.
+- `alert_enabled` (`post_EventQueryCreate.alert_enabled`; boolean, optional) — Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. Turning it on, or changing query_json while it is on, returns 400 with a `saved_view_alert_*` reason when the view cannot alert: the plan does not include alerts, a filter is unsupported or invalid, or there are too many filter conditions. Turning it on also fails when the account is at its limit of saved views with alerts on. Only the first problem found is reported.
   - default: `false`
 - `alert_rollup_enabled` (`post_EventQueryCreate.alert_rollup_enabled`; boolean, optional, deprecated) — Deprecated and ignored: saved-query alerting and rules were removed.
   - default: `false`
@@ -143,7 +147,7 @@ func main() {
 
 ### 200
 
-Returns the created event query.
+Returns the created event query; with dry_run, the event query as it would be saved.
 
 #### Example
 
@@ -167,7 +171,7 @@ Returns the created event query.
 ```
 
 - `account_id` (`post_EventQueryCreate.response.200.account_id`; integer, required) — Account ID
-- `alert_enabled` (`post_EventQueryCreate.response.200.alert_enabled`; boolean, required) — Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy.
+- `alert_enabled` (`post_EventQueryCreate.response.200.alert_enabled`; boolean, required) — Send an hourly notification when new events match this saved view. Receive it by adding the view to a Threat Events saved query notification policy. Turning it on, or changing query_json while it is on, returns 400 with a `saved_view_alert_*` reason when the view cannot alert: the plan does not include alerts, a filter is unsupported or invalid, or there are too many filter conditions. Turning it on also fails when the account is at its limit of saved views with alerts on. Only the first problem found is reported.
 - `alert_rollup_enabled` (`post_EventQueryCreate.response.200.alert_rollup_enabled`; boolean, required, deprecated) — Deprecated: saved-query alerting and rules were removed. Always false.
 - `created_at` (`post_EventQueryCreate.response.200.created_at`; string, required) — Creation timestamp
 - `id` (`post_EventQueryCreate.response.200.id`; integer, required) — Unique identifier for the saved query
@@ -183,7 +187,7 @@ Returns the created event query.
 
 ### 400
 
-Bad Request.
+Invalid request, or the saved view cannot have alerts.
 
 #### Example
 
@@ -191,19 +195,56 @@ Bad Request.
 {
   "errors": [
     {
-      "message": "An error occurred."
+      "code": 0,
+      "expected": "string",
+      "filter_key": "string",
+      "filter_limit": 0,
+      "message": "string",
+      "path": [
+        "string"
+      ],
+      "reason": "saved_view_alert_plan_not_eligible",
+      "saved_view_alert_count": 0,
+      "saved_view_alert_limit": 0
+    }
+  ],
+  "messages": [
+    {
+      "code": 0,
+      "expected": "string",
+      "message": "string",
+      "path": [
+        "string"
+      ]
     }
   ],
   "result": {},
-  "success": true
+  "success": false
 }
 ```
 
 - `errors` (`post_EventQueryCreate.response.400.errors`; array of object, required)
   - `message` (`post_EventQueryCreate.response.400.errors.message`; string, required)
-    - example: `"An error occurred."`
+  - `code` (`post_EventQueryCreate.response.400.errors.code`; number, optional)
+  - `expected` (`post_EventQueryCreate.response.400.errors.expected`; string, optional)
+  - `filter_key` (`post_EventQueryCreate.response.400.errors.filter_key`; string, optional) — The saved view filter key that alerts cannot use.
+  - `filter_limit` (`post_EventQueryCreate.response.400.errors.filter_limit`; integer, optional) — The most filter conditions an alert supports.
+    - minimum: `0`
+  - `path` (`post_EventQueryCreate.response.400.errors.path`; array of string, optional)
+  - `reason` (`post_EventQueryCreate.response.400.errors.reason`; string, optional)
+    - one of `"saved_view_alert_plan_not_eligible"`, `"saved_view_alert_invalid_query"`, `"saved_view_alert_invalid_filter"`, `"saved_view_alert_unsupported_filter"`, `"saved_view_alert_too_many_filters"`, `"saved_view_alert_limit"`
+  - `saved_view_alert_count` (`post_EventQueryCreate.response.400.errors.saved_view_alert_count`; integer, optional) — The account's current count of saved views with alerts on.
+    - minimum: `0`
+  - `saved_view_alert_limit` (`post_EventQueryCreate.response.400.errors.saved_view_alert_limit`; integer, optional) — The most saved views with alerts on that the account can have.
+    - minimum: `0`
+- `messages` (`post_EventQueryCreate.response.400.messages`; array of object, required)
+  - `message` (`post_EventQueryCreate.response.400.messages.message`; string, required)
+  - `code` (`post_EventQueryCreate.response.400.messages.code`; number, optional)
+  - `expected` (`post_EventQueryCreate.response.400.messages.expected`; string, optional)
+  - `path` (`post_EventQueryCreate.response.400.messages.path`; array of string, optional)
 - `result` (`post_EventQueryCreate.response.400.result`; object, required)
 - `success` (`post_EventQueryCreate.response.400.success`; boolean, required)
+  - one of `false`
 
 
 Source: https://docs.cf-api-docs.workers.dev/api/cloudforce-one/threat-intel/events/queries/methods/create/index.md

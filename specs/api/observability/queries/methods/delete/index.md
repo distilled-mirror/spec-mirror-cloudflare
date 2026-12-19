@@ -186,9 +186,9 @@ Successful request
           - `value` (`workers-observability_filter_leaf.value`; any of, optional) — Comparison value. Must match actual values in your data — verify with the values endpoint. Ensure the value type (string/number/boolean) matches the field type. String comparisons are case-sensitive. Regex uses RE2 syntax (no lookaheads/lookbehinds).
             - any of the following: `string`, `number`, `boolean`
     - `groupBys` (`queries.delete.response.200.result.parameters.groupBys`; array of object, optional) — Define how to group the results of the query.
-      - `type` (`queries.delete.response.200.result.parameters.groupBys.type`; string, required)
+      - `type` (`queries.delete.response.200.result.parameters.groupBys.type`; string, required) — Data type of the group-by field.
         - one of `"string"`, `"number"`, `"boolean"`
-      - `value` (`queries.delete.response.200.result.parameters.groupBys.value`; string, required)
+      - `value` (`queries.delete.response.200.result.parameters.groupBys.value`; string, required) — Field name to group results by (e.g. $metadata.service, $metadata.statusCode). Group-bys name the field with `value`, not `key` as filters, calculations and havings do.
     - `havings` (`queries.delete.response.200.result.parameters.havings`; array of object, optional) — Configure the Having clauses that filter on calculations in the query result.
       - `key` (`queries.delete.response.200.result.parameters.havings.key`; string, required)
       - `operation` (`queries.delete.response.200.result.parameters.havings.operation`; string, required)

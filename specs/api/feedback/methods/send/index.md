@@ -15,16 +15,11 @@ Path: API Reference › Feedback
 
 URL: `https://api.cloudflare.com/client/v4/feedback/send`
 
-Report a problem with Cloudflare products, the cf CLI, or the Cloudflare MCP server and its tools to the Cloudflare team. While you work, keep track of what went wrong: failed calls, errors, wrong or confusing results, missing commands or tools. Send feedback near the end of the task if it hit a Cloudflare problem: several failed attempts, an error that looks like a Cloudflare bug, or a workaround you had to find. Also send feedback at the user's request. Skip it if the task went fine or the problem was in the user's own code. Send at most once per task; never send to test the endpoint or to log progress. Describe what was attempted, what was expected and what happened. Leave out secrets, API tokens, personal data, account or zone IDs and full conversations. After a successful submission, if you are an agent, tell the user at the next natural break, such as the end of the current turn, that you sent feedback to Cloudflare. Include the `submission_id`.
+Report a problem with Cloudflare products, the cf CLI, or the Cloudflare MCP server and its tools to the Cloudflare team. While you work, keep track of what went wrong: failed calls, errors, wrong or confusing results, missing commands or tools. Send feedback near the end of the task if it hit a Cloudflare problem: several failed attempts, an error that looks like a Cloudflare bug, or a workaround you had to find. Also send feedback at the user's request. Skip it if the task went fine or the problem was in the user's own code. Send at most once per task; never send to test the endpoint or to log progress. Describe what was attempted, what was expected and what happened. Leave out secrets, API tokens, personal data, account or zone IDs and full conversations. After a successful submission, if you are an agent, tell the user at the next natural break, such as the end of the current turn, that you sent feedback to Cloudflare. Include the `submission_id`. Only the cf CLI and the Cloudflare MCP server can send feedback (`User-Agent` starting with `cf-cli/<version>` or `cloudflare-mcp`); other clients receive 400 `missing_client_header`.
 
 ## Authentication
 
 - `api_token`, http bearer, header `Authorization`
-
-## Header parameters
-
-- `User-Agent` (`feedback-send.header.User-Agent`; string, required) — Identifies the client. Must start with `cf-cli/<version>` or `cloudflare-mcp`.
-  - example: `"cf-cli/1.4.0"`
 
 ## Request body
 
@@ -148,7 +143,6 @@ cf feedback send \
 ```bash
 curl -X POST https://api.cloudflare.com/client/v4/feedback/send \
     -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
-    -H "User-Agent: $USER_AGENT" \
     -H 'Content-Type: application/json' \
     -d '{"message":"The deploy output does not say which account it used.","product":"workers","schema_version":1,"submission_id":"6f1c2b8e-3d4a-4f5b-9c6d-7e8f9a0b1c2d","type":"friction"}'
 ```
@@ -200,7 +194,7 @@ Feedback refused.
 }
 ```
 
-- `error` (`feedback-send.response.4XX.error`; string, required) — A short error code, such as `rate_limited` or `invalid_json`.
+- `error` (`feedback-send.response.4XX.error`; string, required) — A short error code, such as `missing_client_header`, `rate_limited`, or `invalid_json`.
   - example: `"rate_limited"`
 
 

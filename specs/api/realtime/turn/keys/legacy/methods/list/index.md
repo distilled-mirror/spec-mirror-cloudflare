@@ -17,7 +17,7 @@ Path: API Reference › Realtime › TURN › Keys › Legacy
 
 URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/calls/turn_keys`
 
-Deprecated. Use `GET /accounts/{account_id}/realtime/turn_keys` instead.
+Lists all TURN keys in the Cloudflare account. Deprecated. Use `GET /accounts/{account_id}/realtime/turn_keys` instead (requires Realtime API token permissions rather than Calls permissions). Scheduled for removal on 2027-09-15.
 
 Accepted token permissions (at least one required): `Realtime Read`, `Realtime Admin`, `Realtime`, `Calls Write`, `Calls Read`.
 

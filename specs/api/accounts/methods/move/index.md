@@ -110,25 +110,25 @@ The request has succeeded.
       "message": "string"
     }
   ],
+  "success": true,
   "result": {
     "account_id": "string",
     "destination_organization_id": "string",
     "source_organization_id": "string"
-  },
-  "success": true
+  }
 }
 ```
 
-- `errors` (`Accounts_moveAccounts.response.200.errors`; array of object, required)
-- `messages` (`Accounts_moveAccounts.response.200.messages`; array of object, required)
+- `errors` (`Accounts_moveAccounts.response.200.errors`; array of object, required) — Errors returned by the API call. Always empty on success.
+- `messages` (`Accounts_moveAccounts.response.200.messages`; array of object, required) — Informational messages returned by the API call.
   - `code` (`Accounts_moveAccounts.response.200.messages.code`; integer, required)
   - `message` (`Accounts_moveAccounts.response.200.messages.message`; string, required)
-- `result` (`Accounts_moveAccounts.response.200.result`; object, required)
+- `success` (`Accounts_moveAccounts.response.200.success`; boolean, required) — Whether the API call was successful.
+  - one of `true`
+- `result` (`Accounts_moveAccounts.response.200.result`; object, required) — Result of moving the account between organizations.
   - `account_id` (`Accounts_moveAccounts.response.200.result.account_id`; string, required)
   - `destination_organization_id` (`Accounts_moveAccounts.response.200.result.destination_organization_id`; string, required)
   - `source_organization_id` (`Accounts_moveAccounts.response.200.result.source_organization_id`; string, required) — Empty string when the account did not belong to an organization before the move.
-- `success` (`Accounts_moveAccounts.response.200.success`; boolean, required)
-  - one of `true`
 
 ### 4XX
 
@@ -155,15 +155,15 @@ The request failed due to a client error.
 }
 ```
 
-- `errors` (`Accounts_moveAccounts.response.4XX.errors`; array of object, required)
+- `errors` (`Accounts_moveAccounts.response.4XX.errors`; array of object, required) — Errors returned by the API call.
   - `code` (`Accounts_moveAccounts.response.4XX.errors.code`; integer, required)
   - `message` (`Accounts_moveAccounts.response.4XX.errors.message`; string, required)
-- `messages` (`Accounts_moveAccounts.response.4XX.messages`; array of object, required)
+- `messages` (`Accounts_moveAccounts.response.4XX.messages`; array of object, required) — Informational messages returned by the API call.
   - `code` (`Accounts_moveAccounts.response.4XX.messages.code`; integer, required)
   - `message` (`Accounts_moveAccounts.response.4XX.messages.message`; string, required)
-- `success` (`Accounts_moveAccounts.response.4XX.success`; boolean, required)
+- `success` (`Accounts_moveAccounts.response.4XX.success`; boolean, required) — Whether the API call was successful.
   - one of `false`
-- `result` (`Accounts_moveAccounts.response.4XX.result`; object, optional, nullable)
+- `result` (`Accounts_moveAccounts.response.4XX.result`; object, optional, nullable) — Response payload, null when the request fails.
 
 ### 5XX
 
@@ -190,15 +190,15 @@ The request failed due to a server error.
 }
 ```
 
-- `errors` (`Accounts_moveAccounts.response.5XX.errors`; array of object, required)
+- `errors` (`Accounts_moveAccounts.response.5XX.errors`; array of object, required) — Errors returned by the API call.
   - `code` (`Accounts_moveAccounts.response.5XX.errors.code`; integer, required)
   - `message` (`Accounts_moveAccounts.response.5XX.errors.message`; string, required)
-- `messages` (`Accounts_moveAccounts.response.5XX.messages`; array of object, required)
+- `messages` (`Accounts_moveAccounts.response.5XX.messages`; array of object, required) — Informational messages returned by the API call.
   - `code` (`Accounts_moveAccounts.response.5XX.messages.code`; integer, required)
   - `message` (`Accounts_moveAccounts.response.5XX.messages.message`; string, required)
-- `success` (`Accounts_moveAccounts.response.5XX.success`; boolean, required)
+- `success` (`Accounts_moveAccounts.response.5XX.success`; boolean, required) — Whether the API call was successful.
   - one of `false`
-- `result` (`Accounts_moveAccounts.response.5XX.result`; object, optional, nullable)
+- `result` (`Accounts_moveAccounts.response.5XX.result`; object, optional, nullable) — Response payload, null when the request fails.
 
 
 Source: https://docs.cf-api-docs.workers.dev/api/accounts/methods/move/index.md

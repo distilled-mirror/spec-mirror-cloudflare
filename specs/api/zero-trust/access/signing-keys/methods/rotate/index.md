@@ -31,6 +31,11 @@ Requires one of the following:
 - `account_id` (`access-key-configuration-rotate-access-keys.path.account_id`; string, required) — Identifier.
   - maxLength: `32` · example: `"023e105f4ecef8ad9ca31a8372d0c353"`
 
+## Query parameters
+
+- `algorithm` (`access-key-configuration-rotate-access-keys.query.algorithm`; string, optional) — The signing algorithm whose keys to rotate. Rotates the keys of every algorithm provisioned for the account when omitted. `ML-DSA-44` requires `enable_post_quantum_keys` in the Access key configuration. Post-quantum signing keys are currently in beta.
+  - one of `"RS256"`, `"ML-DSA-44"`
+
 ## Code samples
 
 ### cf CLI
@@ -121,6 +126,7 @@ Rotate Access keys response
   "success": true,
   "result": {
     "days_until_next_rotation": 1,
+    "enable_post_quantum_keys": true,
     "key_rotation_interval_days": 30,
     "last_key_rotation_at": "2014-01-01T05:20:00.12345Z"
   }
@@ -148,6 +154,8 @@ Rotate Access keys response
 - `result` (`access-key-configuration-rotate-access-keys.response.200.result`; object, optional)
   - `days_until_next_rotation` (`access-key-configuration-rotate-access-keys.response.200.result.days_until_next_rotation`; number, optional) — The number of days until the next key rotation.
     - example: `1`
+  - `enable_post_quantum_keys` (`access-key-configuration-rotate-access-keys.response.200.result.enable_post_quantum_keys`; boolean, optional) — Whether the account has post-quantum (ML-DSA-44) signing keys. Setting it to `true` provisions them, after which applications can set `assertion_alg`. The keys cannot be removed, so it cannot be set back to `false`. Post-quantum signing keys are currently in beta.
+    - default: `false` · example: `true`
   - `key_rotation_interval_days` (`access-key-configuration-rotate-access-keys.response.200.result.key_rotation_interval_days`; number, optional) — The number of days between key rotations.
     - maximum: `365` · minimum: `21` · example: `30`
   - `last_key_rotation_at` (`access-key-configuration-rotate-access-keys.response.200.result.last_key_rotation_at`; string, optional) — The timestamp of the previous key rotation.

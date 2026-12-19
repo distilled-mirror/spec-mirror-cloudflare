@@ -19,5 +19,9 @@ Path: API Reference › Zero Trust › Access
 - [Update an Access reusable policy](https://docs.cf-api-docs.workers.dev/api/zero-trust/access/policies/methods/update/) — `PUT /accounts/{account_id}/access/policies/{policy_id}`
 - [Delete an Access reusable policy](https://docs.cf-api-docs.workers.dev/api/zero-trust/access/policies/methods/delete/) — `DELETE /accounts/{account_id}/access/policies/{policy_id}`
 
+## Sections
+
+- [Usage](https://docs.cf-api-docs.workers.dev/api/zero-trust/access/policies/usage/)
+
 
 Source: https://docs.cf-api-docs.workers.dev/api/zero-trust/access/policies/index.md

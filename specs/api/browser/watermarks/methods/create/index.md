@@ -11,13 +11,11 @@ version: "2027-04-01.air"
 
 Path: API Reference › Browser › Watermarks
 
-`POST /accounts/{account_id}/browser-isolation/watermarks`
+`POST /accounts/{account_id}/browser/watermarks`
 
-URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/browser-isolation/watermarks`
+URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/browser/watermarks`
 
 Creates a new watermark with text and/or a logo image. Logo must be PNG format, 200KB max, 100-700px dimensions.
-
-Accepted token permissions (at least one required): `Zero Trust Write`.
 
 ## Authentication
 

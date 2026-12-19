@@ -77,6 +77,7 @@ Every option has:
     - maxLength: `500` · minLength: `1`
   - `includeSubdomains` (`<option>.options.includeSubdomains`; boolean, optional) — Include links to subdomains in the crawl job. This option is ignored if includeExternalLinks is true.
     - default: `false`
+- `ownedZoneCrawl` (`<option>.ownedZoneCrawl`; boolean, optional) — Crawl a site on a Cloudflare zone that your account owns faster: the crawler ignores the robots.txt Crawl-delay and fetches several pages of the site at once, adapting to how the origin responds. Requests to that site identify as `CloudflareBrowserRenderingCrawler/1.0 (owned-zone; ...)`. robots.txt Allow/Disallow rules and Content-Signal still apply. The URL's hostname must be on an active zone owned by your account, or the request fails with 400. Links to sites on other zones are crawled normally. Default: false.
 - `source` (`<option>.source`; any of, optional) — Source of links to crawl. 'sitemaps' - only crawl URLs from sitemaps, 'links' - only crawl URLs scraped from pages, 'all' - crawl both sitemap and scraped links (default).
   - default: `"all"`
   - any of the following:

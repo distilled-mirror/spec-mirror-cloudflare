@@ -33,7 +33,7 @@ Requires one of the following:
 
 ## Path parameters
 
-- `account_id` (`Accounts_listAccountOrganizations.path.account_id`; string, required)
+- `account_id` (`Accounts_listAccountOrganizations.path.account_id`; string, required) — The ID of the account whose organizations to list.
 
 ## Code samples
 
@@ -67,6 +67,7 @@ The request has succeeded.
       "message": "string"
     }
   ],
+  "success": true,
   "result": [
     {
       "create_time": "2019-08-24T14:15:22Z",
@@ -105,16 +106,17 @@ The request has succeeded.
         "external_metadata": "string"
       }
     }
-  ],
-  "success": true
+  ]
 }
 ```
 
-- `errors` (`Accounts_listAccountOrganizations.response.200.errors`; array of object, required)
-- `messages` (`Accounts_listAccountOrganizations.response.200.messages`; array of object, required)
+- `errors` (`Accounts_listAccountOrganizations.response.200.errors`; array of object, required) — Errors returned by the API call. Always empty on success.
+- `messages` (`Accounts_listAccountOrganizations.response.200.messages`; array of object, required) — Informational messages returned by the API call.
   - `code` (`Accounts_listAccountOrganizations.response.200.messages.code`; integer, required)
   - `message` (`Accounts_listAccountOrganizations.response.200.messages.message`; string, required)
-- `result` (`Accounts_listAccountOrganizations.response.200.result`; array of object, required)
+- `success` (`Accounts_listAccountOrganizations.response.200.success`; boolean, required) — Whether the API call was successful.
+  - one of `true`
+- `result` (`Accounts_listAccountOrganizations.response.200.result`; array of object, required) — Organizations containing the account, ordered from root to immediate parent.
   - `create_time` (`Accounts_listAccountOrganizations.response.200.result.create_time`; string, required)
     - format: `date-time`
   - `id` (`Accounts_listAccountOrganizations.response.200.result.id`; string, required)
@@ -145,8 +147,6 @@ The request has succeeded.
     - `business_name` (`Accounts_listAccountOrganizations.response.200.result.profile.business_name`; string, required)
     - `business_phone` (`Accounts_listAccountOrganizations.response.200.result.profile.business_phone`; string, required)
     - `external_metadata` (`Accounts_listAccountOrganizations.response.200.result.profile.external_metadata`; string, required)
-- `success` (`Accounts_listAccountOrganizations.response.200.success`; boolean, required)
-  - one of `true`
 
 ### 4XX
 
@@ -173,15 +173,15 @@ The request failed due to a client error.
 }
 ```
 
-- `errors` (`Accounts_listAccountOrganizations.response.4XX.errors`; array of object, required)
+- `errors` (`Accounts_listAccountOrganizations.response.4XX.errors`; array of object, required) — Errors returned by the API call.
   - `code` (`Accounts_listAccountOrganizations.response.4XX.errors.code`; integer, required)
   - `message` (`Accounts_listAccountOrganizations.response.4XX.errors.message`; string, required)
-- `messages` (`Accounts_listAccountOrganizations.response.4XX.messages`; array of object, required)
+- `messages` (`Accounts_listAccountOrganizations.response.4XX.messages`; array of object, required) — Informational messages returned by the API call.
   - `code` (`Accounts_listAccountOrganizations.response.4XX.messages.code`; integer, required)
   - `message` (`Accounts_listAccountOrganizations.response.4XX.messages.message`; string, required)
-- `success` (`Accounts_listAccountOrganizations.response.4XX.success`; boolean, required)
+- `success` (`Accounts_listAccountOrganizations.response.4XX.success`; boolean, required) — Whether the API call was successful.
   - one of `false`
-- `result` (`Accounts_listAccountOrganizations.response.4XX.result`; object, optional, nullable)
+- `result` (`Accounts_listAccountOrganizations.response.4XX.result`; object, optional, nullable) — Response payload, null when the request fails.
 
 ### 5XX
 
@@ -208,15 +208,15 @@ The request failed due to a server error.
 }
 ```
 
-- `errors` (`Accounts_listAccountOrganizations.response.5XX.errors`; array of object, required)
+- `errors` (`Accounts_listAccountOrganizations.response.5XX.errors`; array of object, required) — Errors returned by the API call.
   - `code` (`Accounts_listAccountOrganizations.response.5XX.errors.code`; integer, required)
   - `message` (`Accounts_listAccountOrganizations.response.5XX.errors.message`; string, required)
-- `messages` (`Accounts_listAccountOrganizations.response.5XX.messages`; array of object, required)
+- `messages` (`Accounts_listAccountOrganizations.response.5XX.messages`; array of object, required) — Informational messages returned by the API call.
   - `code` (`Accounts_listAccountOrganizations.response.5XX.messages.code`; integer, required)
   - `message` (`Accounts_listAccountOrganizations.response.5XX.messages.message`; string, required)
-- `success` (`Accounts_listAccountOrganizations.response.5XX.success`; boolean, required)
+- `success` (`Accounts_listAccountOrganizations.response.5XX.success`; boolean, required) — Whether the API call was successful.
   - one of `false`
-- `result` (`Accounts_listAccountOrganizations.response.5XX.result`; object, optional, nullable)
+- `result` (`Accounts_listAccountOrganizations.response.5XX.result`; object, optional, nullable) — Response payload, null when the request fails.
 
 
 Source: https://docs.cf-api-docs.workers.dev/api/accounts/organizations/methods/list/index.md

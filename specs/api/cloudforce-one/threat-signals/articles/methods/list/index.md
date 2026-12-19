@@ -42,8 +42,8 @@ Accepted token permissions (at least one required): `Cloudforce One Write`, `Clo
   - example: `["550e8400-e29b-41d4-a716-446655440000"]`
 - `tag_category_id` (`rssArticleList.query.tag_category_id`; array of string, optional) — Repeatable tag-category UUID filter. An article matches any selected category; when tag_id is also present, the tag and category groups are ANDed.
   - example: `["660e8400-e29b-41d4-a716-446655440000"]`
-- `tag` (`rssArticleList.query.tag`; string, optional) — Legacy human-readable tag-value filter. Ignored when tag_id is supplied; prefer tag_id.
-- `tag_category` (`rssArticleList.query.tag_category`; string, optional) — Legacy category-name disambiguator for tag. It has no effect without tag; prefer tag_category_id.
+- `tag` (`rssArticleList.query.tag`; string, optional, deprecated) — Legacy human-readable tag-value filter. Ignored when tag_id is supplied; prefer tag_id.
+- `tag_category` (`rssArticleList.query.tag_category`; string, optional, deprecated) — Legacy category-name disambiguator for tag. It has no effect without tag; prefer tag_category_id.
 - `include_total` (`rssArticleList.query.include_total`; boolean, optional) — When true on the first page, count matching articles and return an exact total. Defaults to false; cursor pages do not recalculate totals.
   - default: `false`
 - `search` (`rssArticleList.query.search`; string, optional) — NFC-normalized, trimmed literal substring filter on article titles; ASCII case-insensitive, from 1 to 500 characters.

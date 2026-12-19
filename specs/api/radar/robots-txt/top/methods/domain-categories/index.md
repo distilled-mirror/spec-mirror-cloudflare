@@ -17,13 +17,14 @@ URL: `https://api.cloudflare.com/client/v4/radar/robots_txt/top/domain_categorie
 
 Retrieves the top domain categories by the number of robots.txt files parsed.
 
-Accepted token permissions (at least one required): `User Details Write`, `User Details Read`.
+Accepted token permissions (at least one required): `Radar Read`.
 
 ## Authentication
 
-- `api_email`, apiKey, in header, header `X-Auth-Email`
-- `api_key`, apiKey, in header, header `X-Auth-Key`
+Requires one of the following:
+
 - `api_token`, http bearer, header `Authorization`
+- `api_email`, apiKey, in header, header `X-Auth-Email` **and** `api_key`, apiKey, in header, header `X-Auth-Key`
 
 ## Query parameters
 
@@ -35,7 +36,7 @@ Accepted token permissions (at least one required): `User Details Write`, `User 
 - `date` (`radar-get-robots-txt-top-domain-categories-by-files-parsed.query.date`; array of string, optional) — Filters results by the specified array of dates.
   - example: `"2022-09-19"`
 - `format` (`radar-get-robots-txt-top-domain-categories-by-files-parsed.query.format`; string, optional) — Format in which results will be returned.
-  - one of `"JSON"`, `"CSV"` · example: `"json"`
+  - one of `"JSON"`, `"CSV"` · example: `"JSON"`
 
 ## Code samples
 

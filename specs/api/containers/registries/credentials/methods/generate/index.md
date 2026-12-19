@@ -39,6 +39,8 @@ _Required._
   - minimum: `1`
 - `permissions` (`generateImageRegistryCredentials.permissions`; array of string, optional) — The permissions for Cloudflare managed registry credentials. Required for managed registries. Cloudflare ignores this value for external registries.
   - one of `"pull"`, `"push"`, `"list"`
+- `service` (`generateImageRegistryCredentials.service`; string, optional) — A name for the workload that uses Cloudflare managed registry credentials, so that its credentials can be revoked together. Must be a single DNS label of at most 63 lowercase letters, digits, and hyphens. The `cf-` prefix is reserved. For external registries, Cloudflare validates the value and then ignores it.
+  - maxLength: `63` · pattern: `^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$`
 
 ## Example request
 
@@ -47,7 +49,8 @@ _Required._
   "expiration_minutes": 1,
   "permissions": [
     "pull"
-  ]
+  ],
+  "service": "string"
 }
 ```
 

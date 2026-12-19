@@ -24,8 +24,10 @@ Observability API
 - [Issues](https://docs.cf-api-docs.workers.dev/api/observability/issues/)
 - [Telemetry](https://docs.cf-api-docs.workers.dev/api/observability/telemetry/)
 - [Metrics Export](https://docs.cf-api-docs.workers.dev/api/observability/metrics-export/)
+- [Config](https://docs.cf-api-docs.workers.dev/api/observability/config/)
 - [Tracing](https://docs.cf-api-docs.workers.dev/api/observability/tracing/)
 - [Usage Limit](https://docs.cf-api-docs.workers.dev/api/observability/usage-limit/)
+- [Datasets](https://docs.cf-api-docs.workers.dev/api/observability/datasets/)
 - [Queries](https://docs.cf-api-docs.workers.dev/api/observability/queries/)
 - [Shared Queries](https://docs.cf-api-docs.workers.dev/api/observability/shared-queries/)
 

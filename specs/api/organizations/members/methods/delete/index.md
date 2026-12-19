@@ -24,9 +24,9 @@ Delete a membership to a particular Organization.
 
 ## Path parameters
 
-- `organization_id` (`Members_delete.path.organization_id`; string, required)
+- `organization_id` (`Members_delete.path.organization_id`; string, required) — The ID of the organization containing the membership.
   - pattern: `^[a-f0-9]{32}$` · example: `"a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8"`
-- `member_id` (`Members_delete.path.member_id`; string, required) — Organization Member ID
+- `member_id` (`Members_delete.path.member_id`; string, required) — The ID of the organization membership to delete.
   - pattern: `^[a-f0-9]{32}$` · example: `"a7b9c3d2e8f4a1b5c6d0e9f2a3b7c4d8"`
 
 ## Code samples
@@ -93,21 +93,21 @@ The request has succeeded.
       "message": "string"
     }
   ],
+  "success": true,
   "result": {
     "id": "string"
-  },
-  "success": true
+  }
 }
 ```
 
-- `errors` (`Members_delete.response.200.errors`; array of object, required)
-- `messages` (`Members_delete.response.200.messages`; array of object, required)
+- `errors` (`Members_delete.response.200.errors`; array of object, required) — Errors returned by the API call. Always empty on success.
+- `messages` (`Members_delete.response.200.messages`; array of object, required) — Informational messages returned by the API call.
   - `code` (`Members_delete.response.200.messages.code`; integer, required)
   - `message` (`Members_delete.response.200.messages.message`; string, required)
-- `result` (`Members_delete.response.200.result`; object, required)
-  - `id` (`Members_delete.response.200.result.id`; string, required)
-- `success` (`Members_delete.response.200.success`; boolean, required)
+- `success` (`Members_delete.response.200.success`; boolean, required) — Whether the API call was successful.
   - one of `true`
+- `result` (`Members_delete.response.200.result`; object, required) — Result containing the deleted organization membership ID.
+  - `id` (`Members_delete.response.200.result.id`; string, required)
 
 ### 4XX
 
@@ -134,15 +134,15 @@ The request failed due to a client error.
 }
 ```
 
-- `errors` (`Members_delete.response.4XX.errors`; array of object, required)
+- `errors` (`Members_delete.response.4XX.errors`; array of object, required) — Errors returned by the API call.
   - `code` (`Members_delete.response.4XX.errors.code`; integer, required)
   - `message` (`Members_delete.response.4XX.errors.message`; string, required)
-- `messages` (`Members_delete.response.4XX.messages`; array of object, required)
+- `messages` (`Members_delete.response.4XX.messages`; array of object, required) — Informational messages returned by the API call.
   - `code` (`Members_delete.response.4XX.messages.code`; integer, required)
   - `message` (`Members_delete.response.4XX.messages.message`; string, required)
-- `success` (`Members_delete.response.4XX.success`; boolean, required)
+- `success` (`Members_delete.response.4XX.success`; boolean, required) — Whether the API call was successful.
   - one of `false`
-- `result` (`Members_delete.response.4XX.result`; object, optional, nullable)
+- `result` (`Members_delete.response.4XX.result`; object, optional, nullable) — Response payload, null when the request fails.
 
 ### 5XX
 
@@ -169,15 +169,15 @@ The request failed due to a server error.
 }
 ```
 
-- `errors` (`Members_delete.response.5XX.errors`; array of object, required)
+- `errors` (`Members_delete.response.5XX.errors`; array of object, required) — Errors returned by the API call.
   - `code` (`Members_delete.response.5XX.errors.code`; integer, required)
   - `message` (`Members_delete.response.5XX.errors.message`; string, required)
-- `messages` (`Members_delete.response.5XX.messages`; array of object, required)
+- `messages` (`Members_delete.response.5XX.messages`; array of object, required) — Informational messages returned by the API call.
   - `code` (`Members_delete.response.5XX.messages.code`; integer, required)
   - `message` (`Members_delete.response.5XX.messages.message`; string, required)
-- `success` (`Members_delete.response.5XX.success`; boolean, required)
+- `success` (`Members_delete.response.5XX.success`; boolean, required) — Whether the API call was successful.
   - one of `false`
-- `result` (`Members_delete.response.5XX.result`; object, optional, nullable)
+- `result` (`Members_delete.response.5XX.result`; object, optional, nullable) — Response payload, null when the request fails.
 
 
 Source: https://docs.cf-api-docs.workers.dev/api/organizations/members/methods/delete/index.md

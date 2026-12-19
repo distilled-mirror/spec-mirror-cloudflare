@@ -17,13 +17,14 @@ URL: `https://api.cloudflare.com/client/v4/radar/agent_readiness/summary/{dimens
 
 Returns a summary of AI agent readiness scores across scanned domains, grouped by the specified dimension. Data is sourced from weekly bulk scans. All values are raw domain counts.
 
-Accepted token permissions (at least one required): `User Details Write`, `User Details Read`.
+Accepted token permissions (at least one required): `Radar Read`.
 
 ## Authentication
 
-- `api_email`, apiKey, in header, header `X-Auth-Email`
-- `api_key`, apiKey, in header, header `X-Auth-Key`
+Requires one of the following:
+
 - `api_token`, http bearer, header `Authorization`
+- `api_email`, apiKey, in header, header `X-Auth-Email` **and** `api_key`, apiKey, in header, header `X-Auth-Key`
 
 ## Path parameters
 
@@ -38,7 +39,7 @@ Accepted token permissions (at least one required): `User Details Write`, `User 
   - example: `["News & Media"]`
 - `name` (`radar-get-agent-readiness-summary.query.name`; array of string, optional) — Array of names used to label the series in the response.
 - `format` (`radar-get-agent-readiness-summary.query.format`; string, optional) — Format in which results will be returned.
-  - one of `"JSON"`, `"CSV"` · example: `"json"`
+  - one of `"JSON"`, `"CSV"` · example: `"JSON"`
 
 ## Code samples
 

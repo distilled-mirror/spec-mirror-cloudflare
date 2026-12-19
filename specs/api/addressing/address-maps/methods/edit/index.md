@@ -231,8 +231,8 @@ Update Address Map response failure
     }
   ],
   "messages": [],
-  "success": false,
-  "result": null
+  "result": null,
+  "success": false
 }
 ```
 
@@ -240,10 +240,10 @@ Update Address Map response failure
   - minLength: `1` · example: `[{"code":7003,"message":"No route for the URI"}]`
 - `messages` (`ip-address-management-address-maps-update-address-map.response.4XX.messages`; array of object, required)
   - example: `[]`
-- `success` (`ip-address-management-address-maps-update-address-map.response.4XX.success`; boolean, required) — Whether the API call was successful.
-  - one of `false` · example: `false`
 - `result` (`ip-address-management-address-maps-update-address-map.response.4XX.result`; object, required, nullable)
   - one of `null`
+- `success` (`ip-address-management-address-maps-update-address-map.response.4XX.success`; boolean, required) — Whether the API call was successful.
+  - one of `false` · example: `false`
 
 
 Source: https://docs.cf-api-docs.workers.dev/api/addressing/address-maps/methods/edit/index.md

@@ -33,8 +33,8 @@ _Required._
 
 - `base64` (`pages-assets-upload.base64`; boolean, required) — Whether value is base64 encoded.
   - example: `true`
-- `key` (`pages-assets-upload.key`; string, required) — File content hash used as the object key in the Pages asset store.
-  - example: `"b026324c6904b2a9cb4b88d6d61c81d1"`
+- `key` (`pages-assets-upload.key`; string, required) — The first 32 lowercase hex characters of `BLAKE3(base64(file bytes) + extension)`. Use the file extension without its leading dot, or the empty string for a file without an extension. Reuse this ID in `check-missing`, `upload`, `upsert-hashes`, and the deployment `manifest`. This example is for `hello.txt` containing `Hello, World!` with no trailing newline.
+  - example: `"7d210d8a1c7bde2e87e5d0e0a8d701ba"`
 - `metadata` (`pages-assets-upload.metadata`; object, required)
   - `contentType` (`pages-assets-upload.metadata.contentType`; string, required) — MIME type for the uploaded file.
     - example: `"text/plain"`
@@ -47,7 +47,7 @@ _Required._
 [
   {
     "base64": true,
-    "key": "b026324c6904b2a9cb4b88d6d61c81d1",
+    "key": "7d210d8a1c7bde2e87e5d0e0a8d701ba",
     "metadata": {
       "contentType": "text/plain"
     },
@@ -64,7 +64,7 @@ _Required._
 curl -X POST https://api.cloudflare.com/client/v4/pages/assets/upload \
     -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
     -H 'Content-Type: application/json' \
-    -d '[{"base64":true,"key":"b026324c6904b2a9cb4b88d6d61c81d1","metadata":{"contentType":"text/plain"},"value":"SGVsbG8sIFdvcmxkIQ=="}]'
+    -d '[{"base64":true,"key":"7d210d8a1c7bde2e87e5d0e0a8d701ba","metadata":{"contentType":"text/plain"},"value":"SGVsbG8sIFdvcmxkIQ=="}]'
 ```
 
 ### TypeScript

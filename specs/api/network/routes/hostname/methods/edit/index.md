@@ -15,7 +15,7 @@ Path: API Reference › Network › Routes › Hostname
 
 URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/zerotrust/routes/hostname/{hostname_route_id}`
 
-Updates a hostname route.
+Updates a hostname route in place. If `match_type` is omitted, the existing match type is preserved.
 
 Accepted token permissions (at least one required): `Cloudflare One Networks Write`, `Cloudflare Tunnel Write`.
 
@@ -40,8 +40,10 @@ _Required._
 
 - `comment` (`zero-trust-networks-route-hostname-update.comment`; string, optional) — An optional description of the hostname route.
   - default: `""` · example: `"example comment"`
-- `hostname` (`zero-trust-networks-route-hostname-update.hostname`; string, optional) — The hostname of the route.
+- `hostname` (`zero-trust-networks-route-hostname-update.hostname`; string, optional) — The hostname of the route. Exact routes require a canonical lowercase ASCII/Punycode hostname, without a trailing dot or wildcards. Suffix routes normalize the hostname when it is written.
   - example: `"office-1.local"`
+- `match_type` (`zero-trust-networks-route-hostname-update.match_type`; string, optional) — Whether the route matches only its hostname (`exact`) or also all of its subdomains (`suffix`). Routes created before match types were introduced use `suffix`.
+  - one of `"suffix"`, `"exact"` · example: `"suffix"`
 - `tunnel_id` (`zero-trust-networks-route-hostname-update.tunnel_id`; string, optional) — UUID of the tunnel.
   - format: `uuid` · maxLength: `36` · example: `"f70ff985-a4ef-4643-bbbc-4a0ed4fc8415"`
 
@@ -51,6 +53,7 @@ _Required._
 {
   "comment": "example comment",
   "hostname": "office-1.local",
+  "match_type": "suffix",
   "tunnel_id": "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415"
 }
 ```
@@ -69,7 +72,7 @@ cf network routes hostname edit <hostname-route-id>
 curl -X PATCH https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/zerotrust/routes/hostname/$HOSTNAME_ROUTE_ID \
     -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
     -H 'Content-Type: application/json' \
-    -d '{"comment":"example comment","hostname":"office-1.local","tunnel_id":"f70ff985-a4ef-4643-bbbc-4a0ed4fc8415"}'
+    -d '{"comment":"example comment","hostname":"office-1.local","match_type":"suffix","tunnel_id":"f70ff985-a4ef-4643-bbbc-4a0ed4fc8415"}'
 ```
 
 ### TypeScript
@@ -170,6 +173,7 @@ Update hostname route response
     "deleted_at": "2009-11-10T23:00:00.000000Z",
     "hostname": "office-1.local",
     "id": "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415",
+    "match_type": "suffix",
     "tun_type": "cfd_tunnel",
     "tunnel_id": "f70ff985-a4ef-4643-bbbc-4a0ed4fc8415",
     "tunnel_name": "api-tunnel"
@@ -197,15 +201,17 @@ Update hostname route response
     - format: `date-time` · example: `"2021-01-25T18:22:34.317854Z"`
   - `deleted_at` (`zero-trust-networks-route-hostname-update.response.200.result.deleted_at`; string, optional) — Timestamp of when the resource was deleted. If `null`, the resource has not been deleted.
     - format: `date-time` · example: `"2009-11-10T23:00:00.000000Z"`
-  - `hostname` (`zero-trust-networks-route-hostname-update.response.200.result.hostname`; string, optional) — The hostname of the route.
+  - `hostname` (`zero-trust-networks-route-hostname-update.response.200.result.hostname`; string, optional) — The hostname of the route. Exact routes require a canonical lowercase ASCII/Punycode hostname, without a trailing dot or wildcards. Suffix routes normalize the hostname when it is written.
     - example: `"office-1.local"`
   - `id` (`zero-trust-networks-route-hostname-update.response.200.result.id`; string, optional) — The hostname route ID.
     - format: `uuid` · example: `"f70ff985-a4ef-4643-bbbc-4a0ed4fc8415"`
+  - `match_type` (`zero-trust-networks-route-hostname-update.response.200.result.match_type`; string, optional) — Whether the route matches only its hostname (`exact`) or also all of its subdomains (`suffix`). Routes created before match types were introduced use `suffix`.
+    - one of `"suffix"`, `"exact"` · example: `"suffix"`
   - `tun_type` (`zero-trust-networks-route-hostname-update.response.200.result.tun_type`; string, optional) — The type of tunnel.
     - one of `"cfd_tunnel"`, `"warp_connector"` · example: `"cfd_tunnel"`
   - `tunnel_id` (`zero-trust-networks-route-hostname-update.response.200.result.tunnel_id`; string, optional) — UUID of the tunnel.
     - format: `uuid` · maxLength: `36` · example: `"f70ff985-a4ef-4643-bbbc-4a0ed4fc8415"`
-  - `tunnel_name` (`zero-trust-networks-route-hostname-update.response.200.result.tunnel_name`; string, optional) — A user-friendly name for a tunnel.
+  - `tunnel_name` (`zero-trust-networks-route-hostname-update.response.200.result.tunnel_name`; string, optional) — The name of the tunnel the route points to. Returned only by the list and resolve operations.
     - example: `"api-tunnel"`
 - `success` (`zero-trust-networks-route-hostname-update.response.200.success`; boolean, required) — Whether the API call was successful
   - one of `true` · example: `true`

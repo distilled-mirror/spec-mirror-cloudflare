@@ -855,8 +855,6 @@ A ruleset response.
             - one of `"none"`, `"standard"` · example: `"standard"`
           - `rocket_loader` (`rulesets_SetConfigRule.action_parameters.rocket_loader`; boolean, optional) — Whether to enable Rocket Loader.
             - example: `true`
-          - `search_for_agents` (`rulesets_SetConfigRule.action_parameters.search_for_agents`; boolean, optional) — Whether to enable Search for Agents. Does not provision or link an AI Search instance. Configure an AI Search instance for the hostname separately.
-            - example: `true`
           - `security_level` (`rulesets_SetConfigRule.action_parameters.security_level`; string, optional) — The Security Level to configure.
             - one of `"off"`, `"essentially_off"`, `"low"`, `"medium"`, `"high"`, `"under_attack"` · example: `"off"`
           - `server_side_excludes` (`rulesets_SetConfigRule.action_parameters.server_side_excludes`; boolean, optional) — Whether to enable Server-Side Excludes.
@@ -865,9 +863,11 @@ A ruleset response.
             - one of `"off"`, `"flexible"`, `"full"`, `"strict"`, `"origin_pull"` · example: `"off"`
           - `sxg` (`rulesets_SetConfigRule.action_parameters.sxg`; boolean, optional, deprecated) — Whether to enable Signed Exchanges (SXG).
             - example: `true`
+          - `webmcp_default_packs` (`rulesets_SetConfigRule.action_parameters.webmcp_default_packs`; boolean, optional) — Whether to use the WebMCP bridge's built-in default tool packs for matching requests, overriding any pack selection. Cannot be combined with webmcp_packs. Does not enable the WebMCP bridge itself.
+            - one of `true`
           - `webmcp_enabled` (`rulesets_SetConfigRule.action_parameters.webmcp_enabled`; boolean, optional) — Whether to serve the WebMCP bridge script, which exposes the page's tools to browser AI agents.
             - example: `true`
-          - `webmcp_packs` (`rulesets_SetConfigRule.action_parameters.webmcp_packs`; array of string, optional) — Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.
+          - `webmcp_packs` (`rulesets_SetConfigRule.action_parameters.webmcp_packs`; array of string, optional) — Bundled WebMCP tool packs to activate for matching requests. An empty array disables all packs; unlike the zone setting, it does not restore the default packs. Use webmcp_default_packs to restore them. Omitting this parameter leaves the pack selection unchanged. Does not enable the WebMCP bridge itself.
             - maxLength: `128` · minLength: `1` · pattern: `^[A-Za-z0-9._:/@-]+$` · example: `["c2pa","mcp-server-client"]`
         - `description` (`rulesets_SetConfigRule.description`; string, optional)
           - example: `"Configure settings for the request and response."`

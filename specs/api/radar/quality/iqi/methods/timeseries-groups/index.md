@@ -17,18 +17,19 @@ URL: `https://api.cloudflare.com/client/v4/radar/quality/iqi/timeseries_groups`
 
 Retrieves a time series (percentiles) of bandwidth, latency, or DNS response time from the Radar Internet Quality Index (IQI).
 
-Accepted token permissions (at least one required): `User Details Write`, `User Details Read`.
+Accepted token permissions (at least one required): `Radar Read`.
 
 ## Authentication
 
-- `api_email`, apiKey, in header, header `X-Auth-Email`
-- `api_key`, apiKey, in header, header `X-Auth-Key`
+Requires one of the following:
+
 - `api_token`, http bearer, header `Authorization`
+- `api_email`, apiKey, in header, header `X-Auth-Email` **and** `api_key`, apiKey, in header, header `X-Auth-Key`
 
 ## Query parameters
 
 - `metric` (`radar-get-quality-index-timeseries-group.query.metric`; string, required) — Defines which metric to return (bandwidth, latency, or DNS response time).
-  - one of `"BANDWIDTH"`, `"DNS"`, `"LATENCY"` · example: `"latency"`
+  - one of `"BANDWIDTH"`, `"DNS"`, `"LATENCY"` · example: `"LATENCY"`
 - `aggInterval` (`radar-get-quality-index-timeseries-group.query.aggInterval`; string, optional) — Aggregation interval of the results (e.g., in 15 minutes or 1 hour intervals). Refer to [Aggregation intervals](https://developers.cloudflare.com/radar/concepts/aggregation-intervals/). When omitted, the interval is auto-selected from the requested date range; finer intervals are only available for shorter ranges. If the requested interval is too granular for the date range, the request is rejected.
   - one of `"15m"`, `"1h"`, `"1d"`, `"1w"` · example: `"1h"`
 - `name` (`radar-get-quality-index-timeseries-group.query.name`; array of string, optional) — Array of names used to label the series in the response.
@@ -46,7 +47,7 @@ Accepted token permissions (at least one required): `User Details Write`, `User 
   - example: `"EU,NA"`
 - `interpolation` (`radar-get-quality-index-timeseries-group.query.interpolation`; boolean, optional) — Enables interpolation for all series (using the average).
 - `format` (`radar-get-quality-index-timeseries-group.query.format`; string, optional) — Format in which results will be returned.
-  - one of `"JSON"`, `"CSV"` · example: `"json"`
+  - one of `"JSON"`, `"CSV"` · example: `"JSON"`
 
 ## Code samples
 

@@ -11,9 +11,9 @@ version: "2027-04-01.air"
 
 Path: API Reference › Observability › Agents › Traces
 
-`GET /accounts/{account_id}/workers/observability/agents/traces/{traceId}`
+`GET /accounts/{account_id}/observability/agents/traces/{traceId}`
 
-URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/workers/observability/agents/traces/{traceId}`
+URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/observability/agents/traces/{traceId}`
 
 Returns the summary of one Trace with Agent activity, with the same fields as the Trace list. Searches the full 7-day retention unless from or to narrow it. List the Trace's Agent spans with /agents/traces/{traceId}/events.
 
@@ -43,16 +43,10 @@ Requires one of the following:
 
 ## Code samples
 
-### cf CLI
-
-```cf
-cf o11y agents traces get <traceId>
-```
-
 ### curl
 
 ```bash
-curl https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/workers/observability/agents/traces/$TRACEID \
+curl https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/observability/agents/traces/$TRACEID \
     -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN"
 ```
 

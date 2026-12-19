@@ -389,6 +389,7 @@ Integration updated successfully.
       },
       "link": "https://example.cloudflare.com/authorize"
     },
+    "can_remediate": true,
     "config": {},
     "created": "2025-01-01T00:00:00Z",
     "credentials_expiry": "2026-01-01T00:00:00Z",
@@ -456,6 +457,7 @@ Integration updated successfully.
   - `authorization_link` (`update_integration_v2.response.200.result.authorization_link`; object, required, nullable) — Authorization link for the integration.
     - `components` (`update_integration_v2.response.200.result.authorization_link.components`; object, required, nullable)
     - `link` (`update_integration_v2.response.200.result.authorization_link.link`; string, required, nullable)
+  - `can_remediate` (`update_integration_v2.response.200.result.can_remediate`; boolean, required) — Whether the integration has auto remediation enabled, so a user can remediate findings.
   - `config` (`update_integration_v2.response.200.result.config`; object, required) — Vendor-specific integration configuration.
     - `gitlab` (`update_integration_v2.response.200.result.config.gitlab`; object, optional) — GitLab-specific configuration. Present only for GitLab integrations.
       - `groups` (`update_integration_v2.response.200.result.config.gitlab.groups`; array of object, required) — Selected top-level GitLab groups.

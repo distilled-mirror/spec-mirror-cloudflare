@@ -150,8 +150,6 @@ Requires one of the following:
   - maximum: `60000` · minimum: `0`
 - `retry_max_attempts` (`aig-config-update-gateway.retry_max_attempts`; integer, optional, nullable) — Maximum number of retry attempts for failed requests (1-5)
   - maximum: `5` · minimum: `1`
-- `secret_name_format` (`aig-config-update-gateway.secret_name_format`; string, optional) — The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Without it, a new gateway gets the account's default. An update that changes it switches the names the gateway reads; nothing is renamed, so every secret the gateway reads must already exist under its new name, and the old secrets stay until you delete them. A switch is refused while the gateway has provider configs for custom providers: delete them, switch, then add them again. Only an account-wide token can switch a gateway to `id`. `internal_id` is not available to every account yet.
-  - one of `"id"`, `"internal_id"`
 - `spend_limits` (`aig-config-update-gateway.spend_limits`; object, optional, nullable)
   - `enabled` (`aig-config-update-gateway.spend_limits.enabled`; boolean, optional)
     - default: `false`
@@ -262,7 +260,6 @@ Requires one of the following:
   "retry_backoff": "constant",
   "retry_delay": 60000,
   "retry_max_attempts": 1,
-  "secret_name_format": "id",
   "spend_limits": {
     "enabled": false,
     "rules": []
@@ -621,7 +618,7 @@ Returns the updated Object
     - minimum: `0`
   - `rate_limiting_limit` (`aig-config-update-gateway.response.200.result.rate_limiting_limit`; integer, required, nullable)
     - minimum: `0`
-  - `secret_name_format` (`aig-config-update-gateway.response.200.result.secret_name_format`; string, required) — The naming scheme of the Secrets Store secrets this gateway reads. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. Without it, a new gateway gets the account's default. An update that changes it switches the names the gateway reads; nothing is renamed, so every secret the gateway reads must already exist under its new name, and the old secrets stay until you delete them. A switch is refused while the gateway has provider configs for custom providers: delete them, switch, then add them again. Only an account-wide token can switch a gateway to `id`. `internal_id` is not available to every account yet.
+  - `secret_name_format` (`aig-config-update-gateway.response.200.result.secret_name_format`; string, required) — The naming scheme of the Secrets Store secrets this gateway reads, which every gateway in the account shares. `id`: names start with the gateway's `id` and `_`, for example `my-gateway_openai_default`. `internal_id`: names start with `cf-aig-`, the gateway's internal ID and `-`, for example `cf-aig-59bbdef5-49fc-4cc1-a2bc-ea6c027dc7b9-openai-default`, and a custom provider's keys are named by its `id`. An account that created gateways before `internal_id` existed keeps `id`; a new account can start on `internal_id`.
     - one of `"id"`, `"internal_id"`
   - `authentication` (`aig-config-update-gateway.response.200.result.authentication`; boolean, optional) — Require authentication for gateway access. New gateways must have authentication enabled. Once enabled, authentication cannot be disabled.
   - `byok_only` (`aig-config-update-gateway.response.200.result.byok_only`; boolean, optional) — Requires customer-provided provider credentials and prevents fallback to Unified Billing.

@@ -38,7 +38,7 @@ _Required._
 
 Query your observability events, requests, and traces to build visualizations and identify insights.
 
-- `queryId` (`telemetry.query.queryId`; string, required) — Identifier for the query. When parameters are omitted, this ID is used to load a previously saved query's parameters. When providing parameters inline, pass any identifier (e.g. an ad-hoc ID).
+- `queryId` (`telemetry.query.queryId`; string, required) — Identifier for the query. Always required, including for ad-hoc queries that provide parameters inline. When parameters are omitted, this ID is used to load a previously saved query's parameters. When providing parameters inline, pass any identifier (e.g. an ad-hoc ID); it is not used to look up a saved query.
 - `timeframe` (`telemetry.query.timeframe`; object, required) — Timeframe for the query using Unix timestamps in milliseconds. 'from' must be earlier than 'to'. Narrower timeframes produce faster responses and more specific results.
   - `from` (`telemetry.query.timeframe.from`; integer, required) — Start timestamp for the query timeframe. Unix timestamp in milliseconds
     - maximum: `253402300799999` · minimum: `0`
@@ -111,7 +111,7 @@ Query your observability events, requests, and traces to build visualizations an
   - `groupBys` (`telemetry.query.parameters.groupBys`; array of object, optional) — Fields to group calculation results by. Only applicable when the query view is 'calculations'. Produces per-group aggregate values.
     - `type` (`telemetry.query.parameters.groupBys.type`; string, required) — Data type of the group-by field.
       - one of `"string"`, `"number"`, `"boolean"`
-    - `value` (`telemetry.query.parameters.groupBys.value`; string, required) — Field name to group results by (e.g. $metadata.service, $metadata.statusCode).
+    - `value` (`telemetry.query.parameters.groupBys.value`; string, required) — Field name to group results by (e.g. $metadata.service, $metadata.statusCode). Group-bys name the field with `value`, not `key` as filters, calculations and havings do.
   - `havings` (`telemetry.query.parameters.havings`; array of object, optional) — Post-aggregation filters applied to calculation results. Use to filter groups after aggregation (e.g. only groups where count > 100).
     - `key` (`telemetry.query.parameters.havings.key`; string, required) — Calculation alias or operator to filter on after aggregation.
     - `operation` (`telemetry.query.parameters.havings.operation`; string, required) — Numeric comparison operator: eq, neq, gt, gte, lt, lte.
@@ -855,9 +855,9 @@ Successful request
               - `value` (`workers-observability_filter_leaf.value`; any of, optional) — Comparison value. Must match actual values in your data — verify with the values endpoint. Ensure the value type (string/number/boolean) matches the field type. String comparisons are case-sensitive. Regex uses RE2 syntax (no lookaheads/lookbehinds).
                 - any of the following: `string`, `number`, `boolean`
         - `groupBys` (`telemetry.query.response.200.result.run.query.parameters.groupBys`; array of object, optional) — Define how to group the results of the query.
-          - `type` (`telemetry.query.response.200.result.run.query.parameters.groupBys.type`; string, required)
+          - `type` (`telemetry.query.response.200.result.run.query.parameters.groupBys.type`; string, required) — Data type of the group-by field.
             - one of `"string"`, `"number"`, `"boolean"`
-          - `value` (`telemetry.query.response.200.result.run.query.parameters.groupBys.value`; string, required)
+          - `value` (`telemetry.query.response.200.result.run.query.parameters.groupBys.value`; string, required) — Field name to group results by (e.g. $metadata.service, $metadata.statusCode). Group-bys name the field with `value`, not `key` as filters, calculations and havings do.
         - `havings` (`telemetry.query.response.200.result.run.query.parameters.havings`; array of object, optional) — Configure the Having clauses that filter on calculations in the query result.
           - `key` (`telemetry.query.response.200.result.run.query.parameters.havings.key`; string, required)
           - `operation` (`telemetry.query.response.200.result.run.query.parameters.havings.operation`; string, required)

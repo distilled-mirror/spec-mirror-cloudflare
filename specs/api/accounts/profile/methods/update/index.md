@@ -131,15 +131,15 @@ The request failed due to a client error.
 }
 ```
 
-- `errors` (`Accounts_modifyAccountProfile.response.4XX.errors`; array of object, required)
+- `errors` (`Accounts_modifyAccountProfile.response.4XX.errors`; array of object, required) — Errors returned by the API call.
   - `code` (`Accounts_modifyAccountProfile.response.4XX.errors.code`; integer, required)
   - `message` (`Accounts_modifyAccountProfile.response.4XX.errors.message`; string, required)
-- `messages` (`Accounts_modifyAccountProfile.response.4XX.messages`; array of object, required)
+- `messages` (`Accounts_modifyAccountProfile.response.4XX.messages`; array of object, required) — Informational messages returned by the API call.
   - `code` (`Accounts_modifyAccountProfile.response.4XX.messages.code`; integer, required)
   - `message` (`Accounts_modifyAccountProfile.response.4XX.messages.message`; string, required)
-- `success` (`Accounts_modifyAccountProfile.response.4XX.success`; boolean, required)
+- `success` (`Accounts_modifyAccountProfile.response.4XX.success`; boolean, required) — Whether the API call was successful.
   - one of `false`
-- `result` (`Accounts_modifyAccountProfile.response.4XX.result`; object, optional, nullable)
+- `result` (`Accounts_modifyAccountProfile.response.4XX.result`; object, optional, nullable) — Response payload, null when the request fails.
 
 ### 5XX
 
@@ -166,15 +166,15 @@ The request failed due to a server error.
 }
 ```
 
-- `errors` (`Accounts_modifyAccountProfile.response.5XX.errors`; array of object, required)
+- `errors` (`Accounts_modifyAccountProfile.response.5XX.errors`; array of object, required) — Errors returned by the API call.
   - `code` (`Accounts_modifyAccountProfile.response.5XX.errors.code`; integer, required)
   - `message` (`Accounts_modifyAccountProfile.response.5XX.errors.message`; string, required)
-- `messages` (`Accounts_modifyAccountProfile.response.5XX.messages`; array of object, required)
+- `messages` (`Accounts_modifyAccountProfile.response.5XX.messages`; array of object, required) — Informational messages returned by the API call.
   - `code` (`Accounts_modifyAccountProfile.response.5XX.messages.code`; integer, required)
   - `message` (`Accounts_modifyAccountProfile.response.5XX.messages.message`; string, required)
-- `success` (`Accounts_modifyAccountProfile.response.5XX.success`; boolean, required)
+- `success` (`Accounts_modifyAccountProfile.response.5XX.success`; boolean, required) — Whether the API call was successful.
   - one of `false`
-- `result` (`Accounts_modifyAccountProfile.response.5XX.result`; object, optional, nullable)
+- `result` (`Accounts_modifyAccountProfile.response.5XX.result`; object, optional, nullable) — Response payload, null when the request fails.
 
 
 Source: https://docs.cf-api-docs.workers.dev/api/accounts/profile/methods/update/index.md

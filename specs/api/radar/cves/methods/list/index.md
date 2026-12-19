@@ -17,13 +17,14 @@ URL: `https://api.cloudflare.com/client/v4/radar/cves`
 
 Retrieves CVEs, newest first by default, from the CVE List and NVD, with CISA KEV entries. Filters work as in the CVE stats, plus a lead CVSS score range and a published date range. `totalCount` is how many CVEs match.
 
-Accepted token permissions (at least one required): `User Details Write`, `User Details Read`.
+Accepted token permissions (at least one required): `Radar Read`.
 
 ## Authentication
 
-- `api_email`, apiKey, in header, header `X-Auth-Email`
-- `api_key`, apiKey, in header, header `X-Auth-Key`
+Requires one of the following:
+
 - `api_token`, http bearer, header `Authorization`
+- `api_email`, apiKey, in header, header `X-Auth-Email` **and** `api_key`, apiKey, in header, header `X-Auth-Key`
 
 ## Query parameters
 
@@ -52,13 +53,13 @@ Accepted token permissions (at least one required): `User Details Write`, `User 
 - `sortBy` (`radar-get-cves.query.sortBy`; string, optional) — Sorts CVEs by when they were published or by their lead CVSS score. Sorting by score leaves out unscored CVEs.
   - one of `"PUBLISHED"`, `"SCORE"` · default: `"PUBLISHED"` · example: `"SCORE"`
 - `sortOrder` (`radar-get-cves.query.sortOrder`; string, optional) — Sort order.
-  - one of `"ASC"`, `"DESC"` · example: `"desc"`
+  - one of `"ASC"`, `"DESC"` · example: `"DESC"`
 - `limit` (`radar-get-cves.query.limit`; integer, optional) — Limits the number of CVEs returned, up to 100.
   - default: `20` · example: `20`
 - `offset` (`radar-get-cves.query.offset`; integer, optional) — Skips the specified number of CVEs, up to 1,000,000.
   - minimum: `0` · example: `0`
 - `format` (`radar-get-cves.query.format`; string, optional) — Format in which results will be returned.
-  - one of `"JSON"`, `"CSV"` · example: `"json"`
+  - one of `"JSON"`, `"CSV"` · example: `"JSON"`
 
 ## Code samples
 

@@ -17,13 +17,14 @@ URL: `https://api.cloudflare.com/client/v4/radar/bgp/ips/top/ases`
 
 Returns the top-N autonomous systems by announced IP space at the nearest 8-hour RIB boundary at or before the requested date. The snapped boundary is returned as `anchor_ts`.
 
-Accepted token permissions (at least one required): `User Details Write`, `User Details Read`.
+Accepted token permissions (at least one required): `Radar Read`.
 
 ## Authentication
 
-- `api_email`, apiKey, in header, header `X-Auth-Email`
-- `api_key`, apiKey, in header, header `X-Auth-Key`
+Requires one of the following:
+
 - `api_token`, http bearer, header `Authorization`
+- `api_email`, apiKey, in header, header `X-Auth-Email` **and** `api_key`, apiKey, in header, header `X-Auth-Key`
 
 ## Query parameters
 
@@ -36,7 +37,7 @@ Accepted token permissions (at least one required): `User Details Write`, `User 
 - `country` (`radar-get-bgp-ips-top-ases.query.country`; string, optional) — Optional ISO 3166-1 alpha-2 country filter. Omit for global top-N.
   - maxLength: `2` · minLength: `2` · example: `"US"`
 - `format` (`radar-get-bgp-ips-top-ases.query.format`; string, optional) — Format in which results will be returned.
-  - one of `"JSON"`, `"CSV"` · example: `"json"`
+  - one of `"JSON"`, `"CSV"` · example: `"JSON"`
 
 ## Code samples
 

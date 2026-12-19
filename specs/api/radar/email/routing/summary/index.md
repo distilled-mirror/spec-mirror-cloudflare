@@ -13,12 +13,12 @@ Path: API Reference › Radar › Email › Routing
 
 ## Operations
 
-- [Get email ARC validation summary](https://docs.cf-api-docs.workers.dev/api/radar/email/routing/summary/methods/arc/) — `GET /radar/email/routing/summary/arc` (deprecated)
-- [Get email DKIM validation summary](https://docs.cf-api-docs.workers.dev/api/radar/email/routing/summary/methods/dkim/) — `GET /radar/email/routing/summary/dkim` (deprecated)
-- [Get email DMARC validation summary](https://docs.cf-api-docs.workers.dev/api/radar/email/routing/summary/methods/dmarc/) — `GET /radar/email/routing/summary/dmarc` (deprecated)
+- [Get email routing ARC validation summary](https://docs.cf-api-docs.workers.dev/api/radar/email/routing/summary/methods/arc/) — `GET /radar/email/routing/summary/arc` (deprecated)
+- [Get email routing DKIM validation summary](https://docs.cf-api-docs.workers.dev/api/radar/email/routing/summary/methods/dkim/) — `GET /radar/email/routing/summary/dkim` (deprecated)
+- [Get email routing DMARC validation summary](https://docs.cf-api-docs.workers.dev/api/radar/email/routing/summary/methods/dmarc/) — `GET /radar/email/routing/summary/dmarc` (deprecated)
 - [Get email encryption status summary](https://docs.cf-api-docs.workers.dev/api/radar/email/routing/summary/methods/encrypted/) — `GET /radar/email/routing/summary/encrypted` (deprecated)
 - [Get email IP version summary](https://docs.cf-api-docs.workers.dev/api/radar/email/routing/summary/methods/ip-version/) — `GET /radar/email/routing/summary/ip_version` (deprecated)
-- [Get email SPF validation summary](https://docs.cf-api-docs.workers.dev/api/radar/email/routing/summary/methods/spf/) — `GET /radar/email/routing/summary/spf` (deprecated)
+- [Get email routing SPF validation summary](https://docs.cf-api-docs.workers.dev/api/radar/email/routing/summary/methods/spf/) — `GET /radar/email/routing/summary/spf` (deprecated)
 
 
 Source: https://docs.cf-api-docs.workers.dev/api/radar/email/routing/summary/index.md

@@ -89,6 +89,7 @@ Evaluation-only flag definitions.
           "conditions": [
             {
               "attribute": "string",
+              "case_sensitive": true,
               "operator": "equals",
               "value": "string"
             }
@@ -119,6 +120,7 @@ Evaluation-only flag definitions.
           "conditions": [
             {
               "attribute": "string",
+              "case_sensitive": true,
               "operator": "equals",
               "value": "string"
             }

@@ -15,7 +15,8 @@ Path: API Reference › Addressing › Prefixes › Service Bindings
 
 URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/addressing/prefixes/{prefix_id}/bindings/{binding_id}`
 
-Delete a Service Binding
+Delete an eligible CDN or Spectrum service binding. Some legacy bindings cannot be deleted through
+this endpoint. Contact Cloudflare Support to request manual deletion.
 
 Accepted token permissions (at least one required): `IP Prefixes: Write`.
 
@@ -156,7 +157,9 @@ Service Binding deleted
 
 ### 4XX
 
-Delete Service Binding response failure
+If a CDN or Spectrum binding requires manual deletion, this endpoint returns HTTP 400 with error
+code 1003 and message
+`binding_requires_manual_deletion`.
 
 #### Example
 

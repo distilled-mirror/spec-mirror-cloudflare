@@ -28,6 +28,8 @@ AI Gateway API
 - [Model Aliases](https://docs.cf-api-docs.workers.dev/api/ai-gateway/model-aliases/)
 - [Policies](https://docs.cf-api-docs.workers.dev/api/ai-gateway/policies/)
 - [Policy Drafts](https://docs.cf-api-docs.workers.dev/api/ai-gateway/policy-drafts/)
+- [Models](https://docs.cf-api-docs.workers.dev/api/ai-gateway/models/)
+- [Catalog](https://docs.cf-api-docs.workers.dev/api/ai-gateway/catalog/)
 
 
 Source: https://docs.cf-api-docs.workers.dev/api/ai-gateway/index.md

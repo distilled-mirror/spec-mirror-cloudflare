@@ -17,13 +17,14 @@ URL: `https://api.cloudflare.com/client/v4/radar/bots/timeseries`
 
 Retrieves bots HTTP request volume over time.
 
-Accepted token permissions (at least one required): `User Details Write`, `User Details Read`.
+Accepted token permissions (at least one required): `Radar Read`.
 
 ## Authentication
 
-- `api_email`, apiKey, in header, header `X-Auth-Email`
-- `api_key`, apiKey, in header, header `X-Auth-Key`
+Requires one of the following:
+
 - `api_token`, http bearer, header `Authorization`
+- `api_email`, apiKey, in header, header `X-Auth-Email` **and** `api_key`, apiKey, in header, header `X-Auth-Key`
 
 ## Query parameters
 
@@ -48,7 +49,7 @@ Accepted token permissions (at least one required): `User Details Write`, `User 
 - `botKind` (`radar-get-bots-timeseries.query.botKind`; array of string, optional, deprecated) — Filters results by bot kind. Deprecated: the Verified Bot / Signed Agent distinction is being removed.
 - `botVerificationStatus` (`radar-get-bots-timeseries.query.botVerificationStatus`; array of string, optional) — Filters results by bot verification status (Verified vs. Unverified).
 - `format` (`radar-get-bots-timeseries.query.format`; string, optional) — Format in which results will be returned.
-  - one of `"JSON"`, `"CSV"` · example: `"json"`
+  - one of `"JSON"`, `"CSV"` · example: `"JSON"`
 
 ## Code samples
 
