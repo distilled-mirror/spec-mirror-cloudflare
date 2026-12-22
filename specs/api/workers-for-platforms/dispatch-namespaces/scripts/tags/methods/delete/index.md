@@ -157,6 +157,13 @@ Delete script tag.
 }
 ```
 
+Headers:
+
+- `api-version` (`namespace-worker-delete-script-tag.response.200.header.api-version`; string, optional) — The resolved API compatibility date used to serve this request.
+  - pattern: `^\d{4}-\d{2}-\d{2}$`
+
+Body:
+
 Every option has:
 
 - `errors` (`<option>.errors`; array of object, required)

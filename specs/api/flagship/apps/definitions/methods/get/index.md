@@ -144,6 +144,12 @@ Evaluation-only flag definitions.
 }
 ```
 
+Headers:
+
+- `ETag` (`flagship_get_definitions.response.200.header.ETag`; string, optional) — Strong entity tag for the current definitions payload.
+
+Body:
+
 - `flags` (`flagship_get_definitions.response.200.flags`; map of object, required)
 - `metadata` (`flagship_get_definitions.response.200.metadata`; object, required)
   - `version` (`flagship_get_definitions.response.200.metadata.version`; string, required) — Hash of the configuration used for this response.
@@ -159,6 +165,10 @@ Evaluation-only flag definitions.
 ### 304
 
 Definitions have not changed.
+
+Headers:
+
+- `ETag` (`flagship_get_definitions.response.304.header.ETag`; string, optional) — Strong entity tag for the current definitions payload.
 
 ### 400
 

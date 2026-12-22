@@ -54,6 +54,7 @@ Requires one of the following:
 
 ```cf
 cf ai-search move <instance-id> \
+    --source-namespace <source-namespace> \
     --destination-namespace <destination-namespace>
 ```
 
@@ -221,6 +222,13 @@ Instance modified concurrently please retry move; Ai search instance deletion in
   "success": false
 }
 ```
+
+Headers:
+
+- `Retry-After` (`ai-search-move-instance.response.409.header.Retry-After`; string, optional) — Seconds to wait before retrying.
+  - example: `"10"`
+
+Body:
 
 - `errors` (`ai-search-move-instance.response.409.errors`; array\<any of\>, required)
   - every option has:

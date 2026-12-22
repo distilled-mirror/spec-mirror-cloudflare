@@ -250,6 +250,12 @@ Gateway rules could not be checked
 }
 ```
 
+Headers:
+
+- `Retry-After` (`deleteWatermark.response.503.header.Retry-After`; string, required) — Seconds to wait before retrying
+
+Body:
+
 - `errors` (`deleteWatermark.response.503.errors`; array of object, required)
   - `code` (`deleteWatermark.response.503.errors.code`; number, required)
   - `message` (`deleteWatermark.response.503.errors.message`; string, required)

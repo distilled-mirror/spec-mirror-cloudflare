@@ -48,6 +48,7 @@ Requires one of the following:
 
 ```cf
 cf ai-search jobs list \
+    --namespace <namespace> \
     --instance-id <instance-id>
 ```
 

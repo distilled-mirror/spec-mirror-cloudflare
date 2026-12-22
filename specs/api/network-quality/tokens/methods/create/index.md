@@ -229,6 +229,12 @@ Too many authorization token requests
 }
 ```
 
+Headers:
+
+- `Retry-After` (`network-quality-create-authorization-token.response.429.header.Retry-After`; integer, optional) — Seconds remaining before another token can be issued for this eyeball
+
+Body:
+
 - `errors` (`network-quality-create-authorization-token.response.429.errors`; array of object, required)
   - `code` (`network-quality-create-authorization-token.response.429.errors.code`; number, required)
   - `message` (`network-quality-create-authorization-token.response.429.errors.message`; string, required)

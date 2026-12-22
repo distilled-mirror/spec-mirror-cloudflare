@@ -377,6 +377,12 @@ Too Many Requests: Request was rate limited. May include a
 }
 ```
 
+Headers:
+
+- `Retry-After` (`ListContentAssets.response.429.header.Retry-After`; string, optional) — Optional. Indicates how many seconds to wait before retrying.
+
+Body:
+
 - `errors` (`ListContentAssets.response.429.errors`; array of object, required)
   - example: `[]`
   - `code` (`ListContentAssets.response.429.errors.code`; integer, required) — Error or message code.

@@ -317,7 +317,8 @@ Requires one of the following:
 ### cf CLI
 
 ```cf
-cf ai-search create <id>
+cf ai-search create <id> \
+    --namespace <namespace>
 ```
 
 ### curl
@@ -783,6 +784,13 @@ Search for agents hostname used by another namespace; Search for agents requires
 }
 ```
 
+Headers:
+
+- `Retry-After` (`ai-search-namespace-create-instance.response.409.header.Retry-After`; string, optional) — Seconds to wait before retrying.
+  - example: `"10"`
+
+Body:
+
 - `errors` (`ai-search-namespace-create-instance.response.409.errors`; array\<any of\>, required)
   - every option has:
     - `message` (`<option>.message`; string, required)
@@ -816,6 +824,13 @@ Unable to connect to ai search; Ai search temporarily unavailable.
   "success": false
 }
 ```
+
+Headers:
+
+- `Retry-After` (`ai-search-namespace-create-instance.response.503.header.Retry-After`; string, optional) — Seconds to wait before retrying.
+  - example: `"10"`
+
+Body:
 
 - `errors` (`ai-search-namespace-create-instance.response.503.errors`; array\<any of\>, required)
   - every option has:

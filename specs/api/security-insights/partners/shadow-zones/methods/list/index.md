@@ -61,6 +61,13 @@ curl https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/security-center/p
 
 The request was successful. CSV output is available to premium accounts when requested with `Accept: text/csv`.
 
+Headers:
+
+- `X-Collection-Total` (`get-security-center-partner-shadow-zones.response.200.header.X-Collection-Total`; integer, optional) — Total number of items in the collection. Returned with CSV responses.
+  - format: `int64` · minimum: `0`
+- `X-Collection-Truncated` (`get-security-center-partner-shadow-zones.response.200.header.X-Collection-Truncated`; boolean, optional) — Whether the partner reported that the relevant parent asset's child collection was truncated. Returned with CSV responses.
+- `X-Next-Cursor` (`get-security-center-partner-shadow-zones.response.200.header.X-Next-Cursor`; string, optional) — Opaque cursor for the next CSV page. Absent when there are no more results.
+
 #### Body (application/json)
 
 - `errors` (`get-security-center-partner-shadow-zones.response.200.errors`; array of object, required)

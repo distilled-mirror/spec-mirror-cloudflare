@@ -62,6 +62,11 @@ Blob bytes.
 string
 ```
 
+Headers:
+
+- `cache-control` (`artifacts_repos_blob_get.response.200.header.cache-control`; string, optional) — Immutable object cache policy.
+- `content-length` (`artifacts_repos_blob_get.response.200.header.content-length`; integer, optional) — Size of the response body in bytes.
+
 #### Body (application/octet-stream)
 
 Type: `string`

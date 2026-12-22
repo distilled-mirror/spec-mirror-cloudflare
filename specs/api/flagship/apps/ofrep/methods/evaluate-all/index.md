@@ -103,6 +103,12 @@ Evaluation results for every flag.
 }
 ```
 
+Headers:
+
+- `ETag` (`flagship_ofrep_evaluate_flags.response.200.header.ETag`; string, optional) — Strong entity tag over the evaluated results (not the config and context).
+
+Body:
+
 - `flags` (`flagship_ofrep_evaluate_flags.response.200.flags`; array\<any of\>, required) — One entry per flag in the app. A flag with an invalid config is reported as a failure entry.
   - any of the following:
     - `flagship_OfrepEvaluationSuccess`
@@ -143,6 +149,10 @@ Evaluation results for every flag.
 ### 304
 
 Evaluated results have not changed.
+
+Headers:
+
+- `ETag` (`flagship_ofrep_evaluate_flags.response.304.header.ETag`; string, optional) — Strong entity tag over the evaluated results (not the config and context).
 
 ### 400
 

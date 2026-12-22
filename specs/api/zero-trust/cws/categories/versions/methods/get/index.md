@@ -195,6 +195,13 @@ OK
 }
 ```
 
+Headers:
+
+- `Cache-Control` (`cws-get-category-application-version.response.200.header.Cache-Control`; string, optional) — Caching policy for this immutable version.
+- `ETag` (`cws-get-category-application-version.response.200.header.ETag`; string, optional) — Opaque quoted immutable version validator, possibly with a weak-validator prefix.
+
+Body:
+
 - `errors` (`cws-get-category-application-version.response.200.errors`; array of object, required, nullable)
   - `code` (`cws-get-category-application-version.response.200.errors.code`; integer, required)
     - format: `int64`
@@ -288,6 +295,12 @@ Service Unavailable — retry the request after the indicated delay.
   "success": false
 }
 ```
+
+Headers:
+
+- `Retry-After` (`cws-get-category-application-version.response.503.header.Retry-After`; string, optional) — Suggested delay in seconds before retrying.
+
+Body:
 
 - `errors` (`cws-get-category-application-version.response.503.errors`; array of object, required, nullable)
   - `code` (`cws-get-category-application-version.response.503.errors.code`; integer, required)

@@ -58,6 +58,7 @@ Requires one of the following:
 
 ```cf
 cf ai-search items sync <item-id> \
+    --namespace <namespace> \
     --instance-id <instance-id> \
     --next-action <next-action>
 ```
@@ -266,6 +267,13 @@ Monthly ingestion quota exceeded; Monthly storage quota exceeded; Ai search inst
   "success": false
 }
 ```
+
+Headers:
+
+- `Retry-After` (`ai-search-namespace-instance-sync-item.response.429.header.Retry-After`; string, optional) — Seconds to wait before retrying.
+  - example: `"10"`
+
+Body:
 
 - `errors` (`ai-search-namespace-instance-sync-item.response.429.errors`; array\<any of\>, required)
   - every option has:

@@ -143,6 +143,12 @@ Successfully returned extension.
 }
 ```
 
+Headers:
+
+- `ETag` (`registrar-extension-get.response.200.header.ETag`; string, optional) — Opaque identifier for the current version of the response. Send this value in the `If-None-Match` header on subsequent requests to enable conditional GET.
+
+Body:
+
 - `errors` (`registrar-extension-get.response.200.errors`; array of object, required)
   - example: `[]`
   - `code` (`registrar-extension-get.response.200.errors.code`; integer, required)

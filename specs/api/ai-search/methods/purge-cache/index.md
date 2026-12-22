@@ -39,7 +39,8 @@ Requires one of the following:
 ### cf CLI
 
 ```cf
-cf ai-search purge-cache <instance-id>
+cf ai-search purge-cache <instance-id> \
+    --namespace <namespace>
 ```
 
 ### curl
@@ -106,6 +107,13 @@ Ai search temporarily unavailable.
   "success": false
 }
 ```
+
+Headers:
+
+- `Retry-After` (`ai-search-namespace-purge-instance-cache.response.503.header.Retry-After`; string, required) — Seconds to wait before retrying.
+  - example: `"1"`
+
+Body:
 
 - `errors` (`ai-search-namespace-purge-instance-cache.response.503.errors`; array of object, required)
   - `code` (`ai-search-namespace-purge-instance-cache.response.503.errors.code`; number, required)

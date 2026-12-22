@@ -197,6 +197,13 @@ OK
 }
 ```
 
+Headers:
+
+- `Cache-Control` (`cws-get-latest-category-application-version.response.200.header.Cache-Control`; string, optional) — Requires caches to revalidate this mutable latest-version pointer.
+- `ETag` (`cws-get-latest-category-application-version.response.200.header.ETag`; string, optional) — Opaque quoted latest-version validator, possibly with a weak-validator prefix.
+
+Body:
+
 - `errors` (`cws-get-latest-category-application-version.response.200.errors`; array of object, required, nullable)
   - `code` (`cws-get-latest-category-application-version.response.200.errors.code`; integer, required)
     - format: `int64`
@@ -246,6 +253,11 @@ OK
 
 Not Modified - the supplied If-None-Match matches the latest application bundle.
 
+Headers:
+
+- `Cache-Control` (`cws-get-latest-category-application-version.response.304.header.Cache-Control`; string, optional) — Cache revalidation policy.
+- `ETag` (`cws-get-latest-category-application-version.response.304.header.ETag`; string, optional) — Current opaque quoted application version validator, possibly with a weak-validator prefix.
+
 ### 503
 
 Service Unavailable — retry the request after the indicated delay.
@@ -294,6 +306,12 @@ Service Unavailable — retry the request after the indicated delay.
   "success": false
 }
 ```
+
+Headers:
+
+- `Retry-After` (`cws-get-latest-category-application-version.response.503.header.Retry-After`; string, optional) — Suggested delay in seconds before retrying.
+
+Body:
 
 - `errors` (`cws-get-latest-category-application-version.response.503.errors`; array of object, required, nullable)
   - `code` (`cws-get-latest-category-application-version.response.503.errors.code`; integer, required)

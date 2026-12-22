@@ -53,7 +53,8 @@ Requires one of the following:
 ### cf CLI
 
 ```cf
-cf ai-search list
+cf ai-search list \
+    --namespace <namespace>
 ```
 
 ### curl

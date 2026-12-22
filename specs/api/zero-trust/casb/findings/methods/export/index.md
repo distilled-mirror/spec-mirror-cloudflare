@@ -244,6 +244,13 @@ Errors contain code 11024 (`posture.api.rate_limited`).
 }
 ```
 
+Headers:
+
+- `Retry-After` (`CreateFindingExportCSV.response.429.header.Retry-After`; integer, optional) — Number of seconds to wait before retrying the request.
+  - minimum: `1`
+
+Body:
+
 - `errors` (`CreateFindingExportCSV.response.429.errors`; array of object, required)
   - example: `[]`
   - `code` (`CreateFindingExportCSV.response.429.errors.code`; integer, required) — Error or message code.

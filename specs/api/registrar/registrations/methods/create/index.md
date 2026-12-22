@@ -737,6 +737,12 @@ The workflow status will have `state: succeeded` and `completed: true`.
 }
 ```
 
+Headers:
+
+- `Preference-Applied` (`registrar-domain-registration-create.response.201.header.Preference-Applied`; string, optional) — Echoed when the server honored a `Prefer` header.
+
+Body:
+
 - `errors` (`registrar-domain-registration-create.response.201.errors`; array of object, required)
   - example: `[]`
   - `code` (`registrar-domain-registration-create.response.201.errors.code`; integer, required)
@@ -802,6 +808,13 @@ was sent. Poll the URL in `links.self` to track progress.
   "success": true
 }
 ```
+
+Headers:
+
+- `Location` (`registrar-domain-registration-create.response.202.header.Location`; string, optional) — URL of the workflow status resource (same as `links.self`).
+- `Preference-Applied` (`registrar-domain-registration-create.response.202.header.Preference-Applied`; string, optional) — Set to `respond-async` when the server honored the preference.
+
+Body:
 
 - `errors` (`registrar-domain-registration-create.response.202.errors`; array of object, required)
   - example: `[]`

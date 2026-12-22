@@ -501,6 +501,13 @@ The submitter is over an enforced intake rate limit; the report was not created
 }
 ```
 
+Headers:
+
+- `Retry-After` (`SubmitAbuseReport.response.429.header.Retry-After`; integer, optional) — Seconds to wait before the next submission can be accepted.
+  - minimum: `1`
+
+Body:
+
 - `err_code` (`SubmitAbuseReport.response.429.err_code`; string, required) — rate_limited: the submitter is over an enforced intake rate limit for its account or for a reported domain. The report was not created. Retry after the number of seconds in the Retry-After response header.
 - `error_code` (`SubmitAbuseReport.response.429.error_code`; string, required) — rate_limited: the submitter is over an enforced intake rate limit for its account or for a reported domain. The report was not created. Retry after the number of seconds in the Retry-After response header.
 - `msg` (`SubmitAbuseReport.response.429.msg`; string, required) — The error message for the error

@@ -157,6 +157,13 @@ Anonymous request limit exceeded. Retry after 60 seconds.
 }
 ```
 
+Headers:
+
+- `Retry-After` (`ai-model-catalog-get-model-schema.response.429.header.Retry-After`; integer, optional) — Seconds to wait before you send the request again.
+  - example: `60`
+
+Body:
+
 - `errors` (`ai-model-catalog-get-model-schema.response.429.errors`; array of object, required) — The errors that caused the request to fail.
   - `code` (`ai-model-catalog-get-model-schema.response.429.errors.code`; integer, required) — Cloudflare API error code.
     - example: `7004`
@@ -216,6 +223,13 @@ Anonymous rate limiter unavailable. Retry after 60 seconds.
   "success": false
 }
 ```
+
+Headers:
+
+- `Retry-After` (`ai-model-catalog-get-model-schema.response.503.header.Retry-After`; integer, optional) — Seconds to wait before you send the request again.
+  - example: `60`
+
+Body:
 
 - `errors` (`ai-model-catalog-get-model-schema.response.503.errors`; array of object, required) — The errors that caused the request to fail.
   - `code` (`ai-model-catalog-get-model-schema.response.503.errors.code`; integer, required) — Cloudflare API error code.

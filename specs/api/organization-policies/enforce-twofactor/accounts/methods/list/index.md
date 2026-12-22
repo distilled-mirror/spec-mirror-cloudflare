@@ -269,6 +269,12 @@ Required scope or dependency is unavailable (2007); retry later.
 }
 ```
 
+Headers:
+
+- `Retry-After` (`organization-policies-enforce-twofactor-accounts-list.response.503.header.Retry-After`; string, optional)
+
+Body:
+
 - `errors` (`organization-policies-enforce-twofactor-accounts-list.response.503.errors`; array of object, required) — At least one error on a failed request.
   - `code` (`organization-policies-enforce-twofactor-accounts-list.response.503.errors.code`; integer, required) — Existing read/auth codes include 444, 777 and 2004-2012. Proposed enable Gate and conflict codes are 2013 and 2014; 2015 rejects a root-only policy enable on a Sub-Org.
   - `message` (`organization-policies-enforce-twofactor-accounts-list.response.503.errors.message`; string, required) — Safe human-readable explanation of the error.

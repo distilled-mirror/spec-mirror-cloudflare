@@ -156,6 +156,12 @@ func main() {
 
 Returns the script result and the script's console calls as `{ success: true, result, meta }`. Non-JSON output is returned as is. The `cf-browser-session-id` and `cf-browser-target-id` headers identify the session.
 
+Headers:
+
+- `cf-browser-script-library` (`brapi-post_Script.response.200.header.cf-browser-script-library`; string, required) — Library the script ran with: the `@cloudflare/playwright` or `@cloudflare/puppeteer` npm package and its version (`<package>@<version>`), or `cdp` when no `library` was set.
+- `cf-browser-session-id` (`brapi-post_Script.response.200.header.cf-browser-session-id`; string, optional) — Browser session the script ran in.
+- `cf-browser-target-id` (`brapi-post_Script.response.200.header.cf-browser-target-id`; string, optional) — Page target the script ran in.
+
 #### Body (application/json)
 
 - `result` (`brapi-post_Script.response.200.result`; any of, required) — The script's return value, or null when it returned nothing. Arrays nested inside arrays are also returned, but this schema does not describe them.
@@ -318,6 +324,14 @@ The script exceeded its timeout. The session stays open; its headers identify it
 }
 ```
 
+Headers:
+
+- `cf-browser-script-library` (`brapi-post_Script.response.408.header.cf-browser-script-library`; string, required) — Library the script ran with: the `@cloudflare/playwright` or `@cloudflare/puppeteer` npm package and its version (`<package>@<version>`), or `cdp` when no `library` was set.
+- `cf-browser-session-id` (`brapi-post_Script.response.408.header.cf-browser-session-id`; string, optional) — Browser session the script ran in.
+- `cf-browser-target-id` (`brapi-post_Script.response.408.header.cf-browser-target-id`; string, optional) — Page target the script ran in.
+
+Body:
+
 - `success` (`brapi-post_Script.response.408.success`; boolean, required) — Response status.
 - `errors` (`brapi-post_Script.response.408.errors`; array of object, optional)
   - `code` (`brapi-post_Script.response.408.errors.code`; number, required) — Error code.
@@ -340,6 +354,14 @@ The script request body exceeds the 10 MiB limit, or the script's JSON result or
   "success": true
 }
 ```
+
+Headers:
+
+- `cf-browser-script-library` (`brapi-post_Script.response.413.header.cf-browser-script-library`; string, optional) — Library the script ran with: the `@cloudflare/playwright` or `@cloudflare/puppeteer` npm package and its version (`<package>@<version>`), or `cdp` when no `library` was set.
+- `cf-browser-session-id` (`brapi-post_Script.response.413.header.cf-browser-session-id`; string, optional) — Browser session the script ran in.
+- `cf-browser-target-id` (`brapi-post_Script.response.413.header.cf-browser-target-id`; string, optional) — Page target the script ran in.
+
+Body:
 
 - `success` (`brapi-post_Script.response.413.success`; boolean, required) — Response status.
 - `errors` (`brapi-post_Script.response.413.errors`; array of object, optional)
@@ -376,6 +398,14 @@ The script threw, failed to compile, or returned a `Response` with a JSON conten
   "success": true
 }
 ```
+
+Headers:
+
+- `cf-browser-script-library` (`brapi-post_Script.response.422.header.cf-browser-script-library`; string, required) — Library the script ran with: the `@cloudflare/playwright` or `@cloudflare/puppeteer` npm package and its version (`<package>@<version>`), or `cdp` when no `library` was set.
+- `cf-browser-session-id` (`brapi-post_Script.response.422.header.cf-browser-session-id`; string, optional) — Browser session the script ran in.
+- `cf-browser-target-id` (`brapi-post_Script.response.422.header.cf-browser-target-id`; string, optional) — Page target the script ran in.
+
+Body:
 
 - `success` (`brapi-post_Script.response.422.success`; boolean, required) — Response status.
 - `errors` (`brapi-post_Script.response.422.errors`; array of object, optional)
@@ -418,6 +448,13 @@ Request failed due to rate limiting. The Retry-After header indicates when the c
   "success": false
 }
 ```
+
+Headers:
+
+- `Retry-After` (`brapi-post_Script.response.429.header.Retry-After`; number, required) — Number of seconds to wait before retrying the request.
+  - example: `60`
+
+Body:
 
 - `success` (`brapi-post_Script.response.429.success`; boolean, required) — Response status.
 - `errors` (`brapi-post_Script.response.429.errors`; array of object, optional)

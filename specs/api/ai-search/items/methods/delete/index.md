@@ -42,6 +42,7 @@ Requires one of the following:
 
 ```cf
 cf ai-search items delete <item-id> \
+    --namespace <namespace> \
     --instance-id <instance-id>
 ```
 
@@ -240,6 +241,13 @@ AI Search instance overloaded. A retried DELETE may return 404 if the earlier at
   "success": false
 }
 ```
+
+Headers:
+
+- `Retry-After` (`ai-search-namespace-instance-delete-item.response.429.header.Retry-After`; string, required) — Seconds to wait before retrying.
+  - example: `"1"`
+
+Body:
 
 - `errors` (`ai-search-namespace-instance-delete-item.response.429.errors`; array of object, required)
   - `code` (`ai-search-namespace-instance-delete-item.response.429.errors.code`; number, required)

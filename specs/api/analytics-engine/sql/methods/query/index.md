@@ -89,6 +89,11 @@ LIMIT 100
 
 Query executed successfully. Results are returned as newline-delimited JSON (NDJSON) by default. Each line is a JSON object representing one row of results. If the FORMAT JSON clause is used in the query, the response is a single JSON object with data, meta, and rows fields.
 
+Headers:
+
+- `X-Query-Id` (`analytics-engine-sql-query-post.response.200.header.X-Query-Id`; string, optional) — Unique identifier for this query execution.
+  - example: `"01HXYZ1234ABCDEF5678"`
+
 #### Body (application/json)
 
 - `data` (`analytics-engine-sql-query-post.response.200.data`; array of object, required) — Array of result rows. Each row is an object with keys corresponding to the selected columns.

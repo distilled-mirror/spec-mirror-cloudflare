@@ -158,6 +158,12 @@ Ingress created.
 }
 ```
 
+Headers:
+
+- `Location` (`sinkhole-config-create-ingress.response.201.header.Location`; string, optional) — URI of the created ingress.
+
+Body:
+
 - `errors` (`sinkhole-config-create-ingress.response.201.errors`; array of object, required)
   - example: `[]`
   - `code` (`sinkhole-config-create-ingress.response.201.errors.code`; integer, required)

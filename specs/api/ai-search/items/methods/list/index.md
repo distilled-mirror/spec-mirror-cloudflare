@@ -62,6 +62,7 @@ Requires one of the following:
 
 ```cf
 cf ai-search items list \
+    --namespace <namespace> \
     --instance-id <instance-id>
 ```
 

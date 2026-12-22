@@ -98,6 +98,12 @@ Tree entries.
 }
 ```
 
+Headers:
+
+- `cache-control` (`artifacts_repos_tree_get.response.200.header.cache-control`; string, optional)
+
+Body:
+
 - `errors` (`artifacts_repos_tree_get.response.200.errors`; array of object, required)
   - `code` (`artifacts_repos_tree_get.response.200.errors.code`; integer, required)
     - maximum: `9007199254740991` · minimum: `-9007199254740991`

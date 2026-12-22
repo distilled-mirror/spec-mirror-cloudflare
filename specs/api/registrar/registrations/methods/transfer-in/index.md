@@ -342,6 +342,13 @@ progress. Transfers typically take 1–10 days.
 }
 ```
 
+Headers:
+
+- `Location` (`registrar-domain-transfer-in-create.response.202.header.Location`; string, optional) — URL of the transfer status resource (same as `links.self`).
+- `Preference-Applied` (`registrar-domain-transfer-in-create.response.202.header.Preference-Applied`; string, optional) — Set to `respond-async` when the server honored the preference.
+
+Body:
+
 - `errors` (`registrar-domain-transfer-in-create.response.202.errors`; array of object, required)
   - example: `[]`
   - `code` (`registrar-domain-transfer-in-create.response.202.errors.code`; integer, required)

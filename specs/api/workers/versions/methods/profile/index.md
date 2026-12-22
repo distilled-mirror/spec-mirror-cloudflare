@@ -161,6 +161,12 @@ Compressed pprof profile data.
 string
 ```
 
+Headers:
+
+- `Content-Disposition` (`profileWorkerVersion.response.200.header.Content-Disposition`; string, optional)
+- `Content-Encoding` (`profileWorkerVersion.response.200.header.Content-Encoding`; string, optional)
+  - one of `"gzip"`
+
 #### Body (application/protobuf)
 
 Type: `string`
@@ -306,6 +312,19 @@ The profiling request rate limit was exceeded.
   "success": false
 }
 ```
+
+Headers:
+
+- `Retry-After` (`profileWorkerVersion.response.429.header.Retry-After`; integer, optional)
+  - minimum: `0`
+- `X-RateLimit-Limit` (`profileWorkerVersion.response.429.header.X-RateLimit-Limit`; integer, optional)
+  - minimum: `0`
+- `X-RateLimit-Remaining` (`profileWorkerVersion.response.429.header.X-RateLimit-Remaining`; integer, optional)
+  - minimum: `0`
+- `X-RateLimit-Reset` (`profileWorkerVersion.response.429.header.X-RateLimit-Reset`; integer, optional)
+  - minimum: `0`
+
+Body:
 
 - `errors` (`profileWorkerVersion.response.429.errors`; array of object, required)
   - minLength: `1` · example: `[{"code":7003,"message":"No route for the URI"}]`

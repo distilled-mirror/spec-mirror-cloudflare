@@ -162,7 +162,8 @@ Requires one of the following:
 ### cf CLI
 
 ```cf
-cf ai-search search <instance-id>
+cf ai-search search <instance-id> \
+    --namespace <namespace>
 ```
 
 ### curl
@@ -382,6 +383,13 @@ Monthly query quota exceeded; Workers ai capacity temporarily exceeded.
   "success": false
 }
 ```
+
+Headers:
+
+- `Retry-After` (`ai-search-namespace-instance-search.response.429.header.Retry-After`; string, optional) — Seconds to wait before retrying.
+  - example: `"10"`
+
+Body:
 
 - `errors` (`ai-search-namespace-instance-search.response.429.errors`; array\<any of\>, required)
   - every option has:

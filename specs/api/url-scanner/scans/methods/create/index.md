@@ -268,6 +268,13 @@ Scan request denied: rate limited.
 }
 ```
 
+Headers:
+
+- `Retry-After` (`urlscanner-create-scan-v2.response.429.header.Retry-After`; integer, optional) — Seconds until the account can scan again: until the next token refills when rate limited, or until the next calendar month (UTC) when the monthly scan quota is exhausted.
+  - minimum: `1` · example: `10`
+
+Body:
+
 - `errors` (`urlscanner-create-scan-v2.response.429.errors`; array of object, required)
   - `detail` (`urlscanner-create-scan-v2.response.429.errors.detail`; string, required)
     - example: `"DNS Error - Could not resolve domain."`

@@ -196,6 +196,12 @@ The workflow status will have `state: succeeded` and `completed: true`.
 }
 ```
 
+Headers:
+
+- `Preference-Applied` (`sandbox-registrar-domain-registration-update.response.200.header.Preference-Applied`; string, optional) — Echoed when the server honored a `Prefer` header.
+
+Body:
+
 - `errors` (`sandbox-registrar-domain-registration-update.response.200.errors`; array of object, required)
   - example: `[]`
   - `code` (`sandbox-registrar-domain-registration-update.response.200.errors.code`; integer, required)
@@ -261,6 +267,13 @@ was sent. Poll the URL in `links.self` to track progress.
   "success": true
 }
 ```
+
+Headers:
+
+- `Location` (`sandbox-registrar-domain-registration-update.response.202.header.Location`; string, optional) — URL of the workflow status resource (same as `links.self`).
+- `Preference-Applied` (`sandbox-registrar-domain-registration-update.response.202.header.Preference-Applied`; string, optional) — Set to `respond-async` when the server honored the preference.
+
+Body:
 
 - `errors` (`sandbox-registrar-domain-registration-update.response.202.errors`; array of object, required)
   - example: `[]`

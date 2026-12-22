@@ -159,6 +159,12 @@ Cancellation was accepted and the workflow has not reached a terminal state.
 }
 ```
 
+Headers:
+
+- `Location` (`registrar-domain-registration-contacts-cancel-update.response.202.header.Location`; string, optional) — Path to the contact update status resource (same as `result.links.self`).
+
+Body:
+
 - `errors` (`registrar-domain-registration-contacts-cancel-update.response.202.errors`; array of object, required)
   - example: `[]`
   - `code` (`registrar-domain-registration-contacts-cancel-update.response.202.errors.code`; integer, required)

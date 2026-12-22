@@ -135,6 +135,11 @@ MIIGAjCCA+qgAwIBAgIJAI7kymlF7CWT...
 
 ```
 
+Headers:
+
+- `Content-Disposition` (`access-saml-certificates-get-pem.response.200.header.Content-Disposition`; string, optional)
+  - example: `"attachment; filename=\"saml_certificate.pem\""`
+
 #### Body (application/x-pem-file)
 
 Type: `string`

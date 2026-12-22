@@ -354,6 +354,13 @@ Request failed due to rate limiting. The Retry-After header indicates when the c
 }
 ```
 
+Headers:
+
+- `Retry-After` (`brapi-post_Content-browser-rendering-deprecated.response.429.header.Retry-After`; number, required) — Number of seconds to wait before retrying the request.
+  - example: `60`
+
+Body:
+
 - `success` (`brapi-post_Content-browser-rendering-deprecated.response.429.success`; boolean, required) — Response status.
 - `errors` (`brapi-post_Content-browser-rendering-deprecated.response.429.errors`; array of object, optional)
   - `code` (`brapi-post_Content-browser-rendering-deprecated.response.429.errors.code`; number, required) — Error code.

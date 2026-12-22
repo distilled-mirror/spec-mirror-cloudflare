@@ -404,6 +404,38 @@ Unauthorized
 - `success` (`shared.query.post.response.401.success`; boolean, required)
   - one of `false`
 
+### 403
+
+Forbidden
+
+#### Example
+
+```json
+{
+  "errors": [
+    {
+      "detail": "string",
+      "message": "Forbidden"
+    }
+  ],
+  "messages": [
+    {
+      "message": "string"
+    }
+  ],
+  "success": false
+}
+```
+
+- `errors` (`shared.query.post.response.403.errors`; array of object, required)
+  - `message` (`shared.query.post.response.403.errors.message`; string, required)
+    - one of `"Forbidden"`
+  - `detail` (`shared.query.post.response.403.errors.detail`; string, optional)
+- `messages` (`shared.query.post.response.403.messages`; array of object, required)
+  - `message` (`shared.query.post.response.403.messages.message`; string, required)
+- `success` (`shared.query.post.response.403.success`; boolean, required)
+  - one of `false`
+
 ### 429
 
 Too many requests

@@ -136,6 +136,20 @@ Get command artifacts response.
 string
 ```
 
+Headers:
+
+- `Accept-Ranges` (`get-commands-command-id-downloads-filename.response.200.header.Accept-Ranges`; string, optional) — Indicates that the file supports byte-range requests.
+  - example: `"bytes"`
+- `Content-Disposition` (`get-commands-command-id-downloads-filename.response.200.header.Content-Disposition`; string, optional) — Indicates that the file should be treated as an attachment for downloading
+  - example: `"attachment; filename*=example.zip"`
+- `Content-Encoding` (`get-commands-command-id-downloads-filename.response.200.header.Content-Encoding`; string, optional) — Specifies the encoding of the file content, if any.
+  - example: `"gzip"`
+- `Content-Length` (`get-commands-command-id-downloads-filename.response.200.header.Content-Length`; integer, optional) — The size of the file in bytes.
+- `ETag` (`get-commands-command-id-downloads-filename.response.200.header.ETag`; string, optional) — The entity tag of the file for cache validation.
+  - example: `"34f9b5e9c8a6"`
+- `Last-Modified` (`get-commands-command-id-downloads-filename.response.200.header.Last-Modified`; string, optional) — The last modification date of the file.
+  - format: `date-time` · example: `"Wed, 21 Oct 2023 07:28:00 GMT"`
+
 #### Body (application/zip)
 
 Type: `string`

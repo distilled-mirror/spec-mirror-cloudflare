@@ -453,6 +453,12 @@ Too many requests.
 }
 ```
 
+Headers:
+
+- `Retry-After` (`artifacts_tokens_create.response.429.header.Retry-After`; string, optional) — Seconds until the daily UTC quota window resets.
+
+Body:
+
 - `errors` (`artifacts_tokens_create.response.429.errors`; array of object, required)
   - `code` (`artifacts_tokens_create.response.429.errors.code`; integer, required)
     - maximum: `9007199254740991` · minimum: `-9007199254740991`

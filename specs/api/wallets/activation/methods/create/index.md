@@ -164,6 +164,12 @@ The wallets entitlement could not be determined or granted (code 10022). Retry a
 }
 ```
 
+Headers:
+
+- `Retry-After` (`wallets-create-activation.response.503.header.Retry-After`; integer, optional) — Seconds to wait before retrying.
+
+Body:
+
 - `errors` (`wallets-create-activation.response.503.errors`; array of object, required)
   - `code` (`wallets-create-activation.response.503.errors.code`; integer, optional)
   - `message` (`wallets-create-activation.response.503.errors.message`; string, optional)

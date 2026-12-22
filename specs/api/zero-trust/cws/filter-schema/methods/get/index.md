@@ -121,6 +121,12 @@ OK
 }
 ```
 
+Headers:
+
+- `Cache-Control` (`cws-get-filter-schema.response.200.header.Cache-Control`; string, optional)
+
+Body:
+
 - `errors` (`cws-get-filter-schema.response.200.errors`; array of object, required, nullable)
   - `code` (`cws-get-filter-schema.response.200.errors.code`; integer, required)
     - format: `int64`

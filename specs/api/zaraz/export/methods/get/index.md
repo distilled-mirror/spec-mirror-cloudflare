@@ -303,6 +303,13 @@ Get Zaraz configuration response.
 }
 ```
 
+Headers:
+
+- `Content-Disposition` (`get-zones-zone_identifier-zaraz-export.response.200.header.Content-Disposition`; string, optional)
+  - example: `"attachment; filename=zaraz-2023-11-10-23-00.json"`
+
+Body:
+
 - `dataLayer` (`get-zones-zone_identifier-zaraz-export.response.200.dataLayer`; boolean, required) — Data layer compatibility mode enabled.
 - `debugKey` (`get-zones-zone_identifier-zaraz-export.response.200.debugKey`; string, required) — The key for Zaraz debug mode.
 - `settings` (`get-zones-zone_identifier-zaraz-export.response.200.settings`; object, required) — General Zaraz settings.

@@ -276,6 +276,12 @@ The update completed successfully during the synchronous wait.
 }
 ```
 
+Headers:
+
+- `Preference-Applied` (`sandbox-registrar-domain-registration-contacts-update.response.200.header.Preference-Applied`; string, optional) — The applied `Prefer` value, when supplied (`respond-async` or `wait=N` with the effective wait time).
+
+Body:
+
 - `errors` (`sandbox-registrar-domain-registration-contacts-update.response.200.errors`; array of object, required)
   - example: `[]`
   - `code` (`sandbox-registrar-domain-registration-contacts-update.response.200.errors.code`; integer, required)
@@ -357,6 +363,13 @@ It may be queued, still processing or awaiting approval.
   "success": true
 }
 ```
+
+Headers:
+
+- `Location` (`sandbox-registrar-domain-registration-contacts-update.response.202.header.Location`; string, optional) — Path to the contact update status resource (same as `result.links.self`).
+- `Preference-Applied` (`sandbox-registrar-domain-registration-contacts-update.response.202.header.Preference-Applied`; string, optional) — The applied `Prefer` value, when supplied (`respond-async` or `wait=N` with the effective wait time).
+
+Body:
 
 - `errors` (`sandbox-registrar-domain-registration-contacts-update.response.202.errors`; array of object, required)
   - example: `[]`

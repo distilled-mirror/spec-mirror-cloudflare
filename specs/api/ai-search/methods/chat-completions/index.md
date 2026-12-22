@@ -164,6 +164,7 @@ Requires one of the following:
 
 ```cf
 cf ai-search chat-completions <instance-id> \
+    --namespace <namespace> \
     --messages <messages>
 ```
 
@@ -454,6 +455,13 @@ Monthly query quota exceeded; Workers ai capacity temporarily exceeded.
   "success": false
 }
 ```
+
+Headers:
+
+- `Retry-After` (`ai-search-namespace-instance-chat-completion.response.429.header.Retry-After`; string, optional) — Seconds to wait before retrying.
+  - example: `"10"`
+
+Body:
 
 - `errors` (`ai-search-namespace-instance-chat-completion.response.429.errors`; array\<any of\>, required)
   - every option has:

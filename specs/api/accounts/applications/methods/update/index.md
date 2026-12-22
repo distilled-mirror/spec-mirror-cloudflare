@@ -334,6 +334,13 @@ changes. Wait for the delay in Retry-After before retrying.
 }
 ```
 
+Headers:
+
+- `Retry-After` (`updateResourceLibraryApplication.response.429.header.Retry-After`; integer, optional) — Minimum number of seconds to wait before retrying the request.
+  - minimum: `1` · example: `1`
+
+Body:
+
 - `errors` (`updateResourceLibraryApplication.response.429.errors`; array of object, required)
   - minLength: `1` · example: `[{"code":7003,"message":"No route for the URI"}]`
 - `messages` (`updateResourceLibraryApplication.response.429.messages`; array of object, required)

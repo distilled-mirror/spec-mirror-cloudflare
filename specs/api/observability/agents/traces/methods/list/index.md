@@ -15,7 +15,7 @@ Path: API Reference › Observability › Agents › Traces
 
 URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/observability/agents/traces`
 
-Lists Traces with Agent activity in the window, newest activity first, including work without a Conversation ID. The window defaults to the last 24 hours. Each summary covers the Trace's Agent spans (invoke_agent, chat, execute_tool): the Agents and Conversation IDs seen, duration, token usage, models, providers, and LLM call, tool call and error counts.
+Lists Traces with Agent activity in the window, newest activity first, including work without a Conversation ID. Optionally filter by Conversation ID. The window defaults to the last 24 hours. Each summary covers all of the Trace's Agent spans (invoke_agent, chat, execute_tool): the Agents and Conversation IDs seen, duration, token usage, models, providers, and LLM call, tool call and error counts.
 
 Accepted token permissions (at least one required): `Observability Write`, `Observability Read`, `Workers Metadata Read-Only`, `Workers Observability Write`, `Workers Observability Read`.
 
@@ -37,6 +37,8 @@ Requires one of the following:
 - `service` (`agents.traces.list.query.service`; string, optional) — Only include work in which an Agent of this Worker service took part.
   - maxLength: `512` · minLength: `1`
 - `agent` (`agents.traces.list.query.agent`; string, optional) — Only include work in which an Agent with this gen_ai.agent.name took part. With service, both must match the same Agent.
+  - maxLength: `512` · minLength: `1`
+- `conversation_id` (`agents.traces.list.query.conversation_id`; string, optional) — Only include Traces in which an authorized Agent invocation recorded this gen_ai.conversation.id. Independent of service and agent filters; each summary still covers the whole Trace.
   - maxLength: `512` · minLength: `1`
 - `from` (`agents.traces.list.query.from`; integer, optional) — Start of the search window, as Unix epoch milliseconds. Defaults to 24 hours before to. Clamped to the 7-day retention boundary; the effective value is in result_info.from.
   - minimum: `0`

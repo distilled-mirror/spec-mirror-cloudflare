@@ -49,6 +49,7 @@ Requires one of the following:
 
 ```cf
 cf ai-search jobs logs <job-id> \
+    --namespace <namespace> \
     --instance-id <instance-id>
 ```
 

@@ -218,6 +218,11 @@ The query exceeded a resource or request-rate limit.
 string
 ```
 
+Headers:
+
+- `Retry-After` (`sql-api-query-get-account-scoped.response.429.header.Retry-After`; integer, optional) — Seconds to wait before retrying. Present when the account request rate limit is exceeded; omitted for query resource limits.
+  - format: `int64` · minimum: `0`
+
 #### Body (text/plain)
 
 Type: `string`

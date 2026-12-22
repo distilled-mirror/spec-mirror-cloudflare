@@ -165,6 +165,11 @@ Return snippet content.
 }
 ```
 
+Headers:
+
+- `cf-entrypoint` (`getZoneSnippetContent.response.200.header.cf-entrypoint`; string, optional) — Specify the name of the file that contains the main module of the snippet.
+  - minLength: `1` · example: `"main.js"`
+
 #### Body (multipart/form-data)
 
 Type: `map<array<string>>`

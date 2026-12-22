@@ -164,6 +164,12 @@ Successfully returned extensions.
 }
 ```
 
+Headers:
+
+- `ETag` (`sandbox-registrar-extension-list.response.200.header.ETag`; string, optional) — Opaque identifier for the current version of the response. Send this value in the `If-None-Match` header on subsequent requests to enable conditional GET.
+
+Body:
+
 - `errors` (`sandbox-registrar-extension-list.response.200.errors`; array of object, required)
   - example: `[]`
   - `code` (`sandbox-registrar-extension-list.response.200.errors.code`; integer, required)

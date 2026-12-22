@@ -142,6 +142,14 @@ Get Object response. Returns the object body with metadata headers.
 string
 ```
 
+Headers:
+
+- `Content-Length` (`r2-get-object.response.200.header.Content-Length`; integer, optional) — The size of the object in bytes.
+- `ETag` (`r2-get-object.response.200.header.ETag`; string, optional) — The entity tag for the object, wrapped in double-quotes per RFC 7232, e.g. `"d41d8cd98f00b204e9800998ecf8427e"`.
+- `Last-Modified` (`r2-get-object.response.200.header.Last-Modified`; string, optional) — The date and time the object was last modified, formatted as an HTTP-date (RFC 7231), e.g. `Tue, 15 Jan 2024 10:30:00 GMT`.
+- `cf-r2-storage-class` (`r2-get-object.response.200.header.cf-r2-storage-class`; string, optional) — The storage class of the object.
+  - one of `"Standard"`, `"InfrequentAccess"` · default: `"Standard"`
+
 #### Body (application/octet-stream)
 
 Type: `string`

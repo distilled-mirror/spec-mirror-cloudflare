@@ -90,6 +90,13 @@ The complete updated tag map.
 }
 ```
 
+Headers:
+
+- `api-version` (`namespace-worker-patch-script-tag.response.200.header.api-version`; string, optional) — The resolved API compatibility date used to serve this request.
+  - pattern: `^\d{4}-\d{2}-\d{2}$`
+
+Body:
+
 - `errors` (`namespace-worker-patch-script-tag.response.200.errors`; array of object, required)
   - example: `[]`
   - `code` (`namespace-worker-patch-script-tag.response.200.errors.code`; integer, required)

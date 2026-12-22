@@ -389,6 +389,12 @@ The search is taking longer than expected. Use the Location header to poll for r
 }
 ```
 
+Headers:
+
+- `Location` (`email_security_investigate.response.202.header.Location`; string, optional) — URL to poll for search results.
+
+Body:
+
 - `errors` (`email_security_investigate.response.202.errors`; array of object, required)
   - example: `[]`
   - `code` (`email_security_investigate.response.202.errors.code`; integer, required)

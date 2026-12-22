@@ -290,6 +290,12 @@ Service Unavailable — retry the request after the indicated delay.
 }
 ```
 
+Headers:
+
+- `Retry-After` (`cws-create-basic-auth-secret.response.503.header.Retry-After`; string, optional) — Suggested delay in seconds before retrying.
+
+Body:
+
 - `errors` (`cws-create-basic-auth-secret.response.503.errors`; array of object, required, nullable)
   - `code` (`cws-create-basic-auth-secret.response.503.errors.code`; integer, required)
     - format: `int64`

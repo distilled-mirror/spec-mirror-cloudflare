@@ -42,6 +42,7 @@ Requires one of the following:
 
 ```cf
 cf ai-search items get <item-id> \
+    --namespace <namespace> \
     --instance-id <instance-id>
 ```
 

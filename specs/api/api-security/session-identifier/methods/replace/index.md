@@ -116,6 +116,13 @@ The zone's session identifier.
 }
 ```
 
+Headers:
+
+- `ETag` (`api-shield-session-identifier-update.response.200.header.ETag`; string, optional) — Identifies the zone's current fields. Send it back in `If-Match`.
+  - example: `"\"0bb653b8c6d96e6d\""`
+
+Body:
+
 - `errors` (`api-shield-session-identifier-update.response.200.errors`; array of object, required)
   - example: `[]`
   - `code` (`api-shield-session-identifier-update.response.200.errors.code`; integer, required)

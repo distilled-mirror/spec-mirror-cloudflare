@@ -188,6 +188,38 @@ Unauthorized
 - `success` (`telemetry.live-tail.heartbeat.get.response.401.success`; boolean, required)
   - one of `false`
 
+### 403
+
+Forbidden
+
+#### Example
+
+```json
+{
+  "errors": [
+    {
+      "detail": "string",
+      "message": "Forbidden"
+    }
+  ],
+  "messages": [
+    {
+      "message": "string"
+    }
+  ],
+  "success": false
+}
+```
+
+- `errors` (`telemetry.live-tail.heartbeat.get.response.403.errors`; array of object, required)
+  - `message` (`telemetry.live-tail.heartbeat.get.response.403.errors.message`; string, required)
+    - one of `"Forbidden"`
+  - `detail` (`telemetry.live-tail.heartbeat.get.response.403.errors.detail`; string, optional)
+- `messages` (`telemetry.live-tail.heartbeat.get.response.403.messages`; array of object, required)
+  - `message` (`telemetry.live-tail.heartbeat.get.response.403.messages.message`; string, required)
+- `success` (`telemetry.live-tail.heartbeat.get.response.403.success`; boolean, required)
+  - one of `false`
+
 ### 500
 
 Internal error

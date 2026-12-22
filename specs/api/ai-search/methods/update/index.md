@@ -324,7 +324,8 @@ Requires one of the following:
 ### cf CLI
 
 ```cf
-cf ai-search update <instance-id>
+cf ai-search update <instance-id> \
+    --namespace <namespace>
 ```
 
 ### curl
@@ -813,6 +814,13 @@ Unable to connect to ai search; Ai search temporarily unavailable.
   "success": false
 }
 ```
+
+Headers:
+
+- `Retry-After` (`ai-search-namespace-update-instance.response.503.header.Retry-After`; string, optional) — Seconds to wait before retrying.
+  - example: `"10"`
+
+Body:
 
 - `errors` (`ai-search-namespace-update-instance.response.503.errors`; array\<any of\>, required)
   - every option has:

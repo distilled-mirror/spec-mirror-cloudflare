@@ -154,6 +154,10 @@ func main() {
 
 Returns the script result and the script's console calls as `{ success: true, result, meta }`. Non-JSON output is returned as is.
 
+Headers:
+
+- `cf-browser-script-library` (`brapi-post_ScriptSessionExecute.response.200.header.cf-browser-script-library`; string, required) — Library the script ran with: the `@cloudflare/playwright` or `@cloudflare/puppeteer` npm package and its version (`<package>@<version>`), or `cdp` when no `library` was set.
+
 #### Body (application/json)
 
 - `result` (`brapi-post_ScriptSessionExecute.response.200.result`; any of, required) — The script's return value, or null when it returned nothing. Arrays nested inside arrays are also returned, but this schema does not describe them.
@@ -316,6 +320,12 @@ The script exceeded its timeout.
 }
 ```
 
+Headers:
+
+- `cf-browser-script-library` (`brapi-post_ScriptSessionExecute.response.408.header.cf-browser-script-library`; string, required) — Library the script ran with: the `@cloudflare/playwright` or `@cloudflare/puppeteer` npm package and its version (`<package>@<version>`), or `cdp` when no `library` was set.
+
+Body:
+
 - `success` (`brapi-post_ScriptSessionExecute.response.408.success`; boolean, required) — Response status.
 - `errors` (`brapi-post_ScriptSessionExecute.response.408.errors`; array of object, optional)
   - `code` (`brapi-post_ScriptSessionExecute.response.408.errors.code`; number, required) — Error code.
@@ -362,6 +372,12 @@ The script request body exceeds the 10 MiB limit, or the script's JSON result or
 }
 ```
 
+Headers:
+
+- `cf-browser-script-library` (`brapi-post_ScriptSessionExecute.response.413.header.cf-browser-script-library`; string, optional) — Library the script ran with: the `@cloudflare/playwright` or `@cloudflare/puppeteer` npm package and its version (`<package>@<version>`), or `cdp` when no `library` was set.
+
+Body:
+
 - `success` (`brapi-post_ScriptSessionExecute.response.413.success`; boolean, required) — Response status.
 - `errors` (`brapi-post_ScriptSessionExecute.response.413.errors`; array of object, optional)
   - `code` (`brapi-post_ScriptSessionExecute.response.413.errors.code`; number, required) — Error code.
@@ -397,6 +413,12 @@ The script threw, failed to compile, or returned a `Response` with a JSON conten
   "success": true
 }
 ```
+
+Headers:
+
+- `cf-browser-script-library` (`brapi-post_ScriptSessionExecute.response.422.header.cf-browser-script-library`; string, required) — Library the script ran with: the `@cloudflare/playwright` or `@cloudflare/puppeteer` npm package and its version (`<package>@<version>`), or `cdp` when no `library` was set.
+
+Body:
 
 - `success` (`brapi-post_ScriptSessionExecute.response.422.success`; boolean, required) — Response status.
 - `errors` (`brapi-post_ScriptSessionExecute.response.422.errors`; array of object, optional)

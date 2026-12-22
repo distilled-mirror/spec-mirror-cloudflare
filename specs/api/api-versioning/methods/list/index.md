@@ -64,6 +64,13 @@ Release calendar response.
 }
 ```
 
+Headers:
+
+- `cache-control` (`api-versioning-release-calendar.response.200.header.cache-control`; string, optional) — Caching directive for the response.
+  - example: `"public, max-age=300"`
+
+Body:
+
 - `errors` (`api-versioning-release-calendar.response.200.errors`; array of object, required) — Errors encountered while processing the request. Empty on success.
   - example: `[]`
 - `messages` (`api-versioning-release-calendar.response.200.messages`; array of object, required) — Informational messages about the request.

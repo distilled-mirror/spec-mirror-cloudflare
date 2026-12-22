@@ -140,6 +140,13 @@ resource "cloudflare_stream" "example_stream" {
 
 Initiate video uploads using TUS response. Returns a 201 Created status with Location header for TUS uploads.
 
+Headers:
+
+- `Location` (`stream-videos-initiate-video-uploads-using-tus.response.201.header.Location`; string, optional) — The URL where the upload should be sent.
+- `Stream-Media-ID` (`stream-videos-initiate-video-uploads-using-tus.response.201.header.Stream-Media-ID`; string, optional) — The unique identifier for the video being uploaded.
+- `Tus-Resumable` (`stream-videos-initiate-video-uploads-using-tus.response.201.header.Tus-Resumable`; string, optional) — The TUS protocol version.
+  - example: `"1.0.0"`
+
 ### 4XX
 
 Initiate video uploads using TUS response failure.

@@ -345,6 +345,13 @@ Errors contain code 11024 (`posture.api.rate_limited`).
 }
 ```
 
+Headers:
+
+- `Retry-After` (`EvaluateExistingWebhook.response.429.header.Retry-After`; integer, optional) — Number of seconds to wait before retrying the request.
+  - minimum: `1`
+
+Body:
+
 - `errors` (`EvaluateExistingWebhook.response.429.errors`; array of object, required)
   - example: `[]`
   - `code` (`EvaluateExistingWebhook.response.429.errors.code`; integer, required) — Error or message code.

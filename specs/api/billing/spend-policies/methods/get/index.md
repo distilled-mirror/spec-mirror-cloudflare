@@ -154,6 +154,13 @@ The spend policy was successfully retrieved.
 }
 ```
 
+Headers:
+
+- `ETag` (`spend-policies-get.response.200.header.ETag`; string, optional) — The policy `version`, quoted, for use in `If-Match`.
+  - example: `"\"3\""`
+
+Body:
+
 - `errors` (`spend-policies-get.response.200.errors`; array of object, required) — Always empty on success.
   - example: `[]`
   - `message` (`spend-policies-get.response.200.errors.message`; string, required) — Describes the error or notice.

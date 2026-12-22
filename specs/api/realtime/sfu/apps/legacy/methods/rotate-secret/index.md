@@ -59,6 +59,13 @@ The existing SFU app ID and its newly issued secret.
 }
 ```
 
+Headers:
+
+- `Cache-Control` (`calls-apps-rotate-secret.response.200.header.Cache-Control`; string, optional)
+  - one of `"no-store"`
+
+Body:
+
 - `errors` (`calls-apps-rotate-secret.response.200.errors`; array of object, required)
   - example: `[]`
   - `code` (`calls-apps-rotate-secret.response.200.errors.code`; integer, required)

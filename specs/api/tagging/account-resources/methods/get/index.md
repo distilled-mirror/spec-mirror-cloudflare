@@ -224,6 +224,12 @@ Get tags for single resource response.
 }
 ```
 
+Headers:
+
+- `ETag` (`tags-get.response.200.header.ETag`; string, optional) — Quoted entity tag for the resource's current tags, equal to the `etag` field in the result wrapped in double quotes (for example `"v1:abc123"`). Send it unchanged in `If-Match` on a later write.
+
+Body:
+
 - `errors` (`tags-get.response.200.errors`; array of object, required)
   - example: `[]`
   - `code` (`tags-get.response.200.errors.code`; integer, required)

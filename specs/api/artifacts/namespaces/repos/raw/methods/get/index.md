@@ -59,6 +59,11 @@ curl https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/artifacts/namespa
 
 File bytes with sniffed Content-Type and browser-safe response headers.
 
+Headers:
+
+- `content-length` (`artifacts_repos_raw_get.response.200.header.content-length`; integer, optional) — Size of the response body in bytes.
+- `content-security-policy` (`artifacts_repos_raw_get.response.200.header.content-security-policy`; string, optional)
+
 #### Body (application/json)
 
 Type: `string`

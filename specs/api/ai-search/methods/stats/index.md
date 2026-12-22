@@ -40,7 +40,8 @@ Requires one of the following:
 ### cf CLI
 
 ```cf
-cf ai-search stats <instance-id>
+cf ai-search stats <instance-id> \
+    --namespace <namespace>
 ```
 
 ### curl

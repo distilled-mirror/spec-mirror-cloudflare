@@ -58,7 +58,8 @@ Requires one of the following:
 ### cf CLI
 
 ```cf
-cf ai-search items upload <instance-id>
+cf ai-search items upload <instance-id> \
+    --namespace <namespace>
 ```
 
 ### TypeScript
@@ -349,6 +350,13 @@ Item write rate limited; Monthly ingestion quota exceeded; Monthly storage quota
   "success": false
 }
 ```
+
+Headers:
+
+- `Retry-After` (`ai-search-namespace-instance-upload-item.response.429.header.Retry-After`; string, optional) — Seconds to wait before retrying.
+  - example: `"10"`
+
+Body:
 
 - `errors` (`ai-search-namespace-instance-upload-item.response.429.errors`; array\<any of\>, required)
   - every option has:

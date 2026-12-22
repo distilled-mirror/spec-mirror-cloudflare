@@ -49,6 +49,7 @@ Requires one of the following:
 
 ```cf
 cf ai-search items chunks <item-id> \
+    --namespace <namespace> \
     --instance-id <instance-id>
 ```
 

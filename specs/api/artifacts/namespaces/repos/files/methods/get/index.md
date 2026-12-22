@@ -70,6 +70,10 @@ File bytes.
 string
 ```
 
+Headers:
+
+- `content-length` (`artifacts_repos_file_get.response.200.header.content-length`; integer, optional) — Size of the response body in bytes.
+
 #### Body (application/octet-stream)
 
 Type: `string`

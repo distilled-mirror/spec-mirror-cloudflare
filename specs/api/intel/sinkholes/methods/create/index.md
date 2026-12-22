@@ -158,6 +158,12 @@ Sinkhole created.
 }
 ```
 
+Headers:
+
+- `Location` (`sinkhole-config-create-sinkhole.response.201.header.Location`; string, optional) — URI of the created sinkhole.
+
+Body:
+
 - `errors` (`sinkhole-config-create-sinkhole.response.201.errors`; array of object, required)
   - example: `[]`
   - `code` (`sinkhole-config-create-sinkhole.response.201.errors.code`; integer, required)
