@@ -47,12 +47,6 @@ _Required._
 
 ## Code samples
 
-### cf CLI
-
-```cf
-cf realtime sfu apps create
-```
-
 ### curl
 
 ```bash

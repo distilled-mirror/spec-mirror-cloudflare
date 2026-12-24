@@ -58,6 +58,14 @@ Requires one of the following:
 }
 ```
 
+## Code samples
+
+### cf CLI
+
+```cf
+cf browser watermarks replace <watermarkId>
+```
+
 ## Responses
 
 ### 200

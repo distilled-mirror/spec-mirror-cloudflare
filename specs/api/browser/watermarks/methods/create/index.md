@@ -56,6 +56,14 @@ Requires one of the following:
 }
 ```
 
+## Code samples
+
+### cf CLI
+
+```cf
+cf browser watermarks create
+```
+
 ## Responses
 
 ### 201

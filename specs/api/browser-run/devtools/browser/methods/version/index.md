@@ -31,6 +31,12 @@ Get browser version metadata.
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf browser-run devtools browser version <session-id>
+```
+
 ### curl
 
 ```bash

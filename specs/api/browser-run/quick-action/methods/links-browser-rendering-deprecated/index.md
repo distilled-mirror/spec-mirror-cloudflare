@@ -201,12 +201,6 @@ And one of the following:
 
 ## Code samples
 
-### cf CLI
-
-```cf
-cf browser-run quick-action links
-```
-
 ### curl
 
 ```bash

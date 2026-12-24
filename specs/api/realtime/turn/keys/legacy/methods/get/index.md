@@ -34,12 +34,6 @@ Accepted token permissions (at least one required): `Realtime Read`, `Realtime A
 
 ## Code samples
 
-### cf CLI
-
-```cf
-cf realtime turn keys get <key-id>
-```
-
 ### curl
 
 ```bash

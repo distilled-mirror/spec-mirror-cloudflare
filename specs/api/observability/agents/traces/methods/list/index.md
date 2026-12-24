@@ -51,6 +51,12 @@ Requires one of the following:
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf o11y agents traces list
+```
+
 ### curl
 
 ```bash
@@ -145,6 +151,7 @@ Successful request
   ],
   "result": [
     {
+      "cachedInputTokens": 0,
       "errorCount": 0,
       "errors": [
         "string"
@@ -229,6 +236,8 @@ Successful request
   - `agents` (`agents.traces.list.response.200.result.agents`; array of string, required) — Sorted distinct gen_ai.agent.name values of authorized Agent invocations in the Trace within the effective window. Includes every Agent in the Trace, not only those matching the agent filter.
   - `conversationIds` (`agents.traces.list.response.200.result.conversationIds`; array of string, required) — Sorted distinct gen_ai.conversation.id values of authorized Agent invocations in the Trace within the effective window. Empty when none are recorded.
   - `lastActivityMs` (`agents.traces.list.response.200.result.lastActivityMs`; integer, required) — Latest start of an authorized Agent invocation in the Trace within the effective window, as Unix epoch milliseconds. The Trace list is ordered by this value, newest first.
+    - minimum: `0`
+  - `cachedInputTokens` (`agents.traces.list.response.200.result.cachedInputTokens`; number, optional, nullable) — Input tokens read from the provider's prompt cache, reported by chat spans in the authorized Trace window. Already included in inputTokens. A call's count is ignored when it exceeds that call's input tokens or the call reports none; null when no call has a usable count. Informational, not billing data.
     - minimum: `0`
   - `errors` (`agents.traces.list.response.200.result.errors`; array of string, optional) — Distinct error messages from the Trace's Agent spans.
 - `result_info` (`agents.traces.list.response.200.result_info`; object, required)

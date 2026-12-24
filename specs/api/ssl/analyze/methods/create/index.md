@@ -176,8 +176,8 @@ Analyze Certificate response failure.
     }
   ],
   "messages": [],
-  "success": false,
-  "result": null
+  "result": null,
+  "success": false
 }
 ```
 
@@ -185,10 +185,10 @@ Analyze Certificate response failure.
   - minLength: `1` · example: `[{"code":7003,"message":"No route for the URI"}]`
 - `messages` (`analyze-certificate-analyze-certificate.response.4XX.messages`; array of object, required)
   - example: `[]`
-- `success` (`analyze-certificate-analyze-certificate.response.4XX.success`; boolean, required) — Whether the API call was successful.
-  - one of `false` · example: `false`
 - `result` (`analyze-certificate-analyze-certificate.response.4XX.result`; object, required, nullable)
   - one of `null`
+- `success` (`analyze-certificate-analyze-certificate.response.4XX.success`; boolean, required) — Whether the API call was successful.
+  - one of `false` · example: `false`
 
 
 Source: https://docs.cf-api-docs.workers.dev/api/ssl/analyze/methods/create/index.md

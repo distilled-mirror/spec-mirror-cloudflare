@@ -28,6 +28,12 @@ Inherited responses omit the ancestor's Account coverage, revision and progress.
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf organization-policies default-deny get <organization-id>
+```
+
 ### curl
 
 ```bash

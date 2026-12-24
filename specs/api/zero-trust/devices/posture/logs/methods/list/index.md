@@ -44,6 +44,14 @@ Accepted token permissions (at least one required): `Zero Trust Read`, `Zero Tru
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf zero-trust devices posture logs list \
+    --since <since> \
+    --until <until>
+```
+
 ### curl
 
 ```bash

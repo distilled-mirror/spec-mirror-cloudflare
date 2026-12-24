@@ -71,6 +71,12 @@ Acquires a browser and returns its session ID and websocket URL. Optionally acce
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf browser-run devtools browser create
+```
+
 ### curl
 
 ```bash

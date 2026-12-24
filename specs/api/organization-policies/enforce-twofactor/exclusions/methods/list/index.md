@@ -34,6 +34,13 @@ Pages exclusions stored at the selected owning root organization, including move
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf organization-policies enforce-twofactor exclusions list \
+    --organization-id <organization-id>
+```
+
 ### curl
 
 ```bash

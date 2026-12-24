@@ -40,7 +40,7 @@ _Required._
 - `state` (`custom-pages-for-an-account-update-a-custom-page.state`; string, required) — The custom page state.
   - one of `"default"`, `"customized"` · example: `"default"`
 - `url` (`custom-pages-for-an-account-update-a-custom-page.url`; string, required) — The URL associated with the custom page.
-  - format: `uri` · default: `""` · example: `"http://www.example.com"`
+  - format: `uri` · example: `"http://www.example.com"`
 
 ## Example request
 
@@ -216,7 +216,7 @@ Update a custom page response
   - `state` (`custom-pages-for-an-account-update-a-custom-page.response.200.result.state`; string, optional) — The custom page state.
     - one of `"default"`, `"customized"` · example: `"default"`
   - `url` (`custom-pages-for-an-account-update-a-custom-page.response.200.result.url`; string, optional) — The URL associated with the custom page.
-    - format: `uri` · default: `""` · example: `"http://www.example.com"`
+    - format: `uri` · example: `"http://www.example.com"`
 
 ### 4XX
 

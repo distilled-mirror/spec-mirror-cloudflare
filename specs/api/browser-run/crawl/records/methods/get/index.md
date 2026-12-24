@@ -35,6 +35,14 @@ Streams the raw stored output for a single format of a crawl record.
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf browser-run crawl records get <format> \
+    --job-id <job-id> \
+    --record-id <record-id>
+```
+
 ### curl
 
 ```bash

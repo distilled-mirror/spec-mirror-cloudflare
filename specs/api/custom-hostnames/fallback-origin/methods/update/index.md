@@ -209,8 +209,8 @@ Update Fallback Origin for Custom Hostnames response failure.
     }
   ],
   "messages": [],
-  "success": false,
-  "result": null
+  "result": null,
+  "success": false
 }
 ```
 
@@ -218,10 +218,10 @@ Update Fallback Origin for Custom Hostnames response failure.
   - minLength: `1` · example: `[{"code":7003,"message":"No route for the URI"}]`
 - `messages` (`custom-hostname-fallback-origin-for-a-zone-update-fallback-origin-for-custom-hostnames.response.4XX.messages`; array of object, required)
   - example: `[]`
-- `success` (`custom-hostname-fallback-origin-for-a-zone-update-fallback-origin-for-custom-hostnames.response.4XX.success`; boolean, required) — Whether the API call was successful.
-  - one of `false` · example: `false`
 - `result` (`custom-hostname-fallback-origin-for-a-zone-update-fallback-origin-for-custom-hostnames.response.4XX.result`; object, required, nullable)
   - one of `null`
+- `success` (`custom-hostname-fallback-origin-for-a-zone-update-fallback-origin-for-custom-hostnames.response.4XX.success`; boolean, required) — Whether the API call was successful.
+  - one of `false` · example: `false`
 
 
 Source: https://docs.cf-api-docs.workers.dev/api/custom-hostnames/fallback-origin/methods/update/index.md

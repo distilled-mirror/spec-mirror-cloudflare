@@ -28,6 +28,12 @@ Lists all apps in the Cloudflare account
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf realtime sfu apps list
+```
+
 ### curl
 
 ```bash

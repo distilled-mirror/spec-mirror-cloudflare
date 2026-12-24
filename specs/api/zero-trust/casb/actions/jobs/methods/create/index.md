@@ -56,6 +56,15 @@ _Required._
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf zero-trust casb actions jobs create \
+    --action-id <action-id> \
+    --asset-ids <asset-ids> \
+    --integration-id <integration-id>
+```
+
 ### curl
 
 ```bash

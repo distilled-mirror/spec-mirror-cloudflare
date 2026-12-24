@@ -35,6 +35,14 @@ Removes the stored whole-Account exclusion. An included Account may be reapplied
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf organization-policies default-deny exclusions delete <excluded-account-id> \
+    --organization-id <organization-id> \
+    --if-policy-revision <if-policy-revision>
+```
+
 ### curl
 
 ```bash

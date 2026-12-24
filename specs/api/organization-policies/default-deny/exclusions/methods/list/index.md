@@ -34,6 +34,13 @@ Pages exclusions stored at the selected owning organization, including moved-out
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf organization-policies default-deny exclusions list \
+    --organization-id <organization-id>
+```
+
 ### curl
 
 ```bash

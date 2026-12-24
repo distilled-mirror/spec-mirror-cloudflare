@@ -229,15 +229,8 @@ List per-hostname TLS settings response failure.
     }
   ],
   "messages": [],
-  "success": false,
-  "result_info": {
-    "count": 1,
-    "page": 1,
-    "per_page": 50,
-    "total_count": 1,
-    "total_pages": 1
-  },
-  "result": null
+  "result": null,
+  "success": false
 }
 ```
 
@@ -245,21 +238,10 @@ List per-hostname TLS settings response failure.
   - minLength: `1` · example: `[{"code":7003,"message":"No route for the URI"}]`
 - `messages` (`per-hostname-tls-settings-list.response.4XX.messages`; array of object, required)
   - example: `[]`
-- `success` (`per-hostname-tls-settings-list.response.4XX.success`; boolean, required) — Whether the API call was successful.
-  - one of `false` · example: `false`
 - `result` (`per-hostname-tls-settings-list.response.4XX.result`; object, required, nullable)
   - one of `null`
-- `result_info` (`per-hostname-tls-settings-list.response.4XX.result_info`; object, optional)
-  - `count` (`per-hostname-tls-settings-list.response.4XX.result_info.count`; number, optional)
-    - example: `1`
-  - `page` (`per-hostname-tls-settings-list.response.4XX.result_info.page`; number, optional)
-    - example: `1`
-  - `per_page` (`per-hostname-tls-settings-list.response.4XX.result_info.per_page`; number, optional)
-    - example: `50`
-  - `total_count` (`per-hostname-tls-settings-list.response.4XX.result_info.total_count`; number, optional)
-    - example: `1`
-  - `total_pages` (`per-hostname-tls-settings-list.response.4XX.result_info.total_pages`; number, optional) — Total pages available of results.
-    - example: `1`
+- `success` (`per-hostname-tls-settings-list.response.4XX.success`; boolean, required) — Whether the API call was successful.
+  - one of `false` · example: `false`
 
 
 Source: https://docs.cf-api-docs.workers.dev/api/zones/hostnames/settings/tls/methods/get/index.md

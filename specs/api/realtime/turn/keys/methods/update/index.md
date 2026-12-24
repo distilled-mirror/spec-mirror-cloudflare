@@ -45,6 +45,12 @@ _Required._
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf realtime turn keys update <key-id>
+```
+
 ### curl
 
 ```bash

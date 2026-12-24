@@ -30,6 +30,12 @@ Deletes a Realtime SFU app.
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf realtime sfu apps delete <app-id>
+```
+
 ### curl
 
 ```bash

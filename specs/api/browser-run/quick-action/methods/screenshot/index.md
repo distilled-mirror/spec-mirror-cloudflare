@@ -220,6 +220,12 @@ And one of the following:
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf browser-run quick-action screenshot
+```
+
 ### curl
 
 ```bash

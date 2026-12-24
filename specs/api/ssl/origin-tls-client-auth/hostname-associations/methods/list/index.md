@@ -146,15 +146,8 @@ List Hostname Associations response failure.
     }
   ],
   "messages": [],
-  "success": false,
-  "result_info": {
-    "count": 1,
-    "page": 1,
-    "per_page": 50,
-    "total_count": 1,
-    "total_pages": 1
-  },
-  "result": null
+  "result": null,
+  "success": false
 }
 ```
 
@@ -162,21 +155,10 @@ List Hostname Associations response failure.
   - minLength: `1` · example: `[{"code":7003,"message":"No route for the URI"}]`
 - `messages` (`per-hostname-authenticated-origin-pull-list-hostname-associations.response.4XX.messages`; array of object, required)
   - example: `[]`
-- `success` (`per-hostname-authenticated-origin-pull-list-hostname-associations.response.4XX.success`; boolean, required) — Whether the API call was successful.
-  - one of `false` · example: `false`
 - `result` (`per-hostname-authenticated-origin-pull-list-hostname-associations.response.4XX.result`; object, required, nullable)
   - one of `null`
-- `result_info` (`per-hostname-authenticated-origin-pull-list-hostname-associations.response.4XX.result_info`; object, optional)
-  - `count` (`per-hostname-authenticated-origin-pull-list-hostname-associations.response.4XX.result_info.count`; number, optional) — Total results returned based on your search parameters.
-    - example: `1`
-  - `page` (`per-hostname-authenticated-origin-pull-list-hostname-associations.response.4XX.result_info.page`; number, optional) — Current page within paginated list of results.
-    - example: `1`
-  - `per_page` (`per-hostname-authenticated-origin-pull-list-hostname-associations.response.4XX.result_info.per_page`; number, optional) — Number of results per page of results.
-    - example: `50`
-  - `total_count` (`per-hostname-authenticated-origin-pull-list-hostname-associations.response.4XX.result_info.total_count`; number, optional) — Total results available without any search parameters.
-    - example: `1`
-  - `total_pages` (`per-hostname-authenticated-origin-pull-list-hostname-associations.response.4XX.result_info.total_pages`; number, optional) — Total pages available of results.
-    - example: `1`
+- `success` (`per-hostname-authenticated-origin-pull-list-hostname-associations.response.4XX.success`; boolean, required) — Whether the API call was successful.
+  - one of `false` · example: `false`
 
 
 Source: https://docs.cf-api-docs.workers.dev/api/ssl/origin-tls-client-auth/hostname-associations/methods/list/index.md

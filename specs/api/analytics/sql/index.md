@@ -13,7 +13,7 @@ Path: API Reference › Analytics
 
 ## Operations
 
-- [Query analytics datasets](https://docs.cf-api-docs.workers.dev/api/analytics/sql/methods/get/) — `GET /analytics/sql`
+- [Query analytics datasets](https://docs.cf-api-docs.workers.dev/api/analytics/sql/methods/get/) — `GET /analytics/sql` (deprecated)
 
 ## Sections
 

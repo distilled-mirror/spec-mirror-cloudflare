@@ -15,7 +15,7 @@ Path: API Reference › Analytics › SQL › Accounts
 
 URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/analytics/sql`
 
-Executes a SQL query scoped to the account in the path. An accountTag predicate or JSON scope is not required. Explicit account scope must match the path account. Any requested zones must belong to that account. Query parameters, time ranges, output formats, authorization, and responses follow the legacy query endpoint.
+Executes a SQL query scoped to the account in the path. The account is taken from the URL path, so no account scope is needed in the SQL or JSON body. During the migration period, an explicitly supplied account scope is deprecated and must match the path account. Any requested zones must belong to that account. Query parameters, time ranges, output formats, authorization, and responses follow the legacy query endpoint.
 
 Accepted token permissions (at least one required): `Account Analytics Read`.
 
@@ -44,7 +44,7 @@ _Required._
 - `scope` (`sql-api-query-post-account-scoped.scope`; analytics-sql\_SqlQueryScope, optional) — Account or zone scope applied to the query. Include exactly one scope tag. Do not include account or zone tenancy predicates in the SQL query when this field is present.
   - one of the following:
     - `analytics-sql_SqlQueryAccountScope`
-      - `accountTag` (`analytics-sql_SqlQueryAccountScope.accountTag`; string, required) — Account tag used to authorize and scope the query. Must be a 32-character lowercase hex string.
+      - `accountTag` (`analytics-sql_SqlQueryAccountScope.accountTag`; string, required, deprecated) — Deprecated. Use the account-scoped SQL endpoint, which takes the account from the URL path, and omit this field. During the migration period it remains accepted and must be a 32-character lowercase hex string; on an account-scoped request it must match the path account.
         - pattern: `^[0-9a-f]{32}$` · example: `"0123456789abcdef0123456789abcdef"`
     - `analytics-sql_SqlQueryZoneScope`
       - `zoneTag` (`analytics-sql_SqlQueryZoneScope.zoneTag`; string, required) — Zone tag used to authorize and scope the query. Must be a 32-character lowercase hex string.
@@ -84,6 +84,12 @@ SELECT edgeResponseStatus FROM events.httpRequests WHERE datetime > '2026-01-01'
 ```
 
 ## Code samples
+
+### cf CLI
+
+```cf
+cf sql query <query>
+```
 
 ### curl
 

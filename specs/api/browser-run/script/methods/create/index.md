@@ -78,6 +78,13 @@ _Required._
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf browser-run script create \
+    --code <code>
+```
+
 ### curl
 
 ```bash

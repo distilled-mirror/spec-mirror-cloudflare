@@ -15,7 +15,7 @@ Path: API Reference › Analytics › SQL › Accounts › Introspection
 
 URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/analytics/sql/introspection`
 
-Returns the dataset catalogue for the account in the path. The account_tag query parameter is optional and must match the path account if supplied. Dataset and column discovery options are identical to the legacy introspection endpoint.
+Returns the dataset catalogue for the account in the path. Dataset and column discovery options are identical to the legacy introspection endpoint.
 
 Accepted token permissions (at least one required): `Account Analytics Read`.
 
@@ -31,7 +31,7 @@ Accepted token permissions (at least one required): `Account Analytics Read`.
 ## Query parameters
 
 - `include_columns` (`sql-api-introspection-account-scoped.query.include_columns`; boolean, optional) — Include column metadata for each returned dataset. Defaults to true when `dataset_name` is supplied, false otherwise.
-- `include_custom_attributes` (`sql-api-introspection-account-scoped.query.include_custom_attributes`; boolean, optional) — Include a capped set of custom attribute names and types observed during the preceding seven days, as `custom_attributes`. Requires a nonempty dataset_name. Deprecated in favor of `include_attributes`.
+- `include_custom_attributes` (`sql-api-introspection-account-scoped.query.include_custom_attributes`; boolean, optional, deprecated) — Deprecated. Use `include_attributes` instead. Include a capped set of custom attribute names and types observed during the preceding seven days, as `custom_attributes`. Requires a nonempty dataset_name.
   - default: `false`
 - `include_attributes` (`sql-api-introspection-account-scoped.query.include_attributes`; boolean, optional) — Include a capped set of attribute names and types observed during the preceding seven days, as `attributes`. Requires a nonempty dataset_name. Replaces `include_custom_attributes`, which is deprecated.
   - default: `false`
@@ -43,6 +43,12 @@ Accepted token permissions (at least one required): `Account Analytics Read`.
   - example: `"events.httpRequests"`
 
 ## Code samples
+
+### cf CLI
+
+```cf
+cf sql datasets
+```
 
 ### curl
 
@@ -138,7 +144,7 @@ Dataset catalogue returned successfully.
     - `hidden` (`sql-api-introspection-account-scoped.response.200.datasets.columns.hidden`; boolean, required) — Whether the column is de-emphasised in column listings. A presentation hint only: a hidden column is still returned here, is still selectable by name, and is still included by `SELECT *`.
     - `name` (`sql-api-introspection-account-scoped.response.200.datasets.columns.name`; string, required) — Column name used in SQL queries.
       - example: `"clientRequestPath"`
-  - `custom_attributes` (`sql-api-introspection-account-scoped.response.200.datasets.custom_attributes`; array of object, optional) — Present when `include_custom_attributes` is true and the dataset supports custom attributes. Deprecated in favor of `attributes`.
+  - `custom_attributes` (`sql-api-introspection-account-scoped.response.200.datasets.custom_attributes`; array of object, optional, deprecated) — Deprecated. Use `attributes` instead. Present when `include_custom_attributes` is true and the dataset supports custom attributes.
     - `data_type` (`sql-api-introspection-account-scoped.response.200.datasets.custom_attributes.data_type`; string, required) — ClickHouse type of the attribute value.
       - example: `"String"`
     - `name` (`sql-api-introspection-account-scoped.response.200.datasets.custom_attributes.name`; string, required) — Attribute name.

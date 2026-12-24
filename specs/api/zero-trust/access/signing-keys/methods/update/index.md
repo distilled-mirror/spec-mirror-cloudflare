@@ -54,8 +54,7 @@ _Required._
 ### cf CLI
 
 ```cf
-cf zero-trust access signing-keys update \
-    --key-rotation-interval-days <key-rotation-interval-days>
+cf zero-trust access signing-keys update
 ```
 
 ### curl

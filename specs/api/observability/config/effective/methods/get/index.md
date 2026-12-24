@@ -43,6 +43,14 @@ Requires one of the following:
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf o11y config effective get \
+    --dataset <dataset> \
+    --resource <resource>
+```
+
 ### curl
 
 ```bash

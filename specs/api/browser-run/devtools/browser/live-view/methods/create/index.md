@@ -56,6 +56,12 @@ Generates time-limited URLs to view a remote browser session. Set `guardrails: {
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf browser-run devtools browser live-view create <session-id>
+```
+
 ### curl
 
 ```bash

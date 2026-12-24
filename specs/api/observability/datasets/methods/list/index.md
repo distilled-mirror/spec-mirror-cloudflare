@@ -34,6 +34,12 @@ Requires one of the following:
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf o11y datasets list
+```
+
 ### curl
 
 ```bash

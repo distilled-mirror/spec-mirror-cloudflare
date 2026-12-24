@@ -36,6 +36,12 @@ Requires one of the following:
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf network routes hostname resolve <hostname>
+```
+
 ### curl
 
 ```bash

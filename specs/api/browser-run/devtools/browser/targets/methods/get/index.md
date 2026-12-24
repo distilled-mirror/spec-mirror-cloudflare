@@ -33,6 +33,13 @@ Returns the debuggable target with the given ID.
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf browser-run devtools browser targets get <target-id> \
+    --session-id <session-id>
+```
+
 ### curl
 
 ```bash

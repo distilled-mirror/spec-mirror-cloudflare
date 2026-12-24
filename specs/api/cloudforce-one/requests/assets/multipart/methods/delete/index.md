@@ -48,6 +48,15 @@ Accepted token permissions (at least one required): `Cloudforce One Write`.
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf cloudforce-one requests assets multipart delete <request-id> \
+    --project-type <project-type> \
+    --key <key> \
+    --upload-id <upload-id>
+```
+
 ### curl
 
 ```bash

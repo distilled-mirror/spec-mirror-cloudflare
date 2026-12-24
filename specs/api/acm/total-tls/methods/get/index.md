@@ -183,8 +183,8 @@ Total TLS Settings Details response failure.
     }
   ],
   "messages": [],
-  "success": false,
-  "result": null
+  "result": null,
+  "success": false
 }
 ```
 
@@ -192,10 +192,10 @@ Total TLS Settings Details response failure.
   - minLength: `1` · example: `[{"code":7003,"message":"No route for the URI"}]`
 - `messages` (`total-tls-total-tls-settings-details.response.4XX.messages`; array of object, required)
   - example: `[]`
-- `success` (`total-tls-total-tls-settings-details.response.4XX.success`; boolean, required) — Whether the API call was successful.
-  - one of `false` · example: `false`
 - `result` (`total-tls-total-tls-settings-details.response.4XX.result`; object, required, nullable)
   - one of `null`
+- `success` (`total-tls-total-tls-settings-details.response.4XX.success`; boolean, required) — Whether the API call was successful.
+  - one of `false` · example: `false`
 
 
 Source: https://docs.cf-api-docs.workers.dev/api/acm/total-tls/methods/get/index.md

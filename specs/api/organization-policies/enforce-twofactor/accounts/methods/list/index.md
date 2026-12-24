@@ -38,6 +38,13 @@ Owner-only, selected-Org Account monitoring. has_issue filters current recorded 
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf organization-policies enforce-twofactor accounts list \
+    --organization-id <organization-id>
+```
+
 ### curl
 
 ```bash

@@ -43,6 +43,12 @@ _Required._
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf realtime turn keys create
+```
+
 ### curl
 
 ```bash

@@ -33,6 +33,13 @@ Activates (brings to front) a specific browser target by its ID.
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf browser-run devtools browser targets activate <target-id> \
+    --session-id <session-id>
+```
+
 ### curl
 
 ```bash

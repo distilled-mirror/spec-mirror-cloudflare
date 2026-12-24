@@ -39,6 +39,12 @@ Requires one of the following:
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf registrar registrations contacts get <domain-name>
+```
+
 ### curl
 
 ```bash

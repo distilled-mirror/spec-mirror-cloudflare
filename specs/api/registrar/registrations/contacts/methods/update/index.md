@@ -236,6 +236,12 @@ _Required._
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf registrar registrations contacts update <domain-name>
+```
+
 ### curl
 
 ```bash

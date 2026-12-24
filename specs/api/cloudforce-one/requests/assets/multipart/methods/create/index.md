@@ -51,6 +51,16 @@ Accepted token permissions (at least one required): `Cloudforce One Write`.
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf cloudforce-one requests assets multipart create <request-id> \
+    --project-type <project-type> \
+    --content-type <content-type> \
+    --file-name <file-name> \
+    --file-size <file-size>
+```
+
 ### curl
 
 ```bash

@@ -49,12 +49,6 @@ _Required._
 
 ## Code samples
 
-### cf CLI
-
-```cf
-cf realtime sfu apps update <app-id>
-```
-
 ### curl
 
 ```bash

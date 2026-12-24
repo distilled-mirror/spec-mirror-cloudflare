@@ -46,6 +46,12 @@ Requires one of the following:
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf zero-trust access policies usage get <policy-id>
+```
+
 ### curl
 
 ```bash

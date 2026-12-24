@@ -80,6 +80,12 @@ Requires one of the following:
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf registrar registrations contacts get-update-status <domain-name>
+```
+
 ### curl
 
 ```bash

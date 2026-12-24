@@ -144,7 +144,7 @@ Successfully created event subscription
     "modified_at": "2019-08-24T14:15:22Z",
     "name": "string",
     "source": {
-      "type": "images"
+      "type": "browserRun"
     }
   }
 }
@@ -176,6 +176,9 @@ Successfully created event subscription
   - `name` (`subscriptions-delete.response.200.result.name`; string, required) — Name of the subscription
   - `source` (`subscriptions-delete.response.200.result.source`; mq\_event-source, required) — Source configuration for the subscription
     - one of the following:
+      - `mq_event-source-browser-run`
+        - `type` (`mq_event-source-browser-run.type`; string, required)
+          - one of `"browserRun"`
       - `mq_event-source-images`
         - `type` (`mq_event-source-images.type`; string, optional) — Type of source
           - one of `"images"`

@@ -39,6 +39,12 @@ Returns the status and paginated records of a batch job.
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf browser-run batch get <job-id>
+```
+
 ### curl
 
 ```bash

@@ -213,8 +213,8 @@ Custom Origin Trust Store Details response failure.
     }
   ],
   "messages": [],
-  "success": false,
-  "result": null
+  "result": null,
+  "success": false
 }
 ```
 
@@ -222,10 +222,10 @@ Custom Origin Trust Store Details response failure.
   - minLength: `1` · example: `[{"code":7003,"message":"No route for the URI"}]`
 - `messages` (`custom-origin-trust-store-details.response.4XX.messages`; array of object, required)
   - example: `[]`
-- `success` (`custom-origin-trust-store-details.response.4XX.success`; boolean, required) — Whether the API call was successful.
-  - one of `false` · example: `false`
 - `result` (`custom-origin-trust-store-details.response.4XX.result`; object, required, nullable)
   - one of `null`
+- `success` (`custom-origin-trust-store-details.response.4XX.success`; boolean, required) — Whether the API call was successful.
+  - one of `false` · example: `false`
 
 
 Source: https://docs.cf-api-docs.workers.dev/api/acm/custom-trust-store/methods/get/index.md

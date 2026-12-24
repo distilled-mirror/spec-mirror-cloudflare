@@ -28,6 +28,12 @@ Only a root organization can own this policy. A Sub-Org reads an inherited read-
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf organization-policies enforce-twofactor get <organization-id>
+```
+
 ### curl
 
 ```bash

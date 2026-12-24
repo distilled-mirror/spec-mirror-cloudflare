@@ -37,6 +37,13 @@ Requires one of the following:
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf ai-gateway models get <name> \
+    --author <author>
+```
+
 ### curl
 
 ```bash

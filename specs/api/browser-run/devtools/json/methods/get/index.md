@@ -36,6 +36,12 @@ Returns a list of all debuggable targets including tabs, pages, service workers,
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf browser-run devtools json get <session-id>
+```
+
 ### curl
 
 ```bash

@@ -256,8 +256,8 @@ Create Certificate response failure.
     }
   ],
   "messages": [],
-  "success": false,
-  "result": null
+  "result": null,
+  "success": false
 }
 ```
 
@@ -265,10 +265,10 @@ Create Certificate response failure.
   - minLength: `1` · example: `[{"code":7003,"message":"No route for the URI"}]`
 - `messages` (`origin-ca-create-certificate.response.4XX.messages`; array of object, required)
   - example: `[]`
-- `success` (`origin-ca-create-certificate.response.4XX.success`; boolean, required) — Whether the API call was successful.
-  - one of `false` · example: `false`
 - `result` (`origin-ca-create-certificate.response.4XX.result`; object, required, nullable)
   - one of `null`
+- `success` (`origin-ca-create-certificate.response.4XX.success`; boolean, required) — Whether the API call was successful.
+  - one of `false` · example: `false`
 
 ### 5XX
 
@@ -285,8 +285,8 @@ Create Certificate response failure.
     }
   ],
   "messages": [],
-  "success": false,
-  "result": null
+  "result": null,
+  "success": false
 }
 ```
 
@@ -294,10 +294,10 @@ Create Certificate response failure.
   - minLength: `1` · example: `[{"code":7003,"message":"No route for the URI"}]`
 - `messages` (`origin-ca-create-certificate.response.5XX.messages`; array of object, required)
   - example: `[]`
-- `success` (`origin-ca-create-certificate.response.5XX.success`; boolean, required) — Whether the API call was successful.
-  - one of `false` · example: `false`
 - `result` (`origin-ca-create-certificate.response.5XX.result`; object, required, nullable)
   - one of `null`
+- `success` (`origin-ca-create-certificate.response.5XX.success`; boolean, required) — Whether the API call was successful.
+  - one of `false` · example: `false`
 
 
 Source: https://docs.cf-api-docs.workers.dev/api/ssl/origin-ca-certificates/methods/create/index.md

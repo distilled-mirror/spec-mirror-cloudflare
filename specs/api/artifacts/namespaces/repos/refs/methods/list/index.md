@@ -42,6 +42,14 @@ Accepted token permissions (at least one required): `Artifacts Read`.
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf artifacts namespaces repos refs list \
+    --namespace <namespace> \
+    --name <name>
+```
+
 ### curl
 
 ```bash

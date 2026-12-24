@@ -51,7 +51,8 @@ Pay-per-use operator configuration update
 ### cf CLI
 
 ```cf
-cf pay-per-use buyer configuration edit
+cf pay-per-use buyer configuration edit \
+    --name <name>
 ```
 
 ### curl

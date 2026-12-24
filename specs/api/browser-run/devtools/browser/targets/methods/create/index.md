@@ -38,6 +38,12 @@ Opens a new tab in the browser. Optionally specify a URL to navigate to.
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf browser-run devtools browser targets create <session-id>
+```
+
 ### curl
 
 ```bash

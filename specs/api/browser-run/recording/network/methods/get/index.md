@@ -37,6 +37,13 @@ Returns network recording events for the requested target ID. Use ?format=har fo
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf browser-run recording network get <session-id> \
+    --target <target>
+```
+
 ### curl
 
 ```bash

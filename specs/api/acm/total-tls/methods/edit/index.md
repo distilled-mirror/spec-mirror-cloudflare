@@ -205,8 +205,8 @@ Enable or Disable Total TLS response failure.
     }
   ],
   "messages": [],
-  "success": false,
-  "result": null
+  "result": null,
+  "success": false
 }
 ```
 
@@ -214,10 +214,10 @@ Enable or Disable Total TLS response failure.
   - minLength: `1` · example: `[{"code":7003,"message":"No route for the URI"}]`
 - `messages` (`total-tls-enable-or-disable-total-tls.response.4XX.messages`; array of object, required)
   - example: `[]`
-- `success` (`total-tls-enable-or-disable-total-tls.response.4XX.success`; boolean, required) — Whether the API call was successful.
-  - one of `false` · example: `false`
 - `result` (`total-tls-enable-or-disable-total-tls.response.4XX.result`; object, required, nullable)
   - one of `null`
+- `success` (`total-tls-enable-or-disable-total-tls.response.4XX.success`; boolean, required) — Whether the API call was successful.
+  - one of `false` · example: `false`
 
 
 Source: https://docs.cf-api-docs.workers.dev/api/acm/total-tls/methods/edit/index.md

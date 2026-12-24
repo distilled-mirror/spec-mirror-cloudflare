@@ -51,6 +51,12 @@ Requires one of the following:
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf ai-gateway catalog models list
+```
+
 ### curl
 
 ```bash

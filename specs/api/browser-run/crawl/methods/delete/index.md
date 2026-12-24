@@ -30,6 +30,12 @@ Cancels an ongoing crawl job by setting its status to cancelled and stopping all
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf browser-run crawl delete <job-id>
+```
+
 ### curl
 
 ```bash

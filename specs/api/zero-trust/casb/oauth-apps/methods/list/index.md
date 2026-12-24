@@ -40,6 +40,12 @@ Requires one of the following:
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf zero-trust casb oauth-apps list
+```
+
 ### curl
 
 ```bash

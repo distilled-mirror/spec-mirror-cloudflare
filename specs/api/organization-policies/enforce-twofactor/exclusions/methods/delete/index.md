@@ -35,6 +35,14 @@ Removes the stored whole-Account exclusion. While the policy is enabled, reconci
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf organization-policies enforce-twofactor exclusions delete <excluded-account-id> \
+    --organization-id <organization-id> \
+    --if-policy-revision <if-policy-revision>
+```
+
 ### curl
 
 ```bash

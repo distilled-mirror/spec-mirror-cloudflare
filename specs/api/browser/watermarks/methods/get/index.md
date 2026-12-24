@@ -37,6 +37,12 @@ Requires one of the following:
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf browser watermarks get <watermarkId>
+```
+
 ### curl
 
 ```bash

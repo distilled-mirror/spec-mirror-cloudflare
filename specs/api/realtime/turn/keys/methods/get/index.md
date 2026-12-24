@@ -30,6 +30,12 @@ Fetches details for a single TURN key.
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf realtime turn keys get <key-id>
+```
+
 ### curl
 
 ```bash

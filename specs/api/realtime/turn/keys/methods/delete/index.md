@@ -30,6 +30,12 @@ Deletes a Realtime TURN key.
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf realtime turn keys delete <key-id>
+```
+
 ### curl
 
 ```bash

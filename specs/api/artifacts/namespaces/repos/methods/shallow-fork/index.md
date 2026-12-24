@@ -60,6 +60,16 @@ _Required._
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf artifacts namespaces repos shallow-fork <name> \
+    --namespace <namespace> \
+    --commit <commit> \
+    --source-name <source-name> \
+    --source-namespace <source-namespace>
+```
+
 ### curl
 
 ```bash

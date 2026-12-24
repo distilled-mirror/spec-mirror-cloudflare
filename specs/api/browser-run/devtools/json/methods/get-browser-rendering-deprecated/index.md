@@ -40,12 +40,6 @@ Accepted token permissions (at least one required): `AI Search Index Engine`, `A
 
 ## Code samples
 
-### cf CLI
-
-```cf
-cf browser-run devtools json get <session-id>
-```
-
 ### curl
 
 ```bash

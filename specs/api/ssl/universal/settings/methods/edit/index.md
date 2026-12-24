@@ -194,8 +194,8 @@ Edit Universal SSL Settings response failure.
     }
   ],
   "messages": [],
-  "success": false,
-  "result": null
+  "result": null,
+  "success": false
 }
 ```
 
@@ -203,10 +203,10 @@ Edit Universal SSL Settings response failure.
   - minLength: `1` · example: `[{"code":7003,"message":"No route for the URI"}]`
 - `messages` (`universal-ssl-settings-for-a-zone-edit-universal-ssl-settings.response.4XX.messages`; array of object, required)
   - example: `[]`
-- `success` (`universal-ssl-settings-for-a-zone-edit-universal-ssl-settings.response.4XX.success`; boolean, required) — Whether the API call was successful.
-  - one of `false` · example: `false`
 - `result` (`universal-ssl-settings-for-a-zone-edit-universal-ssl-settings.response.4XX.result`; object, required, nullable)
   - one of `null`
+- `success` (`universal-ssl-settings-for-a-zone-edit-universal-ssl-settings.response.4XX.success`; boolean, required) — Whether the API call was successful.
+  - one of `false` · example: `false`
 
 
 Source: https://docs.cf-api-docs.workers.dev/api/ssl/universal/settings/methods/edit/index.md

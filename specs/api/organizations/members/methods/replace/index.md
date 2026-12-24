@@ -76,6 +76,14 @@ _Required._
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf organizations members replace <member-id> \
+    --organization-id <organization-id> \
+    --policies <policies>
+```
+
 ### curl
 
 ```bash

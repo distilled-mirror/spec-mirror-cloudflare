@@ -61,8 +61,7 @@ Requires one of the following:
 
 ```cf
 cf ai-gateway gateways providers update <id> \
-    --gateway-id <gateway-id> \
-    --secret <secret>
+    --gateway-id <gateway-id>
 ```
 
 ### curl

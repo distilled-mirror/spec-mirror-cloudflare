@@ -33,6 +33,13 @@ Closes a specific browser target (tab, page, etc.) by its ID. Returns 'Target is
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf browser-run devtools browser targets close <target-id> \
+    --session-id <session-id>
+```
+
 ### curl
 
 ```bash

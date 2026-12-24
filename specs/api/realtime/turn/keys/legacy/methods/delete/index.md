@@ -34,12 +34,6 @@ Accepted token permissions (at least one required): `Realtime Admin`, `Realtime`
 
 ## Code samples
 
-### cf CLI
-
-```cf
-cf realtime turn keys delete <key-id>
-```
-
 ### curl
 
 ```bash

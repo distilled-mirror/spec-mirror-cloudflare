@@ -61,6 +61,14 @@ One of the following:
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf organization-policies enforce-twofactor replace <organization-id> \
+    --if-policy-revision <if-policy-revision> \
+    --enabled
+```
+
 ### curl
 
 ```bash

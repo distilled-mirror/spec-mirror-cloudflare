@@ -743,6 +743,14 @@ _Required._
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf browser-run batch create \
+    --formats <formats> \
+    --urls <urls>
+```
+
 ### curl
 
 ```bash

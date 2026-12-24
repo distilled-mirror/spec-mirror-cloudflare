@@ -55,6 +55,14 @@ Requires one of the following:
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf tags suggestions list \
+    --kind <kind> \
+    --query <query>
+```
+
 ### curl
 
 ```bash

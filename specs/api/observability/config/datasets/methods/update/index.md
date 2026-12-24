@@ -120,6 +120,14 @@ _Required._
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf o11y config datasets update <dataset> \
+    --enabled \
+    --send-to <send-to>
+```
+
 ### curl
 
 ```bash

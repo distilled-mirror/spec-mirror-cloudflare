@@ -83,6 +83,13 @@ _Required._
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf api-security session-identifier replace \
+    --fields <fields>
+```
+
 ### curl
 
 ```bash

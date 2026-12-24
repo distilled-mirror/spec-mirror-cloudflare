@@ -40,6 +40,13 @@ Accepted token permissions (at least one required): `CASB Write`, `CASB Read`, `
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf zero-trust casb asset-schemas action-types list \
+    --asset-class <asset-class>
+```
+
 ### curl
 
 ```bash

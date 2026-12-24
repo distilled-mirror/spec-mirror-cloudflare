@@ -168,7 +168,6 @@ SSL Verification Details response failure.
 
 ```json
 {
-  "result": null,
   "errors": [
     {
       "code": 7003,
@@ -176,16 +175,17 @@ SSL Verification Details response failure.
     }
   ],
   "messages": [],
+  "result": null,
   "success": false
 }
 ```
 
-- `result` (`ssl-verification-ssl-verification-details.response.4XX.result`; object, required, nullable)
-  - one of `null`
 - `errors` (`ssl-verification-ssl-verification-details.response.4XX.errors`; array of object, required)
   - minLength: `1` · example: `[{"code":7003,"message":"No route for the URI"}]`
 - `messages` (`ssl-verification-ssl-verification-details.response.4XX.messages`; array of object, required)
   - example: `[]`
+- `result` (`ssl-verification-ssl-verification-details.response.4XX.result`; object, required, nullable)
+  - one of `null`
 - `success` (`ssl-verification-ssl-verification-details.response.4XX.success`; boolean, required) — Whether the API call was successful.
   - one of `false` · example: `false`
 

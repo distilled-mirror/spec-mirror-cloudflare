@@ -166,8 +166,8 @@ Get Certificate Pack Quotas response failure.
     }
   ],
   "messages": [],
-  "success": false,
-  "result": null
+  "result": null,
+  "success": false
 }
 ```
 
@@ -175,10 +175,10 @@ Get Certificate Pack Quotas response failure.
   - minLength: `1` · example: `[{"code":7003,"message":"No route for the URI"}]`
 - `messages` (`certificate-packs-get-certificate-pack-quotas.response.4XX.messages`; array of object, required)
   - example: `[]`
-- `success` (`certificate-packs-get-certificate-pack-quotas.response.4XX.success`; boolean, required) — Whether the API call was successful.
-  - one of `false` · example: `false`
 - `result` (`certificate-packs-get-certificate-pack-quotas.response.4XX.result`; object, required, nullable)
   - one of `null`
+- `success` (`certificate-packs-get-certificate-pack-quotas.response.4XX.success`; boolean, required) — Whether the API call was successful.
+  - one of `false` · example: `false`
 
 
 Source: https://docs.cf-api-docs.workers.dev/api/ssl/certificate-packs/quota/methods/get/index.md

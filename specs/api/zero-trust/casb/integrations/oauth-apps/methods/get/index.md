@@ -35,6 +35,13 @@ Requires one of the following:
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf zero-trust casb integrations oauth-apps get <app-id> \
+    --id <id>
+```
+
 ### curl
 
 ```bash

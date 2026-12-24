@@ -15,7 +15,7 @@ Path: API Reference › Observability › Agents › Traces
 
 URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/observability/agents/traces/{traceId}/events`
 
-Returns a page of a Trace's Agent spans (invoke_agent, chat, execute_tool) and their events, newest first. Trace and span IDs are the same as in the Worker's trace, and each span's parentSpanId links it into the Agent tree. Searches the full 7-day retention unless from or to narrow it. Continue with result_info.cursors.after; one page may not hold the whole tree.
+Returns a page of a Trace's Agent spans (invoke_agent, chat, execute_tool), its MCP client spans and their events, newest first. The Trace's summary doesn't count MCP client spans that aren't Agent spans, such as initialize. Trace and span IDs are the same as in the Worker's trace, and a span's parentSpanId links it into the Agent tree when its parent is among these spans. A span whose parent is elsewhere is a root, such as an Agent run started inside an MCP server's tool. Searches the full 7-day retention unless from or to narrow it. Continue with result_info.cursors.after; one page may not hold the whole tree.
 
 Accepted token permissions (at least one required): `Observability Write`, `Observability Read`, `Workers Metadata Read-Only`, `Workers Observability Write`, `Workers Observability Read`.
 
@@ -46,6 +46,12 @@ Requires one of the following:
   - maxLength: `4096` · minLength: `1`
 
 ## Code samples
+
+### cf CLI
+
+```cf
+cf o11y agents traces events <traceId>
+```
 
 ### curl
 

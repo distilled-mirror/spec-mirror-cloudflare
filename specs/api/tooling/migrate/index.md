@@ -20,5 +20,5 @@ Migrate a Wrangler project to cf
 - `--wrangler-config` (string, optional) — Path to the Wrangler configuration file to migrate (defaults to the wrangler.json, wrangler.jsonc or wrangler.toml in the current directory)
 - `--dry-run` (boolean, optional) — Show the files that would change without writing them
   - default: `false`
-- `--force` (boolean, optional) — Run even if the Git worktree is not clean
+- `--force` (boolean, optional) — Skip setup's questions and use the detected settings
   - default: `false`

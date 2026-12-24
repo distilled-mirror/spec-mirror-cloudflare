@@ -38,6 +38,12 @@ Requires one of the following:
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf api-security session-identifier delete
+```
+
 ### curl
 
 ```bash

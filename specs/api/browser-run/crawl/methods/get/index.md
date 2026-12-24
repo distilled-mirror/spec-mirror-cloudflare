@@ -42,6 +42,12 @@ Returns the result of a crawl job.
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf browser-run crawl get <job-id>
+```
+
 ### curl
 
 ```bash

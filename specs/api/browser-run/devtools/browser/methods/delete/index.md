@@ -31,6 +31,12 @@ Closes an existing browser session.
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf browser-run devtools browser delete <session-id>
+```
+
 ### curl
 
 ```bash

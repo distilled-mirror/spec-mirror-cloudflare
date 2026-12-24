@@ -75,13 +75,6 @@ _Required._
 
 ## Code samples
 
-### cf CLI
-
-```cf
-cf browser-run script execute <session-id> \
-    --code <code>
-```
-
 ### curl
 
 ```bash

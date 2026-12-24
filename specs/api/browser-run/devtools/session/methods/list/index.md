@@ -36,6 +36,12 @@ List active browser sessions.
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf browser-run devtools session list
+```
+
 ### curl
 
 ```bash

@@ -332,8 +332,8 @@ Restart Validation for Advanced Certificate Manager Certificate Pack response fa
     }
   ],
   "messages": [],
-  "success": false,
-  "result": null
+  "result": null,
+  "success": false
 }
 ```
 
@@ -341,10 +341,10 @@ Restart Validation for Advanced Certificate Manager Certificate Pack response fa
   - minLength: `1` · example: `[{"code":7003,"message":"No route for the URI"}]`
 - `messages` (`certificate-packs-restart-validation-for-advanced-certificate-manager-certificate-pack.response.4XX.messages`; array of object, required)
   - example: `[]`
-- `success` (`certificate-packs-restart-validation-for-advanced-certificate-manager-certificate-pack.response.4XX.success`; boolean, required) — Whether the API call was successful.
-  - one of `false` · example: `false`
 - `result` (`certificate-packs-restart-validation-for-advanced-certificate-manager-certificate-pack.response.4XX.result`; object, required, nullable)
   - one of `null`
+- `success` (`certificate-packs-restart-validation-for-advanced-certificate-manager-certificate-pack.response.4XX.success`; boolean, required) — Whether the API call was successful.
+  - one of `false` · example: `false`
 
 
 Source: https://docs.cf-api-docs.workers.dev/api/ssl/certificate-packs/methods/edit/index.md

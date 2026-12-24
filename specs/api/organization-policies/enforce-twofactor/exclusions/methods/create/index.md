@@ -35,6 +35,14 @@ Adds an idempotent whole-Account exclusion within the root policy's tree. A late
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf organization-policies enforce-twofactor exclusions create <excluded-account-id> \
+    --organization-id <organization-id> \
+    --if-policy-revision <if-policy-revision>
+```
+
 ### curl
 
 ```bash

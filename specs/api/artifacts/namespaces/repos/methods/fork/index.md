@@ -59,7 +59,8 @@ _Required._
 
 ```cf
 cf artifacts namespaces repos fork <name> \
-    --namespace <namespace>
+    --namespace <namespace> \
+    --target-name <target-name>
 ```
 
 ### curl

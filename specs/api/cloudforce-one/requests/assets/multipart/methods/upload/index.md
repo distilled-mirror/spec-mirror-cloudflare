@@ -53,6 +53,16 @@ string
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf cloudforce-one requests assets multipart upload <part-number> \
+    --project-type <project-type> \
+    --request-id <request-id> \
+    --key <key> \
+    --upload-id <upload-id>
+```
+
 ### curl
 
 ```bash

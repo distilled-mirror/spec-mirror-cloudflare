@@ -41,6 +41,13 @@ Lists the current posture check results of a device.
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf zero-trust devices posture checks list \
+    --device-id <device-id>
+```
+
 ### curl
 
 ```bash

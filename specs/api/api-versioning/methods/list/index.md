@@ -19,6 +19,12 @@ Returns the release calendar for the Cloudflare API versioning system. Each entr
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf api-versioning list
+```
+
 ### curl
 
 ```bash

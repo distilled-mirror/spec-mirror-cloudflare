@@ -4122,12 +4122,6 @@ Speed API
 
 1 endpoint
 
-## [SQL](https://docs.cf-api-docs.workers.dev/api/sql/)
-
-SQL API
-
-2 endpoints
-
 ## [SSL](https://docs.cf-api-docs.workers.dev/api/ssl/)
 
 SSL API

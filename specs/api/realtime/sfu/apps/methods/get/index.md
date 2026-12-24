@@ -30,6 +30,12 @@ Fetches details for a single Realtime SFU app.
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf realtime sfu apps get <app-id>
+```
+
 ### curl
 
 ```bash

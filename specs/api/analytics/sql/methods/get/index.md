@@ -9,6 +9,8 @@ version: "2027-04-01.air"
 
 # Query analytics datasets
 
+> **Deprecated.**
+
 Path: API Reference › Analytics › SQL
 
 `GET /analytics/sql`

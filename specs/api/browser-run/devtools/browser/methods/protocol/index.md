@@ -31,6 +31,12 @@ Returns the complete Chrome DevTools Protocol schema including all domains, comm
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf browser-run devtools browser protocol <session-id>
+```
+
 ### curl
 
 ```bash

@@ -31,6 +31,12 @@ Cancels a running batch job and stops all queued tasks. Idempotent: cancelling a
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf browser-run batch delete <job-id>
+```
+
 ### curl
 
 ```bash

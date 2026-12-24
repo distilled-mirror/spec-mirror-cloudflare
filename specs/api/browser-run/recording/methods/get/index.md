@@ -31,6 +31,12 @@ Returns the recording data for a given session as a dictionary of events per tar
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf browser-run recording get <session-id>
+```
+
 ### curl
 
 ```bash

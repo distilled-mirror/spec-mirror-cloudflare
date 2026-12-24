@@ -1,6 +1,6 @@
 {
   "source": "https://developers.cloudflare.com/api/llms.txt",
-  "count": 5314,
+  "count": 5311,
   "pages": [
     {
       "page": "https://developers.cloudflare.com/api/abuse-reports/appeals",
@@ -14899,18 +14899,6 @@
       "markdown": "https://developers.cloudflare.com/api/speed/schedule/methods/get/index.md"
     },
     {
-      "page": "https://developers.cloudflare.com/api/sql",
-      "markdown": "https://developers.cloudflare.com/api/sql/index.md"
-    },
-    {
-      "page": "https://developers.cloudflare.com/api/sql/methods/datasets",
-      "markdown": "https://developers.cloudflare.com/api/sql/methods/datasets/index.md"
-    },
-    {
-      "page": "https://developers.cloudflare.com/api/sql/methods/query",
-      "markdown": "https://developers.cloudflare.com/api/sql/methods/query/index.md"
-    },
-    {
       "page": "https://developers.cloudflare.com/api/ssl/analyze",
       "markdown": "https://developers.cloudflare.com/api/ssl/analyze/index.md"
     },
@@ -25519,6 +25507,9 @@
     "api/resources/zones/subresources/transformations_allowed_origins/methods/get/index.md",
     "api/resources/zones/subresources/transformations_c2pa/index.md",
     "api/resources/zones/subresources/transformations_c2pa/methods/edit/index.md",
-    "api/resources/zones/subresources/transformations_c2pa/methods/get/index.md"
+    "api/resources/zones/subresources/transformations_c2pa/methods/get/index.md",
+    "api/sql/index.md",
+    "api/sql/methods/datasets/index.md",
+    "api/sql/methods/query/index.md"
   ]
 }

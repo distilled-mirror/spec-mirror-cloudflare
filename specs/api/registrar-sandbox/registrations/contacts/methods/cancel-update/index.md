@@ -41,6 +41,12 @@ Requires one of the following:
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf registrar-sandbox registrations contacts cancel-update <domain-name>
+```
+
 ### curl
 
 ```bash

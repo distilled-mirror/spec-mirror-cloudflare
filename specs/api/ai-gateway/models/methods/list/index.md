@@ -58,6 +58,12 @@ Requires one of the following:
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf ai-gateway models list
+```
+
 ### curl
 
 ```bash

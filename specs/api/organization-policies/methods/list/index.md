@@ -28,6 +28,13 @@ Lists the fully mounted policy types for the selected organization, including lo
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf organization-policies list \
+    --organization-id <organization-id>
+```
+
 ### curl
 
 ```bash

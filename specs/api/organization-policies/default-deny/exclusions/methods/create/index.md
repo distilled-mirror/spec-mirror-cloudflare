@@ -35,6 +35,14 @@ Adds an idempotent whole-Account exclusion within the selected policy's subtree.
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf organization-policies default-deny exclusions create <excluded-account-id> \
+    --organization-id <organization-id> \
+    --if-policy-revision <if-policy-revision>
+```
+
 ### curl
 
 ```bash

@@ -55,6 +55,12 @@ Requires one of the following:
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf zero-trust access logs idp-diagnostics list
+```
+
 ### curl
 
 ```bash

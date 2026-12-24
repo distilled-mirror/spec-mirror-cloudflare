@@ -262,8 +262,8 @@ Get the Hostname Client Certificate response failure.
     }
   ],
   "messages": [],
-  "success": false,
-  "result": null
+  "result": null,
+  "success": false
 }
 ```
 
@@ -271,10 +271,10 @@ Get the Hostname Client Certificate response failure.
   - minLength: `1` · example: `[{"code":7003,"message":"No route for the URI"}]`
 - `messages` (`per-hostname-authenticated-origin-pull-get-the-hostname-client-certificate.response.4XX.messages`; array of object, required)
   - example: `[]`
-- `success` (`per-hostname-authenticated-origin-pull-get-the-hostname-client-certificate.response.4XX.success`; boolean, required) — Whether the API call was successful.
-  - one of `false` · example: `false`
 - `result` (`per-hostname-authenticated-origin-pull-get-the-hostname-client-certificate.response.4XX.result`; object, required, nullable)
   - one of `null`
+- `success` (`per-hostname-authenticated-origin-pull-get-the-hostname-client-certificate.response.4XX.success`; boolean, required) — Whether the API call was successful.
+  - one of `false` · example: `false`
 
 
 Source: https://docs.cf-api-docs.workers.dev/api/ssl/origin-tls-client-auth/hostname-certificates/methods/get/index.md

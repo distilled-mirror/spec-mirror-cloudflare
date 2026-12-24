@@ -28,6 +28,12 @@ Lists all TURN keys in the Cloudflare account.
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf realtime turn keys list
+```
+
 ### curl
 
 ```bash

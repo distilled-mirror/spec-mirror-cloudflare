@@ -43,6 +43,14 @@ Requires one of the following:
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf zero-trust casb integrations oauth-apps users list \
+    --id <id> \
+    --app-id <app-id>
+```
+
 ### curl
 
 ```bash

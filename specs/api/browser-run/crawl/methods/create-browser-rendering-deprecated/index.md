@@ -306,12 +306,6 @@ Any of the following, each adding:
 
 ## Code samples
 
-### cf CLI
-
-```cf
-cf browser-run crawl create
-```
-
 ### curl
 
 ```bash

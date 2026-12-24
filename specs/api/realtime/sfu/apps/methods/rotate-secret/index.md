@@ -30,6 +30,12 @@ Issues a new secret without changing the app ID. Store the returned secret secur
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf realtime sfu apps rotate-secret <app-id>
+```
+
 ### curl
 
 ```bash

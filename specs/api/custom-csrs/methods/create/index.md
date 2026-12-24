@@ -295,8 +295,8 @@ Create Custom CSR response failure.
     }
   ],
   "messages": [],
-  "success": false,
-  "result": null
+  "result": null,
+  "success": false
 }
 ```
 
@@ -304,10 +304,10 @@ Create Custom CSR response failure.
   - minLength: `1` · example: `[{"code":7003,"message":"No route for the URI"}]`
 - `messages` (`custom-csrs-for-an-account-create-custom-csr.response.4XX.messages`; array of object, required)
   - example: `[]`
-- `success` (`custom-csrs-for-an-account-create-custom-csr.response.4XX.success`; boolean, required) — Whether the API call was successful.
-  - one of `false` · example: `false`
 - `result` (`custom-csrs-for-an-account-create-custom-csr.response.4XX.result`; object, required, nullable)
   - one of `null`
+- `success` (`custom-csrs-for-an-account-create-custom-csr.response.4XX.success`; boolean, required) — Whether the API call was successful.
+  - one of `false` · example: `false`
 
 
 Source: https://docs.cf-api-docs.workers.dev/api/custom-csrs/methods/create/index.md

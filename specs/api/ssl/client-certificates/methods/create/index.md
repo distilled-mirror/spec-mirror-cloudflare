@@ -264,8 +264,8 @@ Create Client Certificate Response Failure.
     }
   ],
   "messages": [],
-  "success": false,
-  "result": null
+  "result": null,
+  "success": false
 }
 ```
 
@@ -273,10 +273,10 @@ Create Client Certificate Response Failure.
   - minLength: `1` · example: `[{"code":7003,"message":"No route for the URI"}]`
 - `messages` (`client-certificate-for-a-zone-create-client-certificate.response.4XX.messages`; array of object, required)
   - example: `[]`
-- `success` (`client-certificate-for-a-zone-create-client-certificate.response.4XX.success`; boolean, required) — Whether the API call was successful.
-  - one of `false` · example: `false`
 - `result` (`client-certificate-for-a-zone-create-client-certificate.response.4XX.result`; object, required, nullable)
   - one of `null`
+- `success` (`client-certificate-for-a-zone-create-client-certificate.response.4XX.success`; boolean, required) — Whether the API call was successful.
+  - one of `false` · example: `false`
 
 
 Source: https://docs.cf-api-docs.workers.dev/api/ssl/client-certificates/methods/create/index.md

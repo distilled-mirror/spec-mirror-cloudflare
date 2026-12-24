@@ -190,8 +190,8 @@ Update SSL Certificate Pack Validation Method response failure.
     }
   ],
   "messages": [],
-  "success": false,
-  "result": null
+  "result": null,
+  "success": false
 }
 ```
 
@@ -199,10 +199,10 @@ Update SSL Certificate Pack Validation Method response failure.
   - minLength: `1` · example: `[{"code":7003,"message":"No route for the URI"}]`
 - `messages` (`ssl-verification-edit-ssl-certificate-pack-validation-method.response.4XX.messages`; array of object, required)
   - example: `[]`
-- `success` (`ssl-verification-edit-ssl-certificate-pack-validation-method.response.4XX.success`; boolean, required) — Whether the API call was successful.
-  - one of `false` · example: `false`
 - `result` (`ssl-verification-edit-ssl-certificate-pack-validation-method.response.4XX.result`; object, required, nullable)
   - one of `null`
+- `success` (`ssl-verification-edit-ssl-certificate-pack-validation-method.response.4XX.success`; boolean, required) — Whether the API call was successful.
+  - one of `false` · example: `false`
 
 
 Source: https://docs.cf-api-docs.workers.dev/api/ssl/verification/methods/edit/index.md

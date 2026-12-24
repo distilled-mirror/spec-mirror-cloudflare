@@ -232,15 +232,8 @@ List mTLS certificates response failure.
     }
   ],
   "messages": [],
-  "success": false,
-  "result_info": {
-    "count": 1,
-    "page": 1,
-    "per_page": 50,
-    "total_count": 1,
-    "total_pages": 1
-  },
-  "result": null
+  "result": null,
+  "success": false
 }
 ```
 
@@ -248,21 +241,10 @@ List mTLS certificates response failure.
   - minLength: `1` · example: `[{"code":7003,"message":"No route for the URI"}]`
 - `messages` (`m-tls-certificate-management-list-m-tls-certificates.response.4XX.messages`; array of object, required)
   - example: `[]`
-- `success` (`m-tls-certificate-management-list-m-tls-certificates.response.4XX.success`; boolean, required) — Whether the API call was successful.
-  - one of `false` · example: `false`
 - `result` (`m-tls-certificate-management-list-m-tls-certificates.response.4XX.result`; object, required, nullable)
   - one of `null`
-- `result_info` (`m-tls-certificate-management-list-m-tls-certificates.response.4XX.result_info`; object, optional)
-  - `count` (`m-tls-certificate-management-list-m-tls-certificates.response.4XX.result_info.count`; number, optional)
-    - example: `1`
-  - `page` (`m-tls-certificate-management-list-m-tls-certificates.response.4XX.result_info.page`; number, optional)
-    - example: `1`
-  - `per_page` (`m-tls-certificate-management-list-m-tls-certificates.response.4XX.result_info.per_page`; number, optional)
-    - example: `50`
-  - `total_count` (`m-tls-certificate-management-list-m-tls-certificates.response.4XX.result_info.total_count`; number, optional)
-    - example: `1`
-  - `total_pages` (`m-tls-certificate-management-list-m-tls-certificates.response.4XX.result_info.total_pages`; number, optional) — Total pages available of results.
-    - example: `1`
+- `success` (`m-tls-certificate-management-list-m-tls-certificates.response.4XX.success`; boolean, required) — Whether the API call was successful.
+  - one of `false` · example: `false`
 
 
 Source: https://docs.cf-api-docs.workers.dev/api/ssl/mtls-certificates/methods/list/index.md

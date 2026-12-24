@@ -31,6 +31,12 @@ Get details for a specific browser session.
 
 ## Code samples
 
+### cf CLI
+
+```cf
+cf browser-run devtools session get <session-id>
+```
+
 ### curl
 
 ```bash
