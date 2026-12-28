@@ -17,6 +17,8 @@ URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/containers/appl
 
 Lists all the applications that are associated with your account.
 
+Accepted token permissions (at least one required): `Workers Containers Write`, `Workers Containers Read`.
+
 ## Authentication
 
 Requires one of the following:

@@ -17,6 +17,8 @@ URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/containers/regi
 
 Generates credentials for accessing a configured container image registry.
 
+Accepted token permissions (at least one required): `Workers Containers Write`.
+
 ## Authentication
 
 Requires one of the following:

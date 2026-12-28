@@ -19,6 +19,8 @@ Lists the account's snapshots in a managed registry, by application and newest
 first within each. A new snapshot can take up to a minute to appear, and a
 deleted one to disappear.
 
+Accepted token permissions (at least one required): `Workers Containers Write`, `Workers Containers Read`.
+
 ## Authentication
 
 Requires one of the following:

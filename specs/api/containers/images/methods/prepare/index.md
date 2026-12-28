@@ -17,6 +17,8 @@ URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/containers/imag
 
 Idempotently starts or observes preparation of the runtime artifacts required to run one digest-pinned managed container image on Cloudflare's network. Returns 202 while durable preparation continues and 200 when the image is ready or preparation has reached a terminal error.
 
+Accepted token permissions (at least one required): `Workers Containers Write`.
+
 ## Authentication
 
 Requires one of the following:

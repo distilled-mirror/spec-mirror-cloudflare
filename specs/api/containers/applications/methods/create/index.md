@@ -27,6 +27,8 @@ container instance. Supply `name`, `scheduling_policy`, and `durable_objects`,
 with optional `configuration` and optional top-level `observability` settings.
 Deployment configuration, scaling, constraints, versions, and rollouts do not apply.
 
+Accepted token permissions (at least one required): `Workers Containers Write`.
+
 ## Authentication
 
 Requires one of the following:

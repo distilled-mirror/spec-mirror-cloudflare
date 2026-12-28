@@ -20,6 +20,8 @@ with minimal downtime. Rollouts apply only to scheduler-backed applications
 with `scheduling_policy: "default"`. Versions and rollouts do not apply to
 applications with `scheduling_policy: "durable_object"`.
 
+Accepted token permissions (at least one required): `Workers Containers Write`.
+
 ## Authentication
 
 Requires one of the following:

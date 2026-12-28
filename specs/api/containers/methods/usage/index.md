@@ -17,6 +17,8 @@ URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/containers/usag
 
 Get current live resource usage and maximum limits for your account. Usage includes active and assigned instances.
 
+Accepted token permissions (at least one required): `Workers Containers Write`, `Workers Containers Read`.
+
 ## Authentication
 
 Requires one of the following:
