@@ -4,7 +4,7 @@ version: "2027-04-01.air"
 ---
 
 > Documentation Index
-> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Fetch the complete documentation index at: https://developers.cloudflare.com/api/llms.txt
 > Use this file to discover all available pages before exploring further.
 
 # Lists Partner-Discovered Shadow Hosts for a Zone
@@ -188,4 +188,4 @@ A client error occurred, including when the integration is disabled, CSV output 
   - one of `false` · example: `false`
 
 
-Source: https://docs.cf-api-docs.workers.dev/api/security-insights/partners/shadow-hosts/methods/list/index.md
+Source: https://developers.cloudflare.com/api/security-insights/partners/shadow-hosts/methods/list/index.md

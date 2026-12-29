@@ -4,7 +4,7 @@ version: "2027-04-01.air"
 ---
 
 > Documentation Index
-> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Fetch the complete documentation index at: https://developers.cloudflare.com/api/llms.txt
 > Use this file to discover all available pages before exploring further.
 
 # Get resource change history from an account audit log entry (Version 2)
@@ -343,4 +343,4 @@ Get account resource history failed response
   - `message` (`audit-logs-v2-get-account-audit-log-history.response.4XX.messages.message`; string, optional)
 
 
-Source: https://docs.cf-api-docs.workers.dev/api/accounts/logs/audit/methods/history/index.md
+Source: https://developers.cloudflare.com/api/accounts/logs/audit/methods/history/index.md

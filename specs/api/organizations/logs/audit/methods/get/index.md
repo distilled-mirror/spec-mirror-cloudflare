@@ -4,7 +4,7 @@ version: "2027-04-01.air"
 ---
 
 > Documentation Index
-> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Fetch the complete documentation index at: https://developers.cloudflare.com/api/llms.txt
 > Use this file to discover all available pages before exploring further.
 
 # Get organization audit logs (Version 2)
@@ -315,4 +315,4 @@ Get organization audit logs failed response
   - `message` (`audit-logs-v2-get-organization-audit-logs.response.4XX.messages.message`; string, optional)
 
 
-Source: https://docs.cf-api-docs.workers.dev/api/organizations/logs/audit/methods/get/index.md
+Source: https://developers.cloudflare.com/api/organizations/logs/audit/methods/get/index.md

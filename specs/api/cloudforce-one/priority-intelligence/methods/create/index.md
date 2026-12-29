@@ -4,7 +4,7 @@ version: "2027-04-01.air"
 ---
 
 > Documentation Index
-> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Fetch the complete documentation index at: https://developers.cloudflare.com/api/llms.txt
 > Use this file to discover all available pages before exploring further.
 
 # Create a priority intelligence requirement
@@ -420,4 +420,4 @@ Account not entitled to create PIRs
 Active PIR quota or total PIR limit exceeded
 
 
-Source: https://docs.cf-api-docs.workers.dev/api/cloudforce-one/priority-intelligence/methods/create/index.md
+Source: https://developers.cloudflare.com/api/cloudforce-one/priority-intelligence/methods/create/index.md

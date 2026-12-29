@@ -4,7 +4,7 @@ version: "2027-04-01.air"
 ---
 
 > Documentation Index
-> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Fetch the complete documentation index at: https://developers.cloudflare.com/api/llms.txt
 > Use this file to discover all available pages before exploring further.
 
 # List emails sent to an abuse report submitter
@@ -275,4 +275,4 @@ Submitted abuse report not found for the selected account.
 Failed to retrieve submitted abuse report emails.
 
 
-Source: https://docs.cf-api-docs.workers.dev/api/abuse-reports/emails/methods/list-submitted/index.md
+Source: https://developers.cloudflare.com/api/abuse-reports/emails/methods/list-submitted/index.md

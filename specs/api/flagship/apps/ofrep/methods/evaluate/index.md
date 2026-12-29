@@ -4,7 +4,7 @@ version: "2027-04-01.air"
 ---
 
 > Documentation Index
-> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Fetch the complete documentation index at: https://developers.cloudflare.com/api/llms.txt
 > Use this file to discover all available pages before exploring further.
 
 # Evaluate flag (OFREP)
@@ -228,4 +228,4 @@ Flag store temporarily unavailable.
 - `key` (`flagship_ofrep_evaluate_flag.response.503.key`; string, optional) — Key of the flag that failed. Omitted on request-level errors.
 
 
-Source: https://docs.cf-api-docs.workers.dev/api/flagship/apps/ofrep/methods/evaluate/index.md
+Source: https://developers.cloudflare.com/api/flagship/apps/ofrep/methods/evaluate/index.md

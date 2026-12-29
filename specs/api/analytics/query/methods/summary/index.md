@@ -4,7 +4,7 @@ version: "2027-04-01.air"
 ---
 
 > Documentation Index
-> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Fetch the complete documentation index at: https://developers.cloudflare.com/api/llms.txt
 > Use this file to discover all available pages before exploring further.
 
 # Query analytics summary
@@ -349,4 +349,4 @@ Insufficient permissions. The authenticated user does not have access to the req
 - `result` (`art-analytics-query-summary.response.403.result`; object, optional, nullable)
 
 
-Source: https://docs.cf-api-docs.workers.dev/api/analytics/query/methods/summary/index.md
+Source: https://developers.cloudflare.com/api/analytics/query/methods/summary/index.md

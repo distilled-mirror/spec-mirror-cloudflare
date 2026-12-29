@@ -4,7 +4,7 @@ version: "2027-04-01.air"
 ---
 
 > Documentation Index
-> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Fetch the complete documentation index at: https://developers.cloudflare.com/api/llms.txt
 > Use this file to discover all available pages before exploring further.
 
 # IPFS Universal Path Gateway Content List Details
@@ -210,4 +210,4 @@ IPFS Universal Path Gateway Content List Details response failure.
   - one of `false` · example: `false`
 
 
-Source: https://docs.cf-api-docs.workers.dev/api/web3/hostnames/ipfs-universal-paths/content-lists/methods/get/index.md
+Source: https://developers.cloudflare.com/api/web3/hostnames/ipfs-universal-paths/content-lists/methods/get/index.md

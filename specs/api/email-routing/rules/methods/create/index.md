@@ -4,7 +4,7 @@ version: "2027-04-01.air"
 ---
 
 > Documentation Index
-> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Fetch the complete documentation index at: https://developers.cloudflare.com/api/llms.txt
 > Use this file to discover all available pages before exploring further.
 
 # Create routing rule
@@ -295,4 +295,4 @@ Error 2054: Destination address is not verified. A forward action destination ad
 Error 2007: Invalid Input. Forward actions must contain exactly one destination address.
 
 
-Source: https://docs.cf-api-docs.workers.dev/api/email-routing/rules/methods/create/index.md
+Source: https://developers.cloudflare.com/api/email-routing/rules/methods/create/index.md

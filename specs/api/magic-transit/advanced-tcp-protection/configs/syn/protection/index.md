@@ -4,7 +4,7 @@ version: "2027-04-01.air"
 ---
 
 > Documentation Index
-> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Fetch the complete documentation index at: https://developers.cloudflare.com/api/llms.txt
 > Use this file to discover all available pages before exploring further.
 
 # Protection
@@ -13,8 +13,8 @@ Path: API Reference › Magic Transit › Advanced TCP Protection › Configs �
 
 ## Sections
 
-- [Filters](https://docs.cf-api-docs.workers.dev/api/magic-transit/advanced-tcp-protection/configs/syn/protection/filters/)
-- [Rules](https://docs.cf-api-docs.workers.dev/api/magic-transit/advanced-tcp-protection/configs/syn/protection/rules/)
+- [Filters](https://developers.cloudflare.com/api/magic-transit/advanced-tcp-protection/configs/syn/protection/filters/)
+- [Rules](https://developers.cloudflare.com/api/magic-transit/advanced-tcp-protection/configs/syn/protection/rules/)
 
 
-Source: https://docs.cf-api-docs.workers.dev/api/magic-transit/advanced-tcp-protection/configs/syn/protection/index.md
+Source: https://developers.cloudflare.com/api/magic-transit/advanced-tcp-protection/configs/syn/protection/index.md

@@ -4,7 +4,7 @@ version: "2027-04-01.air"
 ---
 
 > Documentation Index
-> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Fetch the complete documentation index at: https://developers.cloudflare.com/api/llms.txt
 > Use this file to discover all available pages before exploring further.
 
 # Delete Custom Nameserver Set
@@ -185,4 +185,4 @@ Returns an error when the Custom Nameserver Set cannot be deleted.
   - one of `false` · example: `false`
 
 
-Source: https://docs.cf-api-docs.workers.dev/api/dns/settings/account/nameserver-sets/methods/delete/index.md
+Source: https://developers.cloudflare.com/api/dns/settings/account/nameserver-sets/methods/delete/index.md

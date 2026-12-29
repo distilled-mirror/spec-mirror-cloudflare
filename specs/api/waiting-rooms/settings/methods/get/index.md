@@ -4,7 +4,7 @@ version: "2027-04-01.air"
 ---
 
 > Documentation Index
-> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Fetch the complete documentation index at: https://developers.cloudflare.com/api/llms.txt
 > Use this file to discover all available pages before exploring further.
 
 # Get zone-level Waiting Room settings
@@ -192,4 +192,4 @@ The current zone-level Waiting Room settings response failure
   - one of `false` · example: `false`
 
 
-Source: https://docs.cf-api-docs.workers.dev/api/waiting-rooms/settings/methods/get/index.md
+Source: https://developers.cloudflare.com/api/waiting-rooms/settings/methods/get/index.md

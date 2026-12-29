@@ -4,7 +4,7 @@ version: "2027-04-01.air"
 ---
 
 > Documentation Index
-> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Fetch the complete documentation index at: https://developers.cloudflare.com/api/llms.txt
 > Use this file to discover all available pages before exploring further.
 
 # Update Sink
@@ -440,4 +440,4 @@ Indicates a successfully updated Sink.
 Indicates an error in updating a Sink. Returns 400 when the request body is malformed, has unknown fields, or has an empty `config`; 404 when the Sink does not exist; 409 when the Sink was updated concurrently; and 422 when the configuration is invalid or changes an immutable field.
 
 
-Source: https://docs.cf-api-docs.workers.dev/api/pipelines/sinks/methods/update/index.md
+Source: https://developers.cloudflare.com/api/pipelines/sinks/methods/update/index.md

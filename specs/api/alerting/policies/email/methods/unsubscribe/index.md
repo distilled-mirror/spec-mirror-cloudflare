@@ -4,7 +4,7 @@ version: "2027-04-01.air"
 ---
 
 > Documentation Index
-> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Fetch the complete documentation index at: https://developers.cloudflare.com/api/llms.txt
 > Use this file to discover all available pages before exploring further.
 
 # Unsubscribe email from a Notification policy
@@ -129,4 +129,4 @@ Unsubscribe email from Notification policy response failure
   - one of `false` · example: `false`
 
 
-Source: https://docs.cf-api-docs.workers.dev/api/alerting/policies/email/methods/unsubscribe/index.md
+Source: https://developers.cloudflare.com/api/alerting/policies/email/methods/unsubscribe/index.md

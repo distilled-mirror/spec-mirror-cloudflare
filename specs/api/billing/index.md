@@ -4,7 +4,7 @@ version: "2027-04-01.air"
 ---
 
 > Documentation Index
-> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Fetch the complete documentation index at: https://developers.cloudflare.com/api/llms.txt
 > Use this file to discover all available pages before exploring further.
 
 # Billing
@@ -15,11 +15,11 @@ Billing API
 
 ## Sections
 
-- [Profiles](https://docs.cf-api-docs.workers.dev/api/billing/profiles/)
-- [Addresses](https://docs.cf-api-docs.workers.dev/api/billing/addresses/)
-- [Usage](https://docs.cf-api-docs.workers.dev/api/billing/usage/)
-- [Rate Plans](https://docs.cf-api-docs.workers.dev/api/billing/rate-plans/)
-- [Spend Policies](https://docs.cf-api-docs.workers.dev/api/billing/spend-policies/)
+- [Profiles](https://developers.cloudflare.com/api/billing/profiles/)
+- [Addresses](https://developers.cloudflare.com/api/billing/addresses/)
+- [Usage](https://developers.cloudflare.com/api/billing/usage/)
+- [Rate Plans](https://developers.cloudflare.com/api/billing/rate-plans/)
+- [Spend Policies](https://developers.cloudflare.com/api/billing/spend-policies/)
 
 
-Source: https://docs.cf-api-docs.workers.dev/api/billing/index.md
+Source: https://developers.cloudflare.com/api/billing/index.md

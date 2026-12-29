@@ -4,7 +4,7 @@ version: "2027-04-01.air"
 ---
 
 > Documentation Index
-> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Fetch the complete documentation index at: https://developers.cloudflare.com/api/llms.txt
 > Use this file to discover all available pages before exploring further.
 
 # Get mTLS certificate
@@ -15,7 +15,7 @@ Path: API Reference › SSL › Mtls Certificates
 
 URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/mtls_certificates/{mtls_certificate_id}`
 
-Fetches a single mTLS certificate uploaded to your account. To get a certificate issued by the Cloudflare managed CA, use the [Client Certificate Details endpoint](https://docs.cf-api-docs.workers.dev/api/resources/client_certificates/methods/get/).
+Fetches a single mTLS certificate uploaded to your account. To get a certificate issued by the Cloudflare managed CA, use the [Client Certificate Details endpoint](https://developers.cloudflare.com/api/resources/client_certificates/methods/get/).
 
 Accepted token permissions (at least one required): `Account: SSL and Certificates Read`, `Account: SSL and Certificates Write`.
 
@@ -239,4 +239,4 @@ Get mTLS certificate response failure.
   - one of `false` · example: `false`
 
 
-Source: https://docs.cf-api-docs.workers.dev/api/ssl/mtls-certificates/methods/get/index.md
+Source: https://developers.cloudflare.com/api/ssl/mtls-certificates/methods/get/index.md

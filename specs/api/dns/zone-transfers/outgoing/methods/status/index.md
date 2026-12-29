@@ -4,7 +4,7 @@ version: "2027-04-01.air"
 ---
 
 > Documentation Index
-> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Fetch the complete documentation index at: https://developers.cloudflare.com/api/llms.txt
 > Use this file to discover all available pages before exploring further.
 
 # Get Outgoing Zone Transfer Status
@@ -174,4 +174,4 @@ Get Outgoing Zone Transfer Status response failure.
   - one of `null`
 
 
-Source: https://docs.cf-api-docs.workers.dev/api/dns/zone-transfers/outgoing/methods/status/index.md
+Source: https://developers.cloudflare.com/api/dns/zone-transfers/outgoing/methods/status/index.md

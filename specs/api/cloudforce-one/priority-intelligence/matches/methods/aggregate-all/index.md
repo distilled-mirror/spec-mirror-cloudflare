@@ -4,7 +4,7 @@ version: "2027-04-01.air"
 ---
 
 > Documentation Index
-> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Fetch the complete documentation index at: https://developers.cloudflare.com/api/llms.txt
 > Use this file to discover all available pages before exploring further.
 
 # Count matched events across the account's priority intelligence requirements
@@ -252,4 +252,4 @@ Each active PIR's match counts and distinct values across them
 Invalid query
 
 
-Source: https://docs.cf-api-docs.workers.dev/api/cloudforce-one/priority-intelligence/matches/methods/aggregate-all/index.md
+Source: https://developers.cloudflare.com/api/cloudforce-one/priority-intelligence/matches/methods/aggregate-all/index.md

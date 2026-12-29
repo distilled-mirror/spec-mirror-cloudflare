@@ -4,7 +4,7 @@ version: "2027-04-01.air"
 ---
 
 > Documentation Index
-> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Fetch the complete documentation index at: https://developers.cloudflare.com/api/llms.txt
 > Use this file to discover all available pages before exploring further.
 
 # Run an AI model with request options
@@ -133,4 +133,4 @@ Bad request - missing required fields or invalid input
 - `success` (`workers-ai-post-run-generic.response.400.success`; boolean, required)
 
 
-Source: https://docs.cf-api-docs.workers.dev/api/ai/methods/run/index.md
+Source: https://developers.cloudflare.com/api/ai/methods/run/index.md

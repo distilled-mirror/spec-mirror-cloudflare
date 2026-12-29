@@ -1,13 +1,13 @@
 ---
-title: "Store a provider key"
+title: "Add a provider key"
 version: "2027-04-01.air"
 ---
 
 > Documentation Index
-> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Fetch the complete documentation index at: https://developers.cloudflare.com/api/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-# Store a provider key
+# Add a provider key
 
 Path: API Reference › AI Gateway › Gateways › Providers
 
@@ -15,7 +15,7 @@ Path: API Reference › AI Gateway › Gateways › Providers
 
 URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/ai-gateway/gateways/{gateway_id}/provider_configs`
 
-Stores an upstream AI provider API key for an AI Gateway in the Secrets Store configured on the gateway, with an optional rate limit. Pass `secret` to store a new key, or omit it to use an existing Secrets Store secret. For aws-bedrock, pass `aws_role` instead to have AI Gateway assume an IAM role in your AWS account.
+Adds an upstream AI provider API key to an AI Gateway, with an optional rate limit. The key must already be a secret in the Secrets Store configured on the gateway. For aws-bedrock, pass `aws_role` instead to have AI Gateway assume an IAM role in your AWS account.
 
 Accepted token permissions (at least one required): `AI Gateway Write`.
 
@@ -59,8 +59,8 @@ Any of the following, each adding:
     - one of `"aws-bedrock"`
 - `Stored key` (`aig-config-create-providers.2`)
   - `provider_slug` (`aig-config-create-providers.2.provider_slug`; string, required) — The provider the key is for, such as `openai`. On a gateway whose `secret_name_format` is `internal_id`, a custom provider's keys are stored under its `id`, not `custom-<slug>`.
-  - `secret` (`aig-config-create-providers.2.secret`; string, optional) — Provider API key to store in the Secrets Store configured on the gateway, under the name the response's `secret_name` gives. Omit it to use a secret already stored under that name.
-  - `secret_id` (`aig-config-create-providers.2.secret_id`; string, optional)
+  - `secret` (`aig-config-create-providers.2.secret`; string, optional) — Provider API key, to check against the secret in the gateway's Secrets Store. This request does not store the key: create the secret first, under the name the response's `secret_name` gives. The request fails if the secret's value differs. Omit it to check only that the secret exists.
+  - `secret_id` (`aig-config-create-providers.2.secret_id`; string, optional) — ID of the key's secret in Secrets Store, or empty if the config was created without one. The gateway finds the key by `secret_name`, not by this ID.
 
 ## Example request
 
@@ -218,7 +218,7 @@ Returns the created Object
   - `modified_at` (`aig-config-create-providers.response.200.result.modified_at`; string, required)
     - format: `date-time`
   - `provider_slug` (`aig-config-create-providers.response.200.result.provider_slug`; string, required) — The provider the key is for, such as `openai`. On a gateway whose `secret_name_format` is `internal_id`, a custom provider's keys are stored under its `id`, not `custom-<slug>`.
-  - `secret_id` (`aig-config-create-providers.response.200.result.secret_id`; string, required)
+  - `secret_id` (`aig-config-create-providers.response.200.result.secret_id`; string, required) — ID of the key's secret in Secrets Store, or empty if the config was created without one. The gateway finds the key by `secret_name`, not by this ID.
   - `secret_preview` (`aig-config-create-providers.response.200.result.secret_preview`; string, required)
   - `aws_role` (`aig-config-create-providers.response.200.result.aws_role`; object, optional) — The IAM role AI Gateway assumes for aws-bedrock requests, for a config that holds a role instead of a key.
     - `identity_tracking` (`aig-config-create-providers.response.200.result.aws_role.identity_tracking`; boolean, required) — Whether AI Gateway tells AWS who made each request. When on, AI Gateway assumes the role a second time with the request's identity as source identity and session tags, so CloudTrail and cost reports show each user. This needs the trust policy to let the role assume itself. When off, every request uses the session named in `role_session_name`. Defaults to on.
@@ -271,4 +271,4 @@ Input Validation Error
 - `success` (`aig-config-create-providers.response.400.success`; boolean, required)
 
 
-Source: https://docs.cf-api-docs.workers.dev/api/ai-gateway/gateways/providers/methods/create/index.md
+Source: https://developers.cloudflare.com/api/ai-gateway/gateways/providers/methods/create/index.md

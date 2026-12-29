@@ -4,7 +4,7 @@ description: "Expose a local URL with a temporary trycloudflare.com tunnel. The 
 ---
 
 > Documentation Index
-> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Fetch the complete documentation index at: https://developers.cloudflare.com/api/llms.txt
 > Use this file to discover all available pages before exploring further.
 
 # Quick Start

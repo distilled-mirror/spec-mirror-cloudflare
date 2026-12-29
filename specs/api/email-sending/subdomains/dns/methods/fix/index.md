@@ -4,7 +4,7 @@ version: "2027-04-01.air"
 ---
 
 > Documentation Index
-> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Fetch the complete documentation index at: https://developers.cloudflare.com/api/llms.txt
 > Use this file to discover all available pages before exploring further.
 
 # Fix sending subdomain DNS records
@@ -205,4 +205,4 @@ Error 2033: sending subdomain not found.
 Conflict — manual DNS cleanup required. Errors 2008 (foreign MX), 2026 (multiple SPF), 2027 (multiple DMARC), or a multi-DKIM error.
 
 
-Source: https://docs.cf-api-docs.workers.dev/api/email-sending/subdomains/dns/methods/fix/index.md
+Source: https://developers.cloudflare.com/api/email-sending/subdomains/dns/methods/fix/index.md

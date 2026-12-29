@@ -4,7 +4,7 @@ version: "2027-04-01.air"
 ---
 
 > Documentation Index
-> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Fetch the complete documentation index at: https://developers.cloudflare.com/api/llms.txt
 > Use this file to discover all available pages before exploring further.
 
 # Delete multiple key-value pairs
@@ -139,4 +139,4 @@ Delete multiple key-value pairs response failure.
   - `unsuccessful_keys` (`workers-kv-namespace-delete-multiple-key-value-pairs-deprecated.response.4XX.result.unsuccessful_keys`; array of string, optional) — Names of keys that failed to be written or deleted. Retry the operation for these keys.
 
 
-Source: https://docs.cf-api-docs.workers.dev/api/kv/bulk-deprecated/methods/delete/index.md
+Source: https://developers.cloudflare.com/api/kv/bulk-deprecated/methods/delete/index.md

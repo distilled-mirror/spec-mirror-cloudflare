@@ -4,7 +4,7 @@ version: "2027-04-01.air"
 ---
 
 > Documentation Index
-> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Fetch the complete documentation index at: https://developers.cloudflare.com/api/llms.txt
 > Use this file to discover all available pages before exploring further.
 
 # Upload mTLS certificate
@@ -15,7 +15,7 @@ Path: API Reference › SSL › Mtls Certificates
 
 URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/mtls_certificates`
 
-Upload a certificate that you want to use with mTLS-enabled Cloudflare services, such as Bring Your Own CA (BYO-CA) for mTLS. To create certificates issued by the Cloudflare managed CA, use the [Create Client Certificate endpoint](https://docs.cf-api-docs.workers.dev/api/resources/client_certificates/methods/create/).
+Upload a certificate that you want to use with mTLS-enabled Cloudflare services, such as Bring Your Own CA (BYO-CA) for mTLS. To create certificates issued by the Cloudflare managed CA, use the [Create Client Certificate endpoint](https://developers.cloudflare.com/api/resources/client_certificates/methods/create/).
 
 Accepted token permissions (at least one required): `Account: SSL and Certificates Write`.
 
@@ -40,7 +40,7 @@ _Required._
 - `certificates` (`m-tls-certificate-management-upload-m-tls-certificate.certificates`; string, required) — The uploaded root CA certificate. Responses return the certificates as Cloudflare stores them, re-encoded as PEM, not byte for byte as uploaded. Each certificate block ends with a newline, base64 lines are wrapped at 64 characters, text between blocks is dropped, and a chain may be reordered. Compare certificates by their decoded content rather than as strings.
   - example: `"-----BEGIN CERTIFICATE-----\nMIIDmDCCAoCgAwIBAgIUKTOAZNjcXVZRj4oQt0SHsl1c1vMwDQYJKoZIhvcNAQEL\nBQAwUTELMAkGA1UEBhMCVVMxFjAUBgNVBAgMDVNhbiBGcmFuY2lzY28xEzARBgNV\nBAcMCkNhbGlmb3JuaWExFTATBgNVBAoMDEV4YW1wbGUgSW5jLjAgFw0yMjExMjIx\nNjU5NDdaGA8yMTIyMTAyOTE2NTk0N1owUTELMAkGA1UEBhMCVVMxFjAUBgNVBAgM\nDVNhbiBGcmFuY2lzY28xEzARBgNVBAcMCkNhbGlmb3JuaWExFTATBgNVBAoMDEV4\nYW1wbGUgSW5jLjCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAMRcORwg\nJFTdcG/2GKI+cFYiOBNDKjCZUXEOvXWY42BkH9wxiMT869CO+enA1w5pIrXow6kC\nM1sQspHHaVmJUlotEMJxyoLFfA/8Kt1EKFyobOjuZs2SwyVyJ2sStvQuUQEosULZ\nCNGZEqoH5g6zhMPxaxm7ZLrrsDZ9maNGVqo7EWLWHrZ57Q/5MtTrbxQL+eXjUmJ9\nK3kS+3uEwMdqR6Z3BluU1ivanpPc1CN2GNhdO0/hSY4YkGEnuLsqJyDd3cIiB1Mx\nuCBJ4ZaqOd2viV1WcP3oU3dxVPm4MWyfYIldMWB14FahScxLhWdRnM9YZ/i9IFcL\nypXsuz7DjrJPtPUCAwEAAaNmMGQwHQYDVR0OBBYEFP5JzLUawNF+c3AXsYTEWHh7\nz2czMB8GA1UdIwQYMBaAFP5JzLUawNF+c3AXsYTEWHh7z2czMA4GA1UdDwEB/wQE\nAwIBBjASBgNVHRMBAf8ECDAGAQH/AgEBMA0GCSqGSIb3DQEBCwUAA4IBAQBc+Be7\nNDhpE09y7hLPZGRPl1cSKBw4RI0XIv6rlbSTFs5EebpTGjhx/whNxwEZhB9HZ711\n1Oa1YlT8xkI9DshB78mjAHCKBAJ76moK8tkG0aqdYpJ4ZcJTVBB7l98Rvgc7zfTi\ni7WemTy72deBbSeiEtXavm4EF0mWjHhQ5Nxpnp00Bqn5g1x8CyTDypgmugnep+xG\n+iFzNmTdsz7WI9T/7kDMXqB7M/FPWBORyS98OJqNDswCLF8bIZYwUBEe+bRHFomo\nShMzaC3tvim7WCb16noDkSTMlfKO4pnvKhpcVdSgwcruATV7y+W+Lvmz2OT/Gui4\nJhqeoTewsxndhDDE\n-----END CERTIFICATE-----"`
 - `geo_key_policy` (`m-tls-certificate-management-upload-m-tls-certificate.geo_key_policy`; object, optional) — Regional key-wrapping policy for the uploaded private key. For a custom Gateway inspection CA, this applies to the CA private key and does not set the account's Gateway traffic processing region. Requires `private_key` and a Data Localization Suite Regional Services entitlement. Not supported in FedRAMP High. Omit `geo_key_policy` for Earth (default). The policy cannot be changed after upload and is not returned in mTLS certificate responses.
-  - `region` (`m-tls-certificate-management-upload-m-tls-certificate.geo_key_policy.region`; string, required) — Region to restrict the private key to. Use a `region_key` returned by the [List Zero Trust regions endpoint](https://docs.cf-api-docs.workers.dev/api/resources/zero_trust/subresources/regions/methods/list/).
+  - `region` (`m-tls-certificate-management-upload-m-tls-certificate.geo_key_policy.region`; string, required) — Region to restrict the private key to. Use a `region_key` returned by the [List Zero Trust regions endpoint](https://developers.cloudflare.com/api/resources/zero_trust/subresources/regions/methods/list/).
     - minLength: `1` · example: `"ca"`
   - `use_case` (`m-tls-certificate-management-upload-m-tls-certificate.geo_key_policy.use_case`; string, required) — Use-case identifier for the key-wrapping policy. Use `gateway` for a Gateway inspection CA.
     - minLength: `1` · example: `"gateway"`
@@ -274,4 +274,4 @@ Upload mTLS certificate response failure.
   - one of `false` · example: `false`
 
 
-Source: https://docs.cf-api-docs.workers.dev/api/ssl/mtls-certificates/methods/create/index.md
+Source: https://developers.cloudflare.com/api/ssl/mtls-certificates/methods/create/index.md

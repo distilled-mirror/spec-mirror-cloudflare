@@ -4,7 +4,7 @@ version: "2027-04-01.air"
 ---
 
 > Documentation Index
-> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Fetch the complete documentation index at: https://developers.cloudflare.com/api/llms.txt
 > Use this file to discover all available pages before exploring further.
 
 # List Hyperdrives
@@ -174,7 +174,11 @@ List Hyperdrives Response.
         "port": 5432
       },
       "origin_connection_limit": 60,
-      "restarted_on": "2017-01-01T00:00:00Z"
+      "restarted_on": "2017-01-01T00:00:00Z",
+      "startup_options": {
+        "property1": "string",
+        "property2": "string"
+      }
     }
   ]
 }
@@ -253,6 +257,7 @@ List Hyperdrives Response.
     - minimum: `5` · example: `60`
   - `restarted_on` (`list-hyperdrive.response.200.result.restarted_on`; string, optional, nullable) — Defines the last time the Hyperdrive connection pool was explicitly restarted via the restart endpoint. Omitted if the pool has never been explicitly restarted.
     - format: `date-time` · example: `"2017-01-01T00:00:00Z"`
+  - `startup_options` (`list-hyperdrive.response.200.result.startup_options`; map of string, optional) — Session variables for connections to the origin database. PostgreSQL interprets values according to the setting's type, so string values do not need SQL quotes. For MySQL, wrap string literals in single quotes within the JSON string (for example, `"time_zone": "'+00:00'"`). Double an embedded single quote in a MySQL string literal; a backslash is treated as literal data. Keys must not be empty. The combined size of all keys and values must not exceed 4 KiB, measured in UTF-8 bytes after JSON decoding. Omit to start with no options on create or to preserve existing options on replace or edit. A supplied object replaces the entire map; use `{}` to clear it. Null is not accepted for the map or its entries. Empty maps are omitted from responses. Do not include credentials or secrets in this field. Successful requests that supply startup options can include advisory messages in the top-level `messages` array.
 - `result_info` (`list-hyperdrive.response.200.result_info`; object, optional)
   - `count` (`list-hyperdrive.response.200.result_info.count`; number, optional) — Defines the total number of results for the requested service.
     - example: `1`
@@ -293,4 +298,4 @@ List Hyperdrives Failure Response.
   - one of `false` · example: `false`
 
 
-Source: https://docs.cf-api-docs.workers.dev/api/hyperdrive/methods/list/index.md
+Source: https://developers.cloudflare.com/api/hyperdrive/methods/list/index.md

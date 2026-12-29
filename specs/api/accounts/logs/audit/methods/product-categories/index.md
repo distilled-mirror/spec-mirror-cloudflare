@@ -4,7 +4,7 @@ version: "2027-04-01.air"
 ---
 
 > Documentation Index
-> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Fetch the complete documentation index at: https://developers.cloudflare.com/api/llms.txt
 > Use this file to discover all available pages before exploring further.
 
 # List account audit log product categories (Version 2)
@@ -179,4 +179,4 @@ List account audit log product categories failed response
   - `message` (`audit-logs-v2-list-account-product-categories.response.4XX.messages.message`; string, optional)
 
 
-Source: https://docs.cf-api-docs.workers.dev/api/accounts/logs/audit/methods/product-categories/index.md
+Source: https://developers.cloudflare.com/api/accounts/logs/audit/methods/product-categories/index.md

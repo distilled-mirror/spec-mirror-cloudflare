@@ -4,7 +4,7 @@ version: "2027-04-01.air"
 ---
 
 > Documentation Index
-> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Fetch the complete documentation index at: https://developers.cloudflare.com/api/llms.txt
 > Use this file to discover all available pages before exploring further.
 
 # Get a detected connection
@@ -230,4 +230,4 @@ Get a Client-Side Security connection response failure
   - one of `null`
 
 
-Source: https://docs.cf-api-docs.workers.dev/api/client-side-security/connections/methods/get/index.md
+Source: https://developers.cloudflare.com/api/client-side-security/connections/methods/get/index.md

@@ -4,7 +4,7 @@ version: "2027-04-01.air"
 ---
 
 > Documentation Index
-> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Fetch the complete documentation index at: https://developers.cloudflare.com/api/llms.txt
 > Use this file to discover all available pages before exploring further.
 
 # Argo
@@ -15,8 +15,8 @@ Argo API
 
 ## Sections
 
-- [Smart Routing](https://docs.cf-api-docs.workers.dev/api/argo/smart-routing/)
-- [Tiered Caching](https://docs.cf-api-docs.workers.dev/api/argo/tiered-caching/)
+- [Smart Routing](https://developers.cloudflare.com/api/argo/smart-routing/)
+- [Tiered Caching](https://developers.cloudflare.com/api/argo/tiered-caching/)
 
 
-Source: https://docs.cf-api-docs.workers.dev/api/argo/index.md
+Source: https://developers.cloudflare.com/api/argo/index.md

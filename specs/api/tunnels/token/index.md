@@ -4,7 +4,7 @@ version: "2027-04-01.air"
 ---
 
 > Documentation Index
-> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Fetch the complete documentation index at: https://developers.cloudflare.com/api/llms.txt
 > Use this file to discover all available pages before exploring further.
 
 # Token
@@ -13,7 +13,7 @@ Path: API Reference › Tunnels
 
 ## Operations
 
-- [Get a Cloudflare Tunnel token](https://docs.cf-api-docs.workers.dev/api/tunnels/token/methods/get/) — `GET /accounts/{account_id}/cfd_tunnel/{tunnel_id}/token`
+- [Get a Cloudflare Tunnel token](https://developers.cloudflare.com/api/tunnels/token/methods/get/) — `GET /accounts/{account_id}/cfd_tunnel/{tunnel_id}/token`
 
 
-Source: https://docs.cf-api-docs.workers.dev/api/tunnels/token/index.md
+Source: https://developers.cloudflare.com/api/tunnels/token/index.md

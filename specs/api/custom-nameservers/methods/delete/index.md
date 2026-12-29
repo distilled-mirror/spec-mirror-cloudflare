@@ -4,7 +4,7 @@ version: "2027-04-01.air"
 ---
 
 > Documentation Index
-> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Fetch the complete documentation index at: https://developers.cloudflare.com/api/llms.txt
 > Use this file to discover all available pages before exploring further.
 
 # Delete Account Custom Nameserver
@@ -217,4 +217,4 @@ Delete Account Custom Nameserver response failure
     - example: `100`
 
 
-Source: https://docs.cf-api-docs.workers.dev/api/custom-nameservers/methods/delete/index.md
+Source: https://developers.cloudflare.com/api/custom-nameservers/methods/delete/index.md

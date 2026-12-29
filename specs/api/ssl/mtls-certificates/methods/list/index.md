@@ -4,7 +4,7 @@ version: "2027-04-01.air"
 ---
 
 > Documentation Index
-> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Fetch the complete documentation index at: https://developers.cloudflare.com/api/llms.txt
 > Use this file to discover all available pages before exploring further.
 
 # List mTLS certificates
@@ -15,7 +15,7 @@ Path: API Reference › SSL › Mtls Certificates
 
 URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/mtls_certificates`
 
-Lists all mTLS certificates uploaded to your account, such as Bring Your Own CA (BYO-CA) for mTLS. To list certificates issued by the Cloudflare managed CA, use the [List Client Certificates endpoint](https://docs.cf-api-docs.workers.dev/api/resources/client_certificates/methods/list/).
+Lists all mTLS certificates uploaded to your account, such as Bring Your Own CA (BYO-CA) for mTLS. To list certificates issued by the Cloudflare managed CA, use the [List Client Certificates endpoint](https://developers.cloudflare.com/api/resources/client_certificates/methods/list/).
 
 Accepted token permissions (at least one required): `Account: SSL and Certificates Read`, `Account: SSL and Certificates Write`.
 
@@ -247,4 +247,4 @@ List mTLS certificates response failure.
   - one of `false` · example: `false`
 
 
-Source: https://docs.cf-api-docs.workers.dev/api/ssl/mtls-certificates/methods/list/index.md
+Source: https://developers.cloudflare.com/api/ssl/mtls-certificates/methods/list/index.md

@@ -4,7 +4,7 @@ version: "2027-04-01.air"
 ---
 
 > Documentation Index
-> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Fetch the complete documentation index at: https://developers.cloudflare.com/api/llms.txt
 > Use this file to discover all available pages before exploring further.
 
 # Exclude one Account from enforce-twofactor
@@ -325,4 +325,4 @@ Request deadline exceeded (777 during authorization, 2006 in handlers).
   - one of `false`
 
 
-Source: https://docs.cf-api-docs.workers.dev/api/organization-policies/enforce-twofactor/exclusions/methods/create/index.md
+Source: https://developers.cloudflare.com/api/organization-policies/enforce-twofactor/exclusions/methods/create/index.md

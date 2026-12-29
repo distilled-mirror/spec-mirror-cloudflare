@@ -4,7 +4,7 @@ version: "2027-04-01.air"
 ---
 
 > Documentation Index
-> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Fetch the complete documentation index at: https://developers.cloudflare.com/api/llms.txt
 > Use this file to discover all available pages before exploring further.
 
 # Start recording participant audio tracks
@@ -15,7 +15,7 @@ Path: API Reference › Realtime › Kit › Recordings › Tracks
 
 URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/realtime/kit/{app_id}/recordings/track`
 
-Starts track recording for a meeting. Track recording currently records separate participant audio tracks as WebM files in the RealtimeKit bucket. Video track recording is in development. For more information, refer to [Track recording](https://docs.cf-api-docs.workers.dev/realtime/realtimekit/recording-guide/track-recording/).
+Starts track recording for a meeting. Track recording currently records separate participant audio tracks as WebM files in the RealtimeKit bucket. Video track recording is in development. For more information, refer to [Track recording](https://developers.cloudflare.com/realtime/realtimekit/recording-guide/track-recording/).
 
 Accepted token permissions (at least one required): `Realtime Admin`, `Realtime`.
 
@@ -257,4 +257,4 @@ Failure response
   - default: `false`
 
 
-Source: https://docs.cf-api-docs.workers.dev/api/realtime/kit/recordings/tracks/methods/start/index.md
+Source: https://developers.cloudflare.com/api/realtime/kit/recordings/tracks/methods/start/index.md

@@ -4,7 +4,7 @@ version: "2027-04-01.air"
 ---
 
 > Documentation Index
-> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Fetch the complete documentation index at: https://developers.cloudflare.com/api/llms.txt
 > Use this file to discover all available pages before exploring further.
 
 # Update destination address
@@ -207,4 +207,4 @@ Update destination address response
 Error 2015: Address not found.
 
 
-Source: https://docs.cf-api-docs.workers.dev/api/email-routing/addresses/methods/edit/index.md
+Source: https://developers.cloudflare.com/api/email-routing/addresses/methods/edit/index.md

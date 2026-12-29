@@ -4,7 +4,7 @@ version: "2027-04-01.air"
 ---
 
 > Documentation Index
-> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Fetch the complete documentation index at: https://developers.cloudflare.com/api/llms.txt
 > Use this file to discover all available pages before exploring further.
 
 # Create a customer follow-on message on an RFI request
@@ -150,4 +150,4 @@ The publication command key was reused for different intent, or a legacy attachm
 Internal server error.
 
 
-Source: https://docs.cf-api-docs.workers.dev/api/cloudforce-one/requests/messages/methods/create/index.md
+Source: https://developers.cloudflare.com/api/cloudforce-one/requests/messages/methods/create/index.md

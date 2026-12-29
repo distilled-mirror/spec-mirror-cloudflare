@@ -4,7 +4,7 @@ version: "2027-04-01.air"
 ---
 
 > Documentation Index
-> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Fetch the complete documentation index at: https://developers.cloudflare.com/api/llms.txt
 > Use this file to discover all available pages before exploring further.
 
 # Ranking
@@ -13,13 +13,13 @@ Path: API Reference › Radar
 
 ## Operations
 
-- [Get domains rank time series](https://docs.cf-api-docs.workers.dev/api/radar/ranking/methods/timeseries-groups/) — `GET /radar/ranking/timeseries_groups`
-- [Get top or trending domains](https://docs.cf-api-docs.workers.dev/api/radar/ranking/methods/top/) — `GET /radar/ranking/top`
+- [Get domains rank time series](https://developers.cloudflare.com/api/radar/ranking/methods/timeseries-groups/) — `GET /radar/ranking/timeseries_groups`
+- [Get top or trending domains](https://developers.cloudflare.com/api/radar/ranking/methods/top/) — `GET /radar/ranking/top`
 
 ## Sections
 
-- [Domain](https://docs.cf-api-docs.workers.dev/api/radar/ranking/domain/)
-- [Internet Services](https://docs.cf-api-docs.workers.dev/api/radar/ranking/internet-services/)
+- [Domain](https://developers.cloudflare.com/api/radar/ranking/domain/)
+- [Internet Services](https://developers.cloudflare.com/api/radar/ranking/internet-services/)
 
 
-Source: https://docs.cf-api-docs.workers.dev/api/radar/ranking/index.md
+Source: https://developers.cloudflare.com/api/radar/ranking/index.md

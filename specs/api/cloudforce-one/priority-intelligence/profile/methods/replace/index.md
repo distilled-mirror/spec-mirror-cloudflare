@@ -4,7 +4,7 @@ version: "2027-04-01.air"
 ---
 
 > Documentation Index
-> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Fetch the complete documentation index at: https://developers.cloudflare.com/api/llms.txt
 > Use this file to discover all available pages before exploring further.
 
 # Create or replace the organization profile
@@ -128,4 +128,4 @@ Invalid profile, such as blank or longer than 4,000 characters
 `revision` is not the stored profile's, a concurrent write won, or free text was sent for a structured profile
 
 
-Source: https://docs.cf-api-docs.workers.dev/api/cloudforce-one/priority-intelligence/profile/methods/replace/index.md
+Source: https://developers.cloudflare.com/api/cloudforce-one/priority-intelligence/profile/methods/replace/index.md

@@ -4,7 +4,7 @@ version: "2027-04-01.air"
 ---
 
 > Documentation Index
-> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Fetch the complete documentation index at: https://developers.cloudflare.com/api/llms.txt
 > Use this file to discover all available pages before exploring further.
 
 # Set pay-per-use operator configuration
@@ -299,4 +299,4 @@ Conflict
 - `success` (`pay-per-crawl.putPPUBuyerConfiguration.response.409.success`; boolean, optional)
 
 
-Source: https://docs.cf-api-docs.workers.dev/api/pay-per-use/buyer/configuration/methods/replace/index.md
+Source: https://developers.cloudflare.com/api/pay-per-use/buyer/configuration/methods/replace/index.md

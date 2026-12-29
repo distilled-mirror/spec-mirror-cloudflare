@@ -4,7 +4,7 @@ version: "2027-04-01.air"
 ---
 
 > Documentation Index
-> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Fetch the complete documentation index at: https://developers.cloudflare.com/api/llms.txt
 > Use this file to discover all available pages before exploring further.
 
 # Run a log query
@@ -357,4 +357,4 @@ Query exceeded internal memory or resource limits.
   - `dataset` (`accounts-logs-explorer-query-post.response.507.result_info.dataset`; string, required) — Dataset type name queried (e.g. `http_requests`).
 
 
-Source: https://docs.cf-api-docs.workers.dev/api/logs/methods/query/index.md
+Source: https://developers.cloudflare.com/api/logs/methods/query/index.md

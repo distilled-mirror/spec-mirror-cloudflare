@@ -4,7 +4,7 @@ version: "2027-04-01.air"
 ---
 
 > Documentation Index
-> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Fetch the complete documentation index at: https://developers.cloudflare.com/api/llms.txt
 > Use this file to discover all available pages before exploring further.
 
 # Top integrations by content findings
@@ -333,4 +333,4 @@ Insufficient permissions. The authenticated user does not have access to the req
 - `result` (`data-security-content-findings-top-n.response.403.result`; object, optional, nullable)
 
 
-Source: https://docs.cf-api-docs.workers.dev/api/analytics/query/data-security/content-findings/methods/top-n/index.md
+Source: https://developers.cloudflare.com/api/analytics/query/data-security/content-findings/methods/top-n/index.md

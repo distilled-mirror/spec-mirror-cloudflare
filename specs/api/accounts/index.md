@@ -4,7 +4,7 @@ version: "2027-04-01.air"
 ---
 
 > Documentation Index
-> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Fetch the complete documentation index at: https://developers.cloudflare.com/api/llms.txt
 > Use this file to discover all available pages before exploring further.
 
 # Accounts
@@ -15,28 +15,28 @@ Accounts API
 
 ## Operations
 
-- [List Accounts](https://docs.cf-api-docs.workers.dev/api/accounts/methods/list/) — `GET /accounts`
-- [Account Details](https://docs.cf-api-docs.workers.dev/api/accounts/methods/get/) — `GET /accounts/{account_id}`
-- [Create an Account](https://docs.cf-api-docs.workers.dev/api/accounts/methods/create/) — `POST /accounts`
-- [Update Account](https://docs.cf-api-docs.workers.dev/api/accounts/methods/update/) — `PUT /accounts/{account_id}`
-- [Delete a specific account](https://docs.cf-api-docs.workers.dev/api/accounts/methods/delete/) — `DELETE /accounts/{account_id}`
-- [Move account to organization](https://docs.cf-api-docs.workers.dev/api/accounts/methods/move/) — `POST /accounts/{account_id}/move`
+- [List Accounts](https://developers.cloudflare.com/api/accounts/methods/list/) — `GET /accounts`
+- [Account Details](https://developers.cloudflare.com/api/accounts/methods/get/) — `GET /accounts/{account_id}`
+- [Create an Account](https://developers.cloudflare.com/api/accounts/methods/create/) — `POST /accounts`
+- [Update Account](https://developers.cloudflare.com/api/accounts/methods/update/) — `PUT /accounts/{account_id}`
+- [Delete a specific account](https://developers.cloudflare.com/api/accounts/methods/delete/) — `DELETE /accounts/{account_id}`
+- [Move account to organization](https://developers.cloudflare.com/api/accounts/methods/move/) — `POST /accounts/{account_id}/move`
 
 ## Sections
 
-- [Billing](https://docs.cf-api-docs.workers.dev/api/accounts/billing/)
-- [Entitlements](https://docs.cf-api-docs.workers.dev/api/accounts/entitlements/)
-- [Members](https://docs.cf-api-docs.workers.dev/api/accounts/members/)
-- [Tokens](https://docs.cf-api-docs.workers.dev/api/accounts/tokens/)
-- [Roles](https://docs.cf-api-docs.workers.dev/api/accounts/roles/)
-- [Ut Billing](https://docs.cf-api-docs.workers.dev/api/accounts/ut-billing/)
-- [Transformations](https://docs.cf-api-docs.workers.dev/api/accounts/transformations/)
-- [Subscriptions](https://docs.cf-api-docs.workers.dev/api/accounts/subscriptions/)
-- [Profile](https://docs.cf-api-docs.workers.dev/api/accounts/profile/)
-- [Organizations](https://docs.cf-api-docs.workers.dev/api/accounts/organizations/)
-- [Applications](https://docs.cf-api-docs.workers.dev/api/accounts/applications/)
-- [Logs](https://docs.cf-api-docs.workers.dev/api/accounts/logs/)
-- [Categories](https://docs.cf-api-docs.workers.dev/api/accounts/categories/)
+- [Billing](https://developers.cloudflare.com/api/accounts/billing/)
+- [Entitlements](https://developers.cloudflare.com/api/accounts/entitlements/)
+- [Members](https://developers.cloudflare.com/api/accounts/members/)
+- [Tokens](https://developers.cloudflare.com/api/accounts/tokens/)
+- [Roles](https://developers.cloudflare.com/api/accounts/roles/)
+- [Ut Billing](https://developers.cloudflare.com/api/accounts/ut-billing/)
+- [Transformations](https://developers.cloudflare.com/api/accounts/transformations/)
+- [Subscriptions](https://developers.cloudflare.com/api/accounts/subscriptions/)
+- [Profile](https://developers.cloudflare.com/api/accounts/profile/)
+- [Organizations](https://developers.cloudflare.com/api/accounts/organizations/)
+- [Applications](https://developers.cloudflare.com/api/accounts/applications/)
+- [Logs](https://developers.cloudflare.com/api/accounts/logs/)
+- [Categories](https://developers.cloudflare.com/api/accounts/categories/)
 
 
-Source: https://docs.cf-api-docs.workers.dev/api/accounts/index.md
+Source: https://developers.cloudflare.com/api/accounts/index.md

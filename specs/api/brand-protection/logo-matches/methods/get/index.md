@@ -4,7 +4,7 @@ version: "2027-04-01.air"
 ---
 
 > Documentation Index
-> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Fetch the complete documentation index at: https://developers.cloudflare.com/api/llms.txt
 > Use this file to discover all available pages before exploring further.
 
 # List logo matches
@@ -167,4 +167,4 @@ Successfully retrieved logo matches
 Client error response.
 
 
-Source: https://docs.cf-api-docs.workers.dev/api/brand-protection/logo-matches/methods/get/index.md
+Source: https://developers.cloudflare.com/api/brand-protection/logo-matches/methods/get/index.md

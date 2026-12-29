@@ -4,7 +4,7 @@ version: "2027-04-01.air"
 ---
 
 > Documentation Index
-> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Fetch the complete documentation index at: https://developers.cloudflare.com/api/llms.txt
 > Use this file to discover all available pages before exploring further.
 
 # Get an abuse report against the account
@@ -437,4 +437,4 @@ Report submitted with an error
   - `urls` (`GetAbuseReport.response.500.result.urls`; array of string, optional)
 
 
-Source: https://docs.cf-api-docs.workers.dev/api/abuse-reports/methods/get/index.md
+Source: https://developers.cloudflare.com/api/abuse-reports/methods/get/index.md

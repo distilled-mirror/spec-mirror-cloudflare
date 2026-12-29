@@ -4,7 +4,7 @@ version: "2027-04-01.air"
 ---
 
 > Documentation Index
-> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Fetch the complete documentation index at: https://developers.cloudflare.com/api/llms.txt
 > Use this file to discover all available pages before exploring further.
 
 # Check whether a report can be appealed
@@ -223,4 +223,4 @@ Failed to check appeal eligibility.
   - `message` (`CheckAppealEligibility.response.500.errors.message`; string, required)
 
 
-Source: https://docs.cf-api-docs.workers.dev/api/abuse-reports/appeals/methods/eligibility/index.md
+Source: https://developers.cloudflare.com/api/abuse-reports/appeals/methods/eligibility/index.md

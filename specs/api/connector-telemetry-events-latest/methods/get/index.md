@@ -4,7 +4,7 @@ version: "2027-04-01.air"
 ---
 
 > Documentation Index
-> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Fetch the complete documentation index at: https://developers.cloudflare.com/api/llms.txt
 > Use this file to discover all available pages before exploring further.
 
 # Get latest Events
@@ -354,4 +354,4 @@ Internal Server Error
   - `message` (`mconn-connector-telemetry-events-latest-get.response.500.messages.message`; string, required)
 
 
-Source: https://docs.cf-api-docs.workers.dev/api/connector-telemetry-events-latest/methods/get/index.md
+Source: https://developers.cloudflare.com/api/connector-telemetry-events-latest/methods/get/index.md

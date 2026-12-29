@@ -4,7 +4,7 @@ version: "2027-04-01.air"
 ---
 
 > Documentation Index
-> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Fetch the complete documentation index at: https://developers.cloudflare.com/api/llms.txt
 > Use this file to discover all available pages before exploring further.
 
 # DLS
@@ -15,8 +15,8 @@ DLS API
 
 ## Sections
 
-- [Regional Services](https://docs.cf-api-docs.workers.dev/api/dls/regional-services/)
-- [Regions](https://docs.cf-api-docs.workers.dev/api/dls/regions/)
+- [Regional Services](https://developers.cloudflare.com/api/dls/regional-services/)
+- [Regions](https://developers.cloudflare.com/api/dls/regions/)
 
 
-Source: https://docs.cf-api-docs.workers.dev/api/dls/index.md
+Source: https://developers.cloudflare.com/api/dls/index.md

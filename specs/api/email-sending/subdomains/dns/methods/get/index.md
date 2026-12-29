@@ -4,7 +4,7 @@ version: "2027-04-01.air"
 ---
 
 > Documentation Index
-> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Fetch the complete documentation index at: https://developers.cloudflare.com/api/llms.txt
 > Use this file to discover all available pages before exploring further.
 
 # Get sending subdomain DNS records
@@ -197,4 +197,4 @@ Get sending subdomain DNS records response
 Error 2033: sending subdomain not found.
 
 
-Source: https://docs.cf-api-docs.workers.dev/api/email-sending/subdomains/dns/methods/get/index.md
+Source: https://developers.cloudflare.com/api/email-sending/subdomains/dns/methods/get/index.md

@@ -4,7 +4,7 @@ version: "2027-04-01.air"
 ---
 
 > Documentation Index
-> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Fetch the complete documentation index at: https://developers.cloudflare.com/api/llms.txt
 > Use this file to discover all available pages before exploring further.
 
 # Contacts
@@ -13,10 +13,10 @@ Path: API Reference › Registrar › Registrations
 
 ## Operations
 
-- [Get Registration Contacts](https://docs.cf-api-docs.workers.dev/api/registrar/registrations/contacts/methods/get/) — `GET /accounts/{account_id}/registrar/registrations/{domain_name}/contacts`
-- [Update Registration Contacts](https://docs.cf-api-docs.workers.dev/api/registrar/registrations/contacts/methods/update/) — `PATCH /accounts/{account_id}/registrar/registrations/{domain_name}/contacts`
-- [Cancel Registration Contacts Update](https://docs.cf-api-docs.workers.dev/api/registrar/registrations/contacts/methods/cancel-update/) — `POST /accounts/{account_id}/registrar/registrations/{domain_name}/contacts/update-cancel`
-- [Get Registration Contacts Update Status](https://docs.cf-api-docs.workers.dev/api/registrar/registrations/contacts/methods/get-update-status/) — `GET /accounts/{account_id}/registrar/registrations/{domain_name}/contacts/update-status`
+- [Get Registration Contacts](https://developers.cloudflare.com/api/registrar/registrations/contacts/methods/get/) — `GET /accounts/{account_id}/registrar/registrations/{domain_name}/contacts`
+- [Update Registration Contacts](https://developers.cloudflare.com/api/registrar/registrations/contacts/methods/update/) — `PATCH /accounts/{account_id}/registrar/registrations/{domain_name}/contacts`
+- [Cancel Registration Contacts Update](https://developers.cloudflare.com/api/registrar/registrations/contacts/methods/cancel-update/) — `POST /accounts/{account_id}/registrar/registrations/{domain_name}/contacts/update-cancel`
+- [Get Registration Contacts Update Status](https://developers.cloudflare.com/api/registrar/registrations/contacts/methods/get-update-status/) — `GET /accounts/{account_id}/registrar/registrations/{domain_name}/contacts/update-status`
 
 
-Source: https://docs.cf-api-docs.workers.dev/api/registrar/registrations/contacts/index.md
+Source: https://developers.cloudflare.com/api/registrar/registrations/contacts/index.md

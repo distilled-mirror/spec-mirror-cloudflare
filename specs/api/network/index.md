@@ -4,7 +4,7 @@ version: "2027-04-01.air"
 ---
 
 > Documentation Index
-> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Fetch the complete documentation index at: https://developers.cloudflare.com/api/llms.txt
 > Use this file to discover all available pages before exploring further.
 
 # Network
@@ -15,9 +15,9 @@ Network API
 
 ## Sections
 
-- [Routes](https://docs.cf-api-docs.workers.dev/api/network/routes/)
-- [Virtual Networks](https://docs.cf-api-docs.workers.dev/api/network/virtual-networks/)
-- [Subnets](https://docs.cf-api-docs.workers.dev/api/network/subnets/)
+- [Routes](https://developers.cloudflare.com/api/network/routes/)
+- [Virtual Networks](https://developers.cloudflare.com/api/network/virtual-networks/)
+- [Subnets](https://developers.cloudflare.com/api/network/subnets/)
 
 
-Source: https://docs.cf-api-docs.workers.dev/api/network/index.md
+Source: https://developers.cloudflare.com/api/network/index.md

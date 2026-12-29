@@ -4,7 +4,7 @@ version: "2027-04-01.air"
 ---
 
 > Documentation Index
-> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Fetch the complete documentation index at: https://developers.cloudflare.com/api/llms.txt
 > Use this file to discover all available pages before exploring further.
 
 # Create organization
@@ -329,4 +329,4 @@ The request failed due to a server error.
 - `result` (`Organizations_createUserOrganization.response.5XX.result`; object, optional, nullable) — Response payload, null when the request fails.
 
 
-Source: https://docs.cf-api-docs.workers.dev/api/organizations/methods/create/index.md
+Source: https://developers.cloudflare.com/api/organizations/methods/create/index.md

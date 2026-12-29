@@ -4,7 +4,7 @@ version: "2027-04-01.air"
 ---
 
 > Documentation Index
-> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Fetch the complete documentation index at: https://developers.cloudflare.com/api/llms.txt
 > Use this file to discover all available pages before exploring further.
 
 # Update account Network Quality Test settings
@@ -199,4 +199,4 @@ Account access could not be verified
   - one of `false`
 
 
-Source: https://docs.cf-api-docs.workers.dev/api/network-quality/settings/methods/update/index.md
+Source: https://developers.cloudflare.com/api/network-quality/settings/methods/update/index.md

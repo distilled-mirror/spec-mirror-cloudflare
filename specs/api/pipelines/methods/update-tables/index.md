@@ -4,7 +4,7 @@ version: "2027-04-01.air"
 ---
 
 > Documentation Index
-> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Fetch the complete documentation index at: https://developers.cloudflare.com/api/llms.txt
 > Use this file to discover all available pages before exploring further.
 
 # Update Pipeline Tables
@@ -113,4 +113,4 @@ Indicates that the Pipeline was moved to the latest table versions.
 Indicates an error in updating the Pipeline's tables. Returns 400 when the Pipeline ID is malformed, 404 when the Pipeline does not exist, 409 when its tables changed during the update, and 422 when its SQL does not plan against the latest table versions.
 
 
-Source: https://docs.cf-api-docs.workers.dev/api/pipelines/methods/update-tables/index.md
+Source: https://developers.cloudflare.com/api/pipelines/methods/update-tables/index.md

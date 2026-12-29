@@ -4,7 +4,7 @@ version: "2027-04-01.air"
 ---
 
 > Documentation Index
-> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Fetch the complete documentation index at: https://developers.cloudflare.com/api/llms.txt
 > Use this file to discover all available pages before exploring further.
 
 # Update account profile
@@ -177,4 +177,4 @@ The request failed due to a server error.
 - `result` (`Accounts_modifyAccountProfile.response.5XX.result`; object, optional, nullable) — Response payload, null when the request fails.
 
 
-Source: https://docs.cf-api-docs.workers.dev/api/accounts/profile/methods/update/index.md
+Source: https://developers.cloudflare.com/api/accounts/profile/methods/update/index.md

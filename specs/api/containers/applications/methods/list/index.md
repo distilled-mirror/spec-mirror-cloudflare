@@ -4,7 +4,7 @@ version: "2027-04-01.air"
 ---
 
 > Documentation Index
-> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Fetch the complete documentation index at: https://developers.cloudflare.com/api/llms.txt
 > Use this file to discover all available pages before exploring further.
 
 # List Applications associated with your account
@@ -440,4 +440,4 @@ An internal error has occurred.
 - `success` (`listApplications.response.500.success`; boolean, required) — Whether the API call was successful.
 
 
-Source: https://docs.cf-api-docs.workers.dev/api/containers/applications/methods/list/index.md
+Source: https://developers.cloudflare.com/api/containers/applications/methods/list/index.md

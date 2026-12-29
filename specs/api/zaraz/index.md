@@ -4,7 +4,7 @@ version: "2027-04-01.air"
 ---
 
 > Documentation Index
-> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Fetch the complete documentation index at: https://developers.cloudflare.com/api/llms.txt
 > Use this file to discover all available pages before exploring further.
 
 # Zaraz
@@ -15,12 +15,12 @@ Zaraz API
 
 ## Sections
 
-- [Export](https://docs.cf-api-docs.workers.dev/api/zaraz/export/)
-- [Default](https://docs.cf-api-docs.workers.dev/api/zaraz/default/)
-- [Config](https://docs.cf-api-docs.workers.dev/api/zaraz/config/)
-- [History](https://docs.cf-api-docs.workers.dev/api/zaraz/history/)
-- [Workflow](https://docs.cf-api-docs.workers.dev/api/zaraz/workflow/)
-- [Publish](https://docs.cf-api-docs.workers.dev/api/zaraz/publish/)
+- [Export](https://developers.cloudflare.com/api/zaraz/export/)
+- [Default](https://developers.cloudflare.com/api/zaraz/default/)
+- [Config](https://developers.cloudflare.com/api/zaraz/config/)
+- [History](https://developers.cloudflare.com/api/zaraz/history/)
+- [Workflow](https://developers.cloudflare.com/api/zaraz/workflow/)
+- [Publish](https://developers.cloudflare.com/api/zaraz/publish/)
 
 
-Source: https://docs.cf-api-docs.workers.dev/api/zaraz/index.md
+Source: https://developers.cloudflare.com/api/zaraz/index.md

@@ -4,7 +4,7 @@ version: "2027-04-01.air"
 ---
 
 > Documentation Index
-> Fetch the complete documentation index at: https://docs.cf-api-docs.workers.dev/api/llms.txt
+> Fetch the complete documentation index at: https://developers.cloudflare.com/api/llms.txt
 > Use this file to discover all available pages before exploring further.
 
 # Delete all SYN Protection rules.
@@ -172,4 +172,4 @@ Delete all SYN Protection rules failure.
   - one of `false` · example: `false`
 
 
-Source: https://docs.cf-api-docs.workers.dev/api/magic-transit/advanced-tcp-protection/configs/syn/protection/rules/methods/bulk-delete/index.md
+Source: https://developers.cloudflare.com/api/magic-transit/advanced-tcp-protection/configs/syn/protection/rules/methods/bulk-delete/index.md
