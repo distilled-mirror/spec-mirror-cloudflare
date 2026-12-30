@@ -117358,8 +117358,8 @@
                             "target_size_mb": "128"
                           },
                           "snapshot_expiration": {
-                            "max_snapshot_age": "7d",
-                            "min_snapshots_to_keep": 100,
+                            "max_snapshot_age": "5d",
+                            "min_snapshots_to_keep": 5,
                             "state": "enabled"
                           }
                         },
@@ -117375,8 +117375,8 @@
                             "target_size_mb": "128"
                           },
                           "snapshot_expiration": {
-                            "max_snapshot_age": "7d",
-                            "min_snapshots_to_keep": 100,
+                            "max_snapshot_age": "5d",
+                            "min_snapshots_to_keep": 5,
                             "state": "disabled"
                           }
                         },
@@ -117521,8 +117521,8 @@
                         "target_size_mb": "128"
                       },
                       "snapshot_expiration": {
-                        "max_snapshot_age": "7d",
-                        "min_snapshots_to_keep": 100,
+                        "max_snapshot_age": "5d",
+                        "min_snapshots_to_keep": 5,
                         "state": "enabled"
                       }
                     },
@@ -118323,8 +118323,8 @@
                         "target_size_mb": "128"
                       },
                       "snapshot_expiration": {
-                        "max_snapshot_age": "7d",
-                        "min_snapshots_to_keep": 100,
+                        "max_snapshot_age": "5d",
+                        "min_snapshots_to_keep": 5,
                         "state": "enabled"
                       }
                     }
@@ -119337,8 +119337,8 @@
                       },
                       "interval": "1h",
                       "snapshot_expiration": {
-                        "max_snapshot_age": "7d",
-                        "min_snapshots_to_keep": 100,
+                        "max_snapshot_age": "5d",
+                        "min_snapshots_to_keep": 5,
                         "next_eligible_at": "2026-09-01T12:00:00Z",
                         "next_eligible_reason": "scheduled",
                         "state": "enabled"
@@ -366175,8 +366175,8 @@
                             "target_size_mb": "128"
                           },
                           "snapshot_expiration": {
-                            "max_snapshot_age": "7d",
-                            "min_snapshots_to_keep": 100,
+                            "max_snapshot_age": "5d",
+                            "min_snapshots_to_keep": 5,
                             "state": "enabled"
                           }
                         },
@@ -366192,8 +366192,8 @@
                             "target_size_mb": "128"
                           },
                           "snapshot_expiration": {
-                            "max_snapshot_age": "7d",
-                            "min_snapshots_to_keep": 100,
+                            "max_snapshot_age": "5d",
+                            "min_snapshots_to_keep": 5,
                             "state": "disabled"
                           }
                         },
@@ -366340,8 +366340,8 @@
                         "target_size_mb": "128"
                       },
                       "snapshot_expiration": {
-                        "max_snapshot_age": "7d",
-                        "min_snapshots_to_keep": 100,
+                        "max_snapshot_age": "5d",
+                        "min_snapshots_to_keep": 5,
                         "state": "enabled"
                       }
                     },
@@ -367154,8 +367154,8 @@
                         "target_size_mb": "128"
                       },
                       "snapshot_expiration": {
-                        "max_snapshot_age": "7d",
-                        "min_snapshots_to_keep": 100,
+                        "max_snapshot_age": "5d",
+                        "min_snapshots_to_keep": 5,
                         "state": "enabled"
                       }
                     }
@@ -368178,8 +368178,8 @@
                       },
                       "interval": "1h",
                       "snapshot_expiration": {
-                        "max_snapshot_age": "7d",
-                        "min_snapshots_to_keep": 100,
+                        "max_snapshot_age": "5d",
+                        "min_snapshots_to_keep": 5,
                         "next_eligible_at": "2026-09-01T12:00:00Z",
                         "next_eligible_reason": "scheduled",
                         "state": "enabled"
@@ -387228,7 +387228,9 @@
                     },
                     "additionalProperties": {
                       "type": "string"
-                    }
+                    },
+                    "x-forge-sensitive": true,
+                    "x-sensitive": true
                   },
                   "headers": {
                     "description": "Headers added to tracing request",
@@ -732804,7 +732806,7 @@
         ]
       },
       "analytics-sql_IntrospectionSampling": {
-        "description": "Whether the dataset is sampled. `unsampled` means every row is recorded. `adaptive` means Adaptive Bit Rate (ABR) sampling is applied: each stored row represents one or more original events. Aggregates that count, total, or average values (`COUNT(*)`, `countIf`, `SUM`, `AVG`, `topK`) apply the stored sample weight automatically. Do not weight them again by aggregating the weight column itself (usually `sampleInterval`): for example, `SUM(sampleInterval)` applies the weight twice and over-counts. `sumConfidence` applies the same weight on adaptive ClickHouse datasets to estimate a total and its sampling uncertainty; unsampled datasets and Log Explorer are rejected. Functions with an explicit weight argument (`quantileWeighted`, `topKWeighted`) use the weight the caller passes.\n",
+        "description": "Whether the dataset is sampled. `unsampled` means every row is recorded. `adaptive` means Adaptive Bit Rate (ABR) sampling is applied: each stored row represents one or more original events. Aggregates that count, total, or average values (`COUNT(*)`, `countIf`, `SUM`, `AVG`, `topK`) apply the stored sample weight automatically. Do not weight them again by aggregating the weight column itself (usually `sampleInterval`): for example, `SUM(sampleInterval)` applies the weight twice and over-counts. `sumConfidence` applies the same weight on adaptive ClickHouse datasets to estimate a total and its sampling uncertainty; unsampled datasets and Log Explorer are rejected. `sumIfConfidence` estimates the same interval over the rows a condition selects, and reports `sampleSize` for those rows only. `countConfidence` estimates a weighted row count with the same contract, and `countIfConfidence` does the same for the rows a condition selects; use `countIfConfidence(column IS NOT NULL, level)` to estimate a count of non-NULL values. Functions with an explicit weight argument (`quantileWeighted`, `topKWeighted`) use the weight the caller passes.\n",
         "type": "string",
         "enum": [
           "unsampled",
@@ -748197,7 +748199,7 @@
         "type": "object",
         "properties": {
           "expiration_minutes": {
-            "description": "The number of minutes Cloudflare managed registry credentials stay valid. Required for managed registries and must remain positive. Cloudflare ignores this value for external registries.",
+            "description": "The number of minutes Cloudflare managed registry credentials stay valid, between 1 and 720 (12 hours). Required for managed registries. Cloudflare ignores this value for external registries.",
             "type": "integer",
             "minimum": 1
           },
@@ -830258,17 +830260,17 @@
         "type": "object",
         "properties": {
           "max_snapshot_age": {
-            "description": "Specifies the maximum age for snapshots. The system deletes snapshots older than this age.\nFormat: <number><unit> where unit is d (days), h (hours), m (minutes), or s (seconds).\nExamples: \"7d\" (7 days), \"48h\" (48 hours), \"2880m\" (2,880 minutes).\nDefaults to \"7d\".\n",
+            "description": "Specifies the maximum age for snapshots. The system deletes snapshots older than this age.\nFormat: <number><unit> where unit is d (days), h (hours), m (minutes), or s (seconds).\nExamples: \"7d\" (7 days), \"48h\" (48 hours), \"2880m\" (2,880 minutes).\nDefaults to \"5d\".\n",
             "type": "string",
-            "example": "7d",
+            "example": "5d",
             "pattern": "^\\d+(d|h|m|s)$",
             "x-auditable": true
           },
           "min_snapshots_to_keep": {
-            "description": "Specifies the minimum number of snapshots to retain. Defaults to 100.",
+            "description": "Specifies the minimum number of snapshots to retain. Defaults to 5.",
             "type": "integer",
             "format": "int64",
-            "example": 100,
+            "example": 5,
             "minimum": 1,
             "x-auditable": true
           },
@@ -830586,17 +830588,17 @@
         "type": "object",
         "properties": {
           "max_snapshot_age": {
-            "description": "Specifies the maximum age for snapshots.",
+            "description": "Specifies the maximum age for snapshots. Defaults to \"5d\".",
             "type": "string",
-            "example": "7d",
+            "example": "5d",
             "pattern": "^\\d+(d|h|m|s)$",
             "x-auditable": true
           },
           "min_snapshots_to_keep": {
-            "description": "Specifies the minimum number of snapshots to retain. Defaults to 100.",
+            "description": "Specifies the minimum number of snapshots to retain. Defaults to 5.",
             "type": "integer",
             "format": "int64",
-            "example": 100,
+            "example": 5,
             "minimum": 1,
             "x-auditable": true
           },

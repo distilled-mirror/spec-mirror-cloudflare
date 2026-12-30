@@ -217,10 +217,10 @@ Maintenance configuration updated successfully.
   - `interval` (`basin-update-maintenance-config.response.200.result.interval`; string, optional) — Scheduling interval between normal table maintenance runs.
     - pattern: `^\d+(d|h|m|s)$` · example: `"1h"`
   - `snapshot_expiration` (`basin-update-maintenance-config.response.200.result.snapshot_expiration`; object, optional) — Configures snapshot expiration settings.
-    - `max_snapshot_age` (`basin-update-maintenance-config.response.200.result.snapshot_expiration.max_snapshot_age`; string, required) — Specifies the maximum age for snapshots. The system deletes snapshots older than this age. Format: <number><unit> where unit is d (days), h (hours), m (minutes), or s (seconds). Examples: "7d" (7 days), "48h" (48 hours), "2880m" (2,880 minutes). Defaults to "7d".
-      - pattern: `^\d+(d|h|m|s)$` · example: `"7d"`
-    - `min_snapshots_to_keep` (`basin-update-maintenance-config.response.200.result.snapshot_expiration.min_snapshots_to_keep`; integer, required) — Specifies the minimum number of snapshots to retain. Defaults to 100.
-      - format: `int64` · minimum: `1` · example: `100`
+    - `max_snapshot_age` (`basin-update-maintenance-config.response.200.result.snapshot_expiration.max_snapshot_age`; string, required) — Specifies the maximum age for snapshots. The system deletes snapshots older than this age. Format: <number><unit> where unit is d (days), h (hours), m (minutes), or s (seconds). Examples: "7d" (7 days), "48h" (48 hours), "2880m" (2,880 minutes). Defaults to "5d".
+      - pattern: `^\d+(d|h|m|s)$` · example: `"5d"`
+    - `min_snapshots_to_keep` (`basin-update-maintenance-config.response.200.result.snapshot_expiration.min_snapshots_to_keep`; integer, required) — Specifies the minimum number of snapshots to retain. Defaults to 5.
+      - format: `int64` · minimum: `1` · example: `5`
     - `state` (`basin-update-maintenance-config.response.200.result.snapshot_expiration.state`; string, required) — Specifies the state of maintenance operations.
       - one of `"enabled"`, `"disabled"` · example: `"enabled"`
 

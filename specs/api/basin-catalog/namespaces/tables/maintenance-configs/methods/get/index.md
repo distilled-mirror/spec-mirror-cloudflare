@@ -151,8 +151,8 @@ Table maintenance configuration retrieved successfully.
       },
       "interval": "1h",
       "snapshot_expiration": {
-        "max_snapshot_age": "7d",
-        "min_snapshots_to_keep": 100,
+        "max_snapshot_age": "5d",
+        "min_snapshots_to_keep": 5,
         "next_eligible_at": "2026-09-01T12:00:00Z",
         "next_eligible_reason": "scheduled",
         "state": "enabled"
@@ -185,10 +185,10 @@ Table maintenance configuration retrieved successfully.
     - `interval` (`basin-get-table-maintenance-config.response.200.result.maintenance_config.interval`; string, optional) — Scheduling interval between normal table maintenance runs.
       - pattern: `^\d+(d|h|m|s)$` · example: `"1h"`
     - `snapshot_expiration` (`basin-get-table-maintenance-config.response.200.result.maintenance_config.snapshot_expiration`; object, optional)
-      - `max_snapshot_age` (`basin-get-table-maintenance-config.response.200.result.maintenance_config.snapshot_expiration.max_snapshot_age`; string, required) — Specifies the maximum age for snapshots.
-        - pattern: `^\d+(d|h|m|s)$` · example: `"7d"`
-      - `min_snapshots_to_keep` (`basin-get-table-maintenance-config.response.200.result.maintenance_config.snapshot_expiration.min_snapshots_to_keep`; integer, required) — Specifies the minimum number of snapshots to retain. Defaults to 100.
-        - format: `int64` · minimum: `1` · example: `100`
+      - `max_snapshot_age` (`basin-get-table-maintenance-config.response.200.result.maintenance_config.snapshot_expiration.max_snapshot_age`; string, required) — Specifies the maximum age for snapshots. Defaults to "5d".
+        - pattern: `^\d+(d|h|m|s)$` · example: `"5d"`
+      - `min_snapshots_to_keep` (`basin-get-table-maintenance-config.response.200.result.maintenance_config.snapshot_expiration.min_snapshots_to_keep`; integer, required) — Specifies the minimum number of snapshots to retain. Defaults to 5.
+        - format: `int64` · minimum: `1` · example: `5`
       - `state` (`basin-get-table-maintenance-config.response.200.result.maintenance_config.snapshot_expiration.state`; string, required) — Specifies the state of maintenance operations.
         - one of `"enabled"`, `"disabled"` · example: `"enabled"`
       - `next_eligible_at` (`basin-get-table-maintenance-config.response.200.result.maintenance_config.snapshot_expiration.next_eligible_at`; string, optional, nullable) — Earliest time when the scheduler can claim this operation. Null when disabled.

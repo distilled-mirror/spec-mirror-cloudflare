@@ -37,7 +37,7 @@ Requires one of the following:
 
 _Required._
 
-- `expiration_minutes` (`generateImageRegistryCredentials.expiration_minutes`; integer, optional) — The number of minutes Cloudflare managed registry credentials stay valid. Required for managed registries and must remain positive. Cloudflare ignores this value for external registries.
+- `expiration_minutes` (`generateImageRegistryCredentials.expiration_minutes`; integer, optional) — The number of minutes Cloudflare managed registry credentials stay valid, between 1 and 720 (12 hours). Required for managed registries. Cloudflare ignores this value for external registries.
   - minimum: `1`
 - `permissions` (`generateImageRegistryCredentials.permissions`; array of string, optional) — The permissions for Cloudflare managed registry credentials. Required for managed registries. Cloudflare ignores this value for external registries.
   - one of `"pull"`, `"push"`, `"list"`

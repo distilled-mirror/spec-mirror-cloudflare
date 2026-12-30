@@ -233,10 +233,10 @@ Table maintenance configuration updated successfully.
   - `interval` (`update-table-maintenance-config.response.200.result.interval`; string, optional) — Scheduling interval between normal table maintenance runs.
     - pattern: `^\d+(d|h|m|s)$` · example: `"1h"`
   - `snapshot_expiration` (`update-table-maintenance-config.response.200.result.snapshot_expiration`; object, optional)
-    - `max_snapshot_age` (`update-table-maintenance-config.response.200.result.snapshot_expiration.max_snapshot_age`; string, required) — Specifies the maximum age for snapshots.
-      - pattern: `^\d+(d|h|m|s)$` · example: `"7d"`
-    - `min_snapshots_to_keep` (`update-table-maintenance-config.response.200.result.snapshot_expiration.min_snapshots_to_keep`; integer, required) — Specifies the minimum number of snapshots to retain. Defaults to 100.
-      - format: `int64` · minimum: `1` · example: `100`
+    - `max_snapshot_age` (`update-table-maintenance-config.response.200.result.snapshot_expiration.max_snapshot_age`; string, required) — Specifies the maximum age for snapshots. Defaults to "5d".
+      - pattern: `^\d+(d|h|m|s)$` · example: `"5d"`
+    - `min_snapshots_to_keep` (`update-table-maintenance-config.response.200.result.snapshot_expiration.min_snapshots_to_keep`; integer, required) — Specifies the minimum number of snapshots to retain. Defaults to 5.
+      - format: `int64` · minimum: `1` · example: `5`
     - `state` (`update-table-maintenance-config.response.200.result.snapshot_expiration.state`; string, required) — Specifies the state of maintenance operations.
       - one of `"enabled"`, `"disabled"` · example: `"enabled"`
     - `next_eligible_at` (`update-table-maintenance-config.response.200.result.snapshot_expiration.next_eligible_at`; string, optional, nullable) — Earliest time when the scheduler can claim this operation. Null when disabled.
