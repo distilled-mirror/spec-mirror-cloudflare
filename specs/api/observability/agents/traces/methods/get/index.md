@@ -195,7 +195,7 @@ Successful request
   - `message` (`agents.traces.get.response.200.messages.message`; string, required)
     - one of `"Successful request"`
 - `result` (`agents.traces.get.response.200.result`; object, required)
-  - `errorCount` (`agents.traces.get.response.200.result.errorCount`; integer, required) — Agent spans that recorded an error.
+  - `errorCount` (`agents.traces.get.response.200.result.errorCount`; integer, required) — Agent spans that recorded an error. An MCP request made by a tool is not counted.
     - minimum: `0`
   - `inputTokens` (`agents.traces.get.response.200.result.inputTokens`; number, required, nullable) — Input tokens reported by chat spans in the authorized Trace window; null when none report input usage. Informational, not billing data.
     - minimum: `0`
@@ -211,9 +211,9 @@ Successful request
   - `rootTransactionName` (`agents.traces.get.response.200.result.rootTransactionName`; string, required) — Transaction name of the first Agent span in the Trace.
   - `services` (`agents.traces.get.response.200.result.services`; array of string, required) — Worker services with Agent activity in the Trace.
   - `spans` (`agents.traces.get.response.200.result.spans`; number, required) — Agent spans in the Trace.
-  - `toolCallCount` (`agents.traces.get.response.200.result.toolCallCount`; integer, required) — Recorded execute_tool spans in the authorized Trace window. Custom-named approval spans are not counted.
+  - `toolCallCount` (`agents.traces.get.response.200.result.toolCallCount`; integer, required) — Recorded execute_tool spans in the authorized Trace window, including tool approvals. An MCP request made by a tool is part of that tool's call, and is not counted.
     - minimum: `0`
-  - `toolErrorCount` (`agents.traces.get.response.200.result.toolErrorCount`; integer, required) — Recorded execute_tool spans with a nonempty error or ERROR status.
+  - `toolErrorCount` (`agents.traces.get.response.200.result.toolErrorCount`; integer, required) — Tool calls counted in toolCallCount with a nonempty error or ERROR status.
     - minimum: `0`
   - `totalTokens` (`agents.traces.get.response.200.result.totalTokens`; number, required, nullable) — Input plus output tokens; null if either direction is unreported. Does not add cache or reasoning breakdowns.
     - minimum: `0`
@@ -227,7 +227,7 @@ Successful request
     - minimum: `0`
   - `cachedInputTokens` (`agents.traces.get.response.200.result.cachedInputTokens`; number, optional, nullable) — Input tokens read from the provider's prompt cache, reported by chat spans in the authorized Trace window. Already included in inputTokens. A call's count is ignored when it exceeds that call's input tokens or the call reports none; null when no call has a usable count. Informational, not billing data.
     - minimum: `0`
-  - `errors` (`agents.traces.get.response.200.result.errors`; array of string, optional) — Distinct error messages from the Trace's Agent spans.
+  - `errors` (`agents.traces.get.response.200.result.errors`; array of string, optional) — Distinct error messages from the Trace's Agent spans. Errors from MCP requests made by a tool are left out. If one makes the tool fail, the tool's own span has the error.
 - `result_info` (`agents.traces.get.response.200.result_info`; object, required)
   - `from` (`agents.traces.get.response.200.result_info.from`; integer, required) — Effective start of the time window, after defaults and retention clamping.
     - minimum: `0`
