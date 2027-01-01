@@ -15,7 +15,7 @@ Path: API Reference › Pages › Upload Token
 
 URL: `https://api.cloudflare.com/client/v4/accounts/{account_id}/pages/projects/{project_name}/upload-token`
 
-Get a short-lived JWT for Pages Direct Upload asset operations. Use it to authenticate
+Get a short-lived token for Pages Direct Upload asset operations. Use it to authenticate
 `POST /pages/assets/check-missing`, `POST /pages/assets/upload`, and `POST /pages/assets/upsert-hashes`.
 Use the same asset IDs in these requests and in the deployment `manifest`.
 
@@ -147,7 +147,7 @@ Upload token response.
 - `success` (`pages-project-get-upload-token.response.200.success`; boolean, required) — Whether the API call was successful.
   - one of `true` · example: `true`
 - `result` (`pages-project-get-upload-token.response.200.result`; object, required)
-  - `jwt` (`pages-project-get-upload-token.response.200.result.jwt`; string, required) — Short-lived JWT used to authenticate Pages Direct Upload asset operations.
+  - `jwt` (`pages-project-get-upload-token.response.200.result.jwt`; string, required) — Short-lived token used to authenticate Pages Direct Upload asset operations.
 
 ### 4XX
 
